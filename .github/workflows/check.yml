@@ -1,0 +1,114 @@
+# Checks the templates: every template in types/ passes the checks a shared type must pass
+# (`open-artifacts types check <dir> --for-share`), each example in examples/ passes its built-in type's own check, and
+# marketplace.lock.json matches the entries (`open-artifacts marketplace build . --check`).
+#
+# Two runtimes check them. `main`: the main branch of openartifactsai/open-artifacts, built from source, on every push,
+# pull request and day, so a change there that breaks a template shows here before it is released. `release`: the
+# latest published @openartifactsai/cli, the one people have installed (skipped, with a notice, while the latest
+# release cannot read templates yet).
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  main:
+    name: Against open-artifacts main
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/checkout@v7
+        with:
+          repository: openartifactsai/open-artifacts
+          ref: main
+          path: platform
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: platform/package-lock.json
+
+      # Only the command line, which also copies the built-in types' scripts the checks run.
+      - name: Build the command line
+        working-directory: platform
+        run: |
+          npm ci
+          npm run build -- --only cli
+
+      - name: Use a fresh Open Artifacts home
+        run: echo "OPEN_ARTIFACTS_HOME=$RUNNER_TEMP/open-artifacts-home" >> "$GITHUB_ENV"
+
+      - name: Check every template as a shared type
+        run: |
+          status=0
+          for dir in types/*/; do
+            echo "::group::${dir%/}"
+            node platform/packages/daemon/src/bin/open-artifacts.ts types check "${dir%/}" --for-share || status=1
+            echo "::endgroup::"
+          done
+          exit $status
+
+      - name: Check the examples with their built-in types
+        run: |
+          node platform/artifact-types/docs/scripts/cli.mjs check examples/translate/docs
+          node platform/artifact-types/design/scripts/cli.mjs check examples/xhs-book-cards
+          node platform/artifact-types/slides/scripts/cli.mjs check examples/tech-talk-deck
+          node platform/artifact-types/docs/scripts/cli.mjs check examples/podcast-digest/docs
+
+      - name: Check marketplace.lock.json
+        run: node platform/packages/daemon/src/bin/open-artifacts.ts marketplace build . --check
+
+  release:
+    name: Against the latest release
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install the latest @openartifactsai/cli
+        run: npm install --global @openartifactsai/cli@latest
+
+      - name: Use a fresh Open Artifacts home
+        run: echo "OPEN_ARTIFACTS_HOME=$RUNNER_TEMP/open-artifacts-home" >> "$GITHUB_ENV"
+
+      # A release from before templates has no marketplace command: nothing to check against yet.
+      - name: See whether it reads templates
+        id: reads
+        run: |
+          if open-artifacts --help 2>&1 | grep -q 'marketplace build'; then
+            echo "yes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::The latest @openartifactsai/cli ($(open-artifacts --version)) does not read templates yet; checked against main only."
+          fi
+
+      # The lock is checked against main only: it is written by the runtime being developed, and a release reads any
+      # lock it was given, skipping fields it does not know.
+      - name: Check every template as a shared type
+        if: steps.reads.outputs.yes == 'true'
+        run: |
+          status=0
+          for dir in types/*/; do
+            echo "::group::${dir%/}"
+            open-artifacts types check "${dir%/}" --for-share || status=1
+            echo "::endgroup::"
+          done
+          exit $status
