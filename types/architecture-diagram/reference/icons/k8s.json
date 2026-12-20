@@ -1,0 +1,106 @@
+{
+ "k8s-node": {
+  "name": "Node",
+  "category": "compute",
+  "w": 48,
+  "h": 48,
+  "alt": "Node icon",
+  "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><polygon points='24,4.2 40.42,12.11 44.47,29.87 33.11,44.12 14.89,44.12 3.53,29.87 7.58,12.11' fill='%23326CE5' stroke='%23326CE5' stroke-width='4' stroke-linejoin='round'/><g transform='translate(12 12.8) scale(1)' fill='none' stroke='%23FFFFFF' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3.5' width='18' height='7' rx='1.75'/><rect x='3' y='13.5' width='18' height='7' rx='1.75'/><circle cx='6.75' cy='7' r='0.95' fill='%23FFFFFF' stroke='none'/><circle cx='6.75' cy='17' r='0.95' fill='%23FFFFFF' stroke='none'/><path d='M11 7h6.5M11 17h6.5'/></g></svg>"
+ },
+ "k8s-pod": {
+  "name": "Pod",
+  "category": "compute",
+  "w": 48,
+  "h": 48,
+  "alt": "Pod icon",
+  "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><polygon points='24,4.2 40.42,12.11 44.47,29.87 33.11,44.12 14.89,44.12 3.53,29.87 7.58,12.11' fill='%23326CE5' stroke='%23326CE5' stroke-width='4' stroke-linejoin='round'/><g transform='translate(12 12.8) scale(1)' fill='none' stroke='%23FFFFFF' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2.75L20.01 7.38L20.01 16.63L12 21.25L3.99 16.63L3.99 7.38ZM3.99 7.38L12 12L20.01 7.38M12 12L12 21.25'/></g></svg>"
+ },
+ "k8s-deployment": {
+  "name": "Deployment",
+  "category": "compute",
+  "w": 48,
+  "h": 48,
+  "alt": "Deployment icon",
+  "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><polygon points='24,4.2 40.42,12.11 44.47,29.87 33.11,44.12 14.89,44.12 3.53,29.87 7.58,12.11' fill='%23326CE5' stroke='%23326CE5' stroke-width='4' stroke-linejoin='round'/><g transform='translate(12 12.8) scale(1)' fill='none' stroke='%23FFFFFF' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M12 7.25L16.11 9.63L16.11 14.38L12 16.75L7.89 14.38L7.89 9.63ZM7.89 9.63L12 12L16.11 9.63M12 12L12 16.75'/><path d='M3.99 7.38a9.25 9.25 0 0 1 16.02 0M20.01 16.62a9.25 9.25 0 0 1-16.02 0'/><path d='M17.1 6.6 20 7.4l.8-2.9M6.9 17.4 4 16.6l-.8 2.9'/></g></svg>"
+ },
+ "k8s-statefulset": {
+  "name": "StatefulSet",
+  "category": "data",
+  "w": 48,
+  "h": 48,
+  "alt": "StatefulSet icon",
+  "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><polygon points='24,4.2 40.42,12.11 44.47,29.87 33.11,44.12 14.89,44.12 3.53,29.87 7.58,12.11' fill='%23326CE5' stroke='%23326CE5' stroke-width='4' stroke-linejoin='round'/><g transform='translate(12 12.8) scale(1)' fill='none' stroke='%23FFFFFF' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M7.5 6.6L12.18 9.3L12.18 14.7L7.5 17.4L2.82 14.7L2.82 9.3ZM2.82 9.3L7.5 12L12.18 9.3M7.5 12L7.5 17.4'/><ellipse cx='17.25' cy='7.5' rx='3.75' ry='1.6'/><path d='M13.5 7.5v9c0 .88 1.68 1.6 3.75 1.6s3.75-.72 3.75-1.6v-9M13.5 12c0 .88 1.68 1.6 3.75 1.6s3.75-.72 3.75-1.6'/></g></svg>"
+ },
+ "k8s-service": {
+  "name": "Service",
+  "category": "edge",
+  "w": 48,
+  "h": 48,
+  "alt": "Service icon",
+  "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><polygon points='24,4.2 40.42,12.11 44.47,29.87 33.11,44.12 14.89,44.12 3.53,29.87 7.58,12.11' fill='%23326CE5' stroke='%23326CE5' stroke-width='4' stroke-linejoin='round'/><g transform='translate(12 12.8) scale(1)' fill='none' stroke='%23FFFFFF' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><rect x='2.5' y='9' width='6' height='6' rx='1.25'/><path d='M8.5 12H21M12.5 12V7.5c0-.83.67-1.5 1.5-1.5h7M12.5 12v4.5c0 .83.67 1.5 1.5 1.5h7'/><path d='M18.75 3.75 21 6l-2.25 2.25M18.75 9.75 21 12l-2.25 2.25M18.75 15.75 21 18l-2.25 2.25'/></g></svg>"
+ },
+ "k8s-ingress": {
+  "name": "Ingress",
+  "category": "edge",
+  "w": 48,
+  "h": 48,
+  "alt": "Ingress icon",
+  "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><polygon points='24,4.2 40.42,12.11 44.47,29.87 33.11,44.12 14.89,44.12 3.53,29.87 7.58,12.11' fill='%23326CE5' stroke='%23326CE5' stroke-width='4' stroke-linejoin='round'/><g transform='translate(12 12.8) scale(1)' fill='none' stroke='%23FFFFFF' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M13 3.5h6c.83 0 1.5.67 1.5 1.5v14c0 .83-.67 1.5-1.5 1.5h-6'/><path d='M3 12h12M11.5 8.5 15 12l-3.5 3.5'/></g></svg>"
+ },
+ "k8s-configmap": {
+  "name": "ConfigMap",
+  "category": "data",
+  "w": 48,
+  "h": 48,
+  "alt": "ConfigMap icon",
+  "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><polygon points='24,4.2 40.42,12.11 44.47,29.87 33.11,44.12 14.89,44.12 3.53,29.87 7.58,12.11' fill='%23326CE5' stroke='%23326CE5' stroke-width='4' stroke-linejoin='round'/><g transform='translate(12 12.8) scale(1)' fill='none' stroke='%23FFFFFF' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M3.5 6.5H8M12 6.5h8.5M3.5 12H14M18 12h2.5M3.5 17.5H5.5M9.5 17.5h11'/><circle cx='10' cy='6.5' r='2'/><circle cx='16' cy='12' r='2'/><circle cx='7.5' cy='17.5' r='2'/></g></svg>"
+ },
+ "k8s-secret": {
+  "name": "Secret",
+  "category": "security",
+  "w": 48,
+  "h": 48,
+  "alt": "Secret icon",
+  "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><polygon points='24,4.2 40.42,12.11 44.47,29.87 33.11,44.12 14.89,44.12 3.53,29.87 7.58,12.11' fill='%23326CE5' stroke='%23326CE5' stroke-width='4' stroke-linejoin='round'/><g transform='translate(12 12.8) scale(1)' fill='none' stroke='%23FFFFFF' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><circle cx='7.5' cy='16.5' r='4'/><path d='M10.33 13.67 20.5 3.5M17 7l2.5 2.5M14.5 9.5l2 2'/></g></svg>"
+ },
+ "k8s-pvc": {
+  "name": "PersistentVolumeClaim",
+  "category": "data",
+  "w": 48,
+  "h": 48,
+  "alt": "PersistentVolumeClaim icon",
+  "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><polygon points='24,4.2 40.42,12.11 44.47,29.87 33.11,44.12 14.89,44.12 3.53,29.87 7.58,12.11' fill='%23326CE5' stroke='%23326CE5' stroke-width='4' stroke-linejoin='round'/><g transform='translate(12 12.8) scale(1)' fill='none' stroke='%23FFFFFF' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2.5'/><circle cx='12' cy='11' r='4.75'/><circle cx='12' cy='11' r='1.1' fill='%23FFFFFF' stroke='none'/><circle cx='7' cy='17.5' r='0.9' fill='%23FFFFFF' stroke='none'/><path d='M14 17.5h4'/></g></svg>"
+ },
+ "k8s-hpa": {
+  "name": "HorizontalPodAutoscaler",
+  "category": "compute",
+  "w": 48,
+  "h": 48,
+  "alt": "HorizontalPodAutoscaler icon",
+  "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><polygon points='24,4.2 40.42,12.11 44.47,29.87 33.11,44.12 14.89,44.12 3.53,29.87 7.58,12.11' fill='%23326CE5' stroke='%23326CE5' stroke-width='4' stroke-linejoin='round'/><g transform='translate(12 12.8) scale(1)' fill='none' stroke='%23FFFFFF' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><rect x='8.75' y='8.75' width='6.5' height='6.5' rx='1.25'/><path d='M7 12H2.5M4.75 9.75 2.5 12l2.25 2.25M17 12h4.5M19.25 9.75 21.5 12l-2.25 2.25'/></g></svg>"
+ },
+ "k8s-job": {
+  "name": "Job",
+  "category": "compute",
+  "w": 48,
+  "h": 48,
+  "alt": "Job icon",
+  "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><polygon points='24,4.2 40.42,12.11 44.47,29.87 33.11,44.12 14.89,44.12 3.53,29.87 7.58,12.11' fill='%23326CE5' stroke='%23326CE5' stroke-width='4' stroke-linejoin='round'/><g transform='translate(12 12.8) scale(1)' fill='none' stroke='%23FFFFFF' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='9' width='12' height='12' rx='1.75'/><path d='M7 9V6.75c0-.69.56-1.25 1.25-1.25h9.25c.69 0 1.25.56 1.25 1.25V16c0 .69-.56 1.25-1.25 1.25H15'/><path d='M11 5.5V3.75c0-.69.56-1.25 1.25-1.25h7.5c.69 0 1.25.56 1.25 1.25v8.5c0 .69-.56 1.25-1.25 1.25h-1'/></g></svg>"
+ },
+ "k8s-namespace": {
+  "name": "Namespace",
+  "category": "compute",
+  "w": 48,
+  "h": 48,
+  "alt": "Namespace icon",
+  "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><polygon points='24,4.2 40.42,12.11 44.47,29.87 33.11,44.12 14.89,44.12 3.53,29.87 7.58,12.11' fill='%23326CE5' stroke='%23326CE5' stroke-width='4' stroke-linejoin='round'/><g transform='translate(12 12.8) scale(1)' fill='none' stroke='%23FFFFFF' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><rect x='2.75' y='2.75' width='18.5' height='18.5' rx='3' stroke-dasharray='2.25 3.25'/><rect x='7' y='7' width='4' height='4' rx='.75'/><rect x='13' y='7' width='4' height='4' rx='.75'/><rect x='7' y='13' width='4' height='4' rx='.75'/><rect x='13' y='13' width='4' height='4' rx='.75'/></g></svg>"
+ },
+ "k8s-cluster": {
+  "name": "Kubernetes cluster",
+  "category": "edge",
+  "w": 48,
+  "h": 48,
+  "alt": "Kubernetes cluster icon",
+  "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect x='2' y='2' width='44' height='44' rx='4' fill='%23326CE5'/><g transform='translate(10 10) scale(1.16667)' fill='none' stroke='%23FFFFFF' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2.85L19.62 6.52L21.51 14.77L16.23 21.38L7.77 21.38L2.49 14.77L4.38 6.52Z'/><circle cx='12' cy='8.25' r='1.9'/><circle cx='8.25' cy='14.75' r='1.9'/><circle cx='15.75' cy='14.75' r='1.9'/><path d='M11.05 9.9L9.2 13.1M12.95 9.9L14.8 13.1M10.15 14.75L13.85 14.75'/></g></svg>"
+ }
+}

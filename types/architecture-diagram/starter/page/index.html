@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-style="clean">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Untitled architecture</title>
+<meta name="description" content="An interactive architecture diagram of an example web system: clients, an API gateway, two services and their data. Hover a component to trace what it talks to, step through how a request flows, and switch between six diagram styles (clean, dark, cloud, C4, sketch, mono). A system design explainer with notes on the key decisions.">
+<link rel="stylesheet" href="arch.css">
+<style>
+  /* Page-specific touches go here; the styles themselves live in arch.css. */
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <div class="titles">
+      <h1 id="title">Example system</h1>
+      <p class="lede" id="question">How a request from the web or mobile app reaches the services and their data.</p>
+      <span class="example">An example system: replace it with yours</span>
+    </div>
+    <!-- The style switcher: arch.js fills it. data-styles="dark clean mono" would offer only those. -->
+    <div class="arch-styles" data-arch-styles></div>
+  </header>
+
+  <figure class="arch-figure" id="figure">
+    <!--
+      THE DIAGRAM. Write meaning, never coordinates: arch.js places, routes and labels everything.
+      A grid of data-cols × data-rows cells, counted from 1 at the top left. data-flow="down" (default) or "right".
+
+      A NODE (a component): one card in a cell.
+        <div class="node" id="api" data-at="3,2" data-cat="compute" data-icon="server">
+          <b>Orders API</b><small>Go · gRPC</small><p>One sentence on what it does (shown on hover and in C4).</p>
+        </div>
+        data-at="col,row"   data-span="2" (columns) or "2,1"   data-cat: client edge compute data messaging ai
+        security observability external   data-icon: an id from reference/elements.md
+        optional: data-c4="Container: Go"  data-count="3"  data-assumed  data-change="added|removed"
+      A GROUP (a boundary) over cells, from its top-left cell to its bottom-right cell:
+        <div class="group" data-area="1,2 5,4" data-kind="vpc" data-label="VPC 10.0.0.0/16"></div>
+        data-kind: boundary account cloud region az vpc subnet-public subnet-private security-group asg onprem
+        cluster namespace dmz zone system panel   (dashed: group region az asg onprem namespace system security-group)
+      A LANE (a band with its name in a rail): <div class="lane" data-row="1" data-label="Clients"></div>
+        or a column with its name on top: data-col="2".
+      A LINK: <div class="link" data-from="web" data-to="gw" data-label="HTTPS" data-step="1"></div>
+        data-kind="sync" (solid, default) | "async" (dashed) | "stream" (dotted, moving)
+        optional: data-step="1"  data-main  data-both  data-thick  data-exit / data-enter="top|right|bottom|left"
+      A STEP: give the link data-step, and add an <li data-step> with the same key to the step list below.
+      The full contract, a skeleton for each layout and how to check the result: reference/page.md.
+    -->
+    <div class="arch" id="arch" data-cols="5" data-rows="4"
+         aria-label="Web and mobile apps call an API gateway, which routes to Service A and Service B; Service A reads a cache, writes a database and publishes events to a queue that Service B consumes.">
+
+      <div class="lane" data-row="1" data-label="Clients"></div>
+      <div class="lane" data-row="2" data-label="Edge"></div>
+      <div class="lane" data-row="3" data-label="Services"></div>
+      <div class="lane" data-row="4" data-label="Data"></div>
+
+      <div class="group" data-area="1,3 5,4" data-kind="boundary" data-label="Private network"></div>
+
+      <div class="node" id="web" data-at="2,1" data-cat="client" data-icon="browser">
+        <b>Web app</b><small>React</small>
+        <p>The site people use in a browser.</p>
+      </div>
+      <div class="node" id="mobile" data-at="4,1" data-cat="client" data-icon="mobile">
+        <b>Mobile app</b><small>iOS · Android</small>
+        <p>The phone apps; same API as the web.</p>
+      </div>
+      <div class="node" id="gw" data-at="3,2" data-cat="edge" data-icon="api-gateway">
+        <b>API gateway</b><small>TLS · auth · limits</small>
+        <p>The one way in: checks every request before a service sees it.</p>
+      </div>
+      <div class="node" id="svc-a" data-at="2,3" data-cat="compute" data-icon="server">
+        <b>Service A</b><small>Owns orders</small>
+        <p>Takes requests that change data and records them.</p>
+      </div>
+      <div class="node" id="svc-b" data-at="4,3" data-cat="compute" data-icon="worker">
+        <b>Service B</b><small>Sends updates</small>
+        <p>Reacts to events; never called in the request path.</p>
+      </div>
+      <div class="node" id="cache" data-at="1,4" data-cat="data" data-icon="cache">
+        <b>Cache</b><small>Redis</small>
+        <p>Recent reads, so the database is not asked twice.</p>
+      </div>
+      <div class="node" id="db" data-at="2,4" data-cat="data" data-icon="database">
+        <b>Database</b><small>PostgreSQL</small>
+        <p>The record of truth for Service A.</p>
+      </div>
+      <div class="node" id="queue" data-at="4,4" data-cat="messaging" data-icon="queue">
+        <b>Queue</b><small>Events</small>
+        <p>Holds events until Service B takes them.</p>
+      </div>
+
+      <div class="link" data-from="web" data-to="gw" data-label="HTTPS" data-step="1"></div>
+      <div class="link" data-from="mobile" data-to="gw" data-label="HTTPS"></div>
+      <div class="link" data-from="gw" data-to="svc-a" data-label="gRPC" data-step="2"></div>
+      <div class="link" data-from="svc-a" data-to="cache" data-label="read" data-step="3"></div>
+      <div class="link" data-from="svc-a" data-to="db" data-label="SQL" data-step="4"></div>
+      <div class="link" data-from="svc-a" data-to="queue" data-label="order.created" data-kind="async" data-step="5"></div>
+      <div class="link" data-from="queue" data-to="svc-b" data-label="consume" data-kind="async" data-step="6"></div>
+    </div>
+    <!-- arch.js puts the step player and the legend here. -->
+    <div data-arch-player="arch"></div>
+    <div data-arch-legend="arch"></div>
+  </figure>
+
+  <div class="below">
+    <section aria-labelledby="flow-title">
+      <h2 id="flow-title">How a request flows</h2>
+      <!-- One <li data-step> per step, in order, with the same keys as the links. Click one to show it. -->
+      <ol class="steps" data-for="arch">
+        <li data-step="1"><b>The web app calls the gateway</b> over HTTPS with the person's token.</li>
+        <li data-step="2"><b>The gateway checks it</b> and forwards the request to Service A over gRPC.</li>
+        <li data-step="3"><b>Service A reads the cache</b> for what it already knows.</li>
+        <li data-step="4"><b>It writes the change</b> to its own database.</li>
+        <li data-step="5"><b>It publishes an event</b> (<code>order.created</code>) and answers at once.</li>
+        <li data-step="6"><b>Service B consumes the event</b> later, outside the request.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="notes-title">
+      <h2 id="notes-title">Key parts and decisions</h2>
+      <div class="cards">
+        <article class="card" id="note-gateway">
+          <h3>One way in</h3>
+          <p>Every client goes through the API gateway, so sign-in, limits and logging live in one place.</p>
+        </article>
+        <article class="card" id="note-ownership">
+          <h3>Each service owns its data</h3>
+          <p>Only Service A reads and writes its database; others learn about changes from its events.</p>
+        </article>
+        <article class="card" id="note-async">
+          <h3>Slow work happens after the answer</h3>
+          <p>Service B works from the queue, so a slow or failing step never holds up the person waiting.</p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <p>An example system, drawn to show the format. Solid lines are calls that wait for an answer; dashed lines are events.</p>
+  </footer>
+</div>
+<script src="arch.js"></script>
+</body>
+</html>

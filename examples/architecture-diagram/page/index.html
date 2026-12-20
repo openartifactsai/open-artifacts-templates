@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" data-style="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How our support assistant answers a question</title>
+<meta name="description" content="An interactive architecture diagram of an example support assistant: a retrieval-augmented LLM agent that searches help articles, reranks passages, calls order and ticket tools behind guardrails, and streams a cited answer. Hover a component to trace its connections, step through the eight online steps and the nightly indexing, and switch between six diagram styles. A RAG and AI agent system design explainer.">
+<link rel="stylesheet" href="arch.css">
+<style>
+  /* Page-specific touches go here; the styles themselves live in arch.css. */
+  .below h2 + .steps-note { margin-top: -6px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <div class="titles">
+      <h1 id="title">How our support assistant answers a question</h1>
+      <p class="lede" id="question">From a customer's question in the help widget to a cited answer: retrieval, two tools and guardrails around one model call.</p>
+      <span class="example">Example system: made up to show the template</span>
+    </div>
+    <div class="arch-styles" data-arch-styles></div>
+  </header>
+
+  <figure class="arch-figure" id="figure">
+    <div class="arch" id="arch" data-cols="5" data-rows="4"
+         aria-label="The help widget sends the question to the support API, which checks the answer cache and runs the agent orchestrator. The orchestrator embeds the question, searches the vector database, reranks the results, looks up the order, and sends the prompt through guardrails to the LLM provider. A nightly job loads help articles, chunks them and embeds them into the vector database.">
+
+      <div class="group" data-area="1,2 2,2" data-kind="group" data-label="Tools"></div>
+      <div class="group" data-area="3,3 5,3" data-kind="group" data-label="Retrieval"></div>
+      <div class="group" data-area="1,4 3,4" data-kind="zone" data-label="Offline indexing · nightly"></div>
+
+      <div class="node" id="customer" data-at="1,1" data-cat="client" data-icon="user">
+        <b>Customer</b><small>on the help page</small>
+        <p>Asks in their own words, often about an order.</p>
+      </div>
+      <div class="node" id="widget" data-at="2,1" data-cat="client" data-icon="browser">
+        <b>Help widget</b><small>chat in the page</small>
+        <p>Sends the question and shows the answer as it streams in, with its sources.</p>
+      </div>
+      <div class="node" id="api" data-at="3,1" data-cat="edge" data-icon="api-gateway">
+        <b>Support API</b><small>auth · limits</small>
+        <p>Signs the customer in, limits how often they can ask, and streams the answer back.</p>
+      </div>
+      <div class="node" id="cache" data-at="4,1" data-cat="data" data-icon="cache">
+        <b>Answer cache</b><small>Redis · 24 h</small>
+        <p>Answers to questions asked in the last day, keyed by their meaning.</p>
+      </div>
+
+      <div class="node" id="tickets" data-at="1,2" data-cat="external" data-icon="third-party">
+        <b>Ticket system</b><small>external API</small>
+        <p>Where a person takes over: the assistant opens a ticket when it cannot help.</p>
+      </div>
+      <div class="node" id="orders" data-at="2,2" data-cat="compute" data-icon="server">
+        <b>Order lookup</b><small>read-only</small>
+        <p>Our own service: status and tracking for the customer's own orders, nothing else.</p>
+      </div>
+      <div class="node" id="agent" data-at="3,2" data-cat="ai" data-icon="agent">
+        <b>Agent orchestrator</b><small>plans the answer</small>
+        <p>Decides what to look up, gathers passages and tool results, and writes the prompt.</p>
+      </div>
+      <div class="node" id="guard" data-at="4,2" data-cat="security" data-icon="shield">
+        <b>Guardrails</b><small>input · output</small>
+        <p>Strips personal data from the prompt and checks the answer before it is sent.</p>
+      </div>
+      <div class="node" id="llm" data-at="5,2" data-cat="external" data-icon="llm">
+        <b>LLM provider</b><small>hosted model</small>
+        <p>Writes the answer from the prompt and the passages it is given.</p>
+      </div>
+
+      <div class="node" id="tracing" data-at="1,3" data-cat="observability" data-icon="tracing">
+        <b>Tracing</b><small>spans · evals</small>
+        <p>Every step of every answer, for debugging and for scoring answers later.</p>
+      </div>
+      <div class="node" id="embed" data-at="3,3" data-cat="ai" data-icon="embeddings">
+        <b>Embedding model</b><small>queries + chunks</small>
+        <p>Turns text into vectors; questions and articles use the same model, so they match.</p>
+      </div>
+      <div class="node" id="vectors" data-at="4,3" data-cat="data" data-icon="vector-db">
+        <b>Vector DB</b><small>article chunks</small>
+        <p>Every chunk of every help article, searchable by meaning.</p>
+      </div>
+      <div class="node" id="rerank" data-at="5,3" data-cat="ai" data-icon="model">
+        <b>Reranker</b><small>keeps the best 5</small>
+        <p>Reads the 20 nearest chunks against the question and keeps the five that answer it.</p>
+      </div>
+
+      <div class="node" id="articles" data-at="1,4" data-cat="data" data-icon="document">
+        <b>Help articles</b><small>+ solved tickets</small>
+        <p>What the assistant is allowed to answer from.</p>
+      </div>
+      <div class="node" id="loader" data-at="2,4" data-cat="compute" data-icon="batch">
+        <b>Loader</b><small>nightly job</small>
+        <p>Exports what changed since yesterday and strips layout.</p>
+      </div>
+      <div class="node" id="chunker" data-at="3,4" data-cat="compute" data-icon="pipeline">
+        <b>Chunker</b><small>512 tokens</small>
+        <p>Splits each article into overlapping pieces small enough to cite.</p>
+      </div>
+
+      <!-- Online: the numbered flow. -->
+      <div class="link" data-from="customer" data-to="widget" data-label="asks"></div>
+      <div class="link" data-from="widget" data-to="api" data-label="question" data-step="1" data-main></div>
+      <div class="link" data-from="api" data-to="cache" data-label="cached?" data-step="2"></div>
+      <div class="link" data-from="api" data-to="agent" data-label="run" data-step="3" data-main></div>
+      <div class="link" data-from="agent" data-to="embed" data-label="embed" data-step="4" data-main></div>
+      <div class="link" data-from="embed" data-to="vectors" data-label="top 20" data-step="5" data-main></div>
+      <div class="link" data-from="vectors" data-to="rerank" data-label="20 chunks" data-step="6" data-main></div>
+      <div class="link" data-from="rerank" data-to="agent" data-label="best 5" data-step="6" data-main data-exit="top" data-enter="bottom"></div>
+      <div class="link" data-from="agent" data-to="orders" data-label="lookup" data-step="7"></div>
+      <div class="link" data-from="agent" data-to="tickets" data-label="escalate" data-enter="top"></div>
+      <div class="link" data-from="agent" data-to="guard" data-label="prompt" data-step="8" data-main></div>
+      <div class="link" data-from="guard" data-to="llm" data-label="redacted" data-step="8" data-main data-both></div>
+      <div class="link" data-from="api" data-to="widget" data-label="answer" data-kind="stream"></div>
+      <div class="link" data-from="agent" data-to="tracing" data-label="spans" data-kind="async"></div>
+
+      <!-- Offline: the nightly index build, lettered. -->
+      <div class="link" data-from="articles" data-to="loader" data-label="export" data-kind="async" data-step="A"></div>
+      <div class="link" data-from="loader" data-to="chunker" data-label="text" data-kind="async" data-step="B"></div>
+      <div class="link" data-from="chunker" data-to="embed" data-label="chunks" data-kind="async" data-step="C"></div>
+      <div class="link" data-from="embed" data-to="vectors" data-label="upsert" data-kind="async" data-step="D"></div>
+    </div>
+    <div data-arch-player="arch"></div>
+    <div data-arch-legend="arch"></div>
+  </figure>
+
+  <div class="below">
+    <section aria-labelledby="flow-title">
+      <h2 id="flow-title">Answering a question</h2>
+      <ol class="steps" data-for="arch">
+        <li data-step="1"><b>The widget sends the question</b> to the support API, with the customer's session.</li>
+        <li data-step="2"><b>The API checks the answer cache.</b> A question asked today in other words gets the same answer at once.</li>
+        <li data-step="3"><b>Otherwise it runs the orchestrator</b>, which plans what it needs to know.</li>
+        <li data-step="4"><b>The question is embedded</b> with the same model the articles were.</li>
+        <li data-step="5"><b>The vector database returns the 20 nearest chunks</b> of help articles and solved tickets.</li>
+        <li data-step="6"><b>The reranker keeps the best five</b> and hands them back as passages to cite.</li>
+        <li data-step="7"><b>For a question about an order, it looks the order up</b>, only the customer's own.</li>
+        <li data-step="8"><b>The prompt goes through guardrails to the model</b>, and the answer comes back through them, streamed to the widget.</li>
+      </ol>
+      <h2 id="index-title">Keeping the index fresh</h2>
+      <p class="steps-note">Every night, dashed in the diagram.</p>
+      <ol class="steps" data-for="arch">
+        <li data-step="A"><b>The loader exports</b> the articles and solved tickets that changed since yesterday.</li>
+        <li data-step="B"><b>It strips layout</b> and passes plain text on.</li>
+        <li data-step="C"><b>The chunker splits it</b> into overlapping pieces of about 512 tokens.</li>
+        <li data-step="D"><b>Each chunk is embedded and upserted</b> into the vector database, replacing its old version.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="notes-title">
+      <h2 id="notes-title">Key decisions</h2>
+      <div class="cards">
+        <article class="card" id="note-retrieval">
+          <h3>Answers come from our own articles</h3>
+          <p>The model sees five reranked passages, not the whole help center, and every answer cites them.</p>
+          <p class="why">Twenty nearest chunks are cheap to find; reranking them is what makes the five worth reading.</p>
+        </article>
+        <article class="card" id="note-guardrails">
+          <h3>Guardrails stand in front of the model</h3>
+          <p>Personal data is stripped before the prompt leaves, and the answer is checked before the customer sees it.</p>
+          <p class="why">The model is someone else's service: what it never receives, it cannot leak.</p>
+        </article>
+        <article class="card" id="note-tools">
+          <h3>Tools are narrow</h3>
+          <p>Order lookup reads only the signed-in customer's orders. Opening a ticket is the one write, and it hands over to a person.</p>
+        </article>
+        <article class="card" id="note-index">
+          <h3>One embedding model for both rows</h3>
+          <p>Questions and articles are embedded by the same model, so a change of model means rebuilding the index the same night.</p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <p>An example system made up to show the architecture diagram template; it describes no real product.</p>
+    <p>Solid lines wait for an answer, dashed lines do not, the dotted line streams. Numbers are the online flow; letters are the nightly index build.</p>
+  </footer>
+</div>
+<script src="arch.js"></script>
+</body>
+</html>

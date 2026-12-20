@@ -62,8 +62,9 @@ jobs:
         run: |
           node platform/artifact-types/docs/scripts/cli.mjs check examples/translate/docs
           node platform/artifact-types/design/scripts/cli.mjs check examples/xhs-book-cards
-          node platform/artifact-types/slides/scripts/cli.mjs check examples/tech-talk-deck
           node platform/artifact-types/docs/scripts/cli.mjs check examples/podcast-digest/docs
+          node platform/artifact-types/whiteboard/scripts/cli.mjs check examples/architecture-diagram/whiteboard
+          node platform/artifact-types/design/scripts/cli.mjs check examples/architecture-diagram/design
 
       - name: See whether it reads templates
         id: reads

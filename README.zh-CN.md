@@ -10,8 +10,8 @@
 | --- | --- | --- |
 | [`translate`](types/translate/) | docs、page | 可以细读、逐段修改的译文，带术语表；快翻、普通、精翻三档 |
 | [`xhs-book-cards`](types/xhs-book-cards/) | design | 6–10 张小红书精读卡：内置 10 套配色与 10 套经典版式（杂志、报刊、VS 对比、金句、四格、导图、手账）及专属图解 |
-| [`tech-talk-deck`](types/tech-talk-deck/) | slides | 按时长和听众定制、带演讲者备注的技术分享幻灯片 |
 | [`podcast-digest`](types/podcast-digest/) | docs | 按偏好语言生成的多标签页播客精华摘要与分章节精编文稿，内置视频嵌入、关键截图与内容图表 |
+| [`architecture-diagram`](types/architecture-diagram/) | whiteboard、design、page | 根据描述、代码仓库或旧图画出的架构图：六套样式、八种布局，带 AWS、Google Cloud、Azure、Kubernetes 和网络设备图标 |
 
 ## 怎么用
 
@@ -105,6 +105,7 @@ examples/<slug>/            模板预览图截自的示例作品
 
 ## 致谢
 
-这里的四个模板（翻译、小红书拆书卡片、技术分享幻灯片、播客导读）改编自
-[baoyu-skills](https://github.com/JimLiu/baoyu-skills)（MIT，© 2026 Jim Liu）。本仓库的全部内容以 MIT 许可发布
+这里的三个模板（翻译、小红书拆书卡片、播客导读）改编自
+[baoyu-skills](https://github.com/JimLiu/baoyu-skills)（MIT，© 2026 Jim Liu）。架构图模板的图标是为它专门画的，不是各厂商的官方图标，
+图标下写的产品名称是其所有者的商标。本仓库的全部内容以 MIT 许可发布
 （[LICENSE](LICENSE)）。

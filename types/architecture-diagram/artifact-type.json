@@ -1,0 +1,171 @@
+{
+  "slug": "architecture-diagram",
+  "uid": "9274fbd3-11a9-46b3-824e-05a16f52c276",
+  "name": "Architecture diagram",
+  "title": "Architecture diagrams: cloud, microservices, data, AI and networks",
+  "version": "1.0.0",
+  "description": "Draws a software or infrastructure architecture diagram from a description, a code repository, a design document or a picture of an old diagram. It models the system first (components, connections, where each runs, the question the diagram answers), then picks one of eight layouts (layered, pipeline, hub, nested cloud boundaries, event-driven, network topology, sequence, before and after) and one of six styles (clean, dark, cloud, C4, sketch, mono), and draws it with 189 original icons for generic components, network devices, AWS, Google Cloud, Azure and Kubernetes, labelled arrows, numbered steps and a legend. Made on a whiteboard to edit and comment on together (the default), on a design canvas for a polished picture to export as PNG, SVG or PDF, or as an interactive page where readers trace connections and step through the flow.",
+  "summary": "Describe a system, point at a repository or upload an old diagram; get a clean architecture diagram with icons, labelled arrows, numbered steps and a legend, on a whiteboard, a canvas or a page.",
+  "artifactTitle": "Untitled architecture",
+  "icon": { "file": "icon.svg" },
+  "skill": "SKILL.md",
+  "intents": [
+    "architecture diagram",
+    "system design diagram",
+    "cloud architecture diagram",
+    "AWS architecture diagram",
+    "microservices diagram",
+    "network topology diagram",
+    "deployment diagram",
+    "data flow diagram",
+    "C4 diagram",
+    "redraw an architecture diagram",
+    "架构图",
+    "系统架构图",
+    "云架构图",
+    "系统设计图",
+    "网络拓扑图",
+    "部署架构图",
+    "数据流图",
+    "画架构图"
+  ],
+  "when": "The person wants a diagram of how a software system or an infrastructure is built: its components, where they run and how requests or data move between them, from their description, their code, a design document or a picture of an existing diagram; including cloud (AWS, Google Cloud, Azure) and Kubernetes deployments, microservices and event-driven systems, data pipelines, LLM and RAG applications, network topologies, request sequences and before/after comparisons.",
+  "base": ["whiteboard", "design", "page"],
+  "inputs": [
+    {
+      "id": "system",
+      "label": "What to draw",
+      "type": "source",
+      "required": true,
+      "placeholder": "Describe the system, or give a repository, a design doc, a web address or a picture of a diagram",
+      "help": "Components, connections and places come only from here. A picture of an old diagram is redrawn with every box and line it shows."
+    },
+    {
+      "id": "kind",
+      "label": "Kind of diagram",
+      "type": "select",
+      "options": ["auto", "cloud", "microservices", "data", "ai", "network", "kubernetes", "flow"],
+      "default": "auto",
+      "help": "Picks the first layout to try: nested boundaries for cloud and Kubernetes, a pipeline for data, a tree for networks, a sequence for a request flow."
+    },
+    {
+      "id": "style",
+      "label": "Style",
+      "type": "select",
+      "options": ["auto", "clean", "dark", "cloud", "c4", "sketch", "mono"],
+      "default": "auto",
+      "help": "Clean for explaining, dark for engineering decks, cloud for AWS/GCP/Azure, C4 for the C4 model, sketch for early ideas, mono for print."
+    },
+    {
+      "id": "detail",
+      "label": "Detail",
+      "type": "select",
+      "options": ["overview", "detailed"],
+      "default": "overview",
+      "help": "Overview fits the system on one screen; detailed shows every component with its technology, protocols and ports."
+    }
+  ],
+  "templates": [
+    {
+      "id": "editable",
+      "name": "Draw it on a whiteboard to edit together",
+      "base": "whiteboard",
+      "prompt": "Draw an architecture diagram of {{system}} on a whiteboard (kind: {{kind}}, style: {{style}}, detail: {{detail}}): one card per component with its icon, boundaries for where each runs, every arrow labelled with what travels along it, the main flow numbered, and a legend. Tell me what you assumed and what is still open."
+    },
+    {
+      "id": "polished",
+      "name": "A polished diagram for docs and slides",
+      "base": "design",
+      "prompt": "Draw a polished architecture diagram of {{system}} on a design canvas (kind: {{kind}}, style: {{style}}, detail: {{detail}}), ready to export as PNG, SVG or PDF for a document or a slide: icons, labelled arrows, numbered steps with a short step list, and a legend."
+    },
+    {
+      "id": "explainer",
+      "name": "An interactive explainer page",
+      "base": "page",
+      "prompt": "Make an interactive page that explains the architecture of {{system}} (kind: {{kind}}, style: {{style}}, detail: {{detail}}): the diagram with icons and labelled arrows, hover a component to trace its connections, step through the main flow, and short cards on the key parts and decisions."
+    },
+    {
+      "id": "redraw",
+      "name": "Redraw a diagram from a picture or a sketch",
+      "base": "whiteboard",
+      "prompt": "Redraw the diagram in {{system}} as a clean, editable architecture diagram on a whiteboard (style: {{style}}), keeping every component, connection and label it shows; mark anything unreadable as a question instead of guessing."
+    },
+    {
+      "id": "compare",
+      "name": "Compare the current and the proposed architecture",
+      "base": "whiteboard",
+      "prompt": "Draw {{system}} as two architectures side by side on the same skeleton, the current one and the proposed one (style: {{style}}, detail: {{detail}}): highlight what the proposal adds, fade what it removes, and say under each what changes and why."
+    }
+  ],
+  "gallery": {
+    "title": "Turn a description, a repo or an old picture into a clean architecture diagram",
+    "summary": "Six styles (clean, dark, cloud, C4, sketch, mono), eight layouts (layered, pipeline, hub, nested cloud boundaries, event-driven, network, sequence, before/after) and 189 original icons for AWS, Google Cloud, Azure, Kubernetes, network devices and generic parts. Edit it on a whiteboard, polish it on a canvas, or share it as an interactive page.",
+    "category": "engineering",
+    "tags": ["architecture", "system design", "cloud", "AWS", "microservices", "network topology", "diagram"],
+    "preview": ["preview/1.webp", "preview/2.webp", "preview/3.webp", "preview/4.webp", "preview/5.webp", "preview/6.webp"]
+  },
+  "author": { "name": "Open Artifacts", "url": "https://open-artifacts.ai" },
+  "license": "MIT",
+  "homepage": "https://github.com/openartifactsai/open-artifacts-templates/tree/main/types/architecture-diagram",
+  "engines": { "openArtifacts": ">=1" },
+  "i18n": {
+    "zh-CN": {
+      "name": "架构图",
+      "title": "架构图：云、微服务、数据、AI 与网络",
+      "description": "根据你的描述、代码仓库、设计文档或一张旧图，画出软件或基础设施的架构图。先把系统理清楚（有哪些组件、怎么连、各自跑在哪里、这张图要回答什么问题），再从八种布局（分层、流水线、中心辐射、云的嵌套边界、事件驱动、网络拓扑、请求时序、前后对比）和六套样式（清爽、暗色、云厂商、C4、手绘、黑白）里选，用 189 个自绘的通用组件、网络设备、AWS、Google Cloud、Azure 和 Kubernetes 图标，加上写明内容的箭头、编号步骤和图例画出来。默认画在白板上，大家一起改、一起评论；也可以画在设计画布上，精修后导出 PNG、SVG 或 PDF；或者做成可交互的讲解页，读者能追踪连线、逐步播放流程。",
+      "summary": "描述一个系统、给一个代码仓库或上传一张旧图，得到一张带图标、箭头说明、编号步骤和图例的清爽架构图，可放在白板、画布或网页上。",
+      "artifactTitle": "未命名架构图",
+      "gallery": {
+        "title": "把描述、代码仓库或一张旧图变成清爽的架构图",
+        "summary": "六套样式（清爽、暗色、云厂商、C4、手绘、黑白）、八种布局（分层、流水线、中心辐射、云的嵌套边界、事件驱动、网络拓扑、请求时序、前后对比），189 个自绘的 AWS、Google Cloud、Azure、Kubernetes、网络设备和通用组件图标。白板上一起改，画布上精修导出，或者做成可交互的讲解页分享。",
+        "tags": ["架构图", "系统设计", "云架构", "AWS", "微服务", "网络拓扑", "图解"]
+      },
+      "inputs": {
+        "system": {
+          "label": "要画什么",
+          "placeholder": "描述这个系统，或者给代码仓库、设计文档、网址，或一张旧架构图",
+          "help": "组件、连线和部署位置都只取自这里。给的是旧图时，图上每个框和每条线都会重画出来。"
+        },
+        "kind": {
+          "label": "图的类型",
+          "help": "决定先试哪种布局：云和 Kubernetes 用嵌套边界，数据用流水线，网络用拓扑树，请求流程用时序图。",
+          "options": {
+            "auto": "自动",
+            "cloud": "云部署（AWS / GCP / Azure）",
+            "microservices": "微服务",
+            "data": "数据管道",
+            "ai": "AI 应用（LLM / RAG / Agent）",
+            "network": "网络拓扑",
+            "kubernetes": "Kubernetes 部署",
+            "flow": "请求流程"
+          }
+        },
+        "style": {
+          "label": "样式",
+          "help": "清爽适合讲解，暗色适合技术分享，云厂商适合 AWS/GCP/Azure，C4 按 C4 模型，手绘适合早期方案，黑白适合打印。",
+          "options": {
+            "auto": "自动",
+            "clean": "清爽（讲解风）",
+            "dark": "暗色蓝图",
+            "cloud": "云厂商",
+            "c4": "C4 模型",
+            "sketch": "手绘",
+            "mono": "黑白印刷"
+          }
+        },
+        "detail": {
+          "label": "详略",
+          "help": "概览一屏讲清整个系统；详细画出每个组件和它的技术、协议、端口。",
+          "options": { "overview": "概览", "detailed": "详细" }
+        }
+      },
+      "templates": {
+        "editable": { "name": "画在白板上，一起改" },
+        "polished": { "name": "精修一张图，放进文档和幻灯片" },
+        "explainer": { "name": "做成可交互的讲解页" },
+        "redraw": { "name": "照一张图或草图重画" },
+        "compare": { "name": "对比现有架构和新方案" }
+      }
+    }
+  }
+}

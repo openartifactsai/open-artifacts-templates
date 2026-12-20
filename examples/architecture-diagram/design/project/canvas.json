@@ -1,0 +1,144 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-20T10:00:00Z"
+  },
+  "title": "Real-time chat system",
+  "launch": {
+    "view": "canvas",
+    "page": "diagram"
+  },
+  "pages": [
+    {
+      "id": "diagram",
+      "name": "架构图 Diagram"
+    },
+    {
+      "id": "layouts",
+      "name": "布局库 Layouts"
+    },
+    {
+      "id": "styles",
+      "name": "样式库 Styles"
+    },
+    {
+      "id": "elements",
+      "name": "元素库 Elements"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1600,
+      "h": 1000,
+      "title": "Real-time chat system",
+      "page": "diagram"
+    },
+    "02-saas-on-kubernetes.dc.html": {
+      "x": 1680,
+      "y": 0,
+      "w": 1600,
+      "h": 1000,
+      "title": "SaaS app on Kubernetes",
+      "page": "diagram"
+    },
+    "layout-layered.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 800,
+      "title": "Layout 1 · layered (clean)",
+      "page": "layouts"
+    },
+    "layout-pipeline.dc.html": {
+      "x": 1280,
+      "y": 0,
+      "w": 1200,
+      "h": 800,
+      "title": "Layout 2 · pipeline (dark)",
+      "page": "layouts"
+    },
+    "layout-hub.dc.html": {
+      "x": 2560,
+      "y": 0,
+      "w": 1200,
+      "h": 800,
+      "title": "Layout 3 · hub (dark)",
+      "page": "layouts"
+    },
+    "layout-nested.dc.html": {
+      "x": 3840,
+      "y": 0,
+      "w": 1200,
+      "h": 800,
+      "title": "Layout 4 · nested (cloud)",
+      "page": "layouts"
+    },
+    "layout-event.dc.html": {
+      "x": 0,
+      "y": 920,
+      "w": 1200,
+      "h": 800,
+      "title": "Layout 5 · event-driven (clean)",
+      "page": "layouts"
+    },
+    "layout-network.dc.html": {
+      "x": 1280,
+      "y": 920,
+      "w": 1200,
+      "h": 800,
+      "title": "Layout 6 · network (mono)",
+      "page": "layouts"
+    },
+    "layout-sequence.dc.html": {
+      "x": 2560,
+      "y": 920,
+      "w": 1200,
+      "h": 800,
+      "title": "Layout 7 · sequence (c4)",
+      "page": "layouts"
+    },
+    "layout-compare.dc.html": {
+      "x": 3840,
+      "y": 920,
+      "w": 1200,
+      "h": 800,
+      "title": "Layout 8 · compare (sketch)",
+      "page": "layouts"
+    },
+    "Styles.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1300,
+      "title": "Styles: the six built-in styles",
+      "page": "styles"
+    },
+    "Elements.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1600,
+      "h": 3216,
+      "title": "Elements: every icon, by group",
+      "page": "elements"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "02-saas-on-kubernetes.dc.html",
+    "layout-layered.dc.html",
+    "layout-pipeline.dc.html",
+    "layout-hub.dc.html",
+    "layout-nested.dc.html",
+    "layout-event.dc.html",
+    "layout-network.dc.html",
+    "layout-sequence.dc.html",
+    "layout-compare.dc.html",
+    "Styles.dc.html",
+    "Elements.dc.html"
+  ],
+  "notes": {},
+  "designSystems": []
+}

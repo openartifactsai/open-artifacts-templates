@@ -12,8 +12,8 @@ commenting and exporting.
 | --- | --- | --- |
 | [`translate`](types/translate/) | docs, page | A translation to read closely and revise, with its glossary; quick, normal or refined |
 | [`xhs-book-cards`](types/xhs-book-cards/) | design | 6–10 Xiaohongshu reading cards with 10 curated palettes, 10 classic layout templates, bespoke diagrams and a closing self-check |
-| [`tech-talk-deck`](types/tech-talk-deck/) | slides | A tech talk sized to its time slot and audience, with speaker notes |
 | [`podcast-digest`](types/podcast-digest/) | docs | Multi-tab Highlights Digest & chaptered speaker Transcript in your preferred language, with video embed, screenshots, charts & diagrams |
+| [`architecture-diagram`](types/architecture-diagram/) | whiteboard, design, page | An architecture diagram from a description, a repository or an old picture: six styles, eight layouts, icons for AWS, Google Cloud, Azure, Kubernetes and networks |
 
 ## Using it
 
@@ -118,6 +118,7 @@ offered, and copies already installed stay on people's computers until they remo
 
 ## Credits
 
-The four templates here (translate, Xiaohongshu book cards, tech talk deck and podcast digest) are adapted from
-[baoyu-skills](https://github.com/JimLiu/baoyu-skills) (MIT, © 2026 Jim Liu). Everything in this repository is
-MIT licensed ([LICENSE](LICENSE)).
+Three templates here (translate, Xiaohongshu book cards and podcast digest) are adapted from
+[baoyu-skills](https://github.com/JimLiu/baoyu-skills) (MIT, © 2026 Jim Liu). The architecture diagram's icons are drawn
+for it: they are not the vendors' icons, and the product names written under them are their owners' trademarks.
+Everything in this repository is MIT licensed ([LICENSE](LICENSE)).

@@ -3,7 +3,7 @@
   "uid": "06b397de-6b33-4aee-a95d-4d1050789029",
   "name": "Book cards for Xiaohongshu",
   "title": "Book cards for Xiaohongshu (Editorial Field Guide)",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "description": "6 to 10 bookmark-worthy Xiaohongshu (RED) reading cards (1080 × 1440) on a design canvas, backed by 10 built-in curated palettes (5 editorial papers + vintage broadsheet, Swiss red-black, matcha journal, modern cobalt, and dark obsidian gold) and 10 classic Xiaohongshu layout templates (editorial masthead, twin-column spreads, full-width focal diagrams, closing diagnostic rubrics, book-dossier cover, high-contrast VS cards, museum quote posters, Swiss bento grids, full-book mind maps, and tactile grid-paper journal cards). Built from first principles to avoid cookie-cutter copy or templated diagrams, ready to edit and export as PNGs.",
   "summary": "Give a book or your notes; get 6–10 Xiaohongshu reading cards with 10 built-in palettes, 10 classic layout templates, bespoke conceptual diagrams and a closing self-check.",
   "artifactTitle": "Untitled book field guide",
@@ -86,7 +86,7 @@
     "category": "social",
     "tags": ["xiaohongshu", "book notes", "editorial", "diagrams", "reading"],
     "preview": ["preview/1.webp", "preview/2.webp", "preview/3.webp", "preview/4.webp", "preview/5.webp"],
-    "related": ["tech-talk-deck"]
+    "related": ["podcast-digest"]
   },
   "author": { "name": "Open Artifacts", "url": "https://open-artifacts.ai" },
   "license": "MIT",

@@ -250,7 +250,7 @@
       "slug": "xhs-book-cards",
       "uid": "06b397de-6b33-4aee-a95d-4d1050789029",
       "name": "Book cards for Xiaohongshu",
-      "version": "2.4.0",
+      "version": "2.4.1",
       "description": "6 to 10 bookmark-worthy Xiaohongshu (RED) reading cards (1080 × 1440) on a design canvas, backed by 10 built-in curated palettes (5 editorial papers + vintage broadsheet, Swiss red-black, matcha journal, modern cobalt, and dark obsidian gold) and 10 classic Xiaohongshu layout templates (editorial masthead, twin-column spreads, full-width focal diagrams, closing diagnostic rubrics, book-dossier cover, high-contrast VS cards, museum quote posters, Swiss bento grids, full-book mind maps, and tacti…",
       "base": [
         "design"
@@ -292,7 +292,7 @@
         ],
         "needs": [],
         "related": [
-          "tech-talk-deck"
+          "podcast-digest"
         ]
       },
       "author": {
@@ -464,7 +464,7 @@
         {
           "path": "artifact-type.json",
           "size": 9409,
-          "sha256": "fa93288f2992de1805423cf55adef0d7fb5a5be51df3594321c74212b178bbda"
+          "sha256": "d12edca314f6636d96dab0e16b179b6ec21bd931b98a98284525c08a62eaf35a"
         },
         {
           "path": "icon.svg",
@@ -577,284 +577,7 @@
           "sha256": "83f0a8c2fa3a01d08898ac9bf673b60995a47fdfea1326118df202418e177797"
         }
       ],
-      "digest": "b6e9221e887cc446658c594f40611b50d913e05c20668d4d607d5f52e7627a1f"
-    },
-    {
-      "ref": {
-        "source": "./types/tech-talk-deck"
-      },
-      "slug": "tech-talk-deck",
-      "uid": "5a6eb503-130b-42cf-aec4-fd1d73804535",
-      "name": "Tech talk deck",
-      "version": "1.0.0",
-      "description": "A slide deck for a technical talk, sized to the time slot and written for its audience, with speaker notes on every slide. Starts from eight fixed layouts (cover, agenda, section, three points, code, diagram, takeaways, questions) in one look. The agent plans one message and its parts, shows an outline whose slide count fits the time, then fills one layout per slide and writes what to say, with a time cue, in its notes. Code is cut to the lines that matter; every figure comes from the material.",
-      "base": [
-        "slides"
-      ],
-      "intents": [
-        "tech talk slides",
-        "conference talk deck",
-        "meetup presentation",
-        "engineering talk",
-        "lightning talk",
-        "talk with speaker notes",
-        "技术分享",
-        "技术演讲幻灯片",
-        "技术分享 PPT",
-        "闪电演讲",
-        "带讲稿的演示文稿"
-      ],
-      "when": "The person is giving a technical talk (a meetup, a conference, a team tech share, a lightning talk) and wants the slides and what to say, sized to a time slot and an audience, from their notes, a post, a design document or code.",
-      "gallery": {
-        "title": "Turn your notes into a timed tech talk",
-        "summary": "A slide deck for a meetup or conference talk: cover, agenda, sections, three-point, code and diagram slides, takeaways and Q&A, sized to your time slot and audience, with what to say in every slide's notes.",
-        "category": "presentations",
-        "tags": [
-          "tech talk",
-          "conference",
-          "meetup",
-          "speaker notes",
-          "code slides"
-        ],
-        "preview": [
-          "preview/1.webp",
-          "preview/2.webp",
-          "preview/3.webp",
-          "preview/4.webp",
-          "preview/5.webp"
-        ],
-        "needs": [],
-        "related": [
-          "xhs-book-cards",
-          "podcast-digest"
-        ]
-      },
-      "author": {
-        "name": "Open Artifacts",
-        "url": "https://open-artifacts.ai/"
-      },
-      "license": "MIT",
-      "homepage": "https://github.com/openartifactsai/open-artifacts-templates/tree/main/types/tech-talk-deck",
-      "icon": "icon.svg",
-      "inputs": [
-        {
-          "id": "material",
-          "label": "What the talk is about",
-          "type": "source",
-          "required": true,
-          "placeholder": "Notes, a post, a design doc, a repository or a web address",
-          "help": "The talk is built from this. Figures, code and claims on the slides come only from here."
-        },
-        {
-          "id": "duration",
-          "label": "Time slot",
-          "type": "select",
-          "options": [
-            "5",
-            "10",
-            "20",
-            "30",
-            "45"
-          ],
-          "default": "20",
-          "help": "Minutes on stage, questions included. Sets the number of slides."
-        },
-        {
-          "id": "audience",
-          "label": "Audience",
-          "type": "select",
-          "options": [
-            "experts",
-            "engineers",
-            "newcomers",
-            "managers"
-          ],
-          "default": "engineers",
-          "help": "Sets how much background, code and jargon the talk carries."
-        }
-      ],
-      "templates": [
-        {
-          "id": "talk-from-material",
-          "name": "Make a talk from my material",
-          "prompt": "Make a {{duration}}-minute tech talk for {{audience}} from {{material}}, with speaker notes on every slide. Show me the outline before you write the slides."
-        },
-        {
-          "id": "code-walkthrough",
-          "name": "Walk through a codebase or a design",
-          "prompt": "Make a {{duration}}-minute talk for {{audience}} that walks through {{material}}: the problem it solves, how it is built, the few lines of code that matter and a diagram of how the parts connect. Speaker notes on every slide; show me the outline first."
-        }
-      ],
-      "capabilities": [],
-      "network": [],
-      "i18n": {
-        "zh-CN": {
-          "name": "技术分享幻灯片",
-          "title": "带讲稿的技术分享幻灯片",
-          "summary": "给出材料、时长和听众，得到一份带代码页、图解和演讲者备注、时间刚好的技术分享幻灯片。",
-          "description": "为一场技术分享做的幻灯片：按时长定页数，按听众定深浅，每页都带演讲者备注。起步文件里有八种固定版式（封面、议程、章节页、三点并列、代码、图解、要点回顾、问答），一套干净的外观：先读你的材料，定下这场分享唯一要讲清的事和几个部分，给出符合时长的大纲和页数让你确认，再逐页套用版式，并在每页备注里写好要说的话和时间提示。代码只留能说明问题的几行，图解用可以拖动的方框和连线搭成，所有数字和结论都来自你的材料。你可以在幻灯片编辑器里修改、排练和演示，也可以导出 PDF 或 PowerPoint。",
-          "gallery": {
-            "title": "把笔记做成一场掐好时间的技术分享",
-            "summary": "给技术沙龙或大会做的幻灯片：封面、议程、章节页、三点并列、代码页、图解、要点回顾和问答，按你的时长和听众定页数，每页备注里写好要说的话。",
-            "tags": [
-              "技术分享",
-              "大会演讲",
-              "技术沙龙",
-              "演讲者备注",
-              "代码幻灯片"
-            ]
-          },
-          "inputs": {
-            "material": {
-              "label": "分享的内容",
-              "placeholder": "笔记、文章、设计文档、代码仓库或网址",
-              "help": "分享就按这个来做。幻灯片上的数字、代码和结论只取自这里。"
-            },
-            "duration": {
-              "label": "时长",
-              "help": "上台的分钟数，含问答。决定幻灯片的页数。",
-              "options": {
-                "5": "5 分钟",
-                "10": "10 分钟",
-                "20": "20 分钟",
-                "30": "30 分钟",
-                "45": "45 分钟"
-              }
-            },
-            "audience": {
-              "label": "听众",
-              "help": "决定要铺垫多少背景、放多少代码、用多少术语。",
-              "options": {
-                "experts": "领域专家",
-                "engineers": "工程师",
-                "newcomers": "新手",
-                "managers": "管理者"
-              }
-            }
-          },
-          "templates": {
-            "talk-from-material": {
-              "name": "用我的材料做一场分享"
-            },
-            "code-walkthrough": {
-              "name": "讲解一个代码库或一套设计"
-            }
-          }
-        }
-      },
-      "files": [
-        {
-          "path": "SKILL.md",
-          "size": 9324,
-          "sha256": "ae9f65cf46fef268f4de37617bf3165e0da3699b25b7af80003055989c3c29e1"
-        },
-        {
-          "path": "artifact-type.json",
-          "size": 6284,
-          "sha256": "3e91cb9b8f99578ecbc502a486c22e691bbb07abda17e88dd7d58412a41e434c"
-        },
-        {
-          "path": "icon.svg",
-          "size": 842,
-          "sha256": "13db2a4d335e6110f753b4c11d1be74fe501d2104f3d0d152cc2ff3152b151ab"
-        },
-        {
-          "path": "preview/1.webp",
-          "size": 60800,
-          "sha256": "43ec777b1f718de87c861937c3ee1141fd356f7e9dce1751e6ded261ae10e86d"
-        },
-        {
-          "path": "preview/2.webp",
-          "size": 83960,
-          "sha256": "addb3be1c56f768d6e49e81e4334dee6ea9e4ad37ff8fd443763ec2be3c25250"
-        },
-        {
-          "path": "preview/3.webp",
-          "size": 27978,
-          "sha256": "080c5778a315c97ce5c7088b7a48b7e0ac9a5f9c99be1cc7d0e3fbd7f0c59412"
-        },
-        {
-          "path": "preview/4.webp",
-          "size": 23866,
-          "sha256": "00f8b820a2230a237c31a18f536c9ba4d82efae90c6e414b92ec6237f4c75a8b"
-        },
-        {
-          "path": "preview/5.webp",
-          "size": 35498,
-          "sha256": "78a7d749e813bc1e85cdc8c996c0f13e35c6a4bb549af5e304a2c6891c7c3de8"
-        },
-        {
-          "path": "reference/layouts.md",
-          "size": 4595,
-          "sha256": "67b263b78898eb3a4d1e4c91038bb3e024844756edc4b8edc23fbc261b5b6f0f"
-        },
-        {
-          "path": "reference/planning.md",
-          "size": 4373,
-          "sha256": "0534611c2a7f72d6d37ef97f319c240123d5ac639ae116a943ddbeb66d45f5be"
-        },
-        {
-          "path": "reference/writing.md",
-          "size": 3754,
-          "sha256": "65ff219010154fbcadd3d8db728f128ac2e98ac40b5ea88597c059ec5d146e52"
-        },
-        {
-          "path": "starter/project/deck.css",
-          "size": 4637,
-          "sha256": "88acf39fa504a545a21e0ae87de73296f6985690452978b95736c8dd8963bf16"
-        },
-        {
-          "path": "starter/project/deck.json",
-          "size": 1331,
-          "sha256": "c5360978d47966f49445f5373504cdc9104c4f6b6c48224b9791c4d2e08837ea"
-        },
-        {
-          "path": "starter/project/slides/agenda.html",
-          "size": 613,
-          "sha256": "6f3b7ab83769d58669f6a8c518e5e1ca30a421e22bb6935988acd2643f4473b3"
-        },
-        {
-          "path": "starter/project/slides/code.html",
-          "size": 1166,
-          "sha256": "50af88642048e56c8e743eb09ee3de9f79e448178598e2799f8acb3ffc0fb6e2"
-        },
-        {
-          "path": "starter/project/slides/cover.html",
-          "size": 506,
-          "sha256": "282cd85cb8779bee983415859d679685fffef04a30cf307899c4e0d7a4ed4935"
-        },
-        {
-          "path": "starter/project/slides/diagram.html",
-          "size": 1250,
-          "sha256": "eff61f7ba49a140fae7965fbc99658dfa50ded45f1465b91d114b82889a6ac0e"
-        },
-        {
-          "path": "starter/project/slides/part-1.html",
-          "size": 286,
-          "sha256": "abb186cb435dd0637f877b7cc7e5b535da82556ac17aae69553c802a7ee4cfd6"
-        },
-        {
-          "path": "starter/project/slides/part-2.html",
-          "size": 254,
-          "sha256": "f66442c9e23a5ad1ab6a97841a5920177015c45b7bdc9beebbfe369760406997"
-        },
-        {
-          "path": "starter/project/slides/points.html",
-          "size": 805,
-          "sha256": "c9c2cf31f4fc066d3ca294815254894041a3fc22407fae46e1b6e7752a24537b"
-        },
-        {
-          "path": "starter/project/slides/qa.html",
-          "size": 594,
-          "sha256": "4b2e00e49fb953cebc3e6caa153700ec9c55ab1327d4f9f4a50f3a9a20801d73"
-        },
-        {
-          "path": "starter/project/slides/summary.html",
-          "size": 525,
-          "sha256": "786420cd37511998350458fd533fb16af42dfcaca842f65129972d1b31caae43"
-        }
-      ],
-      "digest": "82793c3b5593a2e4fc9f2e8f14ed0e6c2a431990c282febcfc23188b347214fe"
+      "digest": "c84dbb18646f2494c13eebabedadd46978cfbbd299b8af894beea8417ff336ac"
     },
     {
       "ref": {
@@ -1135,6 +858,434 @@
         }
       ],
       "digest": "74877cba9238a896f73c42bb9a1db79dd71b09f7aeb2be7836d4173c69cf333b"
+    },
+    {
+      "ref": {
+        "source": "./types/architecture-diagram"
+      },
+      "slug": "architecture-diagram",
+      "uid": "9274fbd3-11a9-46b3-824e-05a16f52c276",
+      "name": "Architecture diagram",
+      "version": "1.0.0",
+      "description": "Draws a software or infrastructure architecture diagram from a description, a code repository, a design document or a picture of an old diagram. It models the system first (components, connections, where each runs, the question the diagram answers), then picks one of eight layouts (layered, pipeline, hub, nested cloud boundaries, event-driven, network topology, sequence, before and after) and one of six styles (clean, dark, cloud, C4, sketch, mono), and draws it with 189 original icons for gene…",
+      "base": [
+        "whiteboard",
+        "design",
+        "page"
+      ],
+      "intents": [
+        "architecture diagram",
+        "system design diagram",
+        "cloud architecture diagram",
+        "AWS architecture diagram",
+        "microservices diagram",
+        "network topology diagram",
+        "deployment diagram",
+        "data flow diagram",
+        "C4 diagram",
+        "redraw an architecture diagram",
+        "架构图",
+        "系统架构图",
+        "云架构图",
+        "系统设计图",
+        "网络拓扑图",
+        "部署架构图",
+        "数据流图",
+        "画架构图"
+      ],
+      "when": "The person wants a diagram of how a software system or an infrastructure is built: its components, where they run and how requests or data move between them, from their description, their code, a design document or a picture of an existing diagram; including cloud (AWS, Google Cloud, Azure) and Kubernetes deployments, microservices and event-driven systems, data pipelines, LLM and RAG applications, network topologies, request sequences and before/after comparisons.",
+      "gallery": {
+        "title": "Turn a description, a repo or an old picture into a clean architecture diagram",
+        "summary": "Six styles (clean, dark, cloud, C4, sketch, mono), eight layouts (layered, pipeline, hub, nested cloud boundaries, event-driven, network, sequence, before/after) and 189 original icons for AWS, Google Cloud, Azure, Kubernetes, network devices and generic parts. Edit it on a whiteboard, polish it on ",
+        "category": "engineering",
+        "tags": [
+          "architecture",
+          "system design",
+          "cloud",
+          "AWS",
+          "microservices",
+          "network topology",
+          "diagram"
+        ],
+        "preview": [
+          "preview/1.webp",
+          "preview/2.webp",
+          "preview/3.webp",
+          "preview/4.webp",
+          "preview/5.webp",
+          "preview/6.webp"
+        ],
+        "needs": [],
+        "related": []
+      },
+      "author": {
+        "name": "Open Artifacts",
+        "url": "https://open-artifacts.ai/"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/openartifactsai/open-artifacts-templates/tree/main/types/architecture-diagram",
+      "icon": "icon.svg",
+      "inputs": [
+        {
+          "id": "system",
+          "label": "What to draw",
+          "type": "source",
+          "required": true,
+          "placeholder": "Describe the system, or give a repository, a design doc, a web address or a picture of a diagram",
+          "help": "Components, connections and places come only from here. A picture of an old diagram is redrawn with every box and line it shows."
+        },
+        {
+          "id": "kind",
+          "label": "Kind of diagram",
+          "type": "select",
+          "options": [
+            "auto",
+            "cloud",
+            "microservices",
+            "data",
+            "ai",
+            "network",
+            "kubernetes",
+            "flow"
+          ],
+          "default": "auto",
+          "help": "Picks the first layout to try: nested boundaries for cloud and Kubernetes, a pipeline for data, a tree for networks, a sequence for a request flow."
+        },
+        {
+          "id": "style",
+          "label": "Style",
+          "type": "select",
+          "options": [
+            "auto",
+            "clean",
+            "dark",
+            "cloud",
+            "c4",
+            "sketch",
+            "mono"
+          ],
+          "default": "auto",
+          "help": "Clean for explaining, dark for engineering decks, cloud for AWS/GCP/Azure, C4 for the C4 model, sketch for early ideas, mono for print."
+        },
+        {
+          "id": "detail",
+          "label": "Detail",
+          "type": "select",
+          "options": [
+            "overview",
+            "detailed"
+          ],
+          "default": "overview",
+          "help": "Overview fits the system on one screen; detailed shows every component with its technology, protocols and ports."
+        }
+      ],
+      "templates": [
+        {
+          "id": "editable",
+          "name": "Draw it on a whiteboard to edit together",
+          "prompt": "Draw an architecture diagram of {{system}} on a whiteboard (kind: {{kind}}, style: {{style}}, detail: {{detail}}): one card per component with its icon, boundaries for where each runs, every arrow labelled with what travels along it, the main flow numbered, and a legend. Tell me what you assumed and what is still open.",
+          "base": "whiteboard"
+        },
+        {
+          "id": "polished",
+          "name": "A polished diagram for docs and slides",
+          "prompt": "Draw a polished architecture diagram of {{system}} on a design canvas (kind: {{kind}}, style: {{style}}, detail: {{detail}}), ready to export as PNG, SVG or PDF for a document or a slide: icons, labelled arrows, numbered steps with a short step list, and a legend.",
+          "base": "design"
+        },
+        {
+          "id": "explainer",
+          "name": "An interactive explainer page",
+          "prompt": "Make an interactive page that explains the architecture of {{system}} (kind: {{kind}}, style: {{style}}, detail: {{detail}}): the diagram with icons and labelled arrows, hover a component to trace its connections, step through the main flow, and short cards on the key parts and decisions.",
+          "base": "page"
+        },
+        {
+          "id": "redraw",
+          "name": "Redraw a diagram from a picture or a sketch",
+          "prompt": "Redraw the diagram in {{system}} as a clean, editable architecture diagram on a whiteboard (style: {{style}}), keeping every component, connection and label it shows; mark anything unreadable as a question instead of guessing.",
+          "base": "whiteboard"
+        },
+        {
+          "id": "compare",
+          "name": "Compare the current and the proposed architecture",
+          "prompt": "Draw {{system}} as two architectures side by side on the same skeleton, the current one and the proposed one (style: {{style}}, detail: {{detail}}): highlight what the proposal adds, fade what it removes, and say under each what changes and why.",
+          "base": "whiteboard"
+        }
+      ],
+      "capabilities": [],
+      "network": [],
+      "i18n": {
+        "zh-CN": {
+          "name": "架构图",
+          "title": "架构图：云、微服务、数据、AI 与网络",
+          "summary": "描述一个系统、给一个代码仓库或上传一张旧图，得到一张带图标、箭头说明、编号步骤和图例的清爽架构图，可放在白板、画布或网页上。",
+          "description": "根据你的描述、代码仓库、设计文档或一张旧图，画出软件或基础设施的架构图。先把系统理清楚（有哪些组件、怎么连、各自跑在哪里、这张图要回答什么问题），再从八种布局（分层、流水线、中心辐射、云的嵌套边界、事件驱动、网络拓扑、请求时序、前后对比）和六套样式（清爽、暗色、云厂商、C4、手绘、黑白）里选，用 189 个自绘的通用组件、网络设备、AWS、Google Cloud、Azure 和 Kubernetes 图标，加上写明内容的箭头、编号步骤和图例画出来。默认画在白板上，大家一起改、一起评论；也可以画在设计画布上，精修后导出 PNG、SVG 或 PDF；或者做成可交互的讲解页，读者能追踪连线、逐步播放流程。",
+          "gallery": {
+            "title": "把描述、代码仓库或一张旧图变成清爽的架构图",
+            "summary": "六套样式（清爽、暗色、云厂商、C4、手绘、黑白）、八种布局（分层、流水线、中心辐射、云的嵌套边界、事件驱动、网络拓扑、请求时序、前后对比），189 个自绘的 AWS、Google Cloud、Azure、Kubernetes、网络设备和通用组件图标。白板上一起改，画布上精修导出，或者做成可交互的讲解页分享。",
+            "tags": [
+              "架构图",
+              "系统设计",
+              "云架构",
+              "AWS",
+              "微服务",
+              "网络拓扑",
+              "图解"
+            ]
+          },
+          "inputs": {
+            "system": {
+              "label": "要画什么",
+              "placeholder": "描述这个系统，或者给代码仓库、设计文档、网址，或一张旧架构图",
+              "help": "组件、连线和部署位置都只取自这里。给的是旧图时，图上每个框和每条线都会重画出来。"
+            },
+            "kind": {
+              "label": "图的类型",
+              "help": "决定先试哪种布局：云和 Kubernetes 用嵌套边界，数据用流水线，网络用拓扑树，请求流程用时序图。",
+              "options": {
+                "auto": "自动",
+                "cloud": "云部署（AWS / GCP / Azure）",
+                "microservices": "微服务",
+                "data": "数据管道",
+                "ai": "AI 应用（LLM / RAG / Agent）",
+                "network": "网络拓扑",
+                "kubernetes": "Kubernetes 部署",
+                "flow": "请求流程"
+              }
+            },
+            "style": {
+              "label": "样式",
+              "help": "清爽适合讲解，暗色适合技术分享，云厂商适合 AWS/GCP/Azure，C4 按 C4 模型，手绘适合早期方案，黑白适合打印。",
+              "options": {
+                "auto": "自动",
+                "clean": "清爽（讲解风）",
+                "dark": "暗色蓝图",
+                "cloud": "云厂商",
+                "c4": "C4 模型",
+                "sketch": "手绘",
+                "mono": "黑白印刷"
+              }
+            },
+            "detail": {
+              "label": "详略",
+              "help": "概览一屏讲清整个系统；详细画出每个组件和它的技术、协议、端口。",
+              "options": {
+                "overview": "概览",
+                "detailed": "详细"
+              }
+            }
+          },
+          "templates": {
+            "editable": {
+              "name": "画在白板上，一起改"
+            },
+            "polished": {
+              "name": "精修一张图，放进文档和幻灯片"
+            },
+            "explainer": {
+              "name": "做成可交互的讲解页"
+            },
+            "redraw": {
+              "name": "照一张图或草图重画"
+            },
+            "compare": {
+              "name": "对比现有架构和新方案"
+            }
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 9907,
+          "sha256": "0c755a7233647cc977e017250dd4ce108541269bb4441b10d66eb2d7eecfb972"
+        },
+        {
+          "path": "artifact-type.json",
+          "size": 10766,
+          "sha256": "aae062654f596f5e5fffd968510ba9de5ff514b70ce08543e8c52d931f91aa4a"
+        },
+        {
+          "path": "icon.svg",
+          "size": 745,
+          "sha256": "e946bfd1caffa21c415cd6722456d0d13de11af4cfe1fedbfeb6d11f3c16b998"
+        },
+        {
+          "path": "preview/1.webp",
+          "size": 68662,
+          "sha256": "0e39c4059f58ad96c07a2fd2e2774020067d5494742df7273470d13eb2101efa"
+        },
+        {
+          "path": "preview/2.webp",
+          "size": 64806,
+          "sha256": "72c830da8ce88129b15ec6f4804cce34561be95274ca158994292f386531e5e2"
+        },
+        {
+          "path": "preview/3.webp",
+          "size": 66800,
+          "sha256": "919a54c2776c998367bbf220292937007ece76442c345473f2fdd7286572bc3d"
+        },
+        {
+          "path": "preview/4.webp",
+          "size": 54750,
+          "sha256": "8735f3a7d133a260f368f544b75ccbf33c6a25196b0ab15cb7d44f31668e22c9"
+        },
+        {
+          "path": "preview/5.webp",
+          "size": 86864,
+          "sha256": "0a81a7f5b1e40978459f4aef733bdc8cc3bd9bb876eec73156f05bd3e856d327"
+        },
+        {
+          "path": "preview/6.webp",
+          "size": 98572,
+          "sha256": "d2ba25b12d6747f87c4f00ce81d6297cce66571a07dc7dbb81e27335db4c736e"
+        },
+        {
+          "path": "reference/design.md",
+          "size": 14994,
+          "sha256": "86026e4863bd5feed42d8a15dd204e91d7d6e32e85c4bd8ec5fe8c627c00f0fd"
+        },
+        {
+          "path": "reference/elements.md",
+          "size": 21617,
+          "sha256": "4a3cb7302cb9964da94922a8cf57920619dbbb1ed6f0068d07c983d62ed9d41d"
+        },
+        {
+          "path": "reference/examples.md",
+          "size": 5802,
+          "sha256": "3140c3fd3ce440336c60f4f04759d338da3bca55c7d5aa4b961c2a164c073896"
+        },
+        {
+          "path": "reference/icons/aws.json",
+          "size": 25025,
+          "sha256": "06b01c0bb81acb7c23407bdf86cd5389c6f4164ba3f375d6f1fb729a61e37014"
+        },
+        {
+          "path": "reference/icons/azure.json",
+          "size": 13182,
+          "sha256": "ddf08dd9f1740bb7eebe47cc0ce9643ccd445ada628a4161f824537049d79f04"
+        },
+        {
+          "path": "reference/icons/gcp.json",
+          "size": 12015,
+          "sha256": "e6d2f26fa301ed7d5a70178b24712dff9364fa254c15616150640862a3e624d3"
+        },
+        {
+          "path": "reference/icons/generic.json",
+          "size": 45463,
+          "sha256": "5a0b48cd152bca13735cad474a179e5070f1b56bcb98aaf620c6b8ce68e0c4f8"
+        },
+        {
+          "path": "reference/icons/k8s.json",
+          "size": 9601,
+          "sha256": "e31db1607f2210b235a7120d3f4c93641010ef8d6ba5347724dcc5cb91d266c0"
+        },
+        {
+          "path": "reference/icons/network.json",
+          "size": 10812,
+          "sha256": "78bb4d19cd230c7d4fb51104e07ac801ce1cf9413e0586664426f61a276c73de"
+        },
+        {
+          "path": "reference/layouts.md",
+          "size": 7525,
+          "sha256": "0290c6e27b58a0dbd9cd9ae2c3d0b70adf7eb18d848145fc2d958714cce399a8"
+        },
+        {
+          "path": "reference/page.md",
+          "size": 15172,
+          "sha256": "ba891e892a0d8627d836957715bb554cb75814d8ffc6726001ee8b06038d8f90"
+        },
+        {
+          "path": "reference/styles.md",
+          "size": 8720,
+          "sha256": "6d34f2cb89364eff38066fdc291e1daf5044b2e952bc2dba1bbbf4bd6acdea9a"
+        },
+        {
+          "path": "reference/whiteboard.md",
+          "size": 18445,
+          "sha256": "524bb09311413f66af7ee75e9e757b30fcf4ddb30ae5cfb54905519e39825561"
+        },
+        {
+          "path": "starter/design/project/Elements.dc.html",
+          "size": 177353,
+          "sha256": "7eaf5d63006e1fa48b3cd54c5ffa089d09eaf75592768ee6603ae140a87c7acd"
+        },
+        {
+          "path": "starter/design/project/Main.dc.html",
+          "size": 34058,
+          "sha256": "488e27ab3692696ee372ed5dd02db306b3f95dcb13a821420e7b2b28acd9dd1a"
+        },
+        {
+          "path": "starter/design/project/Styles.dc.html",
+          "size": 69228,
+          "sha256": "c3399f1327f17637e43d7cd4496e0ee97fe7e7455c97c048b7c0ebea91b98da4"
+        },
+        {
+          "path": "starter/design/project/canvas.json",
+          "size": 2734,
+          "sha256": "4e74ba78398b8139a006dfd83e2c3d7235782fa4ac18f3f7ba2c96a66a31d8f4"
+        },
+        {
+          "path": "starter/design/project/layout-compare.dc.html",
+          "size": 22881,
+          "sha256": "e5a5bc3d8fb49807e00ca44d9a39abdf727193c4a5c2d602c979a285cbf5d907"
+        },
+        {
+          "path": "starter/design/project/layout-event.dc.html",
+          "size": 25709,
+          "sha256": "4a38116be7d8e8b2fc498ee23c77c93bc799d4264b43ec25d7ee08e2dc2d5acc"
+        },
+        {
+          "path": "starter/design/project/layout-hub.dc.html",
+          "size": 22388,
+          "sha256": "3c2192b9b64d95547e5e24275cc2aaea1c9a9e7404ed77ab5abad5187b10f167"
+        },
+        {
+          "path": "starter/design/project/layout-layered.dc.html",
+          "size": 23162,
+          "sha256": "747c54492133fba27407b29088174941f4e57409030f2328b9a73adf03bd3b4f"
+        },
+        {
+          "path": "starter/design/project/layout-nested.dc.html",
+          "size": 30799,
+          "sha256": "d9871b30fd4fd671bf3810f862f568a68fcbc2779928cf0365d2067c2c935acc"
+        },
+        {
+          "path": "starter/design/project/layout-network.dc.html",
+          "size": 22479,
+          "sha256": "f81d98c4517621e6af22721a75b3078cc017d90441316283bec0ff333b959b7f"
+        },
+        {
+          "path": "starter/design/project/layout-pipeline.dc.html",
+          "size": 22233,
+          "sha256": "135e86766462585565e18323875610aebeb0dc37e92622617feda83830a99aa0"
+        },
+        {
+          "path": "starter/design/project/layout-sequence.dc.html",
+          "size": 19524,
+          "sha256": "6fb1adc558d4fdecaea0121c460e5424bb2a9bb161e6367974680970dfb13747"
+        },
+        {
+          "path": "starter/page/arch.css",
+          "size": 35265,
+          "sha256": "60febb10c16adb272d40eb68b9d06016eb5d319c46f882e960e4100805684dc1"
+        },
+        {
+          "path": "starter/page/arch.js",
+          "size": 70330,
+          "sha256": "bfce1aaadfab00c72ca47e859e58dd355761a23acb61e60f66daf54452cb0247"
+        },
+        {
+          "path": "starter/page/icons.svg",
+          "size": 82012,
+          "sha256": "757a9c0618b542f5aa195294facc973fedaf9e3c75e6d2fab689469a10d9165d"
+        },
+        {
+          "path": "starter/page/index.html",
+          "size": 8222,
+          "sha256": "5ce87f6bc411ddce452f383df82831c91cb6175719a52beb046ae270372a7571"
+        }
+      ],
+      "digest": "eb8c57ddfe87b5308d1a31a0b9a9cb71653ca271b4f79a4320b44c89be98a9c9"
     }
   ]
 }
