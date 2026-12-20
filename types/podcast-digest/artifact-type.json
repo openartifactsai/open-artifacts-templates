@@ -3,7 +3,7 @@
   "uid": "ecf4de6f-d372-43b0-95f8-0b57cb1f3f0f",
   "name": "Podcast digest & transcript",
   "title": "Podcast digest & structured transcript",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Turn a podcast, interview, lecture or panel (YouTube/episode URL, .srt/.vtt subtitle or transcript) into a multi-tab doc in your preferred language. Choose a Highlights Digest, a chaptered Structured Transcript with inferred speaker names, or both in separate Docs tabs (plus People & terms). Opens with an embedded YouTube player (no video clipping), an episode metadata card with clickable chapter jumps, and curated visuals: video screenshots, interactive charts, editable SVG diagrams, and optional AI infographics.",
   "summary": "Give a video link, SRT or transcript; get a multi-tab highlights digest and/or chaptered speaker transcript in your preferred language, with video embed, screenshots and charts.",
   "artifactTitle": "Untitled podcast doc",
@@ -106,7 +106,7 @@
     "category": "learning",
     "tags": ["podcast", "interview", "transcript", "summary", "youtube", "notes"],
     "preview": ["preview/1.webp", "preview/2.webp", "preview/3.webp", "preview/4.webp", "preview/5.webp"],
-    "related": ["translate", "tech-talk-deck"]
+    "related": ["translate", "xhs-book-cards"]
   },
   "author": { "name": "Open Artifacts", "url": "https://open-artifacts.ai" },
   "license": "MIT",
