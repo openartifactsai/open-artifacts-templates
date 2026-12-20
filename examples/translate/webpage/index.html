@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>潮汐机器 · 交互式科普（中文译版）</title>
+  <meta name="description" content="《The Tide Machine》的中文精翻版：保留原网页的排版、星空与地月轨道动画、可拖动的月相拨盘和 48 小时潮位曲线，讲清月球如何每天两次托起海洋，以及大潮和小潮从何而来。原文为 Open Artifacts 虚构示例。">
+  <link rel="stylesheet" href="assets/css/tides.css">
+  <link rel="stylesheet" href="locale-overrides.css">
+</head>
+<body data-show-original="false">
+  <aside class="oa-translation-bar" aria-label="译文说明">
+    <span>中文译版 · 原文《The Tide Machine》，Open Artifacts 示例工坊，2026 年 12 月（虚构示例）· 精翻 · 原页动效与交互演示完整保留</span>
+    <div class="oa-bar-actions">
+      <button type="button" class="oa-bar-btn" id="toggle-original" aria-pressed="false">原文对照</button>
+      <button type="button" class="oa-bar-btn" id="open-glossary">术语表</button>
+      <a href="https://github.com/openartifactsai/open-artifacts-templates/tree/main/examples/translate/webpage" target="_blank" rel="noopener noreferrer">查看示例源文件 ↗</a>
+    </div>
+  </aside>
+
+  <header class="hero">
+    <div class="hero-copy">
+      <span class="kicker">交互式科普 · 第 07 期</span>
+      <h1 class="hero-title">潮汐机器</h1>
+      <p class="oa-orig" lang="en">The Tide Machine</p>
+      <p class="hero-deck">月球远在 38.4 万公里之外，却每天两次托起整片海洋——有些日子，还托得格外高。</p>
+      <p class="oa-orig" lang="en">How the Moon, 384,000 kilometres away, lifts an entire ocean twice a day — and why on some days it lifts it higher.</p>
+      <p class="byline">文 / <b>港湾笔记编辑部</b>（虚构示例）· 交互式长文 · 约 6 分钟读完</p>
+      <div class="hero-actions">
+        <button type="button" class="btn primary" id="orbit-play" aria-pressed="true">暂停轨道动画</button>
+        <button type="button" class="btn" id="orbit-forces" aria-pressed="false">显示引潮力</button>
+      </div>
+    </div>
+
+    <figure class="orbit-card" aria-label="地月轨道与潮汐水峰动画">
+      <svg id="orbit" viewBox="0 0 640 560" role="img" aria-labelledby="orbit-title">
+        <title id="orbit-title">月球绕地球运行时，地球两侧的海水被拉成两个水峰</title>
+        <defs>
+          <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#fde68a" stop-opacity="0.75"/>
+            <stop offset="0.35" stop-color="#fbbf24" stop-opacity="0.22"/>
+            <stop offset="1" stop-color="#fbbf24" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="earthFill" cx="0.38" cy="0.4" r="0.75">
+            <stop offset="0" stop-color="#38bdf8"/>
+            <stop offset="0.55" stop-color="#1d4ed8"/>
+            <stop offset="1" stop-color="#0b1f55"/>
+          </radialGradient>
+          <linearGradient id="night" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0.42" stop-color="#020617" stop-opacity="0"/>
+            <stop offset="1" stop-color="#020617" stop-opacity="0.78"/>
+          </linearGradient>
+          <radialGradient id="waterFill" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0.62" stop-color="#5eead4" stop-opacity="0.05"/>
+            <stop offset="0.9" stop-color="#5eead4" stop-opacity="0.42"/>
+            <stop offset="1" stop-color="#99f6e4" stop-opacity="0.7"/>
+          </radialGradient>
+          <radialGradient id="moonFill" cx="0.3" cy="0.35" r="0.8">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset="0.6" stop-color="#e7e0c9"/>
+            <stop offset="1" stop-color="#9c967f"/>
+          </radialGradient>
+          <radialGradient id="moonGlow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#f4efe1" stop-opacity="0.55"/>
+            <stop offset="1" stop-color="#f4efe1" stop-opacity="0"/>
+          </radialGradient>
+          <clipPath id="earthClip"><circle cx="320" cy="280" r="78"/></clipPath>
+          <marker id="arrowHead" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="#fb7185"/>
+          </marker>
+          <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+        </defs>
+
+        <rect width="640" height="560" fill="transparent"/>
+        <circle cx="-110" cy="280" r="330" fill="url(#sunGlow)"/>
+        <g id="stars"></g>
+        <linearGradient id="rayFade" x1="0" x2="640" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fde68a" stop-opacity="0.35"/><stop offset="0.55" stop-color="#fde68a" stop-opacity="0"/></linearGradient>
+        <g id="sun-rays" stroke="url(#rayFade)" stroke-width="1">
+          <line x1="0" y1="190" x2="640" y2="190"/><line x1="0" y1="235" x2="640" y2="235"/>
+          <line x1="0" y1="325" x2="640" y2="325"/><line x1="0" y1="370" x2="640" y2="370"/>
+        </g>
+        <text class="orbit-label sun" x="26" y="270">太阳光</text>
+        <text class="orbit-label dim" x="26" y="290">来自左侧 →</text>
+
+        <circle cx="320" cy="280" r="214" fill="none" stroke="rgba(244,239,225,0.16)" stroke-width="1.2" stroke-dasharray="2 7"/>
+        <g id="moon-trail"></g>
+
+        <ellipse id="sun-bulge" cx="320" cy="280" rx="92" ry="82" fill="none" stroke="#fbbf24" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 5"/>
+        <g id="bulge-group">
+          <ellipse class="bulge" id="bulge" cx="320" cy="280" rx="118" ry="84" fill="url(#waterFill)" filter="url(#soft)" opacity="0.65"/>
+          <ellipse class="bulge" id="bulge-line" cx="320" cy="280" rx="118" ry="84" fill="url(#waterFill)" stroke="#99f6e4" stroke-opacity="0.85" stroke-width="1.6"/>
+          <ellipse class="bulge bulge-shimmer" id="bulge-shimmer" cx="320" cy="280" rx="124" ry="88" fill="none" stroke="#5eead4" stroke-opacity="0.55" stroke-width="1.2"/>
+          <g class="force" stroke="#fb7185" stroke-width="2.4" marker-end="url(#arrowHead)">
+            <line id="f1" x1="408" y1="280" x2="440" y2="280"/>
+            <line id="f2" x1="232" y1="280" x2="200" y2="280"/>
+            <line id="f3" x1="320" y1="176" x2="320" y2="196"/>
+            <line id="f4" x1="320" y1="384" x2="320" y2="364"/>
+          </g>
+        </g>
+
+        <g clip-path="url(#earthClip)">
+          <circle cx="320" cy="280" r="78" fill="url(#earthFill)"/>
+          <g class="spin" fill="#34d399" fill-opacity="0.55">
+            <path d="M300 222 c18 -10 44 -6 52 8 c8 14 -6 22 -20 24 c-14 2 -18 14 -34 10 c-16 -4 -14 -34 2 -42z"/>
+            <path d="M252 270 c10 -16 30 -14 34 0 c4 14 -8 30 -18 40 c-10 10 -24 2 -24 -12 c0 -10 2 -18 8 -28z"/>
+            <path d="M352 300 c16 -6 36 4 34 22 c-2 18 -22 26 -36 18 c-14 -8 -14 -34 2 -40z"/>
+            <path d="M300 330 c12 -4 22 6 16 16 c-6 10 -22 8 -24 -2 c-1 -6 2 -12 8 -14z"/>
+          </g>
+          <circle cx="320" cy="280" r="11" fill="#e0f2fe" fill-opacity="0.45"/>
+          <rect x="242" y="202" width="156" height="156" fill="url(#night)"/>
+        </g>
+        <circle cx="320" cy="280" r="78" fill="none" stroke="rgba(186,230,253,0.5)" stroke-width="1"/>
+
+        <g id="moon">
+          <circle r="46" fill="url(#moonGlow)"/>
+          <circle r="21" fill="url(#moonFill)"/>
+          <circle cx="-6" cy="-5" r="4" fill="#bdb59c" fill-opacity="0.7"/>
+          <circle cx="7" cy="4" r="3" fill="#bdb59c" fill-opacity="0.6"/>
+          <circle cx="-2" cy="9" r="2.2" fill="#bdb59c" fill-opacity="0.6"/>
+          <path d="M0 -21 A21 21 0 0 1 0 21 A12 21 0 0 0 0 -21z" fill="#020617" fill-opacity="0.5"/>
+        </g>
+
+        <text class="orbit-label dim" id="lbl-earth" x="26" y="40">俯视图 · 从北极正上方看地球</text>
+        <text class="orbit-label" id="lbl-moon" text-anchor="middle">月球</text>
+        <text class="orbit-label hi" id="lbl-near" text-anchor="middle">涨潮 · 朝月一侧</text>
+        <text class="orbit-label hi" id="lbl-far" text-anchor="middle">涨潮 · 背月一侧</text>
+        <text class="orbit-label dim" id="lbl-low1" text-anchor="middle">落潮</text>
+        <text class="orbit-label dim" id="lbl-low2" text-anchor="middle">落潮</text>
+      </svg>
+      <div class="orbit-hud" aria-live="polite">
+        <span class="hud-chip"><span class="hud-dot"></span>月龄 <b id="hud-day">0.0</b> 天 · <span id="hud-phase">新月</span></span>
+        <span class="hud-chip">潮差 <b id="hud-range">3.2 m</b> · <span id="hud-kind">大潮</span></span>
+      </div>
+    </figure>
+  </header>
+
+  <section class="stats" aria-label="关键数字">
+    <div class="stat reveal"><div class="stat-num"><span data-count="12" data-decimals="0">12</span><small>小时</small> <span data-count="25" data-decimals="0">25</span><small>分</small></div><div class="stat-label">两次高潮之间的平均间隔</div><p class="oa-orig" lang="en">Average time between two high tides</p></div>
+    <div class="stat reveal"><div class="stat-num"><span data-count="50" data-decimals="0">50</span><small>分钟</small></div><div class="stat-label">高潮每天推迟的时间</div><p class="oa-orig" lang="en">How much later high tide arrives each day</p></div>
+    <div class="stat reveal"><div class="stat-num"><span data-count="46" data-decimals="0">46</span><small>%</small></div><div class="stat-label">太阳引潮力约为月球的</div><p class="oa-orig" lang="en">The Sun's tidal pull, relative to the Moon's</p></div>
+    <div class="stat reveal"><div class="stat-num">≈<span data-count="0.5" data-decimals="1">0.5</span><small>米</small></div><div class="stat-label">开阔大洋上潮汐水峰的高度</div><p class="oa-orig" lang="en">Height of the tidal bulge in open ocean</p></div>
+  </section>
+
+  <main>
+    <article class="article">
+      <h2 id="two-bulges"><span class="num">01</span>两个水峰，而不是一个</h2>
+      <p class="oa-orig" lang="en">Two bulges, not one</p>
+      <p>在海滩上站一整天，你会看到海水两次漫上沙滩、又两次退去。这个节奏由月球决定，但方式和多数人想的不一样：月球并不是简单地把海水往自己那边拽，而是沿着地月连线，把整个地球拉长了一点。</p>
+      <p class="oa-orig" lang="en">Stand on a beach for a day and the sea will climb the sand and fall back twice. The rhythm is set by the Moon, but not in the way most people picture it. The Moon does not simply drag the water toward itself; it stretches the whole Earth along the line between them.</p>
+      <p>引力随距离减弱。面向月球一侧的海水，受到的拉力比地心稍大；地心受到的拉力，又比背月一侧的海水稍大。这一点差值就是<strong>引潮力</strong>（tidal force），它把海水拉成两个水峰：一个朝向月球，一个正好背向月球。</p>
+      <p class="oa-orig" lang="en">Gravity weakens with distance. The ocean on the side facing the Moon is pulled a little harder than the Earth's centre, and the centre a little harder than the ocean on the far side. That difference — the <strong>tidal force</strong> — draws the water out into two bulges: one toward the Moon, and one directly away from it.</p>
+      <blockquote class="pull">地球在两座水丘下面自转。奥秘就这么简单。</blockquote>
+      <p class="oa-orig" lang="en">The Earth turns underneath two humps of water. That is the whole trick.</p>
+      <p>月球在轨道上前进，地球也在自转，所以同一个港口每隔 24 小时 50 分钟，才会再次遇上同一个水峰。这就是为什么高潮每天会推迟大约五十分钟。</p>
+      <p class="oa-orig" lang="en">Because the Moon moves along its orbit while the Earth spins, a given harbour meets the same bulge every 24 hours and 50 minutes. That is why high tide arrives about fifty minutes later each day.</p>
+
+      <h2 id="spring-neap"><span class="num">02</span>大潮与小潮</h2>
+      <p class="oa-orig" lang="en">Spring tides and neap tides</p>
+      <p>太阳也会引起潮汐，强度不到月球的一半。新月和满月时，太阳、地球、月球排成一线，两组水峰叠在一起，潮差最大，这叫<strong>大潮</strong>（spring tide）——和春天没有关系。</p>
+      <p class="oa-orig" lang="en">The Sun raises tides too, a little under half as strong as the Moon's. When Sun, Earth and Moon line up — at new moon and full moon — the two sets of bulges stack, and the tidal range is at its largest. These are <strong>spring tides</strong>, and they have nothing to do with the season.</p>
+      <p>一周之后，到了上弦和下弦，太阳的拉力与月球成直角。太阳的水峰正好填进月球的水谷，潮差随之缩小，这叫<strong>小潮</strong>（neap tide）。拖动下面的月亮，亲眼看看。</p>
+      <p class="oa-orig" lang="en">A week later, at the quarter moons, the Sun pulls at right angles to the Moon. Its bulges fill the Moon's troughs, and the range shrinks. These are <strong>neap tides</strong>. Drag the Moon below and see for yourself.</p>
+    </article>
+
+    <section class="demo reveal" id="dial-demo" aria-labelledby="dial-title">
+      <div class="demo-card">
+        <div class="demo-head">
+          <h3 class="demo-title" id="dial-title">月相拨盘<small>拖动月亮（或滑块），走完一个朔望月</small></h3>
+          <div class="chips" role="group" aria-label="跳到月相">
+            <button type="button" class="chip" data-day="0">新月</button>
+            <button type="button" class="chip" data-day="7.38">上弦</button>
+            <button type="button" class="chip" data-day="14.77">满月</button>
+            <button type="button" class="chip" data-day="22.15">下弦</button>
+          </div>
+        </div>
+        <div class="demo-body">
+          <div>
+            <svg id="dial-svg" viewBox="0 0 520 300" role="img" aria-label="太阳、地球与月球的相对位置，以及两组潮汐水峰">
+              <defs>
+                <radialGradient id="dialSun" cx="0.5" cy="0.5" r="0.5">
+                  <stop offset="0" stop-color="#fde68a" stop-opacity="0.9"/>
+                  <stop offset="0.3" stop-color="#fbbf24" stop-opacity="0.25"/>
+                  <stop offset="1" stop-color="#fbbf24" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="52" cy="150" r="58" fill="url(#dialSun)"/>
+              <circle cx="52" cy="150" r="17" fill="#fde68a"/>
+              <text class="orbit-label sun" x="52" y="196" text-anchor="middle">太阳</text>
+              <circle cx="300" cy="150" r="112" fill="none" stroke="rgba(244,239,225,0.18)" stroke-dasharray="2 6"/>
+              <ellipse id="dial-sun-bulge" cx="300" cy="150" rx="52" ry="40" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" stroke-opacity="0.7" stroke-dasharray="4 4"/>
+              <ellipse id="dial-moon-bulge" cx="300" cy="150" rx="64" ry="40" fill="rgba(94,234,212,0.16)" stroke="#5eead4" stroke-width="1.6"/>
+              <circle cx="300" cy="150" r="36" fill="url(#earthFill)" stroke="rgba(186,230,253,0.5)"/>
+              <line id="dial-axis" x1="300" y1="150" x2="412" y2="150" stroke="rgba(244,239,225,0.35)" stroke-dasharray="3 4"/>
+              <g id="dial-moon" style="cursor: grab">
+                <circle r="30" fill="url(#moonGlow)"/>
+                <circle r="15" fill="url(#moonFill)" stroke="#04101f" stroke-width="2"/>
+              </g>
+              <text class="orbit-label" id="dial-moon-label" text-anchor="middle">月球</text>
+              <text class="orbit-label dim" x="512" y="22" text-anchor="end" id="dial-angle">日月夹角 0° · 两组水峰叠加</text>
+            </svg>
+            <div class="dial-label"><span>月龄</span><b id="dial-day">0.0 天</b></div>
+            <input class="dial" id="dial" type="range" min="0" max="29.53" step="0.01" value="14.77" aria-label="月龄（天）">
+            <div class="dial-ticks"><span>新月</span><span>上弦</span><span>满月</span><span>下弦</span><span>新月</span></div>
+          </div>
+          <div class="gauge">
+            <div class="tank" aria-hidden="true">
+              <div class="tank-water" id="tank-water">
+                <svg class="tank-wave" viewBox="0 0 240 16" preserveAspectRatio="none"><path d="M0 8 Q 15 0 30 8 T 60 8 T 90 8 T 120 8 T 150 8 T 180 8 T 210 8 T 240 8 V16 H0z" fill="rgba(153,246,228,0.95)"/></svg>
+              </div>
+              <div class="tank-marks">
+                <span style="bottom: 83.3%">3 m</span>
+                <span style="bottom: 55.5%">2 m</span>
+                <span style="bottom: 27.7%">1 m</span>
+              </div>
+            </div>
+            <div class="readout">
+              <svg width="56" height="56" viewBox="-28 -28 56 56" aria-hidden="true"><circle r="24" fill="#1e293b"/><path id="phase-lit" fill="#f4efe1"/></svg>
+              <div class="readout-big"><span id="range-num">3.2</span><small>米潮差</small></div>
+              <span class="badge" id="range-badge">大潮</span>
+              <p class="readout-note" id="range-note">日、地、月排成一线：太阳的水峰叠在月球的水峰上，高潮更高，低潮更低。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <article class="article">
+      <h2 id="tide-curve"><span class="num">03</span>读懂一条潮位曲线</h2>
+      <p class="oa-orig" lang="en">Reading a tide curve</p>
+      <p>把这些数字放到时钟上，就得到一条潮位曲线：每天两次高潮、两次低潮，每一对都略有高低，整套节奏一天天往后挪。下面这条曲线会跟着你在拨盘上设定的潮差变化。</p>
+      <p class="oa-orig" lang="en">Put the numbers on a clock and you get a tide curve: two highs and two lows a day, each pair slightly uneven, the whole pattern sliding later day by day. The curve below follows the range you set on the dial.</p>
+    </article>
+
+    <section class="demo reveal" id="curve-demo" aria-labelledby="curve-title">
+      <div class="demo-card">
+        <div class="demo-head">
+          <h3 class="demo-title" id="curve-title">48 小时潮位曲线<small>虚构港口「灯塔湾」验潮站 · 相对平均海平面</small></h3>
+          <span class="hud-chip"><span class="hud-dot"></span><span id="curve-now">此刻 00:00 · +0.00 m</span></span>
+        </div>
+        <div class="chart-wrap"><svg id="curve-svg" viewBox="0 0 1000 320" role="img" aria-label="48 小时潮位曲线，标出每次高潮和低潮"></svg></div>
+        <div class="legend"><span><i style="background:#5eead4"></i>潮位</span><span><i style="background:rgba(244,239,225,0.45)"></i>平均海平面</span><span><i style="background:#fbbf24"></i>此刻</span><span><i style="background:rgba(148,163,184,0.35)"></i>夜间</span></div>
+      </div>
+    </section>
+
+    <article class="article">
+      <h2 id="resonance"><span class="num">04</span>为什么有的海湾会咆哮</h2>
+      <p class="oa-orig" lang="en">Why some bays roar</p>
+      <p>在开阔大洋上，潮汐水峰只有半米左右高。海岸线改变了一切。一个狭长的喇叭形海湾，如果海水来回晃荡的固有周期接近十二个半小时，就会与潮汐发生<strong>共振</strong>（resonance）：就像在恰好的时机推一把荡秋千的孩子，一道平缓的涌浪，就此变成好几米的潮差。</p>
+      <p class="oa-orig" lang="en">In the open ocean the tidal bulge is only about half a metre high. Coastlines change everything. A long, funnel-shaped bay whose water naturally sloshes back and forth in close to twelve and a half hours <strong>resonates</strong> with the tide, like a child on a swing pushed at just the right moment — and a gentle swell becomes a range of many metres.</p>
+      <p>下次翻开潮汐表，你读到的其实是月亮的位置。</p>
+      <p class="oa-orig" lang="en">The next time you open a tide table, you are reading the position of the Moon.</p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <p>《The Tide Machine》是为 Open Artifacts 编写的虚构示例文章，以 CC0 发布；图中数值经过简化，仅作示意。本页为其中文精翻版，原页的排版、动画与交互演示均原样保留。</p>
+    <p class="oa-orig" lang="en">The Tide Machine is a fictional example article written for Open Artifacts and released under CC0. Figures are simplified for illustration.</p>
+  </footer>
+
+  <dialog class="oa-glossary-dialog" id="glossary-dialog" aria-labelledby="glossary-dialog-title">
+    <div class="oa-dialog-head">
+      <h2 id="glossary-dialog-title">术语表</h2>
+      <button type="button" class="oa-bar-btn" id="close-glossary">关闭</button>
+    </div>
+    <div class="oa-dialog-body">
+      <table>
+        <thead><tr><th scope="col">原文</th><th scope="col">译文</th><th scope="col">说明</th></tr></thead>
+        <tbody id="glossary-rows"></tbody>
+      </table>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

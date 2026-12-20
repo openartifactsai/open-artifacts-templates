@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 760" width="1800" height="760">
+  <!-- Original illustration for the Open Artifacts translate example (CC0). -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#030712"/>
+      <stop offset="0.45" stop-color="#0b1b3a"/>
+      <stop offset="0.75" stop-color="#123a4a"/>
+      <stop offset="1" stop-color="#1b4d4f"/>
+    </linearGradient>
+    <linearGradient id="curtainA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a855f7" stop-opacity="0"/>
+      <stop offset="0.25" stop-color="#c084fc" stop-opacity="0.55"/>
+      <stop offset="0.6" stop-color="#4ade80" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#22c55e" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="curtainB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f472b6" stop-opacity="0"/>
+      <stop offset="0.3" stop-color="#e879f9" stop-opacity="0.35"/>
+      <stop offset="0.65" stop-color="#86efac" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f2f3a"/>
+      <stop offset="1" stop-color="#020617"/>
+    </linearGradient>
+    <filter id="blur18" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="blur6" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="rays" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09 0.002" numOctaves="2" seed="4" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.6 -0.55" result="m"/>
+      <feComposite in="SourceGraphic" in2="m" operator="in"/>
+    </filter>
+    <linearGradient id="fadeX" x1="200" x2="1600" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.25" stop-color="#fff"/><stop offset="0.75" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="fadeB"><rect x="0" y="0" width="1800" height="760" fill="url(#fadeX)"/></mask>
+    <clipPath id="above"><rect width="1800" height="560"/></clipPath>
+  </defs>
+
+  <rect width="1800" height="760" fill="url(#sky)"/>
+  <g id="stars" fill="#ffffff">
+    <circle cx="80" cy="60" r="1.6" opacity="0.9"/><circle cx="210" cy="140" r="1.1" opacity="0.7"/><circle cx="330" cy="40" r="1.3"/>
+    <circle cx="460" cy="110" r="0.9" opacity="0.6"/><circle cx="590" cy="30" r="1.4" opacity="0.85"/><circle cx="720" cy="90" r="1"/>
+    <circle cx="880" cy="50" r="1.7"/><circle cx="1010" cy="120" r="1" opacity="0.6"/><circle cx="1130" cy="36" r="1.2"/>
+    <circle cx="1270" cy="100" r="1.5" opacity="0.8"/><circle cx="1390" cy="44" r="1"/><circle cx="1520" cy="130" r="1.3" opacity="0.7"/>
+    <circle cx="1650" cy="70" r="1.6"/><circle cx="1750" cy="30" r="1" opacity="0.6"/><circle cx="150" cy="230" r="0.9" opacity="0.5"/>
+    <circle cx="380" cy="200" r="1.1" opacity="0.6"/><circle cx="1460" cy="220" r="1" opacity="0.5"/><circle cx="1700" cy="200" r="1.2" opacity="0.6"/>
+    <circle cx="960" cy="190" r="0.8" opacity="0.5"/><circle cx="1180" cy="240" r="1" opacity="0.4"/><circle cx="640" cy="170" r="0.9" opacity="0.5"/>
+  </g>
+
+  <g clip-path="url(#above)">
+    <g id="aurora">
+      <path d="M-60 300 C 200 140, 420 330, 700 210 S 1200 120, 1450 250 S 1760 300, 1880 200 L 1880 520 C 1600 470, 1300 560, 1000 470 S 400 560, -60 500 Z" fill="url(#curtainA)" filter="url(#blur18)" opacity="0.9"/>
+      <path d="M-60 300 C 200 140, 420 330, 700 210 S 1200 120, 1450 250 S 1760 300, 1880 200 L 1880 520 C 1600 470, 1300 560, 1000 470 S 400 560, -60 500 Z" fill="url(#curtainA)" filter="url(#rays)" opacity="0.85"/>
+      <g mask="url(#fadeB)"><path d="M200 200 C 420 90, 640 260, 900 150 S 1320 70, 1600 170 L 1600 420 C 1300 380, 1000 450, 760 390 S 380 430, 200 400 Z" fill="url(#curtainB)" filter="url(#blur18)" opacity="0.75"/>
+      <path d="M200 200 C 420 90, 640 260, 900 150 S 1320 70, 1600 170 L 1600 420 C 1300 380, 1000 450, 760 390 S 380 430, 200 400 Z" fill="url(#curtainB)" filter="url(#rays)" opacity="0.7"/></g>
+      <path d="M-60 360 C 260 300, 600 420, 980 330 S 1560 300, 1880 380" fill="none" stroke="#bbf7d0" stroke-width="5" filter="url(#blur6)" opacity="0.8"/>
+    </g>
+  </g>
+
+  <!-- Mountains -->
+  <path d="M0 560 L120 470 L190 505 L300 400 L380 450 L470 380 L560 470 L660 430 L760 520 L860 455 L960 500 L1060 410 L1150 460 L1240 360 L1330 440 L1430 400 L1520 470 L1620 430 L1720 490 L1800 450 L1800 560 Z" fill="#0b1626"/>
+  <path d="M300 400 L326 422 L312 418 L300 426 L290 418 L276 420 Z M1240 360 L1270 386 L1254 382 L1240 392 L1228 382 L1212 386 Z M470 380 L490 397 L470 400 L452 396 Z" fill="#cbd5e1" opacity="0.4"/>
+  <path d="M0 560 L80 520 L170 545 L260 505 L380 540 L520 500 L640 545 L780 515 L900 548 L1040 510 L1180 545 L1320 512 L1460 548 L1600 520 L1720 546 L1800 528 L1800 560 Z" fill="#050b16"/>
+  <!-- Spruce line -->
+  <g fill="#020617">
+    <path d="M90 560 l14 -46 l14 46z M130 560 l10 -34 l10 34z M1540 560 l15 -52 l15 52z M1585 560 l11 -38 l11 38z M1620 560 l13 -44 l13 44z M1660 560 l9 -30 l9 30z"/>
+  </g>
+
+  <!-- Lake reflection -->
+  <rect y="560" width="1800" height="200" fill="url(#lake)"/>
+  <g transform="translate(0 1120) scale(1 -1)" opacity="0.35" filter="url(#blur6)">
+    <use href="#aurora"/>
+  </g>
+  <g fill="#e2e8f0" opacity="0.25">
+    <rect x="240" y="600" width="220" height="2" rx="1"/><rect x="820" y="640" width="320" height="2" rx="1"/><rect x="1300" y="610" width="180" height="2" rx="1"/>
+    <rect x="520" y="690" width="260" height="2" rx="1"/><rect x="1180" y="705" width="240" height="2" rx="1"/>
+  </g>
+</svg>

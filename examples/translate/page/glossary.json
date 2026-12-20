@@ -1,13 +1,14 @@
 {
-  "from": "en",
+  "from": "ja",
   "to": "zh-CN",
   "terms": [
-    { "source": "sourdough starter", "target": "酵种", "note": "也叫老面、鲁邦种；本文统一用“酵种”" },
-    { "source": "feeding", "target": "喂养", "note": "加入新面粉和水" },
-    { "source": "wild yeast", "target": "野生酵母", "note": "" },
-    { "source": "lactic acid bacteria", "target": "乳酸菌", "note": "" },
-    { "source": "discard", "target": "弃种", "note": "喂养前倒掉的那部分酵种" },
-    { "source": "hydration", "target": "含水量", "note": "烘焙百分比：水重 ÷ 面粉重" },
-    { "source": "rise", "target": "涨发", "note": "" }
+    { "source": "線香花火", "target": "线香烟花", "note": "用纸捻裹住火药的手持小烟花；与金属丝的“仙女棒”不同" },
+    { "source": "縁側", "target": "檐廊", "note": "日式住宅外沿、屋檐下的木板走廊" },
+    { "source": "こより", "target": "纸捻", "note": "把和纸捻成的细绳，线香烟花的药就包在里面" },
+    { "source": "蕾（つぼみ）", "target": "蕾", "note": "火球刚形成、尚未迸出火花的阶段" },
+    { "source": "牡丹（ぼたん）", "target": "牡丹", "note": "短促的火花向四面迸开" },
+    { "source": "松葉（まつば）", "target": "松叶", "note": "火花分岔如松针，最盛的阶段" },
+    { "source": "柳（やなぎ）", "target": "柳", "note": "火花拉长下垂如柳枝" },
+    { "source": "散り菊（ちりぎく）", "target": "散菊", "note": "零星小火花飘落，燃烧将尽" }
   ]
 }

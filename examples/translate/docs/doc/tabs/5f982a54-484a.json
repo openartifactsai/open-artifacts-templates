@@ -1,0 +1,627 @@
+{
+  "rev": 2,
+  "blocks": [
+    {
+      "id": "i6l7i28kq5m.1542",
+      "type": "paragraph",
+      "attrs": {
+        "heading": 1
+      },
+      "inline": [
+        {
+          "id": "i6l7i28kq5m.1543",
+          "text": "术语表"
+        }
+      ]
+    },
+    {
+      "id": "i6l7i28kq5m.1546",
+      "type": "table",
+      "children": [
+        {
+          "id": "i6l7i28kq5m.1547",
+          "type": "tableRow",
+          "children": [
+            {
+              "id": "i6l7i28kq5m.1548",
+              "type": "cell",
+              "attrs": {
+                "header": true
+              },
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1549",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1550",
+                      "text": "原文"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1552",
+              "type": "cell",
+              "attrs": {
+                "header": true
+              },
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1553",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1554",
+                      "text": "译文"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1556",
+              "type": "cell",
+              "attrs": {
+                "header": true
+              },
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1557",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1558",
+                      "text": "说明"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "i6l7i28kq5m.1560",
+          "type": "tableRow",
+          "children": [
+            {
+              "id": "i6l7i28kq5m.1561",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1562",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1563",
+                      "text": "aurora / northern lights"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1587",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1588",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1589",
+                      "text": "极光 / 北极光"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1597",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1598",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1599",
+                      "text": "南半球的叫南极光（southern lights）"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "i6l7i28kq5m.1624",
+          "type": "tableRow",
+          "children": [
+            {
+              "id": "i6l7i28kq5m.1625",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1626",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1627",
+                      "text": "solar wind"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1637",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1638",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1639",
+                      "text": "太阳风"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1642",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1643",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1644",
+                      "text": "太阳持续吹出的带电粒子流，约每秒 400 公里"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "i6l7i28kq5m.1667",
+          "type": "tableRow",
+          "children": [
+            {
+              "id": "i6l7i28kq5m.1668",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1669",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1670",
+                      "text": "magnetosphere"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1683",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1684",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1685",
+                      "text": "磁层"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1687",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1688",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1689",
+                      "text": "地球磁场所控制的空间区域"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "i6l7i28kq5m.1701",
+          "type": "tableRow",
+          "children": [
+            {
+              "id": "i6l7i28kq5m.1702",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1703",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1704",
+                      "text": "bow shock"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1713",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1714",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1715",
+                      "text": "弓形激波"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1719",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1720",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1721",
+                      "text": "太阳风撞上磁层时，在向阳一侧形成的激波面"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "i6l7i28kq5m.1741",
+          "type": "tableRow",
+          "children": [
+            {
+              "id": "i6l7i28kq5m.1742",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1743",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1744",
+                      "text": "magnetotail"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1755",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1756",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1757",
+                      "text": "磁尾"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1759",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1760",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1761",
+                      "text": "磁层在背阳一侧被拉长的部分"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "i6l7i28kq5m.1774",
+          "type": "tableRow",
+          "children": [
+            {
+              "id": "i6l7i28kq5m.1775",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1776",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1777",
+                      "text": "auroral oval"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1789",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1790",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1791",
+                      "text": "极光卵"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1794",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1795",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1796",
+                      "text": "环绕磁极、极光最集中的环形带"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "i6l7i28kq5m.1810",
+          "type": "tableRow",
+          "children": [
+            {
+              "id": "i6l7i28kq5m.1811",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1812",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1813",
+                      "text": "excited atom"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1825",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1826",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1827",
+                      "text": "被激发的原子"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1833",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1834",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1835",
+                      "text": "吸收能量后处于高能态、随后放出光的原子"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "i6l7i28kq5m.1854",
+          "type": "tableRow",
+          "children": [
+            {
+              "id": "i6l7i28kq5m.1855",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1856",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1857",
+                      "text": "geomagnetic storm"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1874",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1875",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1876",
+                      "text": "地磁暴"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1879",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1880",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1881",
+                      "text": "太阳活动引起的地球磁场剧烈扰动"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "i6l7i28kq5m.1896",
+          "type": "tableRow",
+          "children": [
+            {
+              "id": "i6l7i28kq5m.1897",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1898",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1899",
+                      "text": "Kp index"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1907",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1908",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1909",
+                      "text": "Kp 指数"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1914",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1915",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1916",
+                      "text": "0–9 的全球地磁活动指数，用于极光预报"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "i6l7i28kq5m.1936",
+          "type": "tableRow",
+          "children": [
+            {
+              "id": "i6l7i28kq5m.1937",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1938",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1939",
+                      "text": "geomagnetic latitude"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1959",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1960",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1961",
+                      "text": "地磁纬度"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1965",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1966",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1967",
+                      "text": "以地磁极而非地理极为基准的纬度"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,756 @@
+{
+  "rev": 2,
+  "blocks": [
+    {
+      "id": "i6l7i28kq5m.2",
+      "type": "paragraph",
+      "attrs": {
+        "heading": 1
+      },
+      "inline": [
+        {
+          "id": "i6l7i28kq5m.3",
+          "text": "追逐北极光：一份野外观测指南"
+        }
+      ]
+    },
+    {
+      "id": "i6l7i28kq5m.17",
+      "type": "paragraph",
+      "inline": [
+        {
+          "id": "i6l7i28kq5m.18",
+          "text": "原文："
+        },
+        {
+          "id": "i6l7i28kq5m.21",
+          "text": "Chasing the Northern Lights: A Field Guide",
+          "marks": {
+            "link": "https://github.com/openartifactsai/open-artifacts-templates/tree/main/examples/translate"
+          }
+        },
+        {
+          "id": "i6l7i28kq5m.63",
+          "text": " · 作者：Open Artifacts 示例工坊（虚构示例，CC0） · 2026 年 12 月 20 日 · 由英文翻译（精翻） · 术语对照见 "
+        },
+        {
+          "id": "i6l7i28kq5m.138",
+          "atom": "mention",
+          "attrs": {
+            "principal": null,
+            "ref": "file/5f982a54-484a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "i6l7i28kq5m.139",
+      "type": "paragraph",
+      "inline": [
+        {
+          "id": "i6l7i28kq5m.140",
+          "atom": "media",
+          "attrs": {
+            "blob": "blob/a99d0915f726242901932ec55a9ea984",
+            "alt": "极光在雪山与湖面上方舒展，绿色的光幕顶端泛着紫色",
+            "mime": "image/jpeg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "i6l7i28kq5m.141",
+      "type": "paragraph",
+      "inline": [
+        {
+          "id": "i6l7i28kq5m.142",
+          "text": "北纬 69° 附近一个无月的夜晚：绿色光幕从山脊上方升起，顶部泛出淡紫。（原文配图）",
+          "marks": {
+            "italic": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "i6l7i28kq5m.184",
+      "type": "codeBlock",
+      "attrs": {
+        "language": "toc"
+      },
+      "inline": []
+    },
+    {
+      "id": "i6l7i28kq5m.185",
+      "type": "paragraph",
+      "inline": [
+        {
+          "id": "i6l7i28kq5m.186",
+          "text": "第一次见到极光的人，几乎都会说同一句话：它会动。照片里那道静止的绿色光带，在真实的夜空里像窗帘一样起伏、折叠、忽明忽暗，有时几秒钟就从地平线一路铺到头顶。这份指南讲三件事：光从哪里来，为什么大多是绿色，以及怎样提高你看到它的机会。"
+        }
+      ]
+    },
+    {
+      "id": "i6l7i28kq5m.301",
+      "type": "paragraph",
+      "attrs": {
+        "heading": 2
+      },
+      "inline": [
+        {
+          "id": "i6l7i28kq5m.302",
+          "text": "光从哪里来"
+        }
+      ]
+    },
+    {
+      "id": "i6l7i28kq5m.307",
+      "type": "paragraph",
+      "inline": [
+        {
+          "id": "i6l7i28kq5m.308",
+          "text": "太阳一刻不停地向外吹出带电粒子，这股粒子流叫作"
+        },
+        {
+          "id": "i6l7i28kq5m.331",
+          "text": "太阳风",
+          "marks": {
+            "bold": true
+          }
+        },
+        {
+          "id": "i6l7i28kq5m.334",
+          "text": "（solar wind），速度大约每秒 400 公里。地球的磁场像一面盾牌，把绝大部分粒子挡在外面，在向阳一侧压出一道"
+        },
+        {
+          "id": "i6l7i28kq5m.393",
+          "text": "弓形激波",
+          "marks": {
+            "bold": true
+          }
+        },
+        {
+          "id": "i6l7i28kq5m.397",
+          "text": "（bow shock），在背阳一侧拖出一条长长的"
+        },
+        {
+          "id": "i6l7i28kq5m.421",
+          "text": "磁尾",
+          "marks": {
+            "bold": true
+          }
+        },
+        {
+          "id": "i6l7i28kq5m.423",
+          "text": "（magnetotail）。"
+        }
+      ]
+    },
+    {
+      "id": "i6l7i28kq5m.437",
+      "type": "paragraph",
+      "inline": [
+        {
+          "id": "i6l7i28kq5m.438",
+          "atom": "media",
+          "attrs": {
+            "blob": "blob/0a071306cdd73c4282325ec205f581aa",
+            "alt": "太阳风吹向地球，地球磁层被压扁并拖出磁尾，南北两极各有一圈极光卵",
+            "mime": "image/jpeg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "i6l7i28kq5m.439",
+      "type": "paragraph",
+      "inline": [
+        {
+          "id": "i6l7i28kq5m.440",
+          "text": "图 1　太阳风、磁层与极光卵的关系示意。图中标注保留英文原文：Solar wind＝太阳风，Bow shock＝弓形激波，Magnetosphere＝磁层，Auroral oval＝极光卵。",
+          "marks": {
+            "italic": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "i6l7i28kq5m.535",
+      "type": "paragraph",
+      "inline": [
+        {
+          "id": "i6l7i28kq5m.536",
+          "text": "一部分粒子会沿着磁力线滑向两极，在离地 100 到 300 公里的高空撞上大气里的氧原子和氮分子。被撞“激发”的原子回到平静状态时，会把多出来的能量以光的形式放出来。成千上万次这样的碰撞，就是你看到的极光。它们集中在环绕磁极的一圈带状区域里，这圈区域叫作"
+        },
+        {
+          "id": "i6l7i28kq5m.663",
+          "text": "极光卵",
+          "marks": {
+            "bold": true
+          }
+        },
+        {
+          "id": "i6l7i28kq5m.666",
+          "text": "（auroral oval）。"
+        }
+      ]
+    },
+    {
+      "id": "i6l7i28kq5m.681",
+      "type": "paragraph",
+      "attrs": {
+        "heading": 2
+      },
+      "inline": [
+        {
+          "id": "i6l7i28kq5m.682",
+          "text": "为什么大多是绿色"
+        }
+      ]
+    },
+    {
+      "id": "i6l7i28kq5m.690",
+      "type": "paragraph",
+      "inline": [
+        {
+          "id": "i6l7i28kq5m.691",
+          "text": "颜色取决于被撞的是哪种气体、在什么高度："
+        }
+      ]
+    },
+    {
+      "id": "i6l7i28kq5m.711",
+      "type": "paragraph",
+      "inline": [
+        {
+          "id": "i6l7i28kq5m.712",
+          "atom": "media",
+          "attrs": {
+            "blob": "blob/acaafd04c670b8224ed746b4689bc881",
+            "alt": "不同高度的极光颜色：高空红色、中段绿色、底部紫色",
+            "mime": "image/jpeg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "i6l7i28kq5m.713",
+      "type": "paragraph",
+      "inline": [
+        {
+          "id": "i6l7i28kq5m.714",
+          "text": "图 2　极光颜色随高度的分层。高处稀薄的氧发红光，100–200 公里的氧发绿光，100 公里以下的氮在光幕底边镶出一道紫边。（原文配图）",
+          "marks": {
+            "italic": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "i6l7i28kq5m.783",
+      "type": "paragraph",
+      "inline": [
+        {
+          "id": "i6l7i28kq5m.784",
+          "text": "绿色最常见，是因为 100 到 200 公里这一层的氧原子最多，人眼又恰好对绿光最敏感。红色的极光出现在更高、更稀薄的地方，只有在强烈的地磁暴里才明显。如果你在光幕底边看到一道快速闪动的紫红色花边，那是氮在发光，说明这阵极光相当活跃。"
+        }
+      ]
+    },
+    {
+      "id": "i6l7i28kq5m.901",
+      "type": "paragraph",
+      "attrs": {
+        "heading": 2
+      },
+      "inline": [
+        {
+          "id": "i6l7i28kq5m.902",
+          "text": "什么时候、去哪里看"
+        }
+      ]
+    },
+    {
+      "id": "i6l7i28kq5m.911",
+      "type": "paragraph",
+      "inline": [
+        {
+          "id": "i6l7i28kq5m.912",
+          "text": "极光一年四季都在发生，但只有天足够黑才看得见。高纬度地区的夏天几乎没有黑夜，所以"
+        },
+        {
+          "id": "i6l7i28kq5m.952",
+          "text": "九月到次年三月",
+          "marks": {
+            "bold": true
+          }
+        },
+        {
+          "id": "i6l7i28kq5m.959",
+          "text": "是观测季。时间上，当地午夜前后一两个小时最值得等待。"
+        }
+      ]
+    },
+    {
+      "id": "i6l7i28kq5m.985",
+      "type": "paragraph",
+      "inline": [
+        {
+          "id": "i6l7i28kq5m.986",
+          "text": "比季节更重要的，是当晚的地磁活动强度。气象服务常用 "
+        },
+        {
+          "id": "i6l7i28kq5m.1012",
+          "text": "Kp 指数",
+          "marks": {
+            "bold": true
+          }
+        },
+        {
+          "id": "i6l7i28kq5m.1017",
+          "text": "（0 到 9）来表示它，数字越大，极光卵就越往低纬度扩展："
+        }
+      ]
+    },
+    {
+      "id": "i6l7i28kq5m.1046",
+      "type": "table",
+      "children": [
+        {
+          "id": "i6l7i28kq5m.1047",
+          "type": "tableRow",
+          "children": [
+            {
+              "id": "i6l7i28kq5m.1048",
+              "type": "cell",
+              "attrs": {
+                "header": true
+              },
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1049",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1050",
+                      "text": "Kp 指数"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1055",
+              "type": "cell",
+              "attrs": {
+                "header": true
+              },
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1056",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1057",
+                      "text": "极光卵大致扩展到（地磁纬度）"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1071",
+              "type": "cell",
+              "attrs": {
+                "header": true
+              },
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1072",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1073",
+                      "text": "能看到极光的地方（举例）"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "i6l7i28kq5m.1085",
+          "type": "tableRow",
+          "children": [
+            {
+              "id": "i6l7i28kq5m.1086",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1087",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1088",
+                      "text": "0–2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1091",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1092",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1093",
+                      "text": "约 66°–62°"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1102",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1103",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1104",
+                      "text": "北极圈内的小镇，抬头就在天顶附近"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "i6l7i28kq5m.1120",
+          "type": "tableRow",
+          "children": [
+            {
+              "id": "i6l7i28kq5m.1121",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1122",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1123",
+                      "text": "3–4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1126",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1127",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1128",
+                      "text": "约 60°–58°"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1137",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1138",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1139",
+                      "text": "北欧、阿拉斯加和加拿大北部的大部分地区"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "i6l7i28kq5m.1158",
+          "type": "tableRow",
+          "children": [
+            {
+              "id": "i6l7i28kq5m.1159",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1160",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1161",
+                      "text": "5–6"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1164",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1165",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1166",
+                      "text": "约 56°–54°"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1175",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1176",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1177",
+                      "text": "苏格兰、波罗的海沿岸、加拿大南部，常低悬在北方天空"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "i6l7i28kq5m.1202",
+          "type": "tableRow",
+          "children": [
+            {
+              "id": "i6l7i28kq5m.1203",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1204",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1205",
+                      "text": "7 以上"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1209",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1210",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1211",
+                      "text": "约 52° 及更低"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "i6l7i28kq5m.1220",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "i6l7i28kq5m.1221",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "i6l7i28kq5m.1222",
+                      "text": "中欧、美国北部，强磁暴时还会更往南"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i6l7i28kq5m.1239",
+      "type": "paragraph",
+      "inline": [
+        {
+          "id": "i6l7i28kq5m.1240",
+          "text": "晴朗比什么都重要：Kp 指数再高，一层云就能把一切挡住。出发前先看云图，再看 Kp 预报。"
+        }
+      ]
+    },
+    {
+      "id": "i6l7i28kq5m.1285",
+      "type": "paragraph",
+      "attrs": {
+        "heading": 2
+      },
+      "inline": [
+        {
+          "id": "i6l7i28kq5m.1286",
+          "text": "怎样把它拍下来"
+        }
+      ]
+    },
+    {
+      "id": "i6l7i28kq5m.1293",
+      "type": "paragraph",
+      "inline": [
+        {
+          "id": "i6l7i28kq5m.1294",
+          "text": "手机和相机都能拍到极光，关键是让传感器多“看”一会儿："
+        }
+      ]
+    },
+    {
+      "id": "i6l7i28kq5m.1321",
+      "type": "list",
+      "attrs": {
+        "kind": "ordered"
+      },
+      "children": [
+        {
+          "id": "i6l7i28kq5m.1322",
+          "type": "listItem",
+          "children": [
+            {
+              "id": "i6l7i28kq5m.1323",
+              "type": "paragraph",
+              "inline": [
+                {
+                  "id": "i6l7i28kq5m.1324",
+                  "text": "固定住相机。",
+                  "marks": {
+                    "bold": true
+                  }
+                },
+                {
+                  "id": "i6l7i28kq5m.1330",
+                  "text": " 用三脚架，或者把手机稳稳靠在石头、车顶上。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "i6l7i28kq5m.1352",
+          "type": "listItem",
+          "children": [
+            {
+              "id": "i6l7i28kq5m.1353",
+              "type": "paragraph",
+              "inline": [
+                {
+                  "id": "i6l7i28kq5m.1354",
+                  "text": "把曝光拉长。",
+                  "marks": {
+                    "bold": true
+                  }
+                },
+                {
+                  "id": "i6l7i28kq5m.1360",
+                  "text": " 从 2 到 8 秒开始试；极光移动得快，就缩短曝光，免得光幕糊成一片。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "i6l7i28kq5m.1396",
+          "type": "listItem",
+          "children": [
+            {
+              "id": "i6l7i28kq5m.1397",
+              "type": "paragraph",
+              "inline": [
+                {
+                  "id": "i6l7i28kq5m.1398",
+                  "text": "提高感光度。",
+                  "marks": {
+                    "bold": true
+                  }
+                },
+                {
+                  "id": "i6l7i28kq5m.1404",
+                  "text": " ISO 1600 到 3200 是不错的起点，再根据画面亮度调整。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "i6l7i28kq5m.1438",
+          "type": "listItem",
+          "children": [
+            {
+              "id": "i6l7i28kq5m.1439",
+              "type": "paragraph",
+              "inline": [
+                {
+                  "id": "i6l7i28kq5m.1440",
+                  "text": "对焦到无穷远。",
+                  "marks": {
+                    "bold": true
+                  }
+                },
+                {
+                  "id": "i6l7i28kq5m.1447",
+                  "text": " 先对准远处的灯光或一颗亮星手动对焦，然后不要再碰对焦环。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i6l7i28kq5m.1476",
+      "type": "paragraph",
+      "attrs": {
+        "heading": 2
+      },
+      "inline": [
+        {
+          "id": "i6l7i28kq5m.1477",
+          "text": "最后一条建议"
+        }
+      ]
+    },
+    {
+      "id": "i6l7i28kq5m.1483",
+      "type": "paragraph",
+      "inline": [
+        {
+          "id": "i6l7i28kq5m.1484",
+          "text": "别只盯着取景器。极光最动人的部分，是它在整片天空里流动的样子，那是任何照片都装不下的。拍几张就够了，然后抬起头来看。"
+        }
+      ]
+    }
+  ]
+}

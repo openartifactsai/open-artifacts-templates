@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-// The translate template's example doc (a bilingual translation and its Glossary tab), made with the docs type's own
+// The translate template's example doc: a refined English → Simplified Chinese translation as a living doc, with the
+// original's cover and inline figures uploaded (art/, original CC0 illustrations whose labels stay in English),
+// an automatic table of contents, a table, and a separate 术语表 (Glossary) tab. It is made with the docs type's own
 // command line the way an agent following the template writes it. OPEN_ARTIFACTS_REPO is a checkout of
 // openartifactsai/open-artifacts built with `npm run build -- --only cli` (default: ./platform, as CI checks it out).
 // It rewrites ./docs.
@@ -10,6 +12,7 @@ import { tmpdir } from 'node:os';
 
 const platform = resolve(process.env.OPEN_ARTIFACTS_REPO ?? join(import.meta.dirname, '../../platform'));
 const cli = join(platform, 'artifact-types/docs/scripts/cli.mjs');
+const art = join(import.meta.dirname, 'art');
 const destination = join(import.meta.dirname, 'docs');
 const scratch = mkdtempSync(join(tmpdir(), 'gallery-translate-'));
 const root = join(scratch, 'translation');
@@ -17,64 +20,118 @@ const run = (verb, ...words) => execFileSync(process.execPath, [cli, verb, root,
   encoding: 'utf8',
   env: { ...process.env, OPEN_ARTIFACTS_TYPE_SERVER_HOME: join(scratch, 'home'), OPEN_ARTIFACTS_USER: 'Open Artifacts' },
 });
+// `upload` prints "/_blob/<id>\t<mime>\t<bytes>\t<name>" for each file.
+const upload = (file) => run('upload', join(art, file)).trim().split('\t')[0].replace(/^\/_blob\//, '');
 
-// Pairs of [original, translation]; a heading is ['## …', '## …'].
-const pairs = [
-  ['A sourdough starter looks like nothing much: a jar of flour and water that bubbles a little. But inside it, two kinds of living things are working together, and once you know what they want, most of the advice about feeding it starts to make sense.',
-    '酵种（sourdough starter）看上去没什么特别：一罐面粉和水，冒着几个小气泡。但罐子里有两类微生物在合作。弄明白它们各自需要什么，关于怎么喂养酵种的那些建议，大多也就说得通了。'],
-  ['## Two kinds of microbes, one jar', '## 两类微生物，一个罐子（Two kinds of microbes, one jar）'],
-  ['The first are wild yeasts. They eat the sugars in flour and breathe out carbon dioxide, which is what makes the dough rise. The second are lactic acid bacteria. They eat the same sugars but make acids instead, and those acids give sourdough its tang.',
-    '第一类是野生酵母（wild yeast）。它们吃面粉里的糖，呼出二氧化碳，面团就是这样发起来的。第二类是乳酸菌（lactic acid bacteria）。它们吃同样的糖，产生的却是酸，酸面包的那股酸味就来自这里。'],
-  ['The two get along because the acid keeps other microbes out, while the yeasts tolerate it. A healthy starter is a small, sour ecosystem that defends itself.',
-    '两者能相安无事，是因为酸把别的微生物挡在了外面，而酵母受得了这点酸。一罐健康的酵种，就是一个会自我保护的、小小的酸性生态系统。'],
-  ['## Why you throw some away', '## 为什么要倒掉一部分（Why you throw some away）'],
-  ['Every feeding adds fresh flour, and the microbes double in number within hours. If you never removed any, the jar would need to grow without end. Discarding part of the starter before each feeding keeps the population at a size the new flour can actually feed.',
-    '每次喂养都会加进新的面粉，几个小时内微生物的数量就会翻倍。如果从不取出，罐子就得无止境地变大。每次喂养前先倒掉一部分（弃种，discard），菌群的规模才能保持在新面粉喂得饱的程度。'],
-  ['## Three numbers worth watching', '## 值得盯住的三个数字（Three numbers worth watching）'],
-  ['**Hydration:** the weight of water as a share of the weight of flour. At 100 percent the starter is a thick batter; lower makes it stiffer and slower.',
-    '**含水量**（hydration）：水的重量占面粉重量的比例。100% 时，酵种像一团稠面糊；比例越低，酵种越硬，发得也越慢。'],
-  ['**Temperature:** warmth speeds everything up. Around 24 °C, most starters peak four to eight hours after a feeding.',
-    '**温度**：温度越高，一切越快。在 24 °C 左右，多数酵种会在喂养后四到八小时达到顶峰。'],
-  ['**Rise:** a starter that doubles in volume after feeding is ready to raise bread.',
-    '**涨发**：喂养后体积能涨到两倍的酵种，就可以拿来发面做面包了。'],
-  ['None of this needs special equipment. A jar, a scale and a rubber band around the glass to mark the level are enough to learn what your own starter likes.',
-    '这些都用不着专门的工具。一个罐子、一台秤，再在玻璃罐外箍一根橡皮筋标出液面的高度，就足以摸清你自己的酵种喜欢什么。'],
-];
-const body = pairs.map(([o, t]) => (o.startsWith('## ') ? t : `> ${o}\n\n${t}`));
-const markdown = [
-  '# 酵种到底在做什么',
-  '原文：[What a sourdough starter is actually doing](https://github.com/openartifactsai/open-artifacts-templates/tree/main/examples/translate)，Open Artifacts 示例文章，<?oa block date?>。由英文翻译（精翻，双语对照）。',
-  ...body,
-].join('\n\n');
-
-const glossary = [
-  '## 术语表',
-  '| 原文 | 译文 | 说明 |',
-  '| --- | --- | --- |',
-  '| sourdough starter | 酵种 | 也叫老面、鲁邦种；本文统一用“酵种” |',
-  '| feeding | 喂养 | 加入新面粉和水 |',
-  '| wild yeast | 野生酵母 | |',
-  '| lactic acid bacteria | 乳酸菌 | |',
-  '| discard | 弃种 | 喂养前倒掉的那部分酵种 |',
-  '| hydration | 含水量 | 烘焙百分比：水重 ÷ 面粉重 |',
-  '| rise | 涨发 | |',
-].join('\n');
-
-const birth = {
-  name: '酵种到底在做什么',
-  doc: { markdown, blocks: { date: { type: 'date', value: '2026-12-19' } } },
-  batch: [
-    { $lid: 'g', verb: 'create', object: 'file', payload: { name: '术语表' } },
-    { verb: 'create', object: 'node', payload: { parent: { object: 'file', id: '$lid:g' }, markdown: glossary } },
-    { verb: 'update', ref: { object: 'project', id: '$lid:p' }, payload: { kind: 'patch', patch: [{ op: 'set', path: ['tabs', '$lid:f', 'name'], value: '译文' }] } },
-  ],
-};
+const source = 'https://github.com/openartifactsai/open-artifacts-templates/tree/main/examples/translate';
 
 try {
+  const cover = upload('aurora-cover.jpg');
+  const magnetosphere = upload('magnetosphere.jpg');
+  const colors = upload('colors.jpg');
+
+  const markdown = `# 追逐北极光：一份野外观测指南
+
+原文：[Chasing the Northern Lights: A Field Guide](${source}) · 作者：Open Artifacts 示例工坊（虚构示例，CC0） · 2026 年 12 月 20 日 · 由英文翻译（精翻） · 术语对照见 <?oa block glossaryTab?>
+
+![极光在雪山与湖面上方舒展，绿色的光幕顶端泛着紫色](blob/${cover})
+
+*北纬 69° 附近一个无月的夜晚：绿色光幕从山脊上方升起，顶部泛出淡紫。（原文配图）*
+
+\`\`\`toc
+\`\`\`
+
+第一次见到极光的人，几乎都会说同一句话：它会动。照片里那道静止的绿色光带，在真实的夜空里像窗帘一样起伏、折叠、忽明忽暗，有时几秒钟就从地平线一路铺到头顶。这份指南讲三件事：光从哪里来，为什么大多是绿色，以及怎样提高你看到它的机会。
+
+## 光从哪里来
+
+太阳一刻不停地向外吹出带电粒子，这股粒子流叫作**太阳风**（solar wind），速度大约每秒 400 公里。地球的磁场像一面盾牌，把绝大部分粒子挡在外面，在向阳一侧压出一道**弓形激波**（bow shock），在背阳一侧拖出一条长长的**磁尾**（magnetotail）。
+
+![太阳风吹向地球，地球磁层被压扁并拖出磁尾，南北两极各有一圈极光卵](blob/${magnetosphere})
+
+*图 1　太阳风、磁层与极光卵的关系示意。图中标注保留英文原文：Solar wind＝太阳风，Bow shock＝弓形激波，Magnetosphere＝磁层，Auroral oval＝极光卵。*
+
+一部分粒子会沿着磁力线滑向两极，在离地 100 到 300 公里的高空撞上大气里的氧原子和氮分子。被撞“激发”的原子回到平静状态时，会把多出来的能量以光的形式放出来。成千上万次这样的碰撞，就是你看到的极光。它们集中在环绕磁极的一圈带状区域里，这圈区域叫作**极光卵**（auroral oval）。
+
+## 为什么大多是绿色
+
+颜色取决于被撞的是哪种气体、在什么高度：
+
+![不同高度的极光颜色：高空红色、中段绿色、底部紫色](blob/${colors})
+
+*图 2　极光颜色随高度的分层。高处稀薄的氧发红光，100–200 公里的氧发绿光，100 公里以下的氮在光幕底边镶出一道紫边。（原文配图）*
+
+绿色最常见，是因为 100 到 200 公里这一层的氧原子最多，人眼又恰好对绿光最敏感。红色的极光出现在更高、更稀薄的地方，只有在强烈的地磁暴里才明显。如果你在光幕底边看到一道快速闪动的紫红色花边，那是氮在发光，说明这阵极光相当活跃。
+
+## 什么时候、去哪里看
+
+极光一年四季都在发生，但只有天足够黑才看得见。高纬度地区的夏天几乎没有黑夜，所以**九月到次年三月**是观测季。时间上，当地午夜前后一两个小时最值得等待。
+
+比季节更重要的，是当晚的地磁活动强度。气象服务常用 **Kp 指数**（0 到 9）来表示它，数字越大，极光卵就越往低纬度扩展：
+
+| Kp 指数 | 极光卵大致扩展到（地磁纬度） | 能看到极光的地方（举例） |
+| --- | --- | --- |
+| 0–2 | 约 66°–62° | 北极圈内的小镇，抬头就在天顶附近 |
+| 3–4 | 约 60°–58° | 北欧、阿拉斯加和加拿大北部的大部分地区 |
+| 5–6 | 约 56°–54° | 苏格兰、波罗的海沿岸、加拿大南部，常低悬在北方天空 |
+| 7 以上 | 约 52° 及更低 | 中欧、美国北部，强磁暴时还会更往南 |
+
+晴朗比什么都重要：Kp 指数再高，一层云就能把一切挡住。出发前先看云图，再看 Kp 预报。
+
+## 怎样把它拍下来
+
+手机和相机都能拍到极光，关键是让传感器多“看”一会儿：
+
+1. **固定住相机。** 用三脚架，或者把手机稳稳靠在石头、车顶上。
+2. **把曝光拉长。** 从 2 到 8 秒开始试；极光移动得快，就缩短曝光，免得光幕糊成一片。
+3. **提高感光度。** ISO 1600 到 3200 是不错的起点，再根据画面亮度调整。
+4. **对焦到无穷远。** 先对准远处的灯光或一颗亮星手动对焦，然后不要再碰对焦环。
+
+## 最后一条建议
+
+别只盯着取景器。极光最动人的部分，是它在整片天空里流动的样子，那是任何照片都装不下的。拍几张就够了，然后抬起头来看。`;
+
+  const glossary = `# 术语表
+
+| 原文 | 译文 | 说明 |
+| --- | --- | --- |
+| aurora / northern lights | 极光 / 北极光 | 南半球的叫南极光（southern lights） |
+| solar wind | 太阳风 | 太阳持续吹出的带电粒子流，约每秒 400 公里 |
+| magnetosphere | 磁层 | 地球磁场所控制的空间区域 |
+| bow shock | 弓形激波 | 太阳风撞上磁层时，在向阳一侧形成的激波面 |
+| magnetotail | 磁尾 | 磁层在背阳一侧被拉长的部分 |
+| auroral oval | 极光卵 | 环绕磁极、极光最集中的环形带 |
+| excited atom | 被激发的原子 | 吸收能量后处于高能态、随后放出光的原子 |
+| geomagnetic storm | 地磁暴 | 太阳活动引起的地球磁场剧烈扰动 |
+| Kp index | Kp 指数 | 0–9 的全球地磁活动指数，用于极光预报 |
+| geomagnetic latitude | 地磁纬度 | 以地磁极而非地理极为基准的纬度 |`;
+
+  const birth = {
+    name: '追逐北极光：一份野外观测指南',
+    doc: { markdown, blocks: { glossaryTab: { type: 'mention', ref: 'file/$lid:g' } } },
+    batch: [
+      { $lid: 'g', verb: 'create', object: 'file', payload: { name: '术语表' } },
+      { verb: 'create', object: 'node', payload: { parent: { object: 'file', id: '$lid:g' }, markdown: glossary } },
+      {
+        verb: 'update',
+        ref: { object: 'project', id: '$lid:p' },
+        payload: {
+          kind: 'patch',
+          patch: [
+            { op: 'set', path: ['tabs', '$lid:f', 'name'], value: '译文' },
+            { op: 'set', path: ['display', 'tabsLocation'], value: 'left' },
+          ],
+        },
+      },
+    ],
+  };
+
   run('create', JSON.stringify(birth));
   process.stdout.write(run('check'));
   rmSync(destination, { recursive: true, force: true });
-  cpSync(join(root, 'doc'), join(destination, 'doc'), { recursive: true, filter: (name) => basename(name) !== 'history' });
+  const keep = (name) => !['history', '.artifact.json', '.gitignore'].includes(basename(name)) && !basename(name).endsWith('.log');
+  cpSync(join(root, 'doc'), join(destination, 'doc'), { recursive: true, filter: keep });
+  cpSync(join(root, '_blobs'), join(destination, '_blobs'), { recursive: true });
 } finally {
   rmSync(scratch, { recursive: true, force: true });
 }

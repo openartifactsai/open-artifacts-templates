@@ -1,22 +1,25 @@
 {
   "format": "open-artifacts-docs",
   "version": 1,
-  "id": "341258e5-18a1-4d53-b196-744edfb2da48",
-  "name": "酵种到底在做什么",
-  "created": "2026-12-20T03:40:35.219Z",
-  "updated": "2026-12-20T03:40:35.237Z",
-  "head": 5,
+  "id": "c4b3c9c9-8f77-41fe-bcc5-2f331e632c93",
+  "name": "追逐北极光：一份野外观测指南",
+  "created": "2026-12-20T18:45:58.230Z",
+  "updated": "2026-12-20T18:45:58.248Z",
+  "head": 6,
   "tabs": {
-    "63732b96-76b8": {
+    "1988ab0c-c091": {
       "name": "译文",
       "order": "V",
-      "node": "f0f5980f-e3f7"
+      "node": "4f0963f3-7048"
     },
-    "307334e1-be7a": {
+    "5f982a54-484a": {
       "name": "术语表",
       "order": "k",
-      "node": "068f71b1-0551"
+      "node": "3a3f6905-dce1"
     }
   },
-  "enums": {}
+  "enums": {},
+  "display": {
+    "tabsLocation": "left"
+  }
 }

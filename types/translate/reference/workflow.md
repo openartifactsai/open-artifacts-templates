@@ -1,97 +1,143 @@
-# Analysis, helpers and review
+# Source check, analysis, helpers, review and QA
 
-The steps of `SKILL.md` in detail. Keep the analysis and the review in your own notes: the artifact holds the
-translation and its glossary, not your working.
+The steps of `SKILL.md` in detail. Keep your analysis and review notes in your own working scratchpad — the artifact
+itself holds only the finished translation and its glossary.
 
-## Analysis (normal and refined)
+## Source acquisition & completeness
 
-Work through these before translating. Write the answers down briefly; they are the brief for the translation.
+Before translating, verify you have **100% of the source** and its media:
 
-### What it is
+- **Interactive web pages (Mode 2):** Capture with `capture` (or browser handoff with `html_file`, `collected_file`,
+  `screens_dir` after scrolling to the bottom and stripping browser-extension DOM injections). Check `capture.json`'s
+  `scripts.app`, `motion` and `left_out`.
+- **Web articles & X Articles (Mode 1 & Mode 3):** Many modern publishing platforms (X Articles, Substack, Notion,
+  Medium) lazy-load sections and images on scroll or return a truncated preview to plain HTTP fetchers. Confirm you
+  reached the author's true closing paragraph and collected every cover and inline image URL.
+- **Long files (`.md`, `.txt`, `.docx`, `.pdf`):** Read through the final page/line in chunks; never summarize or skip
+  late sections silently.
+- **Metadata:** Capture exact original title, author name (and handle/profile URL if shown), publication date and
+  canonical URL for the credit line.
 
-- What the text is about and what it argues: its core claim in one sentence.
-- Who wrote it, from where, for whom, and when; what the reader of the translation lacks that the original reader
-  had.
+## Analysis (`normal` and `refined`)
 
-### Terms
+Work through these four points briefly before drafting — they become the translation brief:
 
-- List the proper nouns, technical terms, brand names, acronyms and phrases that recur.
-- Check each against the glossaries you have: the person's, then `glossary-en-zh.md` (English into Chinese).
-- For each term not in a glossary, pick the standard translation used by careful writers in the target language. Where
-  there is none, keep the original, or translate it and keep the original in parentheses on first use.
-- Write the result as the artifact's glossary: original, translation, note.
+### 1. What it is
 
-### Tone
+- Core thesis in one sentence and how the argument unfolds.
+- Who wrote it, where, when and for whom; what assumed background the target reader lacks.
 
-- Formal or conversational? Humorous, ironic, lyrical? Long sentences or short?
-- The register the translation needs for its readers: usually the original's, unless the person asks otherwise.
+### 2. Terms
 
-### The hard parts
+- Extract proper nouns, technical terms, brand/model names, acronyms and recurring phrases.
+- Check against any glossary the person supplied first, then `reference/glossary-en-zh.md` (for English → Chinese).
+- For terms not listed, choose the established translation used by careful native writers. Where none exists, keep the
+  original, or translate and keep the original in parentheses on first appearance.
+- Record every recurring or non-obvious choice in the artifact's glossary (`original`, `translation`, concise `note`),
+  ordered by first appearance.
 
-- **Gaps:** references, events, people and jargon the target reader will not know. Note what a short explanation
-  would say.
-- **Figures of speech:** metaphors and idioms that do not translate literally. For each, decide: say what it means,
-  use the target language's own figure, or keep it with a note.
-- **Structure:** very long sentences, wordplay, puns and jokes that need rebuilding rather than translating.
+### 3. Tone & voice
 
-## A brief for helpers (long sources)
+- Formal, analytical, conversational, humorous, ironic or lyrical? Punchy short sentences or layered long prose?
+- Preserve the author's genuine voice — including dry humour, parenthetical asides (`（叹气）`, `（顺便一提：……）`) and
+  conversational emphasis — unless the person asks for a different register.
 
-When a long source is translated in parts by helpers working in parallel, each gets the same brief, then its own
-part. The brief:
+### 4. Hard parts
+
+- **Context gaps:** cultural references, people, papers, historical events or insider acronyms that need a brief
+  parenthetical note (`（……）`) on first mention.
+- **Figures of speech & wordplay:** idioms, metaphors or puns that fail literally. Decide up front whether to translate
+  by meaning, use a native equivalent, or explain a deliberate wordplay concisely (e.g. when the author critiques the
+  literal English word *"swarm"*).
+- **Complex syntax:** long nested clauses that need splitting and reordering to read effortlessly in the target
+  language.
+
+## A brief for helpers (long sources, ~4,000+ words)
+
+When splitting a long source across parallel helpers, split only at section boundaries (`##` headings, then whole
+paragraphs) — never inside a list, table, blockquote or code block. Give every helper this identical brief:
 
 ```text
 You are translating from <source language> into <target language>.
 
 Readers: <who the translation is for>.
-Style: <the register; the original's voice: formal or conversational, humour, sentence rhythm>.
+Style: <register; original voice, humour, pacing and sentence rhythm>.
 
-What the text is about: <the core claim, the author, the context>.
+What the text is about: <core claim, author, publication context>.
 
-Glossary (use these every time; give the original in parentheses on a term's first appearance):
-<original → translation, one per line>
+Glossary (follow consistently; include the original in parentheses on first appearance only for unfamiliar, newly coined
+or ambiguous terms — keep sparse in bilingual mode):
+<original → translation (optional short note), one per line>
 
 Hard parts and how to handle them:
-- <passage or term>: <gap / figure of speech / structure> → <approach>
+- <passage or term>: <gap / figure of speech / wordplay / structure> → <chosen approach>
 
-Principles: write it as a native writer would; accuracy first (facts, numbers, names, logic unchanged, nothing added
-or left out); the target language's word order; break long sentences; translate figures of speech by meaning; keep
-headings, lists, emphasis, links, code and tables; add a short explanation in parentheses only where the reader lacks
-context.
+Principles:
+- Write as a native writer would; accuracy first (facts, numbers, names, dates, links and logic unchanged; nothing added
+  or dropped).
+- Follow target-language word order, break sprawling sentences, translate idioms by meaning, and preserve the author's
+  voice and asides.
+- Preserve headings, lists, bold lead-ins, emphasis, hyperlinks, blockquotes, tables, image markers and code blocks.
+- Leave real code, CLI commands and identifiers untranslated; keep established brand/person/product names as used in the
+  target language.
+- Add brief parenthetical notes only where target readers truly lack assumed context.
 
 Your part is <n> of <total>: <what it covers and where it sits in the argument>. Return only its translation.
 ```
 
-Split at section boundaries (headings, then paragraphs), never inside a list, a table or a code block. Put the parts
-together in order, then read the whole once for terms, transitions between parts and a consistent voice before you
-write it into the artifact. The review and the polish (refined) are yours, not the helpers'.
+After stitching parts in order, read the full text once end-to-end for consistent terminology, smooth transitions and a
+unified voice before writing into the artifact. The `refined` review and polish belong to you, not the helpers.
 
-## Review (refined)
+## Review (`refined`)
 
-Read the draft against the original, paragraph by paragraph. Note problems first; rewrite after.
+Read the draft side by side against the original, paragraph by paragraph. Log issues first, then rewrite in place:
 
 ### Accuracy
 
-- Facts, numbers, dates, names and units match.
-- Nothing added, nothing dropped, nothing changed in meaning.
-- Glossary terms used every time.
+- Every number, date, percentage, unit, name, link and logical qualifier matches the original.
+- Nothing silently omitted, hallucinated or softened away.
+- Every glossary term matches the glossary consistently (including inside UI buttons, SVG/canvas text and `app.js` on
+  web pages).
 
 ### Reads as written, not translated
 
-- Word order and sentence shape that follow the original too closely; calques; stiff phrasing.
-- Into Chinese: connectives the sentence does not need (因此、然而、此外), the passive where Chinese would use the
-  active (被、由、受到), strings of nouns, verbs turned into nouns.
-- Figures of speech translated literally that sound wrong.
-- Feeling flattened: irony, warmth or urgency in the original that the draft lost.
+- Catch English-shaped word order, calques and stiff phrasing.
+- Into Chinese: trim unnecessary logical connectives (`因此`, `然而`, `此外`, `值得注意的是`), turn stiff passives
+  (`被……所……`, `由……进行……`) into natural active phrasing, and break long nominalized noun chains back into crisp
+  verbs.
+- Check idioms, jokes and tonal nuances: make sure irony, warmth, urgency or dry humour survived intact.
 
-### Notes
+### Notes & visual fit
 
-- Explanations that are wrong, too long or not needed; gaps from the analysis that got none.
-- Cultural references that do not work for the target reader.
+- Remove redundant parenthetical originals on plain words; keep explanations tight and helpful.
+- On a web page, check that translated headings, buttons, badges, TOC links and SVG labels fit their containers cleanly.
 
-## Revise and polish (refined)
+## Revise and polish (`refined`)
 
-1. Fix every problem the review found, in place, paragraph by paragraph.
-2. Read the whole as a piece written in the target language: smooth the transitions, keep one voice throughout,
-   check the terms one last time, and check that headings, lists, links and code came through.
-3. Tell the person in one line what the review changed (for example: "fixed two numbers, reworded nine sentences
-   that read as translated, added one note").
+1. Apply every fix from the review in place, paragraph by paragraph.
+2. Read the entire piece once more in the target language without looking at the original: verify flow, transitions,
+   punctuation, spacing and consistent voice from headline to closing line.
+3. Tell the person in one concise line at handover what the review improved (e.g. "fixed two numbers, reworked eleven
+   translationese sentences, tightened three UI labels and added two context notes").
+
+## Final QA checklist (by mode)
+
+- **Mode 1 — Living Doc (`docs`):**
+  - [ ] Tab 1 renamed in target language (never `Tab 1`); `术语表` / `Glossary` tab present (`normal`/`refined`) with
+        `display.tabsLocation: "left"`.
+  - [ ] Cover image and all substantive inline figures downloaded and uploaded as `blob/<id>` in exact reading order.
+  - [ ] Automatic `toc` block included for long articles (4+ `##` sections).
+  - [ ] All meaningful inline links preserved; Docs `check` passes with zero errors and no leftover `pending` blocks.
+- **Mode 2 — Faithful Web Page (`page`):**
+  - [ ] Starter reader replaced completely; built from `_agent/capture/source.html` and `assets/css/` with
+        `locale-overrides.css` (target font fallbacks appended *after* original families + slim attribution bar) and
+        `glossary.json`.
+  - [ ] Every original CSS animation, hover state, scroll trigger, `<canvas>`/`<svg>` motion, `<video>` and interactive
+        widget works in `app.js` using exact constants/data from `scripts.app`, with all UI/dynamic strings translated
+        and `prefers-reduced-motion` + off-screen pause handled.
+  - [ ] `snapshot` checked with `compare_capture: true` (or `screens: true`), `hovers` / `clicks`, and `after_ms`
+        confirming `motion.changed === true`, zero `problems` and zero requests to the original host.
+- **Mode 3 — Three-view Reader (`page`):**
+  - [ ] All article images stored locally (`media/`) and loaded cleanly; wide figures/code use `.seg.media` / `.seg.code`.
+  - [ ] All three views (`translation`, `original`, `side-by-side`), outline (`#toc`), dark scheme and `glossary.json`
+        verified via `snapshot`.

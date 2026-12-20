@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>酵种到底在做什么</title>
-<meta name="description" content="A Chinese translation of a short article on what happens inside a sourdough starter: wild yeasts, lactic acid bacteria, why part of it is thrown away, and three numbers to watch. Shown as the translation, the original or both side by side, with its glossary. 酵种原理短文的中文译文，可切换原文、译文和对照。">
+<title>线香烟花的一生</title>
+<meta name="description" content="日文随笔《線香花火の一生》的中文译文：线香烟花短短一分钟的燃烧，被分成蕾、牡丹、松叶、柳、散菊五个阶段。可在译文、原文与逐段对照三种视图间切换，附术语表。原文为 Open Artifacts 虚构示例。">
 <style>
   :root {
     color-scheme: light dark;
@@ -138,7 +138,8 @@
   body[data-view="side-by-side"] main { max-width: var(--wide); }
   .seg, #glossary { scroll-margin-top: 4.5rem; }
   .seg { margin: 0 0 var(--space); }
-  .seg > * { margin: 0; }
+  .seg > * { margin: 0; overflow-wrap: break-word; }
+  .seg a { overflow-wrap: anywhere; }
   .seg h1 { font-size: var(--step-3); line-height: 1.25; font-weight: 650; letter-spacing: -0.01em; }
   .seg h2 { font-size: var(--step-2); line-height: 1.35; font-weight: 650; margin-top: 1.5rem; }
   .seg h3 { font-size: var(--step-1); line-height: 1.4; font-weight: 650; margin-top: 0.6rem; }
@@ -150,10 +151,16 @@
   .seg pre { font: 0.9rem/1.6 var(--mono); background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 0.9rem 1rem; overflow-x: auto; }
   .seg pre code { background: none; border: 0; padding: 0; font-size: inherit; }
   .seg figure { margin: 0.25rem 0; }
-  .seg figure img { display: block; max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--rule); background: var(--surface); }
+  .seg figure img,
+  .seg figure video { display: block; max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--rule); background: var(--surface); }
   .seg figcaption { font: 0.875rem/1.55 var(--sans); color: var(--muted); margin-top: 0.5rem; }
   .seg figcaption b { color: var(--fg); font-weight: 650; margin-right: 0.45rem; letter-spacing: 0.03em; }
+  .seg table { width: 100%; border-collapse: collapse; font: 0.92rem/1.55 var(--sans); background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+  .seg th, .seg td { text-align: left; vertical-align: top; padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--rule); }
+  .seg th { font-weight: 600; color: var(--muted); background: color-mix(in srgb, var(--bg) 55%, var(--surface)); }
+  .seg tr:last-child td { border-bottom: 0; }
   .o { color: var(--original); }
+  [lang="ja"] { font-family: "Iowan Old Style", Georgia, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif; }
   .credit { font: 0.875rem/1.6 var(--sans); color: var(--muted); margin: -0.5rem 0 2.25rem; }
 
   body[data-view="translation"] .o { display: none; }
@@ -163,7 +170,8 @@
   /* Shared media (.seg.media) and untranslated code (.seg.code) span full width instead of duplicating. */
   body[data-view="side-by-side"] .seg.media,
   body[data-view="side-by-side"] .seg.code { display: block; }
-  .seg.media figure img { margin: 0 auto; }
+  .seg.media figure img,
+  .seg.media figure video { margin: 0 auto; }
   body[data-view="side-by-side"] .seg.media .caps {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -193,7 +201,7 @@
 <header class="bar">
   <div class="bar-inner">
     <div class="bar-left">
-      <p class="pair" id="pair">English → 简体中文</p>
+      <p class="pair" id="pair">日本語 → 简体中文</p>
       <details class="toc" id="toc" hidden>
         <summary id="toc-label">目录</summary>
         <ol id="toc-list"></ol>
@@ -210,62 +218,58 @@
 <main>
   <article id="text">
     <div class="seg" id="s1">
-      <h1 class="o" id="s1-o" lang="en">What a sourdough starter is actually doing</h1>
-      <h1 class="t" id="s1-t">酵种到底在做什么</h1>
+      <h1 class="o" id="s1-o" lang="ja">線香花火の一生</h1>
+      <h1 class="t" id="s1-t">线香烟花的一生</h1>
     </div>
-    <p class="credit" id="credit">原文：<a href="https://github.com/openartifactsai/open-artifacts-templates/tree/main/examples/translate">What a sourdough starter is actually doing</a>，Open Artifacts 示例文章，2026 年 12 月。由英文翻译（精翻）。</p>
-
+    <p class="credit" id="credit">原文：<a href="https://github.com/openartifactsai/open-artifacts-templates/tree/main/examples/translate/page">線香花火の一生</a>，作者 Open Artifacts 示例工坊（虚构示例，CC0），2026 年 12 月。由日文翻译。</p>
     <div class="seg" id="s2">
-      <p class="o" id="s2-o" lang="en">A sourdough starter looks like nothing much: a jar of flour and water that bubbles a little. But inside it, two kinds of living things are working together, and once you know what they want, most of the advice about feeding it starts to make sense.</p>
-      <p class="t" id="s2-t">酵种（sourdough starter）看上去没什么特别：一罐面粉和水，冒着几个小气泡。但罐子里有两类微生物在合作。弄明白它们各自需要什么，关于怎么喂养酵种的那些建议，大多也就说得通了。</p>
+      <p class="o standfirst" id="s2-o" lang="ja">たった一分ほどの火花に、日本人は五つの名前をつけた。</p>
+      <p class="t standfirst" id="s2-t">不过一分钟左右的火花，日本人给它起了五个名字。</p>
     </div>
-
     <div class="seg" id="s3">
-      <h2 class="o" id="s3-o" lang="en">Two kinds of microbes, one jar</h2>
-      <h2 class="t" id="s3-t">两类微生物，一个罐子</h2>
+      <p class="o" id="s3-o" lang="ja">夏の終わり、縁側にしゃがみこんで線香花火に火をつける。はじめは、こよりの先に小さな火の玉ができるだけだ。誰もが息をひそめ、手を動かさないようにして、その玉が落ちないことを祈る。</p>
+      <p class="t" id="s3-t">夏末，蹲在檐廊上点起一支线香烟花。起初，纸捻的末端只是结出一颗小小的火球。大家都屏住呼吸，手一动也不敢动，只盼那颗火球别掉下去。</p>
     </div>
-
     <div class="seg" id="s4">
-      <p class="o" id="s4-o" lang="en">The first are wild yeasts. They eat the sugars in flour and breathe out carbon dioxide, which is what makes the dough rise. The second are lactic acid bacteria. They eat the same sugars but make acids instead, and those acids give sourdough its tang.</p>
-      <p class="t" id="s4-t">第一类是野生酵母（wild yeast）。它们吃面粉里的糖，呼出二氧化碳，面团就是这样发起来的。第二类是乳酸菌（lactic acid bacteria）。它们吃同样的糖，产生的却是酸，酸面包的那股酸味就来自这里。</p>
+      <p class="o" id="s4-o" lang="ja">この短い燃え方には、昔から段階ごとに名前がある。花の名前、木の名前。小さな火花を、季節の植物にたとえてきたのだ。</p>
+      <p class="t" id="s4-t">这短短的燃烧，自古就按阶段起了名字：有花的名字，也有树的名字。人们一直把小小的火花，比作当季的草木。</p>
     </div>
-
-    <div class="seg" id="s5">
-      <p class="o" id="s5-o" lang="en">The two get along because the acid keeps other microbes out, while the yeasts tolerate it. A healthy starter is a small, sour ecosystem that defends itself.</p>
-      <p class="t" id="s5-t">两者能相安无事，是因为酸把别的微生物挡在了外面，而酵母受得了这点酸。一罐健康的酵种，就是一个会自我保护的、小小的酸性生态系统。</p>
+    <div class="seg media" id="s5">
+      <figure>
+        <img src="media/senko-stages.jpg" alt="线香烟花燃烧的五个阶段：蕾、牡丹、松叶、柳、散菊" loading="lazy" width="1800" height="680">
+        <div class="caps">
+          <figcaption class="o" id="s5-o" lang="ja"><b>図 1</b>線香花火の五つの段階。左から蕾、牡丹、松葉、柳、散り菊。</figcaption>
+          <figcaption class="t" id="s5-t"><b>图 1</b>线香烟花的五个阶段，从左到右依次是蕾、牡丹、松叶、柳、散菊。（图中文字为日文原文）</figcaption>
+        </div>
+      </figure>
     </div>
-
     <div class="seg" id="s6">
-      <h2 class="o" id="s6-o" lang="en">Why you throw some away</h2>
-      <h2 class="t" id="s6-t">为什么要倒掉一部分</h2>
+      <h2 class="o" id="s6-o" lang="ja">蕾から牡丹へ</h2>
+      <h2 class="t" id="s6-t">从蕾到牡丹</h2>
     </div>
-
     <div class="seg" id="s7">
-      <p class="o" id="s7-o" lang="en">Every feeding adds fresh flour, and the microbes double in number within hours. If you never removed any, the jar would need to grow without end. Discarding part of the starter before each feeding keeps the population at a size the new flour can actually feed.</p>
-      <p class="t" id="s7-t">每次喂养都会加进新的面粉，几个小时内微生物的数量就会翻倍。如果从不取出，罐子就得无止境地变大。每次喂养前先倒掉一部分（弃种，discard），菌群的规模才能保持在新面粉喂得饱的程度。</p>
+      <p class="o" id="s7-o" lang="ja">火の玉がふくらみ、じっと震えている時間を「<b>蕾</b>」と呼ぶ。やがて玉の表面から、ぱちぱちと短い火花が四方に弾けはじめる。これが「<b>牡丹</b>」で、大輪の花が開くように力強い。</p>
+      <p class="t" id="s7-t">火球慢慢鼓起、静静颤动的那段时间，叫作“<b>蕾</b>”。不久，火球表面噼噼啪啪，开始向四面迸出短促的火花，这就是“<b>牡丹</b>”，像一朵大花猛然绽开，饱满有力。</p>
     </div>
-
     <div class="seg" id="s8">
-      <h2 class="o" id="s8-o" lang="en">Three numbers worth watching</h2>
-      <h2 class="t" id="s8-t">值得盯住的三个数字</h2>
+      <h2 class="o" id="s8-o" lang="ja">松葉――いちばん賑やかな瞬間</h2>
+      <h2 class="t" id="s8-t">松叶：最热闹的一刻</h2>
     </div>
-
     <div class="seg" id="s9">
-      <ul class="o" id="s9-o" lang="en">
-        <li><b>Hydration:</b> the weight of water as a share of the weight of flour. At 100 percent the starter is a thick batter; lower makes it stiffer and slower.</li>
-        <li><b>Temperature:</b> warmth speeds everything up. Around 24 °C, most starters peak four to eight hours after a feeding.</li>
-        <li><b>Rise:</b> a starter that doubles in volume after feeding is ready to raise bread.</li>
-      </ul>
-      <ul class="t" id="s9-t">
-        <li><b>含水量</b>（hydration）：水的重量占面粉重量的比例。100% 时，酵种像一团稠面糊；比例越低，酵种越硬，发得也越慢。</li>
-        <li><b>温度</b>：温度越高，一切越快。在 24 °C 左右，多数酵种会在喂养后四到八小时达到顶峰。</li>
-        <li><b>涨发</b>：喂养后体积能涨到两倍的酵种，就可以拿来发面做面包了。</li>
-      </ul>
+      <p class="o" id="s9-o" lang="ja">火花が細かく枝分かれし、松の葉のように鋭く広がる。音も光もいちばん激しいのが、この「<b>松葉</b>」だ。写真に撮るなら、この数秒を狙うといい。</p>
+      <p class="t" id="s9-t">火花细细地分岔，像松针一样尖利地向外张开。声音和光亮都在这时最盛，这就是“<b>松叶</b>”。想拍照的话，就瞄准这几秒。</p>
     </div>
-
     <div class="seg" id="s10">
-      <p class="o" id="s10-o" lang="en">None of this needs special equipment. A jar, a scale and a rubber band around the glass to mark the level are enough to learn what your own starter likes.</p>
-      <p class="t" id="s10-t">这些都用不着专门的工具。一个罐子、一台秤，再在玻璃罐外箍一根橡皮筋标出液面的高度，就足以摸清你自己的酵种喜欢什么。</p>
+      <h2 class="o" id="s10-o" lang="ja">柳、そして散り菊</h2>
+      <h2 class="t" id="s10-t">柳，然后是散菊</h2>
+    </div>
+    <div class="seg" id="s11">
+      <p class="o" id="s11-o" lang="ja">勢いが落ちると、火花は長く細い線になって、柳の枝のように垂れ下がる。最後に、ぽつり、ぽつりと小さな火花が散る。菊の花びらが一枚ずつ落ちていくようなので、「<b>散り菊</b>」と呼ばれる。</p>
+      <p class="t" id="s11-t">势头一弱，火花便拉成细长的线，像柳枝一样垂下来，这是“<b>柳</b>”。最后，零星的小火花一点、一点地飘落，好像菊花的花瓣一片片凋零，所以叫“<b>散菊</b>”。</p>
+    </div>
+    <div class="seg" id="s12">
+      <p class="o" id="s12-o" lang="ja">火の玉がぽとりと落ちたとき、夏もひとつ終わる。そう感じる人は、きっと少なくない。</p>
+      <p class="t" id="s12-t">火球“啪嗒”一声落下的那一刻，一个夏天也就过去了。这样觉得的人，想必不在少数。</p>
     </div>
   </article>
 

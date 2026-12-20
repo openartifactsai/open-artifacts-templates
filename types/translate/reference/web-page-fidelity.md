@@ -1,0 +1,197 @@
+# Translating a web page while keeping its layout, animations and demos
+
+Read this guide (and the `page` base type's capture guide:
+`Artifact {action: "read", type_url: "open-artifacts://type/page", path: "reference/from-a-page.md"}`) before writing
+anything when translating an interactive, animated or visually designed web page (**Mode 2: Faithful Web Page**).
+
+## Rule 0: Replace the reader starter — never stuff a web page into it
+
+Creating a `page` artifact from the `translate` template copies `starter/page/index.html` (the plain serif three-view
+reader) and `starter/page/glossary.json` into `<root>`.
+
+- For a faithful web-page translation, **discard the starter reader's `index.html` completely**: replace it with the
+  captured original page built from `_agent/capture/source.html` and `assets/css/`.
+- Keep `glossary.json` beside `index.html` (populate it with the translation's glossary).
+- **Lift it, never redraw it:** never invent a new stylesheet, palette, typography scale or layout, and never redraw
+  original photos, inline SVGs, charts, diagrams or interactive widgets from scratch.
+
+## 1. Capture the rendered page cleanly
+
+### Option A: Direct `capture` (try first)
+
+Call the `page` type's `capture` action:
+
+```json
+Artifact {
+  "action": "call",
+  "url": "<url>",
+  "name": "capture",
+  "args": { "source": "https://example.com/article", "index": true }
+}
+```
+
+`capture` opens the page in headless Chrome, scrolls to trigger lazy images and scroll-linked widgets, mirrors every
+visible asset into `assets/` (`css/`, `js/`, `fonts/`, `img/`, `media/`, `files/`), rewrites URLs to relative paths in
+`_agent/capture/source.html` (and `index.html` when `"index": true`), saves per-screen original PNGs in
+`_agent/capture/screens/`, and writes `_agent/capture/capture.json` with `scripts` (`app` vs `third_party`) and
+`motion` (`keyframes`, `hoverSelectors`, `activeAnimations`, `figures`).
+
+### Option B: Browser handoff (Cloudflare / HTTP 403 / login wall / JS-heavy sites)
+
+When direct `capture` hits HTTP 403, anti-bot verification, a login wall, or incomplete JS rendering, capture from your
+browser tool (e.g. `ego-browser`, Chrome DevTools, or a user-saved complete page):
+
+1. Open the URL at desktop width (`1440 × 900`), dismiss cookie banners, and wait for network idle.
+2. Scroll step-by-step from top to bottom (so lazy `<img>`, responsive `<picture>`, web fonts and scroll-triggered
+   figures initialize), capturing per-screen PNGs into a scratch `screens_dir` (with `screens.json` recording
+   `{"width": 1440, "height": 900, "offsets": [0, 900, ...]}`).
+3. Run the collector script from `open-artifacts://type/page`'s `reference/from-a-page.md` inside the page and save its
+   JSON as `collected.json` in your scratch folder.
+4. Save `document.documentElement.outerHTML` as `source.html` in your scratch folder — **first removing any browser
+   extension DOM or injected `<style>` nodes** (e.g. `#screenity-ui`, `.screenity-shadow-dom`, `<plasmo-csui>`,
+   Grammarly, translator overlays or extension `<style>` blocks) so third-party extension chrome never leaks into the
+   captured page.
+5. Pass `html_file`, `collected_file` and `screens_dir` to `capture` (`index: true` optional): Chrome parses the saved
+   HTML offline, mirrors assets into `assets/`, rewrites stylesheet and HTML URLs, and imports the reference screenshots
+   so `snapshot { "compare_capture": true }` works identically.
+
+### Check `left_out` and restricted-mode offline completeness
+
+An installed `translate` page artifact runs **restricted** (`network: []`): the browser CSP blocks every external
+request (`https://...`) for images, fonts, stylesheets, scripts and media.
+
+- Inspect `left_out` in `capture`'s result. Manually mirror any asset the page actually renders (such as a `css_only`
+  hover/dark-mode image, a web font, or a local `<video>` clip over 16 MB) into `assets/` and update its relative path.
+- Before finishing, verify that **nothing the page loads or fetches points at the original host** (only outbound
+  article hyperlinks and the source attribution link keep the original `https://` URLs).
+
+## 2. Preserve original styles and add a surgical locale override sheet
+
+1. **Keep every captured stylesheet** (`<link rel="stylesheet" href="assets/css/...">`) in its original order, plus any
+   in-body `<style>` blocks that define component or chart CSS variables (common in Next.js/RSC pages).
+2. **Trim only site-wide chrome**: remove the original site's top navigation bar, mega-footer, cookie banner, login
+   prompt, newsletter sign-up form, social share buttons and tracking scripts. Keep the article's hero, interactive
+   figures, TOC, body content and author section intact.
+3. **Load one small override stylesheet last** (e.g. `<link rel="stylesheet" href="locale-overrides.css">`):
+   - **Append target-language font fallbacks *after* the original font families** — never replace the original family:
+     ```css
+     :root, body {
+       --font-sans: "Original Sans", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+     }
+     ```
+     This keeps Latin headings, numbers, brand names and code in the original web font while giving CJK or other
+     target-script glyphs crisp native typography.
+   - **Style a slim, non-intrusive top attribution bar** (`.oa-translation-bar`):
+     - State clearly that this is a translated edition, name the source publication & date, note preserved animations
+       and demos, and link to the original URL (`target="_blank" rel="noopener noreferrer"`).
+     - Example (Chinese): `中文编译版 · 原文发表于 OpenAI 工程博客（2026 年 12 月 18 日）· 完整保留交互演示与实时动效` + `查看英文原文 ↗`.
+     - Match the page's light/dark theme tokens and offset sticky headers/TOCs cleanly if needed so nothing overlaps.
+   - **Fix only real text-fit breaks**: if a translated button, badge, sticky TOC entry or SVG label clips or wraps
+     awkwardly, add the smallest targeted rule — never restyle working sections.
+
+## 3. Preserve original animations and interactive demos (5 patterns)
+
+Before writing any script, inspect `_agent/capture/capture.json` — specifically `scripts.app` (skip
+`scripts.third_party`) and `motion` (`keyframes`, `hoverSelectors`, `activeAnimations`, `figures`). Handle every
+animated or interactive part according to how the original actually drives it:
+
+### Pattern 1: CSS `@keyframes`, transitions & `:hover` reveals
+
+- These come over automatically with `assets/css/`.
+- **Preserve the exact DOM structure, class names, `data-*` attributes and CSS custom properties** that trigger them.
+- If original stylesheets compute layout or animation bounds from runtime root custom properties (such as
+  `--document-width`), add a tiny `ResizeObserver` initializer at the top of `app.js` to keep them synced on resize.
+
+### Pattern 2: Standalone self-contained scripts
+
+- Plain scripts or self-contained bundles that make no calls to the site's backend can be kept beside `index.html` and
+  re-enabled (changing `type="text/plain"` back to their `data-captured-type`), with user-facing strings translated.
+
+### Pattern 3: Framework-hydrated interactive demos & procedural animations (Next.js / React / RSC / Vue / Svelte)
+
+Modern engineering blogs (e.g. Next.js App Router) cannot hydrate cleanly from a static folder. Do **not** try to boot
+the framework runtime, and do **not** guess widget behavior from screenshots:
+
+1. **Extract exact data before stripping framework payloads:** Inspect `self.__next_f.push(...)` / `__NEXT_DATA__` in
+   `_agent/capture/source.html` and download/read the relevant `scripts.app` bundles listed in `capture.json`. Search
+   them for each figure's class names, `aria-label`s or labels to extract the **exact** constants, state transitions,
+   stage timings, easing curves, data tables, formulas and `<canvas>`/`<svg>` drawing logic.
+2. **Strip dead framework hydration blobs, analytics and trackers** from `index.html`.
+3. **Wire each interactive figure cleanly in a readable ES module (`app.js`**, plus separate data modules such as
+   `demo-data.js` when datasets exceed a few KB):
+   - Structure `app.js` into clearly commented, independent `init*()` functions (e.g. `initDocumentWidth()`,
+     `initHeroStage()`, `initToc()`, `initHoverMosaic()`, `initInteractiveDemo()`, `initTimeline()`, `initDiagram()`),
+     each driving the **original captured markup and original CSS classes** directly.
+   - **Hero / replayable stage animations:** keep every stage transition, auto-play timeline, structure/code inspector
+     toggle, and replay button (`重播` / `Replay`).
+   - **Interactive sticky TOC & scroll progress:** wire desktop rail highlighting, mobile accordion, smooth section
+     jumps and reading-progress indicators.
+   - **Interactive widgets & hover demos:** wire every hover-to-reveal card, tab switcher, diff view (`对比 / 原文 / 修订版`),
+     unit toggle (`°F / °C`), slider, scaler, calculator, carousel, metronome/step player, or live simulator with the
+     original's exact math and data.
+   - **SVG / `<canvas>` / WebGL procedural animations:** port the exact drawing loop with `requestAnimationFrame`.
+4. **Apply motion hygiene to every animation:**
+   - **Reset scroll-triggered end states:** scrolling during capture played on-scroll animations, so `source.html` often
+     holds their completed state. Reset those elements to their initial state and trigger them via
+     `IntersectionObserver` as the reader scrolls them into view.
+   - **Pause off-screen & hidden loops:** tie `requestAnimationFrame` loops to `IntersectionObserver` +
+     `document.visibilitychange` so off-screen diagrams consume zero CPU.
+   - **Respect `prefers-reduced-motion: reduce`:** render a clean, legible final or representative frame rather than a
+     blank or half-faded state.
+   - **Avoid reserved globals:** `openArtifacts` is taken globally by the runtime; keep everything inside `<script
+     type="module" src="app.js">`.
+
+### Pattern 4: Animated `<video>`, GIF/WebP & Lottie media
+
+- Unlike the plain three-view reader (which may keep poster stills), a faithful web page should mirror short looping
+  `<video>` clips (`.mp4` / `.webm`), animated GIF/WebP files, or local Lottie JSON + vendored player into
+  `assets/media/` so motion plays natively.
+- Keep each file under 16 MB when possible (Cloudflare publishing limit); if a video exceeds 16 MB, keep it locally for
+  desktop/local viewing and mention the limit in your handover.
+
+### Pattern 5: Translate EVERY text surface inside animations and widgets
+
+Never leave half-translated demos. Audit and translate all of these:
+
+- Body prose, headings, figure captions, TOC items and footnotes.
+- Buttons, tabs, toggles, chips, pills, badges, tooltips, form labels and `placeholder` text.
+- Accessibility and metadata attributes: `alt`, `title`, `aria-label`, `role="status"` announcements, `<title>`,
+  `<meta name="description">`, and `<html lang="…">`.
+- Inline `<svg><text>` / `<tspan>` labels and `<canvas>` `fillText(...)` calls.
+- Every dynamic string, stage heading, status message, chart axis label, tooltip copy and sample prompt/dataset inside
+  `app.js` and companion data modules.
+- Leave real programming code, CLI commands, identifiers and brand/product names untranslated; translate mock
+  human-readable prompts or UI text inside interactive demos so readers experience the demo naturally in their own
+  language.
+
+## 4. Glossary and optional bilingual mode on a faithful web page
+
+- **Glossary (`glossary.json`):** Always write `glossary.json` beside `index.html` using the standard schema
+  (`{ "from", "to", "terms": [{ "source", "target", "note" }] }`). For `normal` and `refined` levels, you may add a
+  subtle `术语表` / `Glossary` button in `.oa-translation-bar` that toggles a lightweight `<dialog>` or drawer reading
+  `glossary.json`, leaving the original page body untouched.
+- **Bilingual mode (`bilingual: true`):** Never split a custom-designed web page into two side-by-side columns — that
+  destroys its layout and animations. Instead:
+  1. Keep the original layout intact in the target language by default.
+  2. Attach each prose paragraph/heading's original text cleanly (e.g. a hidden `<span class="oa-orig" lang="en">`
+     sibling or `data-orig` attribute with a subtle reveal block) — never inside delicate SVG/canvas/button chrome.
+  3. Add a single unobtrusive toggle button in `.oa-translation-bar` (e.g. `原文对照` / `Show original`) that toggles
+     `body.dataset.showOriginal = "true"` (and lets a click on a paragraph toggle its own original) so readers can
+     check the source wording one click away while animations and widgets stay untouched.
+
+## 5. Verify visually and verify motion (`snapshot`)
+
+Never hand over a translated web page without verifying both layout and motion:
+
+1. **Screen-by-screen diff:** Call `snapshot` with `{"compare_capture": true}` (or `{"screens": true}` when no
+   reference screenshots exist) and inspect original vs. translated screens from top to bottom.
+2. **Test interactions:** Exercise key buttons, tabs, diff toggles, sliders and hover cards using `snapshot` with
+   `{"clicks": [...]}` and `{"hovers": [...]}`.
+3. **Verify animations move:** On animated heroes and procedural figures, call `snapshot` with
+   `{"scroll": "<selector>", "after_ms": 1200}` (plus `wait_ms` if needed) and confirm `motion.changed === true`.
+4. **Fix every `problems` finding:** Missing local assets, unreferenced captured stylesheets, JS console errors,
+   horizontal scrolling, clipped translated buttons/SVG labels, or any request still going to the original domain.
+5. **Handover transparency:** Note in 1–2 lines which interactive demos & animations were preserved, list any raster
+   images with untranslated embedded text, and mention any external-link restriction note (while a template-created page
+   runs restricted, clicking outbound `https://` links shows "This link can't be opened here" until the person lifts the
+   restriction).

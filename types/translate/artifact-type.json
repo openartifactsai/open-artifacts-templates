@@ -2,10 +2,10 @@
   "slug": "translate",
   "uid": "7009ef5d-8bf6-4e77-ac58-13d011a1b262",
   "name": "Translate",
-  "title": "Translate (a translation you can comment on)",
-  "version": "1.1.0",
-  "description": "Turns a web address, some text or a document into a translation people can comment on and revise paragraph by paragraph, with its glossary kept beside it. Made as a doc (the default, with a Glossary tab, the original alternating with the translation when asked) or as a page (original, translation and side by side, aligned by paragraph; or a translated copy of a web page whose look matters). Three levels: quick, normal (analysis and glossary first) and refined (then review, revision and polish).",
-  "summary": "Give a web address, some text or a document; get a translation you can comment on, paragraph by paragraph, with its glossary.",
+  "title": "Translate (living doc, animated web page, or bilingual reader)",
+  "version": "2.0.0",
+  "description": "Turn any web page, X Article, blog post, text or document into a commentable translation with a consistent glossary. Works three ways: (1) Living Doc (default) preserving headings, links, cover and inline images, automatic TOC for long articles, and a separate Glossary tab; (2) Faithful Web Page capturing the original layout, stylesheets, images, SVGs, fonts, CSS/JS animations and interactive demos and translating them in place; (3) Three-view Bilingual Reader (Translation / Original / Side by side). Quick, normal or refined.",
+  "summary": "Translate any article, interactive web page, text or file into a living doc (with images, TOC and glossary tab), a faithful animated web page, or a three-view bilingual reader.",
   "artifactTitle": "Untitled translation",
   "icon": { "file": "icon.svg" },
   "skill": "SKILL.md",
@@ -14,6 +14,8 @@
     "translation",
     "translate an article",
     "translate a web page",
+    "translate interactive web page",
+    "translate webpage with animations",
     "bilingual",
     "side-by-side translation",
     "localize",
@@ -24,10 +26,12 @@
     "双语对照",
     "中英对照",
     "翻译文章",
+    "翻译长文",
     "翻译网页",
+    "网页保留原样翻译",
     "本地化"
   ],
-  "when": "The person wants an article, a web page, some text or a document translated into another language as something they will read closely, comment on and revise (a doc by default, or a page with original, translation and side-by-side views), optionally bilingual, with a glossary that stays with it.",
+  "when": "Translate a web page (keeping its layout, animations and interactive demos), an article, a post or a file into a living doc or bilingual reader page with a glossary.",
   "base": ["docs", "page"],
   "inputs": [
     {
@@ -35,22 +39,35 @@
       "label": "Original",
       "type": "source",
       "required": true,
-      "placeholder": "A web address, the text itself, or a file",
-      "help": "What to translate. A web address is read as it is now; a file stays with the translation."
+      "placeholder": "A web address (article, X Article, interactive blog), pasted text, or a file",
+      "help": "What to translate. Web pages are captured as rendered; uploaded files stay with the translation."
     },
     {
       "id": "to",
       "label": "Translate into",
       "type": "select",
-      "options": ["Simplified Chinese", "Traditional Chinese", "English", "Japanese", "Korean", "Spanish", "French", "German", "Portuguese", "Russian"],
-      "default": "Simplified Chinese"
+      "options": [
+        "Match my language",
+        "Simplified Chinese",
+        "Traditional Chinese",
+        "English",
+        "Japanese",
+        "Korean",
+        "Spanish",
+        "French",
+        "German",
+        "Portuguese",
+        "Russian"
+      ],
+      "default": "Match my language",
+      "help": "Target language for the translation, headings, UI controls, captions and glossary."
     },
     {
       "id": "bilingual",
-      "label": "Bilingual (original beside the translation)",
+      "label": "Bilingual (keep original alongside translation)",
       "type": "boolean",
       "default": false,
-      "help": "Doc alternates original and translation; Page shows them side by side with view switching."
+      "help": "Doc: original quote above each translated paragraph; Web page: unobtrusive toggle to show original; Reader page: opens side by side."
     },
     {
       "id": "level",
@@ -64,22 +81,29 @@
   "templates": [
     {
       "id": "translate",
-      "name": "Translate it",
-      "prompt": "Translate {{source}} into {{to}}{{#bilingual}}, with each paragraph of the original next to its translation{{/bilingual}}. Level: {{level}}."
+      "name": "Translate as a doc (articles, posts, files)",
+      "base": "docs",
+      "prompt": "Translate {{source}} into {{to}} as a living doc preserving headings, inline links, cover and inline images, with an automatic table of contents for long articles and a Glossary tab{{#bilingual}}, pairing each original paragraph with its translation{{/bilingual}}. Level: {{level}}."
     },
     {
       "id": "translate-web-page",
-      "name": "Translate a web page, keeping its look",
+      "name": "Translate a web page (keep layout, animations & demos)",
       "base": "page",
-      "prompt": "Translate the web page {{source}} into {{to}} as a page that keeps the original's layout, pictures and styles{{#bilingual}}, with the original of each paragraph one click away{{/bilingual}}. Level: {{level}}."
+      "prompt": "Translate the web page {{source}} into {{to}} as a page that preserves the original's layout, stylesheets, images, SVGs, fonts, CSS/JS animations and interactive demos in place{{#bilingual}}, with an unobtrusive toggle to inspect the original text{{/bilingual}}, plus a top attribution bar and glossary.json. Level: {{level}}."
+    },
+    {
+      "id": "translate-reader",
+      "name": "Bilingual reader page (Translation / Original / Side by side)",
+      "base": "page",
+      "prompt": "Translate {{source}} into {{to}} using the three-view reader page (Translation, Original, and paragraph-aligned Side-by-side views, with local media, collapsible outline and glossary.json){{#bilingual}}, opening in side-by-side view{{/bilingual}}. Level: {{level}}."
     }
   ],
   "gallery": {
-    "title": "Turn any article into a translation you can comment on",
-    "summary": "Give a web address, some text or a document. Get a translation you revise paragraph by paragraph, bilingual if you like, with a glossary that keeps terms consistent. Quick, normal or refined.",
+    "title": "Translate any article or animated web page, ready to read & revise",
+    "summary": "Make a living doc (with original images, automatic TOC and Glossary tab), a faithful translated web page that keeps original animations and interactive demos, or a three-view bilingual reader. Quick, normal or refined.",
     "category": "writing",
-    "tags": ["translation", "bilingual", "glossary", "localization"],
-    "preview": ["preview/1.webp", "preview/2.webp", "preview/3.webp"],
+    "tags": ["translation", "bilingual", "glossary", "web-page", "animations", "localization"],
+    "preview": ["preview/1.webp", "preview/2.webp", "preview/3.webp", "preview/4.webp", "preview/5.webp", "preview/6.webp"],
     "related": ["podcast-digest"]
   },
   "author": { "name": "Open Artifacts", "url": "https://open-artifacts.ai" },
@@ -89,24 +113,26 @@
   "i18n": {
     "zh-CN": {
       "name": "翻译",
-      "title": "翻译（可以评论修改的译文）",
-      "description": "把网址、一段文字或一份文档翻成可以逐段评论、修改的译文，术语表跟着作品走。默认做成文档（标题、段落、列表、表格、图片、代码；需要时原文和译文逐段交替，另有「术语表」标签页），也可以做成页面（原文、译文、对照三个视图，按段落对齐，附 glossary.json；或者保留原网页样子的译文副本）。三档：快速（直接翻）、普通（先分析、建术语表）、精翻（再审校、修改、润色）。",
-      "summary": "给网址、文字或文档，得到一份能逐段评论修改、带术语表的译文。",
+      "title": "翻译（文档、原样动画网页或双语对照阅读页）",
+      "description": "把网址、X 长文、交互式技术博客、文字或文档翻成可以逐段评论修改的译文，术语表跟着作品走。支持三种形态：（1）可编辑文档（默认）：完整保留封面与正文配图、原文超链接、长文自动目录，并单设「术语表」标签页，可选逐段双语交替；（2）原样网页译版：抓取原网页并原地翻译，完整保留排版、样式、图片、SVG、字体以及原始 CSS/JS 动画与交互演示，附顶部译文说明条与 glossary.json；（3）三视图双语阅读页：支持译文、原文、左右并排对照一键切换。提供快速、普通、精翻三档。",
+      "summary": "将文章、带动画交互的网页、长帖或文件翻译为图文文档（含目录与术语表）、原样动画网页或三视图双语阅读页。",
       "artifactTitle": "未命名译文",
       "gallery": {
-        "title": "把任何文章变成可以批注的译文",
-        "summary": "给网址、文字或文档，得到一份能逐段评论、修改的译文，可以双语对照，术语表让译名前后一致。快速、普通、精翻三档。",
-        "tags": ["翻译", "双语对照", "术语表", "本地化"]
+        "title": "把文章或带动画交互的网页变成可批注的精良译文",
+        "summary": "支持做成保留配图与自动目录的多标签页文档、保留原始排版与动画交互的原样网页译版，或可切换译文/原文/并排的双语阅读页。术语表保证前后一致，快翻、普通、精翻三档可选。",
+        "tags": ["翻译", "双语对照", "网页翻译", "原样动效", "术语表", "本地化"]
       },
       "inputs": {
         "source": {
           "label": "原文",
-          "placeholder": "网址、文字本身或文件",
-          "help": "要翻译的内容。网址按现在的样子读取；文件会和译文放在一起。"
+          "placeholder": "网址（文章、X 长文、交互式博客）、直接粘贴文字或拖入文件",
+          "help": "要翻译的内容。网页会按渲染后的真实内容读取或抓取；上传的文件会和译文放在一起。"
         },
         "to": {
           "label": "译成",
+          "help": "译文正文、标题、交互控件、图注与术语表统一使用的目标语言。",
           "options": {
+            "Match my language": "自动（跟随对话语言）",
             "Simplified Chinese": "简体中文",
             "Traditional Chinese": "繁體中文",
             "English": "英语",
@@ -120,8 +146,8 @@
           }
         },
         "bilingual": {
-          "label": "双语对照（原文放在译文旁边）",
-          "help": "文档为逐段交替对照；页面支持左右并排与三视图切换。"
+          "label": "双语对照（保留原文与译文对照）",
+          "help": "文档为原文与译文逐段交替；原样网页在顶部增加一键原文对照开关；双语阅读页默认打开左右并排视图。"
         },
         "level": {
           "label": "精细程度",
@@ -130,8 +156,9 @@
         }
       },
       "templates": {
-        "translate": { "name": "翻译它" },
-        "translate-web-page": { "name": "翻译网页，保留原样" }
+        "translate": { "name": "翻译为文档（文章、长帖、文件）" },
+        "translate-web-page": { "name": "翻译网页（保留原样、动画与交互演示）" },
+        "translate-reader": { "name": "双语对照阅读页（译文 / 原文 / 并排对照）" }
       }
     }
   }

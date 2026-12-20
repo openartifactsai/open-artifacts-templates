@@ -1,0 +1,81 @@
+/* Locale overrides for the Simplified Chinese translation: CJK fallbacks appended after the original families, the slim
+   attribution bar, the optional original-text toggle and the glossary dialog. The original stylesheet stays untouched. */
+:root {
+  --oa-bar-h: 40px;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Georgia, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  --font-body: "Avenir Next", "SF Pro Text", "Segoe UI", system-ui, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+}
+
+/* Chinese reads better a touch looser and without the Latin italic in pull quotes. */
+.hero-title { letter-spacing: 0.02em; line-height: 1.04; }
+.hero-deck { line-height: 1.75; }
+.article p { line-height: 1.9; }
+.pull { font-style: normal; }
+.article h2 { letter-spacing: 0.01em; }
+
+.oa-translation-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  min-height: var(--oa-bar-h);
+  padding: 8px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  background: rgba(5, 11, 26, 0.82);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  font: 400 12.5px/1.4 var(--font-body);
+  color: var(--muted);
+}
+.oa-translation-bar a { color: var(--accent); text-decoration: none; }
+.oa-bar-actions { display: flex; align-items: center; gap: 10px; }
+.oa-bar-btn {
+  appearance: none;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink-2);
+  font: 500 12px/1 var(--font-body);
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.oa-bar-btn:hover { border-color: var(--accent); color: var(--accent); }
+.oa-bar-btn[aria-pressed="true"] { background: var(--accent); color: #04101f; border-color: var(--accent); }
+
+/* The original, shown under each translated passage when "原文对照" is on. */
+.oa-orig { display: none; }
+body[data-show-original="true"] .oa-orig {
+  display: block;
+  margin: -6px 0 18px;
+  padding: 8px 14px;
+  border-left: 2px solid rgba(94, 234, 212, 0.55);
+  background: rgba(94, 234, 212, 0.06);
+  border-radius: 0 10px 10px 0;
+  font: 400 14.5px/1.65 "Iowan Old Style", Georgia, serif;
+  font-style: italic;
+  color: var(--muted);
+}
+body[data-show-original="true"] .hero .oa-orig { margin: -8px 0 18px; font-size: 15px; }
+body[data-show-original="true"] .stat .oa-orig { margin: 8px 0 0; padding: 4px 8px; font-size: 12px; }
+
+dialog.oa-glossary-dialog {
+  width: min(640px, calc(100vw - 32px));
+  max-height: 75vh;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  padding: 0;
+  background: #0c1b36;
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+dialog.oa-glossary-dialog::backdrop { background: rgba(2, 6, 23, 0.6); backdrop-filter: blur(2px); }
+.oa-dialog-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.oa-dialog-head h2 { margin: 0; font-size: 16px; }
+.oa-dialog-body { padding: 12px 18px 18px; overflow-y: auto; max-height: 60vh; }
+.oa-dialog-body table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.oa-dialog-body th, .oa-dialog-body td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.oa-dialog-body th { color: var(--muted); font-size: 12px; }
+.oa-dialog-body td:last-child { color: var(--muted); }

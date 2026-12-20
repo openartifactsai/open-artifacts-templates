@@ -1,0 +1,17 @@
+{
+  "from": "en",
+  "to": "zh-CN",
+  "terms": [
+    { "source": "tide", "target": "潮汐", "note": "海面周期性的涨落；白天为潮、夜间为汐，现代用法不再区分" },
+    { "source": "tidal bulge", "target": "（潮汐）水峰", "note": "引潮力把海水拉出的两处隆起，一处朝月、一处背月" },
+    { "source": "tidal force", "target": "引潮力", "note": "天体引力在地球各处的差值，而不是引力本身" },
+    { "source": "high tide / low tide", "target": "高潮 / 低潮", "note": "一个潮汐周期中海面的最高点与最低点" },
+    { "source": "tidal range", "target": "潮差", "note": "相邻高潮与低潮的水位差" },
+    { "source": "spring tide", "target": "大潮", "note": "新月、满月前后潮差最大的潮；与春季无关" },
+    { "source": "neap tide", "target": "小潮", "note": "上弦、下弦前后潮差最小的潮" },
+    { "source": "lunar month", "target": "朔望月", "note": "两次新月之间的时间，约 29.53 天" },
+    { "source": "tide gauge", "target": "验潮站", "note": "长期记录某处潮位的观测点" },
+    { "source": "mean sea level", "target": "平均海平面", "note": "长期潮位的平均值，潮位曲线的零点" },
+    { "source": "resonance", "target": "共振", "note": "海湾固有晃荡周期接近潮汐周期时，潮差被放大" }
+  ]
+}
