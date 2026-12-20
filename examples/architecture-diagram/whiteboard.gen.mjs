@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Writes the architecture-diagram template's example whiteboard, a board of four pages drawn the way
+// Writes the architecture-diagram template's example whiteboard, a board of six pages: four drawn the way
 // types/architecture-diagram/reference/whiteboard.md says. Run it from the repository's top folder:
 //
 //   node examples/architecture-diagram/whiteboard.gen.mjs
@@ -512,6 +512,25 @@ startPage('p4', 'RAG 知识库问答');
   ]);
   text(0, 816, '**离线**\n**A** 每晚把新增和改过的文档拉过来\n**B** 解析成文字，按标题切成约 500 字一块\n**C** 每块算出向量，写进向量库\n**D** 原文和出处另存一份，回答时用来标注来源', { size: 14, wrap: 520, color: '#334155' });
   text(600, 816, '**在线**\n**1** 员工提问\n**2** 问答服务把问题交给向量化模型\n**3** 用问题的向量去检索\n**4** 向量库找出最像的 20 块，重排后留 5 块\n**5** 问题和这 5 块原文一起交给大模型\n**6** 回答边生成边返回，附上原文出处', { size: 14, wrap: 560, color: '#334155' });
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Pages 5 and 6: two boards an agent drew from the template's start prompts ("compare" in the sketch style and
+// "redraw" from the picture of an old diagram), kept as they were drawn in whiteboard.pages/<name>.json. Their element
+// ids and groups are renumbered after the generated pages'; an arrow's ends follow its cards.
+
+for (const [file, pageId] of [['compare.json', 'p5'], ['redraw.json', 'p6']]) {
+  const drawn = JSON.parse(readFileSync(join(repo, 'examples/architecture-diagram/whiteboard.pages', file), 'utf8'));
+  startPage(pageId, drawn.name);
+  const ids = new Map();
+  const groups = new Map();
+  for (const { id } of drawn.elements) ids.set(id, `e${elements.length + ids.size + 1}`);
+  for (const { data } of drawn.elements) {
+    const copy = { ...data };
+    for (const end of ['from', 'to']) if (typeof copy[end] === 'string') copy[end] = ids.get(copy[end]);
+    if (copy.groups) copy.groups = copy.groups.map((g) => { if (!groups.has(g)) groups.set(g, newGroup()); return groups.get(g); });
+    add(copy);
+  }
 }
 
 // ---------------------------------------------------------------------------------------------------------------

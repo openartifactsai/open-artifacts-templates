@@ -241,10 +241,11 @@
     return { xs, ys, nx, ny, pt, h, v, obstacles, ix: (x) => index(xs, x), iy: (y) => index(ys, y) };
   }
 
-  /** The ways a link can leave (or reach) a card: a side, a point on it, and the first lattice point outside it. */
+  /** The ways a link can leave (or reach) a card or group: a side, a point on it, and the first lattice point outside it. */
   function ports(L, node, other, sides, inward) {
-    // Lines meet the card's own edge; in the cloud style, the tile's sides rather than the caption's.
-    const r = node.portBox || node.box, out = [];
+    // Lines meet the card's own edge; in the cloud style, the tile's sides rather than the caption's, while the
+    // outside lattice point clears the whole card's obstacle box so a tile's left/right port is never blocked by its own caption.
+    const r = node.portBox || node.box, outer = node.box, out = [];
     for (const side of sides) {
       const vertical = side === 'top' || side === 'bottom';
       const centre = vertical ? node.cx : node.cy;
@@ -258,29 +259,29 @@
           i = L.ix(c);
           if (i < 0) continue;
           if (side === 'bottom') {
-            j = L.ys.findIndex((y) => y >= r.b + CLEAR - 0.5);
+            j = L.ys.findIndex((y) => y >= outer.b + CLEAR - 0.5);
             p = { x: c, y: r.b };
           } else {
             j = -1;
-            for (let k = L.ny - 1; k >= 0; k--) if (L.ys[k] <= r.t - CLEAR + 0.5) { j = k; break; }
+            for (let k = L.ny - 1; k >= 0; k--) if (L.ys[k] <= outer.t - CLEAR + 0.5) { j = k; break; }
             p = { x: c, y: r.t };
           }
         } else {
           j = L.iy(c);
           if (j < 0) continue;
           if (side === 'right') {
-            i = L.xs.findIndex((x) => x >= r.r + CLEAR - 0.5);
+            i = L.xs.findIndex((x) => x >= outer.r + CLEAR - 0.5);
             p = { x: r.r, y: c };
           } else {
             i = -1;
-            for (let k = L.nx - 1; k >= 0; k--) if (L.xs[k] <= r.l - CLEAR + 0.5) { i = k; break; }
+            for (let k = L.nx - 1; k >= 0; k--) if (L.xs[k] <= outer.l - CLEAR + 0.5) { i = k; break; }
             p = { x: r.l, y: c };
           }
         }
         if (i < 0 || j < 0 || L.pt[j * L.nx + i]) continue;
         const q = { x: L.xs[i], y: L.ys[j] };
         const stub = { l: Math.min(p.x, q.x), r: Math.max(p.x, q.x), t: Math.min(p.y, q.y), b: Math.max(p.y, q.y) };
-        if (L.obstacles.some((o) => o.node !== node && o.l < stub.r && o.r > stub.l && o.t < stub.b && o.b > stub.t)) continue;
+        if (L.obstacles.some((o) => o.node !== node && !(node.isGroup && node.members?.includes(o.node)) && o.l < stub.r && o.r > stub.l && o.t < stub.b && o.b > stub.t)) continue;
         const dir = inward ? (SIDE_DIR[side] + 2) % 4 : SIDE_DIR[side];
         const len = Math.abs(p.x - q.x) + Math.abs(p.y - q.y);
         out.push({ side, i, j, p, dir, len, proj: c !== centre });
@@ -571,7 +572,13 @@
         if (e.dataset.cat && !CATEGORIES.includes(e.dataset.cat)) fail(`node "${e.id}": data-cat="${e.dataset.cat}" is not one of ${CATEGORIES.join(', ')}.`);
         const change = e.dataset.change || '';
         if (change && !CHANGES.includes(change)) fail(`node "${e.id}": data-change="${change}" is not one of ${CHANGES.join(', ')}.`);
-        const node = { el: e, id: e.id, col, row, spanC, spanR, cat, icon: e.dataset.icon || '', change: CHANGES.includes(change) ? change : '', links: [] };
+        const node = {
+          el: e, id: e.id, col, row, spanC, spanR, cat, icon: e.dataset.icon || '',
+          change: CHANGES.includes(change) ? change : '',
+          step: e.dataset.step || '',
+          chipSteps: [...e.querySelectorAll('.chip[data-step]')].map((c) => ({ el: c, step: c.dataset.step })),
+          links: [],
+        };
         this.nodes.push(node);
         this.byId.set(e.id, node);
       }
@@ -580,7 +587,18 @@
         // A removed part that others replace in place: a grey dashed frame round them, its name at the bottom left.
         if (e.dataset.change && e.dataset.change !== 'removed') fail(`group "${e.dataset.label || ''}": data-change on a group can only be "removed".`);
         const removed = e.dataset.change === 'removed';
-        return { el: e, kind: removed ? 'group' : e.dataset.kind || 'boundary', label: e.dataset.label || '', icon: e.dataset.icon || '', removed, c1: Math.min(c1, c2), r1: Math.min(r1, r2), c2: Math.max(c1, c2), r2: Math.max(r1, r2) };
+        const g = {
+          el: e, id: e.id || '', isGroup: true, links: [],
+          kind: removed ? 'group' : e.dataset.kind || 'boundary', label: e.dataset.label || '', icon: e.dataset.icon || '',
+          removed, c1: Math.min(c1, c2), r1: Math.min(r1, r2), c2: Math.max(c1, c2), r2: Math.max(r1, r2),
+        };
+        g.col = g.c1; g.row = g.r1; g.spanC = g.c2 - g.c1 + 1; g.spanR = g.r2 - g.r1 + 1;
+        g.members = this.nodes.filter((n) => n.col >= g.c1 && n.col + n.spanC - 1 <= g.c2 && n.row >= g.r1 && n.row + n.spanR - 1 <= g.r2);
+        if (g.id) {
+          if (this.byId.has(g.id)) fail(`duplicate id "${g.id}" on a group.`);
+          else this.byId.set(g.id, g);
+        }
+        return g;
       });
       // A diagram that marks changes (compare) colours its cards by what happened to them, not by category.
       this.compare = this.nodes.some((n) => n.change) || this.groups.some((g) => g.removed);
@@ -589,7 +607,7 @@
       for (const e of root.querySelectorAll('.link')) {
         const a = this.byId.get(e.dataset.from), b = this.byId.get(e.dataset.to);
         if (!a || !b) {
-          fail(`link ${e.dataset.from} → ${e.dataset.to}: ${!a ? `no node with id "${e.dataset.from}"` : `no node with id "${e.dataset.to}"`}.`);
+          fail(`link ${e.dataset.from} → ${e.dataset.to}: ${!a ? `no node or group with id "${e.dataset.from}"` : `no node or group with id "${e.dataset.to}"`}.`);
           continue;
         }
         const kind = LINK_KINDS.includes(e.dataset.kind) ? e.dataset.kind : 'sync';
@@ -639,10 +657,18 @@
         }
       }
       if (!keys.length) {
-        const fromLinks = [...new Set(this.links.map((l) => l.step).filter(Boolean))];
-        keys.push(...fromLinks.sort((x, y) => naturalKey(x).localeCompare(naturalKey(y))));
+        const fromParts = [
+          ...this.links.map((l) => l.step),
+          ...this.nodes.map((n) => n.step),
+          ...this.nodes.flatMap((n) => n.chipSteps.map((c) => c.step)),
+        ].filter(Boolean);
+        keys.push(...[...new Set(fromParts)].sort((x, y) => naturalKey(x).localeCompare(naturalKey(y))));
       }
       for (const l of this.links) if (l.step && !keys.includes(l.step)) fail(`link ${l.a.id} → ${l.b.id} has step "${l.step}", which no step list item has.`);
+      for (const n of this.nodes) {
+        if (n.step && !keys.includes(n.step)) fail(`node "${n.id}" has step "${n.step}", which no step list item has.`);
+        for (const c of n.chipSteps) if (!keys.includes(c.step)) fail(`chip on node "${n.id}" has step "${c.step}", which no step list item has.`);
+      }
       this.steps = keys;
     }
 
@@ -764,6 +790,7 @@
     }
 
     nameOf(node) {
+      if (node.isGroup) return node.label || node.id;
       return node.el.querySelector('b')?.textContent.trim() || node.id;
     }
 
@@ -789,6 +816,18 @@
       // A removed part says so after its name; a part also marked assumed keeps its "?" before that.
       if (n.change === 'removed' && name) name.append(el('span', 'gone', `${e.hasAttribute('data-assumed') ? ' ?' : ''}${T.gone}`));
       if (e.dataset.count) e.append(el('span', 'count', `×${e.dataset.count}`));
+      if (n.step) {
+        n.stepBadge = el('b', 'step-badge', n.step);
+        n.stepBadge.addEventListener('click', (ev) => { ev.stopPropagation(); this.go(this.steps.indexOf(n.step)); });
+        e.append(n.stepBadge);
+      }
+      for (const c of n.chipSteps) {
+        c.badge = el('b', 'step-badge', c.step);
+        c.el.prepend(c.badge);
+        c.el.addEventListener('click', (ev) => { ev.stopPropagation(); this.go(this.steps.indexOf(c.step)); });
+        c.el.addEventListener('pointerenter', () => this.traceStep(c.step));
+        c.el.addEventListener('pointerleave', () => this.trace(null));
+      }
       e.tabIndex = 0;
       e.setAttribute('role', 'button');
       const label = [this.nameOf(n), n.change && n.change !== 'removed' ? T.change[n.change] : '', small?.textContent.trim(), desc?.textContent.trim()].filter(Boolean).join('. ');
@@ -1061,6 +1100,9 @@
           t: rowY[g.r1] - edge(py.lead[g.r1], g),
           b: rowEnd[g.r2] + edge(py.trail[g.r2], g),
         };
+        g.cx = (g.box.l + g.box.r) / 2;
+        g.cy = (g.box.t + g.box.b) / 2;
+        g.anchor = (g.box.b - g.box.t) / 2;
       }
       // Lanes: bands across the whole grid, their names in a rail on the left (rows) or a head on top (columns).
       for (const lane of rowLanes) {
@@ -1077,14 +1119,16 @@
       // Route the links through the lattice of channels.
       const obstacles = this.nodes.map((n) => ({ ...grow(n.box, CLEAR), node: n }));
       for (const lane of this.lanes) obstacles.push({ ...lane.labelBox });
-      const xs = [...chanX, ...colX.slice(1).map((v, i) => v + M.card / 2), ...this.nodes.map((n) => n.cx)];
-      const ys = [...chanY, ...this.nodes.map((n) => n.cy)];
+      const linkedGroups = this.groups.filter((g) => g.links.length && g.box);
+      const xs = [...chanX, ...colX.slice(1).map((v, i) => v + M.card / 2), ...this.nodes.map((n) => n.cx), ...linkedGroups.map((g) => g.cx)];
+      const ys = [...chanY, ...this.nodes.map((n) => n.cy), ...linkedGroups.map((g) => g.cy)];
       const L = buildLattice(uniqSorted(xs), uniqSorted(ys), obstacles);
       const usage = new Map();
       const order = [...this.links].sort((p, q) => (q.step ? 1 : 0) - (p.step ? 1 : 0) || (q.main ? 1 : 0) - (p.main ? 1 : 0));
       const flow = this.root.dataset.flow === 'right' ? 'h' : 'v';
       for (const l of order) {
-        const dc = Math.abs(l.b.col - l.a.col), dr = Math.abs(l.b.row - l.a.row);
+        const dc = Math.max(0, l.b.col - (l.a.col + l.a.spanC - 1), l.a.col - (l.b.col + l.b.spanC - 1));
+        const dr = Math.max(0, l.b.row - (l.a.row + l.a.spanR - 1), l.a.row - (l.b.row + l.b.spanR - 1));
         l.prefer = dr > dc ? 'v' : dc > dr ? 'h' : flow;
         if (l.a === l.b) {
           l.route = null;
@@ -1154,11 +1198,16 @@
       const routed = this.links.filter((l) => l.route);
       const allSegs = routed.flatMap((l) => segmentsOf(l.route.pts).map((s) => ({ ...s, l })));
       const order = [...routed].sort((p, q) => (q.step ? 1 : 0) - (p.step ? 1 : 0));
-      // A label is easier to read off a boundary's edge.
+      // A label is easier to read off a boundary's edge and off its title.
       const edges = this.groups.filter((g) => g.box).flatMap(({ box: g }) => [
         { a: { x: g.l, y: g.t }, b: { x: g.r, y: g.t } }, { a: { x: g.l, y: g.b }, b: { x: g.r, y: g.b } },
         { a: { x: g.l, y: g.t }, b: { x: g.l, y: g.b } }, { a: { x: g.r, y: g.t }, b: { x: g.r, y: g.b } },
       ]);
+      const groupHeaders = this.groups.filter((g) => g.box && g.labelEl).map((g) => {
+        const gw = g.labelEl.offsetWidth || 80, gh = g.labelEl.offsetHeight || 18;
+        const top = M.labelAtBottom || g.removed ? g.box.b - 6 - gh : g.box.t + 6;
+        return { l: g.box.l + 8, r: g.box.l + 12 + gw, t: top - 2, b: top + gh + 2 };
+      });
       for (const l of order) {
         if (!l.pill) continue;
         const w = l.pill.offsetWidth, h = l.pill.offsetHeight;
@@ -1190,7 +1239,8 @@
               if (s.vert) score += 8;
               score -= Math.min(s.len, 300) * 0.05;
               for (const o of allSegs) if (o.l !== l && crossesRect(o, side ? grow(box, 2) : box)) score += 70;
-              for (const e of edges) if (crossesRect(e, grow(box, 3))) score += 45;
+              for (const e of edges) if (crossesRect(e, grow(box, 3))) score += 95;
+              for (const gh of groupHeaders) if (overlaps(gh, box, 3)) score += 120;
 
               if (score < bestScore) {
                 bestScore = score;
@@ -1200,7 +1250,7 @@
           }
         }
         if (best && bestScore >= 60 && bestScore < 600) {
-          // It sits across or beside another line: find the stretch of this link that other lines leave free, and ask
+          // It sits across or beside another line or boundary edge: find the stretch of this link left free, and ask
           // for a wider gap so that stretch can hold the label. Widening a gap moves the line in its middle by half.
           let ask = null;
           for (const s of segs) {
@@ -1215,13 +1265,18 @@
               if (!crossesRect(o, band)) continue;
               cuts.push(s.vert ? [Math.min(o.a.y, o.b.y) - 6, Math.max(o.a.y, o.b.y) + 6] : [Math.min(o.a.x, o.b.x) - 6, Math.max(o.a.x, o.b.x) + 6]);
             }
+            for (const e of edges) {
+              const band = s.vert ? { l: at - half, r: at + half, t: lo, b: hi } : { l: lo, r: hi, t: at - half, b: at + half };
+              if (!crossesRect(e, band)) continue;
+              cuts.push(s.vert ? [Math.min(e.a.y, e.b.y) - 6, Math.max(e.a.y, e.b.y) + 6] : [Math.min(e.a.x, e.b.x) - 6, Math.max(e.a.x, e.b.x) + 6]);
+            }
             cuts.sort((p, q) => p[0] - q[0]);
             let free = 0, from = lo;
             for (const [c0, c1] of cuts) { free = Math.max(free, c0 - from); from = Math.max(from, c1); }
             free = Math.max(free, hi - from);
             if (free >= size) continue;
-            const deficit = 2 * (size - free) + 8;
-            if (!ask || deficit < ask.deficit) ask = { deficit: Math.min(deficit, s.vert ? 60 : 120), vert: s.vert, mid: s.vert ? (s.a.y + s.b.y) / 2 : (s.a.x + s.b.x) / 2, soft: true };
+            const deficit = Math.max(size - free + 12, 16);
+            if (!ask || deficit < ask.deficit) ask = { deficit: Math.min(deficit, s.vert ? 72 : 120), vert: s.vert, mid: s.vert ? (s.a.y + s.b.y) / 2 : (s.a.x + s.b.x) / 2, soft: true };
           }
           if (ask) widen.push(ask);
         }
@@ -1263,6 +1318,8 @@
         if (card) out.push(`the label of ${name(pills[i])} covers the card "${card.n.id}"`);
         const lane = this.lanes.find((ln) => ln.labelBox && overlaps(p, ln.labelBox, -1));
         if (lane) out.push(`the label of ${name(pills[i])} covers the lane name "${lane.label}"`);
+        const grp = this.groups.find((g) => g.labelAt && g.labelEl && overlaps(p, { l: g.labelAt.x, t: g.labelAt.y, r: g.labelAt.x + g.labelEl.offsetWidth, b: g.labelAt.y + g.labelEl.offsetHeight }, -1));
+        if (grp) out.push(`the label of ${name(pills[i])} covers the group name "${grp.label}"`);
         if (p.l < -1 || p.t < -1 || p.r > W + 1 || p.b > H + 1) out.push(`the label of ${name(pills[i])} runs past the edge of the drawing`);
       }
       return out;
@@ -1397,7 +1454,8 @@
           continue;
         }
         const b = g.box;
-        under.append(svgEl('rect', { class: `grp kind-${g.kind} depth-${Math.min(g.depth, 3)}${g.removed ? ' is-removed' : ''}`, x: b.l, y: b.t, width: b.r - b.l, height: b.b - b.t, rx: M.groupRadius }));
+        g.rectEl = svgEl('rect', { class: `grp kind-${g.kind} depth-${Math.min(g.depth, 3)}${g.removed ? ' is-removed' : ''}`, x: b.l, y: b.t, width: b.r - b.l, height: b.b - b.t, rx: M.groupRadius });
+        under.append(g.rectEl);
         g.labelEl.style.display = '';
         g.labelEl.style.left = `${g.labelAt.x}px`;
         g.labelEl.style.top = `${g.labelAt.y}px`;
@@ -1502,7 +1560,7 @@
         const used = CATEGORIES.filter((c) => this.nodes.some((n) => n.cat === c));
         for (const c of used) add('lsw-cat', names[c] || T.cats[c], { cat: c });
       }
-      const kinds = LINK_KINDS.filter((k) => this.links.some((l) => l.kind === k));
+      const kinds = LINK_KINDS.filter((k) => this.links.some((l) => l.kind === k && (k !== 'sync' || !l.main)));
       for (const k of kinds) add(`lsw-line k-${k}`, names[k] || T.lines[k]);
       if (this.links.some((l) => l.main)) add('lsw-line main', names.main || T.lines.main);
       if (this.links.some((l) => l.both)) add('lsw-line both', names.both || T.lines.both);
@@ -1596,11 +1654,14 @@
       this.allBtn.hidden = this.state.step < 0;
       if (tr?.node) {
         const n = tr.node;
+        const allLinks = [...n.links, ...this.groups.filter((g) => g.links.length && g.members?.includes(n)).flatMap((g) => g.links)];
+        const seenLinks = [...new Set(allLinks)];
         // Its connections in the order of the steps (links without a step after them, as written).
         const at = (l) => (l.step && this.steps.includes(l.step) ? this.steps.indexOf(l.step) : this.steps.length);
-        const conns = [...n.links].sort((p, q) => at(p) - at(q) || p.n - q.n).map((l) => {
+        const conns = seenLinks.sort((p, q) => at(p) - at(q) || p.n - q.n).map((l) => {
           const label = l.label ? paren(`${l.label}${l.assumed ? '?' : ''}`) : '';
-          return l.a === n ? `→ ${this.nameOf(l.b)}${label}` : `← ${this.nameOf(l.a)}${label}`;
+          const outgoing = l.a === n || (l.a.isGroup && l.a.members?.includes(n));
+          return outgoing ? `→ ${this.nameOf(l.b)}${label}` : `← ${this.nameOf(l.a)}${label}`;
         });
         const desc = n.el.querySelector('.txt p')?.textContent.trim();
         this.info.replaceChildren();
@@ -1624,39 +1685,74 @@
       const key = this.steps[this.state.step];
       const stepIndex = (k) => this.steps.indexOf(k);
       const root = this.root;
-      const onNodes = new Set(), onLinks = new Set();
+      const onNodes = new Set(), onGroups = new Set(), onLinks = new Set();
+      const markTarget = (target, nodeSet, groupSet) => {
+        if (target.isGroup) {
+          groupSet.add(target);
+          for (const m of target.members || []) nodeSet.add(m);
+        } else nodeSet.add(target);
+      };
       if (tr?.node) {
         onNodes.add(tr.node);
         for (const l of tr.node.links) {
           onLinks.add(l);
-          onNodes.add(l.a);
-          onNodes.add(l.b);
+          markTarget(l.a, onNodes, onGroups);
+          markTarget(l.b, onNodes, onGroups);
+        }
+        for (const g of this.groups) {
+          if (g.links.length && g.members?.includes(tr.node)) {
+            onGroups.add(g);
+            for (const l of g.links) {
+              onLinks.add(l);
+              markTarget(l.a, onNodes, onGroups);
+              markTarget(l.b, onNodes, onGroups);
+            }
+          }
         }
       } else if (tr?.link) {
         onLinks.add(tr.link);
-        onNodes.add(tr.link.a);
-        onNodes.add(tr.link.b);
+        markTarget(tr.link.a, onNodes, onGroups);
+        markTarget(tr.link.b, onNodes, onGroups);
       } else if (tr?.step) {
-        for (const l of this.links) if (l.step === tr.step) (onLinks.add(l), onNodes.add(l.a), onNodes.add(l.b));
+        for (const l of this.links) if (l.step === tr.step) (onLinks.add(l), markTarget(l.a, onNodes, onGroups), markTarget(l.b, onNodes, onGroups));
+        for (const n of this.nodes) if (n.step === tr.step || n.chipSteps.some((c) => c.step === tr.step)) onNodes.add(n);
       }
-      const tracing = onNodes.size > 0;
+      const tracing = onNodes.size > 0 || onGroups.size > 0;
       root.classList.toggle('is-trace', tracing);
       const stepping = !tracing && key !== undefined;
       root.classList.toggle('is-step', stepping);
-      const cur = new Set(), done = new Set(), curNodes = new Set(), doneNodes = new Set();
+      const cur = new Set(), done = new Set(), curNodes = new Set(), doneNodes = new Set(), curGroups = new Set(), doneGroups = new Set();
       if (stepping) {
         const at = this.state.step;
         for (const l of this.links) {
           if (!l.step) continue;
           const i = stepIndex(l.step);
-          if (i === at) (cur.add(l), curNodes.add(l.a), curNodes.add(l.b));
-          else if (i >= 0 && i < at) (done.add(l), doneNodes.add(l.a), doneNodes.add(l.b));
+          if (i === at) (cur.add(l), markTarget(l.a, curNodes, curGroups), markTarget(l.b, curNodes, curGroups));
+          else if (i >= 0 && i < at) (done.add(l), markTarget(l.a, doneNodes, doneGroups), markTarget(l.b, doneNodes, doneGroups));
+        }
+        for (const n of this.nodes) {
+          const allN = [n.step, ...n.chipSteps.map((c) => c.step)].filter(Boolean);
+          for (const sk of allN) {
+            const i = stepIndex(sk);
+            if (i === at) curNodes.add(n);
+            else if (i >= 0 && i < at) doneNodes.add(n);
+          }
         }
       }
       for (const n of this.nodes) {
         n.el.classList.toggle('on', onNodes.has(n));
         n.el.classList.toggle('cur', curNodes.has(n));
         n.el.classList.toggle('done', doneNodes.has(n) && !curNodes.has(n));
+        if (n.stepBadge) n.stepBadge.classList.toggle('cur', stepping && n.step === key);
+        for (const c of n.chipSteps) c.el.classList.toggle('cur', stepping && c.step === key);
+      }
+      for (const g of this.groups) {
+        const gOn = onGroups.has(g), gCur = curGroups.has(g), gDone = doneGroups.has(g) && !gCur;
+        for (const e of [g.rectEl, g.labelEl].filter(Boolean)) {
+          e.classList.toggle('on', gOn);
+          e.classList.toggle('cur', gCur);
+          e.classList.toggle('done', gDone);
+        }
       }
       for (const l of this.links) {
         const on = onLinks.has(l), c = cur.has(l), d = done.has(l);

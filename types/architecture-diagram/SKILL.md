@@ -5,7 +5,7 @@ description: >-
   a picture of an old diagram: on a whiteboard people edit and comment on (the default), on a design canvas for a
   polished picture to export into docs and slides, or as an interactive explainer page. Six built-in styles (clean,
   dark, cloud, C4, sketch, mono), eight layouts (layered, pipeline, hub, nested boundaries, event-driven, network
-  topology, sequence, before/after) and 202 original icons for generic components, network devices, AWS,
+  topology, sequence, before/after) and 212 original icons for generic components, network devices, AWS,
   Google Cloud, Azure and Kubernetes. Use when someone asks for an architecture diagram, a system design or cloud
   diagram, a network topology, a deployment or data-flow diagram, or to redraw one.
 ---

@@ -82,11 +82,12 @@ Several diagrams on a page each need their own `id`, player, legend and step lis
 | --- | --- |
 | `id` | Required, unique on the page; links name it. |
 | `data-at` | `"col,row"`, from `1,1` at the top left. One card a cell. |
-| `data-span` | `"cols,rows"` to fill several cells, e.g. `"4"` or `"4,1"` for a bus across four columns. |
+| `data-span` | `"cols,rows"` to fill several cells, e.g. `"4"` or `"4,1"` for a bus or wide gateway across columns. Reserve `data-span` for genuinely spanning bars (event bus, wide API gateway), not single services: in the `cloud` style, spanned cards render as bars instead of borderless tiles. |
 | `data-cat` | `client` `edge` `compute` `data` `messaging` `ai` `security` `observability` `external`: its colour and legend entry. |
 | `data-icon` | An icon id from `reference/icon-catalog.md` (generic, `network-*`, `aws-*`, `gcp-*`, `azure-*`, `k8s-*`). Omit for no icon. |
 | `data-c4` | In the `c4` style, the type line: `Person`, `Software System`, `Container: Go`, `Component`, `External System: …`, or in Chinese `人` (or `用户`), `软件系统` (or `系统`), `容器：Go`, `组件`, `外部系统：…` (or `外部`). Its first word sets the C4 role and colour, with or without a colon after it. Without it the role comes from `data-cat` and the icon, and the `<small>` becomes the technology. |
 | `data-count` | `3` shows a ×3 badge for identical copies. |
+| `data-step` | Optional step key (e.g. `6`) on a `.node` or an inner `<span class="chip" data-step="6">` for an in-component step (such as a wallet check or in-memory order-book match). Draws a step badge on the card or chip and participates in the step player just like a link step. |
 | `data-change` | `added`, `changed` or `removed`, for `compare` (below). Once a diagram uses it, a card's colour says what happened to it, not its category (its icon still says that): kept cards take the style's plain grey, `added` is green, `changed` amber (say what changed on its `<small>` line), and `removed` has no fill, a grey dashed edge, faded words and "(removed)" / "（已移除）" after its name. `mono` has no green: added takes its blue, changed a heavier black edge. The legend lists the changes used instead of the categories. |
 | `data-assumed` | A part you inferred rather than were told: dashed, with "?" after the name. In a diagram with `data-change` it only takes the "?" and keeps its change's edge, since a dashed edge there means removed. |
 | `<b>` | The name, required. Two or three words. |
@@ -102,6 +103,7 @@ Several diagrams on a page each need their own `id`, player, legend and step lis
 
 | Attribute | Values |
 | --- | --- |
+| `id` | Optional, unique on the page: give a group an `id` when a link should start or end on the whole group's boundary edge (e.g. an API gateway routing to a domain group, or a monitor watching a cluster). |
 | `data-area` | `"c1,r1 c2,r2"`: the cells it encloses, corners included. |
 | `data-kind` | Shaded box: `boundary` (default), `cloud`, `account`, `vpc`, `subnet-public`, `subnet-private`, `cluster`, `zone`, `dmz`, `panel` (bold title, for `compare`). Dashed outline: `group`, `region`, `az`, `asg`, `onprem`, `namespace`, `system`, `security-group`. The `cloud` and `dark` styles colour the AWS kinds as AWS does. |
 | `data-label` | Its name, drawn in its top-left corner (bottom-left in `c4`) where no line runs. |
@@ -129,9 +131,9 @@ Use lanes for the tiers of `layered` (rows) and the stages of `pipeline` (column
 
 | Attribute | Values |
 | --- | --- |
-| `data-from`, `data-to` | Node ids; the arrowhead is at `data-to`. |
+| `data-from`, `data-to` | Node ids, or a `.group` id when the arrow starts or ends on a whole group's boundary edge; the arrowhead is at `data-to`. |
 | `data-label` | Optional; what moves or the protocol, 1–2 words (`HTTPS`, `order.created`, `top 20`). Long labels widen gaps and shrink the whole drawing. |
-| `data-kind` | `sync` (default, solid: a call that waits), `async` (dashed: an event or message), `stream` (dotted, moving: a stream). |
+| `data-kind` | `sync` (default, solid: a call that waits), `async` (dashed: an event, batch or background path), `stream` (dotted, moving: a real-time stream). When a diagram has three distinct flows (such as critical path, real-time market data and reporting), map them to `data-main`, `data-kind="stream"` and `data-kind="async"` and rename them with `data-names` on the legend. |
 | `data-step` | A key in the step player, e.g. `1`, `2`, `4a`, `A`. Several links may share a key; it is drawn as a badge on the label. |
 | `data-main` | Draws the main path in the accent colour. Mark the 4–8 hops a reader should follow. |
 | `data-both` | An arrowhead at both ends: one line for a two-way link with one label. A request and its reply are two links (below). |

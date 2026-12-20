@@ -127,8 +127,8 @@ export const S = {
   },
   sketch: {
     bg: '#FFFDF7', text: '#1E1E1E', body: '#1E1E1E', muted: '#4A4A4A', arrow: '#1E1E1E', aw: 2, accent: '#1971C2', mw: 3,
-    fill: { yellow: '#FFEC99', blue: '#A5D8FF', green: '#B2F2BB', red: '#FFC9C9', violet: '#D0BFFF', orange: '#FFD8A8', grey: '#E9ECEF' },
-    catFill: { client: 'blue', edge: 'violet', compute: 'orange', data: 'green', messaging: 'yellow', security: 'red' },
+    fill: { yellow: '#FFEC99', blue: '#A5D8FF', green: '#B2F2BB', red: '#FFC9C9', violet: '#D0BFFF', orange: '#FFD8A8', cyan: '#99E9F2', lime: '#E9FAC8', grey: '#E9ECEF' },
+    catFill: { client: 'blue', edge: 'violet', compute: 'orange', data: 'green', messaging: 'yellow', security: 'red', ai: 'cyan', observability: 'lime' },
     badge: ['#1E1E1E', '#FFFDF7'], name: [18, 700, 22], sub: [14, 400, 18], label: [15, 400],
   },
   mono: {

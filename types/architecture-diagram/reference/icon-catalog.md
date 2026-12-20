@@ -1,6 +1,6 @@
 # Icon catalog
 
-202 icons in six groups: generic (92), network (17), aws (44), gcp (16), azure (20), k8s (13), 12 of them boundary badges. Ids are
+212 icons in six groups: generic (96), network (17), aws (50), gcp (16), azure (20), k8s (13), 12 of them boundary badges. Ids are
 lower case; every group but `generic` is the id's prefix (`aws-s3`, `network-router`). Every icon is an original drawing
 made for this template, not a vendor's official icon; AWS, Google Cloud, Azure and Kubernetes names are trademarks of
 their owners and only say which service a tile stands for. An icon says what a component is: its name still goes in
@@ -77,7 +77,7 @@ that glyph on a tile in the colour of the service's vendor category (the markup 
 whiteboard, the glyph's image coloured as `reference/whiteboard.md` says). Never draw or paste a vendor's own icon
 or logo, and never borrow the tile of a different service.
 
-## Generic (92)
+## Generic (96)
 
 Line glyphs for component cards in any style. `user` and `users` are the only people: never on a whiteboard.
 
@@ -118,6 +118,8 @@ Line glyphs for component cards in any style. `user` and `users` are the only pe
 | `firewall` | Firewall | edge | network firewall, security group, ACL, 防火墙 |
 | `private-network` | Private network | edge | VPC, VNet, private cloud, isolated network, 私有网络 |
 | `proxy` | Proxy | edge | reverse proxy, Nginx, Envoy, sidecar, 代理, 反向代理 |
+| `service-discovery` | Service discovery | edge | service registry, Consul, Eureka, etcd, Nacos, 服务注册, 服务发现 |
+| `rate-limiter` | Rate limiter | edge | throttle, quota, token bucket, leaky bucket, 限流, 流控 |
 | `waf` | Web application firewall | security | WAF, bot protection, OWASP, Web 防火墙 |
 | `vpn` | VPN | security | tunnel, private link, site-to-site, 专线, 隧道 |
 | `identity` | Identity provider | security | IdP, SSO, OAuth, OIDC, auth, 身份认证, 登录 |
@@ -145,6 +147,8 @@ Line glyphs for component cards in any style. `user` and `users` are the only pe
 | `video` | Video | data | video file, clip, recording, live video, media asset, camera, 视频, 录像, 视频文件 |
 | `registry` | Artifact registry | data | container registry, packages, npm, Docker Hub, ECR, 镜像仓库, 制品库 |
 | `config` | Configuration | data | settings, config store, parameters, ConfigMap, 配置 |
+| `ledger` | Ledger | data | accounting, double-entry, journal, audit log, 账本, 总账, 记账 |
+| `wallet` | Wallet | data | balance, account, funds, digital wallet, 钱包, 余额, 资金 |
 | `queue` | Message queue | messaging | queue, SQS, RabbitMQ, jobs, 消息队列 |
 | `topic` | Pub/sub topic | messaging | topic, pub/sub, channel, fan-out, SNS, 主题, 发布订阅 |
 | `stream` | Event stream | messaging | Kafka, Kinesis, log, streaming, 流, 流处理 |
@@ -200,7 +204,7 @@ Devices for network topology diagrams.
 | `network-patch-panel` | Patch panel | edge | cabling, ports, structured cabling, 配线架 |
 | `network-satellite` | Satellite link | external | satellite, dish, uplink, ground station, 卫星 |
 
-## AWS (37 + 7 boundary badges)
+## AWS (43 + 7 boundary badges)
 
 Rounded-square tiles in AWS family colours.
 
@@ -231,6 +235,12 @@ Rounded-square tiles in AWS family colours.
 | `aws-route53` | Amazon Route 53 | edge | `dns` | DNS, domain |
 | `aws-elb` | Elastic Load Balancing | edge | `load-balancer` | ALB, NLB, load balancer |
 | `aws-nat-gateway` | NAT gateway | edge | `network-router` | VPC, outbound, NAT |
+| `aws-igw` | Internet gateway | edge | `internet` | IGW, VPC, public internet, 互联网网关 |
+| `aws-transit-gateway` | AWS Transit Gateway | edge | `network-l3-switch` | TGW, hub, multi-VPC, 中转网关 |
+| `aws-vpc-endpoint` | VPC Endpoint / PrivateLink | edge | `ingress` | PrivateLink, gateway endpoint, interface endpoint, 私网端点 |
+| `aws-direct-connect` | AWS Direct Connect | edge | `proxy` | DX, dedicated link, on-premises, 专线 |
+| `aws-vpn` | AWS VPN | edge | `vpn` | VGW, virtual private gateway, site-to-site VPN, client VPN, VPN 网关 |
+| `aws-vpc-peering` | VPC Peering | edge | `network-switch` | peering, VPC interconnect, 对等连接 |
 | `aws-iam` | AWS IAM | security | `identity` | roles, policies, permissions, 权限 |
 | `aws-cognito` | Amazon Cognito | security | `lock` | user pool, sign-in, OAuth |
 | `aws-waf` | AWS WAF | security | `waf` | web application firewall |

@@ -10,7 +10,7 @@ instructions and `reference/diagrams.md` cover the format; this file adds what a
 | 架构图 Diagram | `Main.dc.html`, 1600 × 1000 | **Yours.** A placeholder in `clean` + `layered` (bands, 12 cards, steps 1–7, step list, legend): rewrite it. More diagrams go beside it as `02-<name>.dc.html`. |
 | 布局库 Layouts | `layout-layered`, `-pipeline`, `-hub`, `-nested`, `-event`, `-network`, `-sequence`, `-compare` (`.dc.html`), 1200 × 800 (`compare` 1200 × 960) | One board per layout, each drawn in one style: `clean`, `dark`, `dark`, `cloud`, `clean`, `mono`, `c4`, `sketch`. |
 | 样式库 Styles | `Styles.dc.html`, 1920 × 1300 | The six styles: swatches with hex values, the same small diagram in each. |
-| 元素库 Elements | `Elements.dc.html`, 1600 × 3320 | Every icon as an inline `<svg data-icon="…">`, one per line; copy, never edit (Icons, below). |
+| 元素库 Elements | `Elements.dc.html`, 1600 × 3430 | Every icon as an inline `<svg data-icon="…">`, one per line; copy, never edit (Icons, below). |
 
 Keep the library pages. The starter's `canvas.json` has no `title`: add one, the artifact's own name (the name the
 person gave it, in quotes in their first request, or the title you created the artifact with), never a placeholder
@@ -85,10 +85,12 @@ Other styles keep the structure and change the style after `box-sizing: border-b
 | sketch | `padding: 0 14px; display: flex; align-items: center; gap: 10px; background: <marker fill>; border: 2px solid #1E1E1E; border-radius: 14px 6px 12px 5px / 6px 12px 5px 14px; color: #1E1E1E; font-size: 18px; line-height: 22px` | 28, `#1E1E1E`, stroke-width 2 | 700 / 14 px, line 18 |
 | mono | `padding: 0 12px; display: flex; align-items: center; gap: 10px; background: #FFFFFF (or #F3F4F6, #E5E7EB by depth); border: 1.25px solid #111827; border-radius: 4px; color: #111827; font-size: 14.5px; line-height: 19px` | 24, `#111827` | 600 / 12 px, line 16, `#4B5563` |
 
-Widen a card until its name fits on one line (196 × 64 at 15 px). The second line, when `detailed`, is the part's
-technology, and for software you run its port where the port tells something (`PostgreSQL :5432`); a managed
-service gets no port (443 on every one of them says nothing). Replicas: two copies of its box 6 and 12 px up and
-right, just before it, faded.
+Widen a card until BOTH its name and its second line fit on one line each (196 × 64 at 15 px; widen to 240–272 for
+long names or multi-tool subtitles like `Sentry · Grafana · Prometheus`). The second line, when `detailed`, is the
+part's technology, and for software you run its port where the port tells something (`PostgreSQL :5432`); a managed
+service gets no port (443 on every one of them says nothing). Replicas: two copies of its box **5 and 10 px down and
+right** (just before it, faded), so incoming top arrows never cross ghost cards; count the +10 px overhang when
+placing right/bottom arrows and labels.
 
 - **Assumed** (a part the material never mentions): a dashed edge and `?` after the name; in `cloud`, the outline
   below. A part whose job is known but not its technology is a normal card; the technology you picked goes in the
@@ -117,6 +119,10 @@ shows: the tile and each caption line at its own width.
   `layout-nested` are 164 apart for the 82 px "1 HTTPS". Place such a label by its own `left`, not centred on the
   whole arrow. Between subnet rows there is no room: put the label beside the tile it reaches, inside one boundary
   (`4 SQL` on `layout-nested`).
+- **Boundary-straddling gateways** (IGW, VGW, VPC Endpoints on a VPC edge; an ALB between two AZs): place the tile
+  centred on the boundary edge (or in a ≥ 72 px lane between AZ 1 and AZ 2) with an opaque white halo
+  (`background: #FFFFFF; padding: 4px 6px; border-radius: 8px;`) so no border line cuts behind the icon or caption,
+  and leave ≥ 16 px below its caption before the next boundary box.
 - **Assumed**: the tile and caption inside a dashed `#7D8998` outline, 1 px, radius 8, 8 px out from them all round
   (`padding: 7px`), a `?` after the name. The outline is now the card: its `top` is the tile's top − 8 so the tile
   stays in line with its row, lines meet its sides at the tile's middle and its top and bottom edges.
@@ -259,9 +265,11 @@ where, and work out the coordinates again for your artboard:
 
 1. Run the design type's check on the folder (`open-artifacts check <root>`, or the `check` call) and fix every error.
 2. Look at the artboard as a picture (your visual review, else the design type's `reference/checking.md`)
-   and go through SKILL.md, Checking. Usual faults: a name wrapping (widen the card), a label on a boundary's edge
-   or name, a label touching a tile or caption, a line meeting a cloud card below its tile's middle, a tip short of
-   or inside a card, a legend entry nothing uses, a cloud legend naming the other styles' categories.
+   and go through SKILL.md, Checking. Usual faults: a name or subtitle wrapping onto two lines inside a 64–68 px card
+   (widen the card), a multi-segment elbow passing behind an unrelated card (verify every segment against every card's
+   bounding box), a label on a boundary's edge or name, a label touching a tile or caption, a boundary line cutting
+   behind a straddling gateway tile (add a white halo), a line meeting a cloud card below its tile's middle, a tip
+   short of or inside a card, a legend entry nothing uses, a cloud legend naming the other styles' categories.
 
 ## Export
 

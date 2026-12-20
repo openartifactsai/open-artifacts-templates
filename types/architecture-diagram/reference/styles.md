@@ -160,11 +160,11 @@ Draw one level at a time (context, container or component) and say which in the 
 | Token | Value |
 | --- | --- |
 | paper / ink | `#FFFDF7` / `#1E1E1E`, 2 px lines |
-| fills | yellow `#FFEC99`, blue `#A5D8FF`, green `#B2F2BB`, red `#FFC9C9`, violet `#D0BFFF`, orange `#FFD8A8`, grey `#E9ECEF` |
+| fills | yellow `#FFEC99`, blue `#A5D8FF`, green `#B2F2BB`, red `#FFC9C9`, violet `#D0BFFF`, orange `#FFD8A8`, cyan `#99E9F2`, lime `#E9FAC8`, grey `#E9ECEF` |
 | type | Kalam, with a Kaiti fallback for Chinese (on a canvas and a page; a whiteboard has its own hand) |
 
 Categories take the fills in the order client blue, edge violet, compute orange, data green, messaging yellow,
-security red, everything else grey.
+security red, ai cyan, observability lime, external grey.
 Main-path accent: `#1971C2`.
 
 ## mono

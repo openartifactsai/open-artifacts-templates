@@ -199,6 +199,10 @@ const generic = [
     glyph: `${cloudPath(-0.75)}<rect x="8" y="12.25" width="8" height="6" rx="1.25" fill="currentColor" stroke="none"/><path d="M10 12.25v-1.25a2 2 0 0 1 4 0v1.25"/>` },
   { id: 'proxy', name: 'Proxy', category: 'edge', keywords: ['reverse proxy', 'Nginx', 'Envoy', 'sidecar', '代理', '反向代理'],
     glyph: '<rect x="8" y="6.5" width="8" height="11" rx="2"/><path d="M2.5 12H8M16 12h5.5M18.75 9.25 21.5 12l-2.75 2.75"/><path d="M5.25 9.25 8 12l-2.75 2.75"/>' },
+  { id: 'service-discovery', name: 'Service discovery', category: 'edge', keywords: ['service registry', 'Consul', 'Eureka', 'etcd', 'Nacos', '服务注册', '服务发现'],
+    glyph: '<circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M9.6 10.2 6.6 7.5M14.4 10.2l3-2.7M9.6 13.8l-3 2.7M14.4 13.8l3 2.7"/>' },
+  { id: 'rate-limiter', name: 'Rate limiter', category: 'edge', keywords: ['throttle', 'quota', 'token bucket', 'leaky bucket', '限流', '流控'],
+    glyph: '<path d="M4.2 17.5a8.5 8.5 0 1 1 15.6 0"/><path d="M12 15.5l4.2-4.8"/><circle cx="12" cy="16" r="1.75"/><path d="M6.5 14h1.5M16 14h1.5M12 7v1.5"/>' },
 
   // Security
   { id: 'waf', name: 'Web application firewall', category: 'security', keywords: ['WAF', 'bot protection', 'OWASP', 'Web 防火墙'],
@@ -257,6 +261,10 @@ const generic = [
     glyph: '<path d="M2.5 20.5h19"/><rect x="4" y="13.5" width="7" height="7" rx="1"/><rect x="13" y="13.5" width="7" height="7" rx="1"/><rect x="8.5" y="4.75" width="7" height="7" rx="1"/>' },
   { id: 'config', name: 'Configuration', category: 'data', keywords: ['settings', 'config store', 'parameters', 'ConfigMap', '配置'],
     glyph: '<path d="M3.5 6.5H8M12 6.5h8.5M3.5 12H14M18 12h2.5M3.5 17.5H5.5M9.5 17.5h11"/><circle cx="10" cy="6.5" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="7.5" cy="17.5" r="2"/>' },
+  { id: 'ledger', name: 'Ledger', category: 'data', keywords: ['accounting', 'double-entry', 'journal', 'audit log', '账本', '总账', '记账'],
+    glyph: `<rect x="3.5" y="3" width="17" height="18" rx="2"/><path d="M8 3v18M11.5 8h6M11.5 12h6M11.5 16h4"/>${dot(5.75, 8, 0.75)}${dot(5.75, 12, 0.75)}${dot(5.75, 16, 0.75)}` },
+  { id: 'wallet', name: 'Wallet', category: 'data', keywords: ['balance', 'account', 'funds', 'digital wallet', '钱包', '余额', '资金'],
+    glyph: `<path d="M3.5 7V5.5A1.5 1.5 0 0 1 5 4h12.5a1.5 1.5 0 0 1 1.5 1.5V7"/><rect x="3.5" y="7" width="17" height="13" rx="2"/><path d="M15.5 11.5h5v4h-5a2 2 0 0 1 0-4z"/>${dot(16.75, 13.5, 0.8)}` },
 
   // Messaging
   { id: 'queue', name: 'Message queue', category: 'messaging', keywords: ['queue', 'SQS', 'RabbitMQ', 'jobs', '消息队列'],
@@ -400,6 +408,12 @@ const aws = [
   { id: 'aws-route53', name: 'Amazon Route 53', category: 'edge', uses: 'dns', tile: tile(AWS.networking), keywords: ['DNS', 'domain'] },
   { id: 'aws-elb', name: 'Elastic Load Balancing', category: 'edge', uses: 'load-balancer', tile: tile(AWS.networking), keywords: ['ALB', 'NLB', 'load balancer'] },
   { id: 'aws-nat-gateway', name: 'NAT gateway', category: 'edge', uses: 'network-router', tile: tile(AWS.networking), keywords: ['VPC', 'outbound', 'NAT'] },
+  { id: 'aws-igw', name: 'Internet gateway', category: 'edge', uses: 'internet', tile: tile(AWS.networking), keywords: ['IGW', 'VPC', 'public internet', '互联网网关'] },
+  { id: 'aws-transit-gateway', name: 'AWS Transit Gateway', category: 'edge', uses: 'network-l3-switch', tile: tile(AWS.networking), keywords: ['TGW', 'hub', 'multi-VPC', '中转网关'] },
+  { id: 'aws-vpc-endpoint', name: 'VPC Endpoint / PrivateLink', category: 'edge', uses: 'ingress', tile: tile(AWS.networking), keywords: ['PrivateLink', 'gateway endpoint', 'interface endpoint', '私网端点'] },
+  { id: 'aws-direct-connect', name: 'AWS Direct Connect', category: 'edge', uses: 'proxy', tile: tile(AWS.networking), keywords: ['DX', 'dedicated link', 'on-premises', '专线'] },
+  { id: 'aws-vpn', name: 'AWS VPN', category: 'edge', uses: 'vpn', tile: tile(AWS.networking), keywords: ['VGW', 'virtual private gateway', 'site-to-site VPN', 'client VPN', 'VPN 网关'] },
+  { id: 'aws-vpc-peering', name: 'VPC Peering', category: 'edge', uses: 'network-switch', tile: tile(AWS.networking), keywords: ['peering', 'VPC interconnect', '对等连接'] },
   { id: 'aws-iam', name: 'AWS IAM', category: 'security', uses: 'identity', tile: tile(AWS.security), keywords: ['roles', 'policies', 'permissions', '权限'] },
   { id: 'aws-cognito', name: 'Amazon Cognito', category: 'security', uses: 'lock', tile: tile(AWS.security), keywords: ['user pool', 'sign-in', 'OAuth'] },
   { id: 'aws-waf', name: 'AWS WAF', category: 'security', uses: 'waf', tile: tile(AWS.security), keywords: ['web application firewall'] },

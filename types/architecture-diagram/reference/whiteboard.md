@@ -78,10 +78,10 @@ const w14 = (s) => [...s].reduce((w, c) => w +
   : /[\s.,:;'|!ilIj]/.test(c) ? 4                                        // narrow
   : /[A-Z0-9#$%&?@]/.test(c) ? 9                                         // other capitals, digits
   : /[frt()[\]\/\-"]/.test(c) ? 5 : 7.5), 0);                            // semi-narrow, other small letters
-const w16b = (s) => [...s].reduce((w, c) => w + (w14(c) === 14 ? 16 : w14(c) * 1.2), 0); // a bold card name
+const w16b = (s) => [...s].reduce((w, c) => w + (w14(c) === 14 ? 16 : w14(c) * 1.32), 0); // a bold card name (includes bold spread)
 ```
 
-`HTTPS` 45, `order.created` 84, `DNS 查询` 59, `Auto Scaling 组` 98; bold `订单服务` 64, `Order API` 72.
+`HTTPS` 45, `order.created` 84, `DNS 查询` 59, `Auto Scaling 组` 98; bold `订单服务` 64, `Order API` 80, `Payment Service` 136.
 
 ## How colours behave on a light and a dark board
 
@@ -125,10 +125,12 @@ A card is a block, its glyph and its words, grouped (e3–e5 in the worked examp
   vague (SKILL.md), the name at (x + 60, y + 10) and the short grey line at (x + 60, y + 34).
 - **Detailed**: 200 × 72, glyph 32 at (x + 16, y + 20), the name at (x + 60, y + 14), the second line at
   (x + 60, y + 38); a name alone at y + 25.
-- **Wraps** (w − 72): a 200-wide card (wrap 128) holds a bold name of 8 Chinese characters or about 16 letters
-  (`w16b` ≤ 128), a second line of 9 Chinese characters or about 17 letters (`w14` ≤ 128); 240 wide (wrap 168): 10
-  and 12; 160 wide (wrap 88): 5 and 6, or about 10 letters. Longer: a wider card or shorter words; a wrapped line
-  spills under the card.
+- **Wraps** (w − 72): keep 12 spare under `wrap` because bold words wrap at spaces earlier than raw character sums.
+  A 200-wide card (wrap 128) holds a bold name of at most 7 Chinese characters or ~12 Latin letters (`w16b` ≤ 116), and
+  a second line of 8 Chinese characters or ~15 letters (`w14` ≤ 116); 240 wide (wrap 168): 10 Chinese or ~16 Latin
+  (`Payment Service`, `Payment Executor`) and 11 / ~20; 160 wide (wrap 88): 5 and 6, or ~9 Latin letters. Longer:
+  widen the card (`w = Math.ceil(w16b(name) / 8) * 8 + 88`) or shorten the words; a wrapped title drops directly onto
+  the second line at `y + 34`.
 - **Icons**: read `reference/icons/<group>.json` (`Artifact {action: "read", type_url:
   "open-artifacts://type/architecture-diagram", path: "reference/icons/aws.json"}`, only the groups you need; ids in
   `reference/icon-catalog.md`). Copy an entry's `src` into an image like e4 and change what the entry has for a tile:
@@ -239,13 +241,15 @@ Every other line names its weight: an arrow without one is drawn 3 wide, as heav
   `看不清?`, `房间/目录`, `端口 443`, `回答与出处`; ASCII brackets are fine. Free texts draw all of these, and the
   board cuts the line out under a text's whole box: where a label must keep its marks, write it as a text on the line
   (as for upright stretches, below).
-- **Upright stretches** show the line between a label's letters too. There, leave `label` out and write a text centred
-  on the stretch's middle (mx, my): size 14, the line's colour, `"textAlign": "center"`, `wrap` the label + 24,
+- **Upright stretches** show the line between a label's letters too — including multi-bend elbows whose longest leg is
+  vertical. There, leave `label` out and write a text centred on the stretch's middle (mx, my) — or on its horizontal
+  leg instead of the vertical one — size 14, the line's colour, `"textAlign": "center"`, `wrap` the label + 24,
   x = mx − wrap / 2, y = my − 10. That arrow takes `"heads": ["none", "arrow"]` (or `["none", "none"]`) instead of
   `head`, or it is drawn around the text.
-- So: 144 between cards for a labelled arrow (labels up to 90), 192 with a step number (or the label + 112), 70 for
-  an upright one; nothing but its own number within 16 of a label; no frame line in a label's span (a frame 24
-  outside its cards, 200 between the cards an arrow joins across it).
+- So: 144 between cards for a labelled horizontal arrow (labels up to 90), 192 with a step number (or the label + 112),
+  and **at least 104** (never 70) between cards for a labelled upright arrow so enough line shows above and below the
+  label; nothing but its own number within 16 of a label; no frame line in a label's span (a frame 24 outside its
+  cards, 200 between the cards an arrow joins across it).
 
 ## Steps
 
@@ -266,8 +270,9 @@ A `container` titled in the person's language ("图例"), outside every boundary
   row i centre `cy = Y + 34 + 28 × i`; the sample at x X + 24, 52 wide; its words at (X + 92, cy − 10), 14,
   `#334155`.
 - Samples: a line kind is an arrow from `[X + 24, cy]` to `[X + 76, cy]` with the real lines' colour, `dash`,
-  `weight` and `head`; a card colour is a 52 × 20 block in its fill and edge (`solid`); a panel is a 52 × 20
-  `container` in its edge colour; a frame is a headless line in its colour, dash and weight.
+  `weight` and `head`; a card colour is a 52 × 20 `rect` block in its fill and edge (`solid`) — not `rounded`, which
+  turns into a pill capsule at height 20; a panel is a 52 × 20 `container` in its edge colour; a frame is a headless
+  line in its colour, dash and weight.
 - Only what the diagram uses; the category colours together count as one mark (Marks). `mono`: line kinds and the
   grey levels only. When arrows could be read either way, the title says which: "图例 · 箭头指向数据流动的方向".
 
@@ -302,10 +307,15 @@ Cards are 200 × H (H 64 overview, 72 detailed) unless noted; x is a card's left
      896 for three, the most for two panels (1,840 across). The same component sits at the same column and row in
      every panel; a column a panel does not use stays empty there.
    - **Removed**, where it stood: a frame the card's size, `#6b7280`, `"dash": true`, `"weight": 1`, the glyph and
-     words `#6b7280` on open board, "（已移除）" after the name. Replaced in place: the frame goes round the parts that
-     replace it, from (x0 − 24, y0 − 24) to (x1 + 24, y1 + 56) where (x0, y0)–(x1, y1) is their box, its name at
-     (x0 − 8, y1 + 19), 14, `#6b7280`, "**Rails 单体**（已移除）". An arrow that crosses it keeps its label 24 clear of
-     the frame's lines.
+     words `#6b7280` on open board. Only append "（已移除）" / " (removed)" on line 1 when `w16b` stays ≤ wrap − 12;
+     otherwise keep the name alone on line 1 and put `已移除 · <原因>` on line 2 so the title never wraps onto it.
+     Replaced in place: the frame goes round the parts that replace it, from (x0 − 24, y0 − 24) to (x1 + 24, y1 + 56)
+     where (x0, y0)–(x1, y1) is their box, its name at (x0 − 8, y1 + 19), 14, `#6b7280`, "**Rails 单体**（已移除）". An
+     arrow that crosses it keeps its label 24 clear of the frame's lines.
+   - **Stage transitions** (for multi-stage architecture evolution, e.g. 2015 → 2017 → 2023): widen the gap between
+     panels from 48 to 112 and draw a bold arrow between each panel's right edge and the next panel's left edge
+     labelled with the trigger that forced the migration (e.g. `内存溢出`, `10s GC 停顿`), so the causal story reads at
+     a glance on the canvas itself.
    - **Under each panel**, 32 below it: its step list at the panel's x and the "what changes and why" text at
      x + (P + 48) / 2, both wrap (P − 48) / 2, P the panel's width; numbers restart in each panel; the proposal's
      text ends with its cost.
@@ -339,11 +349,11 @@ Three cards, clean, pipeline, overview. The claim alone first: `{"op":"set","pat
 {"op":"set","path":"elements/e16","data":{"type":"container","x":0,"y":312,"w":164,"h":140,"color":"white","text":"Legend"}},
 {"op":"set","path":"elements/e17","data":{"type":"arrow","from":[24,346],"to":[76,346],"color":"#475569","weight":1.5}},
 {"op":"set","path":"elements/e18","data":{"type":"text","x":92,"y":336,"text":"Call","size":14,"color":"#334155"}},
-{"op":"set","path":"elements/e19","data":{"type":"shape","kind":"rounded","x":24,"y":364,"w":52,"h":20,"color":"#eff6ff","stroke":"#3b82f6","solid":true,"text":""}},
+{"op":"set","path":"elements/e19","data":{"type":"shape","kind":"rect","x":24,"y":364,"w":52,"h":20,"color":"#eff6ff","stroke":"#3b82f6","solid":true,"text":""}},
 {"op":"set","path":"elements/e20","data":{"type":"text","x":92,"y":364,"text":"Client","size":14,"color":"#334155"}},
-{"op":"set","path":"elements/e21","data":{"type":"shape","kind":"rounded","x":24,"y":392,"w":52,"h":20,"color":"#fff7ed","stroke":"#f97316","solid":true,"text":""}},
+{"op":"set","path":"elements/e21","data":{"type":"shape","kind":"rect","x":24,"y":392,"w":52,"h":20,"color":"#fff7ed","stroke":"#f97316","solid":true,"text":""}},
 {"op":"set","path":"elements/e22","data":{"type":"text","x":92,"y":392,"text":"Service","size":14,"color":"#334155"}},
-{"op":"set","path":"elements/e23","data":{"type":"shape","kind":"rounded","x":24,"y":420,"w":52,"h":20,"color":"#ecfdf5","stroke":"#10b981","solid":true,"text":""}},
+{"op":"set","path":"elements/e23","data":{"type":"shape","kind":"rect","x":24,"y":420,"w":52,"h":20,"color":"#ecfdf5","stroke":"#10b981","solid":true,"text":""}},
 {"op":"set","path":"elements/e24","data":{"type":"text","x":92,"y":420,"text":"Data","size":14,"color":"#334155"}},
 {"op":"set","path":"elements/e25","data":{"type":"text","x":212,"y":288,"text":"**How an order is placed**\n**1** The browser sends the order\n**2** The API stores it","size":14,"wrap":360,"color":"#334155"}},
 {"op":"update","path":"board/meta","data":{"title":"Checkout","order":["e1","e2","e3","e4","e5","e6","e7","e8","e9","e10","e11","e12","e13","e14","e15","e16","e17","e18","e19","e20","e21","e22","e23","e24","e25"]}},

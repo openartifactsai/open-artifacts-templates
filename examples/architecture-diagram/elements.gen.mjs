@@ -124,7 +124,7 @@ write('starter/page/icons.svg', `<svg xmlns="http://www.w3.org/2000/svg" aria-hi
 // The design canvas's Elements artboard: every icon in a cell, grouped, with its id under it.
 
 const ARTBOARD_WIDTH = 1600;
-const ARTBOARD_HEIGHT = 3320; // the content needs 3314 at this width (measured in Chrome); change both together
+const ARTBOARD_HEIGHT = 3430; // the content needs ~3416 at this width (10 extra icons); change both together
 const COLUMNS = 10;
 const escapeHtml = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 

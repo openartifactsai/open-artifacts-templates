@@ -56,9 +56,14 @@ if (which === 'example' || which === 'all') {
   const boards = [
     { file: 'Main.dc.html', page: 'diagram', title: 'Real-time chat system', board: chatBoard() },
     { file: '02-saas-on-kubernetes.dc.html', page: 'diagram', title: 'SaaS app on Kubernetes', board: k8sBoard() },
+    // Drawn by an agent from the "polished" start prompt (cloud style, detailed), kept as it drew it: design.gen/drawn/.
+    { file: '03-video-on-aws.dc.html', page: 'diagram', title: 'AWS 上的短视频平台', w: 1920, h: 1080, drawn: true },
     ...starterBoards().filter((e) => e.page !== 'diagram'),
   ];
-  for (const e of boards) emit(EXAMPLE, e.file, e.board);
+  for (const e of boards) {
+    if (e.drawn) fs.copyFileSync(path.join(import.meta.dirname, 'drawn', e.file), path.join(EXAMPLE, e.file));
+    else emit(EXAMPLE, e.file, e.board);
+  }
   const es = ELEMENTS_SIZE();
   fs.copyFileSync(path.join(STARTER, 'Elements.dc.html'), path.join(EXAMPLE, 'Elements.dc.html'));
   write(path.join(EXAMPLE, 'canvas.json'), JSON.stringify(canvas('Real-time chat system', boards, [{ file: 'Elements.dc.html', page: 'elements', title: 'Elements: every icon, by group', w: es.w, h: es.h }]), null, 2) + '\n');

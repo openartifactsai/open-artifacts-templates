@@ -130,7 +130,10 @@ go outside every boundary (bottom or right).
 - **Limits**: 2–4 panels; each panel follows the limits of the layout it uses.
 - **Skeleton**: equal panels side by side (stages: left to right in time order), each titled, all drawn on the same
   skeleton (the same columns and rows) so the same component sits in the same place in every panel. Pick the skeleton
-  for the proposed panel and fit the current one into it; a column one panel does not use stays empty there.
+  for the proposed panel and fit the current one into it; a column one panel does not use stays empty there. For a
+  multi-stage evolution (e.g. 2015 → 2017 → 2023), draw transition arrows between consecutive panels labelled with the
+  bottleneck or trigger that drove each migration (such as "RAM overflow" or "10s GC pauses"), and put each stage's
+  scale metric in its panel title.
 - **Marks**: in `compare` a card's colour says what happened to it, not its category (its icon still says that), in
   every style and on every base:
   - **kept**: the style's plain card (its `external` grey);

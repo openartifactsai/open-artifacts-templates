@@ -35,12 +35,14 @@
         </div>
         data-at="col,row"   data-span="2" (columns) or "2,1"   data-cat: client edge compute data messaging ai
         security observability external   data-icon: an id from reference/icon-catalog.md
-        optional: data-c4="Container: Go"  data-count="3"  data-assumed  data-change="added|changed|removed"
+        optional: data-c4="Container: Go"  data-count="3"  data-step="6" (in-card step badge)  data-assumed  data-change="added|changed|removed"
+        <span class="chip" data-step="6">Wallet</span> puts a step badge inside an embedded sub-component chip.
         data-change (compare): cards are then coloured by change, not category; a removed card gets "(removed)".
         In the c4 style <small> is read as the technology; when it says what the part does, add data-c4 (also in
         Chinese: 人, 外部系统：Stripe, 容器：Go, 组件).
       A GROUP (a boundary) over cells, from its top-left cell to its bottom-right cell:
-        <div class="group" data-area="1,2 5,4" data-kind="vpc" data-label="VPC 10.0.0.0/16"></div>
+        <div class="group" id="domain-a" data-area="1,2 5,4" data-kind="vpc" data-label="VPC 10.0.0.0/16"></div>
+        Give a group an id when a link should start or end on the group's boundary edge (data-from / data-to).
         data-kind: boundary account cloud region az vpc subnet-public subnet-private security-group asg onprem
         cluster namespace dmz zone system panel   (dashed: group region az asg onprem namespace system security-group)
         data-change="removed" on a group: a removed part's dashed frame round the parts that replace it.

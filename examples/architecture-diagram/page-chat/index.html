@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN" data-style="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>对话式 AI 怎么处理一条消息</title>
+<meta name="description" content="一张可交互的架构图，讲一个类似 ChatGPT 的对话产品怎么处理用户发出的一条消息：Web 客户端、API 网关、鉴权、会话服务、内容安全审核、GPU 模型推理集群、存在向量库里的长期记忆，以及用 SSE 把回答流式推回浏览器。把鼠标移到组件上能看到它连着谁，也能一步步播放这条消息的流程，并在暗色、清爽、C4、手绘等六种样式之间切换。图下有逐步说明和几张关键设计取舍的卡片。适合当作 LLM 聊天应用的系统设计讲解、流式输出示意图。">
+<link rel="stylesheet" href="arch.css">
+<style>
+  /* Page-specific touches go here; the styles themselves live in arch.css. */
+  .below .steps-note { margin-top: 8px; }
+  .foot ul { margin: 4px 0 10px; padding-left: 1.2em; }
+  .foot li { margin: 2px 0; }
+  /* Cloud style: its tighter rows left no room for two labels on the paired lines; give them more height. */
+  [data-style="cloud"] #arch { --arch-gap-y: 92; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <div class="titles">
+      <h1 id="title">对话式 AI 怎么处理一条消息</h1>
+      <p class="lede" id="question">用户在网页上发出一条消息，到回答一段段流回屏幕，中间经过哪些部分、各自做什么。</p>
+      <span class="example">示例：虚构的系统，用来演示「暗色」样式和讲解页</span>
+    </div>
+    <div class="arch-styles" data-arch-styles></div>
+  </header>
+
+  <figure class="arch-figure" id="figure">
+    <div class="arch" id="arch" data-cols="3" data-rows="4"
+         aria-label="浏览器把消息经 API 网关发给会话服务，网关先请鉴权核对身份。会话服务把消息送内容安全审核，从向量库取出相关的长期记忆，再把拼好的 prompt 交给 GPU 模型推理集群。模型生成的 token 流回会话服务，输出也经过审核，然后经网关用 SSE 推回浏览器。回答结束后，值得记住的内容异步写回向量库。">
+
+      <div class="group" data-area="1,2 3,4" data-kind="boundary" data-label="服务端"></div>
+
+      <div class="node" data-c4="容器" id="web" data-at="2,1" data-cat="client" data-icon="browser">
+        <b>Web 客户端</b><small>浏览器</small>
+        <p>用户在这里输入消息、发出请求，再把 SSE 推回来的文字一段段显示出来。</p>
+      </div>
+
+      <div class="node" data-c4="容器" id="gw" data-at="2,2" data-cat="edge" data-icon="api-gateway">
+        <b>API 网关</b><small>唯一入口</small>
+        <p>所有请求都从这里进：先请鉴权核对身份，再转给会话服务；回答也经它用 SSE 推回浏览器。</p>
+      </div>
+      <div class="node" data-c4="容器" id="auth" data-at="3,2" data-cat="security" data-icon="identity">
+        <b>鉴权</b><small>核对身份</small>
+        <p>检查请求带的登录凭证是否有效，告诉网关这是谁、能不能用。</p>
+      </div>
+
+      <div class="node" data-c4="容器" id="memory" data-at="1,3" data-cat="ai" data-icon="vector-db">
+        <b>长期记忆</b><small>向量库</small>
+        <p>以前对话里值得记住的内容存成向量；按语义找出和这条消息最相关的几条。</p>
+      </div>
+      <div class="node" data-c4="容器" id="session" data-at="2,3" data-cat="compute" data-icon="server">
+        <b>会话服务</b><small>编排这一轮</small>
+        <p>一轮对话的总调度：送审、取记忆、拼 prompt、调模型，再把生成的文字转成 SSE 往回推。</p>
+      </div>
+      <div class="node" data-c4="容器" id="moderation" data-at="3,3" data-cat="security" data-icon="shield">
+        <b>内容安全审核</b><small>输入 · 输出</small>
+        <p>判断用户的消息和模型的回答是否违规；不通过就拦下这一轮。</p>
+      </div>
+
+      <div class="node" data-c4="容器" id="inference" data-at="2,4" data-cat="ai" data-icon="gpu">
+        <b>模型推理集群</b><small>GPU</small>
+        <p>在 GPU 上运行大模型，按 prompt 一个 token 一个 token 地生成回答，边生成边送回。</p>
+      </div>
+
+      <div class="link" data-from="web" data-to="gw" data-label="HTTPS" data-step="1" data-main></div>
+      <div class="link" data-from="gw" data-to="auth" data-label="校验凭证" data-step="2"></div>
+      <div class="link" data-from="gw" data-to="session" data-label="用户消息" data-step="3" data-main></div>
+      <div class="link" data-from="session" data-to="moderation" data-label="审核输入" data-step="4"></div>
+      <div class="link" data-from="session" data-to="memory" data-label="检索 top-k" data-step="5"></div>
+      <div class="link" data-from="session" data-to="inference" data-label="prompt" data-step="6" data-main></div>
+      <div class="link" data-from="inference" data-to="session" data-label="token 流" data-kind="stream" data-step="7" data-main></div>
+      <div class="link" data-from="session" data-to="moderation" data-label="审核输出" data-step="8"></div>
+      <div class="link" data-from="session" data-to="gw" data-label="SSE" data-kind="stream" data-step="9" data-main></div>
+      <div class="link" data-from="gw" data-to="web" data-label="SSE" data-kind="stream" data-step="9" data-main></div>
+      <div class="link" data-from="session" data-to="memory" data-label="写入记忆" data-kind="async" data-step="A"></div>
+    </div>
+    <div data-arch-player="arch"></div>
+    <div data-arch-legend="arch" data-names='{"compute":"业务服务","ai":"模型与记忆"}'></div>
+  </figure>
+
+  <div class="below">
+    <section aria-labelledby="flow-title">
+      <h2 id="flow-title">一条消息怎么走</h2>
+      <ol class="steps" data-for="arch">
+        <li data-step="1" id="step-1"><b>浏览器发出消息</b>，用 HTTPS 交给 API 网关，并让这个请求一直开着，等回答流回来。</li>
+        <li data-step="2" id="step-2"><b>网关请鉴权核对身份</b>，凭证无效的请求到这里就被拒，碰不到后面的服务。</li>
+        <li data-step="3" id="step-3"><b>网关把消息转给会话服务</b>，由它调度这一轮对话。</li>
+        <li data-step="4" id="step-4"><b>先审用户的输入</b>：内容安全审核不通过，就不再调用模型。</li>
+        <li data-step="5" id="step-5"><b>从长期记忆里取相关内容</b>：按语义在向量库里找出和这条消息最接近的几条。</li>
+        <li data-step="6" id="step-6"><b>拼好 prompt 交给推理集群</b>：消息、对话上下文和取到的记忆放在一起。</li>
+        <li data-step="7" id="step-7"><b>模型边生成边送回</b>：GPU 上的模型每生成一小段 token，就流回会话服务。</li>
+        <li data-step="8" id="step-8"><b>输出也送审</b>：生成的文字边流边审，发现问题可以中断这一轮。</li>
+        <li data-step="9" id="step-9"><b>用 SSE 推回浏览器</b>：会话服务把文字片段写成 SSE 事件，经网关沿第 1 步那个请求推回，页面一段段显示出来。</li>
+      </ol>
+      <p class="steps-note">回答结束之后，在这条请求之外：</p>
+      <ol class="steps" data-for="arch">
+        <li data-step="A" id="step-a"><b>把值得记住的内容写回长期记忆</b>，存成向量，供以后的对话检索；它不拖慢这一次的回答。</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="notes-title">
+      <h2 id="notes-title">关键部分与取舍</h2>
+      <div class="cards">
+        <article class="card" id="note-sse">
+          <h3>回答用 SSE 流式推回</h3>
+          <p>模型生成一段完整回答要好几秒，边生成边推，用户很快就能看到第一行字。回答只需要从服务端往浏览器单向推送，SSE 走的是普通 HTTP 响应，比 WebSocket 简单。</p>
+          <p class="why">代价：每条回答都占着一个长连接，网关和中间代理的超时、缓冲要按长连接来配。</p>
+        </article>
+        <article class="card" id="note-auth">
+          <h3>身份在入口核对一次</h3>
+          <p>鉴权挂在 API 网关上，后面的会话服务只收到已确认身份的请求，不必各自再查一遍。</p>
+          <p class="why">为什么：GPU 推理是整条链上最贵的一步，没通过身份核对的请求根本到不了那里。</p>
+        </article>
+        <article class="card" id="note-moderation">
+          <h3>审核在模型前后各一道</h3>
+          <p>输入先审，不合规就省下一次推理；输出边流边审，发现问题就中断这一轮。</p>
+          <p class="why">取舍：输出是流式的，审核结果出来之前，用户可能已经看到了几个字。</p>
+        </article>
+        <article class="card" id="note-memory">
+          <h3>记忆按需取，不整段塞</h3>
+          <p>长期记忆放在向量库里，每轮只取和这条消息语义最相关的几条拼进 prompt。</p>
+          <p class="why">为什么：模型的上下文窗口有限，按相关性挑选能控制 prompt 的长度，也就控制了推理的成本。</p>
+        </article>
+        <article class="card" id="note-session">
+          <h3>会话服务是唯一的调度者</h3>
+          <p>推理集群只管按 prompt 生成，不知道用户是谁、审核和记忆怎么做；这些都由会话服务串起来。</p>
+          <p class="why">好处：GPU 集群可以按负载单独扩缩，换模型也不动其余部分。</p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <p>一个虚构的系统，用来演示架构图模板，不对应任何真实产品。</p>
+    <p>图里的组件都来自需求描述；下面几处连接是按常见做法补上的假设：</p>
+    <ul>
+      <li>假设：鉴权由 API 网关调用，而不是由会话服务调用。</li>
+      <li>假设：内容安全审核在模型前后各做一次（第 4、8 步），由会话服务调用。</li>
+      <li>假设：生成的文字经会话服务、再经网关推回浏览器，推理集群不直接对外。</li>
+      <li>假设：新的长期记忆在回答结束后异步写入向量库（第 A 步）；检索前把消息转成向量的那一步合并在第 5 步里，没有单独画。</li>
+      <li>假设：最近几轮对话的上下文由会话服务管理；它存在哪里，需求里没有说，这张概览图没有画出来。</li>
+    </ul>
+  </footer>
+</div>
+<script src="arch.js"></script>
+</body>
+</html>

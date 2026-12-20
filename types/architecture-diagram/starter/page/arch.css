@@ -120,7 +120,7 @@
   --grp-fill: none;  --grp-fill-2: none;  --grp-line: #1E1E1E;  --grp-dash-line: #1E1E1E;  --grp-label: #1E1E1E;
   --lane-fill: #F5F0E1;
   --client-fill: #A5D8FF;  --edge-fill: #D0BFFF;  --compute-fill: #FFD8A8;  --data-fill: #B2F2BB;
-  --messaging-fill: #FFEC99;  --security-fill: #FFC9C9;  --ai-fill: #E9ECEF;  --observability-fill: #E9ECEF;
+  --messaging-fill: #FFEC99;  --security-fill: #FFC9C9;  --ai-fill: #99E9F2;  --observability-fill: #E9FAC8;
   --external-fill: #E9ECEF;
   --client-edge: #1E1E1E;  --edge-edge: #1E1E1E;  --compute-edge: #1E1E1E;  --data-edge: #1E1E1E;  --messaging-edge: #1E1E1E;
   --ai-edge: #1E1E1E;  --security-edge: #1E1E1E;  --observability-edge: #1E1E1E;  --external-edge: #1E1E1E;
@@ -220,14 +220,30 @@
 .arch .node .ico svg { width: 24px; height: 24px; overflow: visible; }
 .arch .node.has-tile .ico svg { width: 28px; height: 28px; }
 .arch .node.no-icon .ico { display: none; }
-.arch .node .txt { display: block; min-width: 0; }
+.arch .node .txt { display: block; flex: 1; min-width: 0; }
 .arch .node b { display: block; font-weight: 600; overflow-wrap: anywhere; }
 .arch .node small { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 400; color: var(--muted); line-height: 1.3; overflow-wrap: anywhere; }
 .arch .node p, .arch .node .c4type { display: none; }
 .arch .node .chip {
-  display: inline-block; margin: 3px 4px 0 0; padding: 1px 7px; border-radius: 999px;
-  border: 1px solid var(--edge); font-size: 11px; font-weight: 500; line-height: 1.4; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 4px; max-width: 100%; box-sizing: border-box;
+  margin: 4px 4px 0 0; padding: 1px 7px; border-radius: 10px;
+  border: 1px solid var(--edge); font-size: 11px; font-weight: 500; line-height: 1.35;
+  white-space: normal; overflow-wrap: break-word; text-align: left; vertical-align: top;
 }
+.arch .node .chip[data-step] { cursor: pointer; }
+.arch .node .step-badge {
+  flex: none; display: inline-grid; place-items: center; min-width: 16px; height: 16px; padding: 0 4px;
+  box-sizing: border-box; border-radius: 8px; background: var(--badge-bg); color: var(--badge-ink);
+  font: 700 10px/1 var(--font-ui); font-variant-numeric: tabular-nums;
+}
+.arch .node > .step-badge {
+  position: absolute; top: -8px; right: -6px; min-width: 19px; height: 19px; border-radius: 9.5px; font-size: 11px; cursor: pointer;
+}
+[data-style="cloud"] .arch .node:not(.is-bar) .chip,
+[data-style="c4"] .arch .node .chip { justify-content: center; text-align: center; }
+[data-style="cloud"] .arch .node:not(.is-bar) > .step-badge { top: -6px; right: auto; left: calc(50% + 16px); }
+[data-style="sketch"] .arch .node .step-badge { border: 1.5px solid var(--ink); }
+[data-style="mono"] .arch .node .step-badge { border-radius: 3px; }
 .arch .node:focus-visible { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--accent); }
 .arch .node[data-assumed] { border-style: dashed; }
 .arch .node[data-assumed] b::after { content: " ?"; }
@@ -258,7 +274,7 @@
 /* A card spanning several cells (a bus, a shared service) stays a bar: its tile, then its name, in a thin frame. */
 [data-style="cloud"] .arch .node.is-bar {
   flex-direction: row; justify-content: flex-start; gap: 10px; padding: 8px 10px; text-align: left;
-  border: 1.5px solid var(--tile); border-radius: 8px; background: #FFFFFF;
+  border: 1px solid color-mix(in srgb, var(--tile) 55%, #D5DBDB); border-radius: 8px; background: #FFFFFF;
 }
 [data-style="cloud"] .arch .node.is-bar .ico { width: 36px; height: 36px; border-radius: 6px; }
 [data-style="cloud"] .arch .node.is-bar .ico svg { width: 24px; height: 24px; }
@@ -334,7 +350,8 @@
   font: 600 12.5px/1.2 var(--font-diagram); color: var(--grp-label); white-space: nowrap;
 }
 .arch-labels .glabel .gicon { width: 18px; height: 18px; flex: none; color: var(--grp-label); }
-.arch-labels .glabel .gc4 { font-weight: 400; font-size: 11px; }
+.arch-labels .glabel .gc4 { display: none; font-weight: 400; font-size: 11px; }
+[data-style="c4"] .arch-labels .glabel .gc4 { display: inline; }
 .arch-labels .glabel.kind-panel { font-size: 14px; font-weight: 700; color: var(--ink); }
 .arch-labels .lane-label {
   position: absolute; display: flex; align-items: center; box-sizing: border-box;
@@ -443,6 +460,12 @@
 [data-style="cloud"] .arch.is-step .node.cur, [data-style="sketch"] .arch.is-step .node.cur { box-shadow: none; }
 [data-style="cloud"] .arch.is-step .node.cur .ico { box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 5px var(--accent); }
 [data-style="sketch"] .arch.is-step .node.cur::before { border-color: var(--accent); border-width: 3px; }
+.arch.is-trace .grp.on { stroke: var(--accent); stroke-width: 2px; }
+.arch.is-step .grp.cur { stroke: var(--accent); stroke-width: 2px; }
+.arch.is-trace .glabel.on, .arch.is-step .glabel.cur { color: var(--accent); }
+.arch.is-step .node .chip.cur { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.arch.is-step .node .chip.cur .step-badge { background: var(--accent-ink); color: var(--accent); }
+.arch.is-step .node > .step-badge.cur { background: var(--accent); color: var(--accent-ink); }
 .arch.is-step .pill.cur { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .arch.is-step .pill.cur .badge { background: var(--accent-ink); color: var(--accent); }
 @media (prefers-reduced-motion: no-preference) {

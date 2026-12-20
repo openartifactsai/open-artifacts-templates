@@ -44,6 +44,14 @@
       "title": "SaaS app on Kubernetes",
       "page": "diagram"
     },
+    "03-video-on-aws.dc.html": {
+      "x": 3360,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "title": "AWS 上的短视频平台",
+      "page": "diagram"
+    },
     "layout-layered.dc.html": {
       "x": 0,
       "y": 0,
@@ -120,7 +128,7 @@
       "x": 0,
       "y": 0,
       "w": 1600,
-      "h": 3320,
+      "h": 3430,
       "title": "Elements: every icon, by group",
       "page": "elements"
     }
@@ -128,6 +136,7 @@
   "order": [
     "Main.dc.html",
     "02-saas-on-kubernetes.dc.html",
+    "03-video-on-aws.dc.html",
     "layout-layered.dc.html",
     "layout-pipeline.dc.html",
     "layout-hub.dc.html",
