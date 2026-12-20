@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 // The podcast-digest template's example: a 3-tab doc (Highlights + Structured Transcript + People & terms) built from
 // ./transcript.md (a fictional episode), made with the docs type's own command line the way an agent following the
-// template writes it. OPEN_ARTIFACTS_REPO is a checkout of openartifactsai/open-artifacts built with
-// `npm run build -- --only cli` (default: ./platform, as CI checks it out). It rewrites ./docs.
+// template writes it. The episode's video is ./media/trailer.mp4 and the key frames are taken from it
+// (media/render-media.mjs draws and encodes both; all made up for this example). OPEN_ARTIFACTS_REPO is a checkout of
+// openartifactsai/open-artifacts built with `npm run build -- --only cli` (default: ./platform, as CI checks it out).
+// It rewrites ./docs.
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdtempSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 
@@ -19,13 +21,26 @@ const run = (verb, ...words) =>
     env: { ...process.env, OPEN_ARTIFACTS_TYPE_SERVER_HOME: join(scratch, 'home'), OPEN_ARTIFACTS_USER: 'Open Artifacts' },
   });
 
+// The video and its key frames go in first; each upload prints `/_blob/<id>` and the markdown names it `blob/<id>`.
+const media = join(import.meta.dirname, 'media');
+const blob = {};
+for (const name of ['trailer.mp4', 'frame-studio.jpg', 'frame-audit.jpg', 'frame-tests.jpg', 'frame-handover.jpg', 'frame-result.jpg'])
+  blob[name.replace(/\.\w+$/, '')] = /\/_(blob\/\w+)/.exec(run('upload', join(media, name)))[1];
+const video = `![The On-Call Hour, episode 42: trailer](${blob.trailer})`;
+// A key frame and its caption; each pair is wrapped into one figure once the tabs are written.
+const frame = (name, alt, caption) => `![${alt}](${blob[name]})\n\n${caption}`;
+
 const highlightsMd = `# How one on-call team cut its pages from 30 a week to 8
 
-> **Episode:** *The On-Call Hour*, Episode 42 — “Fewer pages, better sleep” (08:09) · <?oa block date?> · Fictional gallery example\\
-> **Speakers:** Host Dana Brooks · Guest Priya Raman (Head of SRE, freight-booking software company, ~120 engineers)\\
-> **Tabs:** Highlights (this tab) · Full chaptered conversation in <?oa block transcriptTab?> · Glossary in <?oa block glossaryTab?>
+${video}
+
+> **Episode:** *The On-Call Hour*, Ep. 42 — “Fewer pages, better sleep” (08:09) · <?oa block date?> · Fictional example\\
+> **Speakers:** Host Dana Brooks · Guest Priya Raman (Head of SRE, freight-booking software company)\\
+> **Tabs:** Highlights (this tab) · Chaptered conversation in <?oa block transcriptTab?> · Glossary in <?oa block glossaryTab?>
 
 Most of the alerts that wake on-call engineers at night need nobody to do anything. Priya Raman’s team found that out the slow way: they exported three months of pages, 412 of them, and labelled each one by hand. Only 83 had needed a person to act within the hour to protect a customer. The rest had fixed themselves, or could have waited until morning.
+
+${frame('frame-audit', '412 pages labelled by hand; 83 needed a human', 'Key frame from the episode video (0:10): the 412-page audit, one dot per page.')}
 
 Raman runs site reliability at a freight-booking software company with about 120 engineers. A year ago her team was paged about 30 times a week, and two engineers had told her on-call was the reason they were thinking of leaving. Two quarters after the changes she describes, it is about 8 pages a week, and about one a week at night. For anyone who carries a pager, or manages people who do, the useful part is how little of it needed new tools: a rule for what may page, alerts on what customers notice, and a 15-minute meeting every Monday.
 
@@ -33,9 +48,9 @@ Raman runs site reliability at a freight-booking software company with about 120
 
 The labelling produced a rule with three tests. A page has to be urgent, meaning it cannot wait until morning; actionable, meaning there is something a person can do; and about something a customer would notice. An alert that fails any of the three no longer pages. It opens a ticket that someone looks at during working hours.
 
-Most alerts were demoted rather than deleted, which answered the team’s main worry, that a slow problem such as a filling disk would go unnoticed. The disk alert now opens a ticket at 85 percent and pages at 97. Some alerts were deleted outright because nobody could say what they were for; one was watching a server the company had switched off two years earlier.
+${frame('frame-tests', 'A page must pass all three tests: urgent, actionable, customer-visible', 'Key frame (0:14): the three tests every page now has to pass.')}
 
-<?oa block impactChart?>
+Most alerts were demoted rather than deleted, which answered the team’s main worry, that a slow problem such as a filling disk would go unnoticed. The disk alert now opens a ticket at 85 percent and pages at 97. Some alerts were deleted outright because nobody could say what they were for; one was watching a server the company had switched off two years earlier.
 
 ## The person who was woken up decides whether the alert stays
 
@@ -50,6 +65,8 @@ Before, she said, an alert belonged to whoever wrote it, often someone who was n
 The team’s old alerts mostly watched causes: CPU, memory, queue length, a lagging database copy. Raman’s point was that a cause can look bad while no customer notices, and customers can be hurting while no cause alert fires. The pages now watch three things customers do, checked from outside every minute: searching for a shipment, booking one, and receiving the booking confirmation.
 
 Each has a target. For booking, 99.5 percent of attempts should succeed over a rolling 30 days, which leaves a small allowance for failures, what engineers call an error budget. The team is paged only when that allowance is being used up fast enough to run out within a few hours; a short failure in the middle of the night shows up in the morning report instead. The monitoring system already supported this. The slow part, about six weeks of meetings, was agreeing the targets with product managers, who started out asking for 100 percent; Raman said that would have meant a page for every failed request.
+
+<?oa block impactChart?>
 
 ## The change cost them one missed outage
 
@@ -67,6 +84,8 @@ Asked about AI, Raman said the team uses a model to draft each incident summary 
 
 const transcriptMd = `# Transcript: Fewer pages, better sleep (*The On-Call Hour*, Ep. 42)
 
+${video}
+
 > **Episode:** *The On-Call Hour*, Episode 42 — “Fewer pages, better sleep” (08:09) · <?oa block tdate?> · Fictional gallery example\\
 > **Speakers:** Dana Brooks (Host) × Priya Raman (Head of SRE, freight-booking software company)\\
 > **Chapters:** 00:00 The 412-page audit · 02:01 The three-test paging rule · 03:15 Symptom alerts & error budgets · 05:05 The Monday handover · 06:05 Trade-offs, AI triage & where small teams start\\
@@ -78,6 +97,8 @@ const transcriptMd = `# Transcript: Fewer pages, better sleep (*The On-Call Hour
 ## 1. Auditing 412 pages to find out why engineers wanted to quit
 
 *Episode timestamps: 00:00 – 02:01*
+
+${frame('frame-studio', 'Illustration: host and guest at their microphones in the studio', 'Key frame (0:06): host Dana Brooks and guest Priya Raman (illustration; the episode is fictional).')}
 
 **Dana Brooks (Host):** Welcome to *The On-Call Hour*. I’m Dana Brooks. My guest today is Priya Raman, who runs the site reliability team at a freight-booking software company of about 120 engineers. A year ago her team was getting paged around thirty times a week; now it’s about eight. Priya, welcome.
 
@@ -132,6 +153,8 @@ So we moved pages to symptoms. The main ones now are: can customers search for a
 
 *Episode timestamps: 05:05 – 06:05*
 
+${frame('frame-handover', 'The Monday handover: 15 minutes, and the person who was woken up decides', 'Key frame (0:18): the 15-minute Monday handover.')}
+
 **Dana Brooks:** The third change you mentioned before recording was the handover.
 
 **Priya Raman:** This is the one I’d recommend to anyone, even if you do nothing else. Every Monday, the person coming off on-call and the person going on spend fifteen minutes together. The outgoing engineer reads every page from their week out loud, and for each one they decide: keep it, fix what caused it, or change the alert. Crucially, **the person who got woken up has the final say**. If they say an alert shouldn’t have woken them, it does not page next week.
@@ -149,6 +172,8 @@ So we moved pages to symptoms. The main ones now are: can customers search for a
 **Priya Raman:** Once. We demoted an alert on a payment provider’s webhook, and a few weeks later the provider had a Saturday outage we learned about from a customer. That was bad. We added a symptom alert for “payments confirmed in the last 30 minutes,” which would have caught it—so I won’t pretend the transition was free.
 
 **Dana Brooks:** Where are the numbers now, and did on-call pay help?
+
+${frame('frame-result', 'Pages per week: 30 before, 8 now', 'Key frame (0:22): two quarters later, from 30 pages a week to 8.')}
 
 **Priya Raman:** Two quarters later: from around 30 pages a week down to around 8, and night-time pages (10 p.m. to 7 a.m.) dropped from about 6 a week to about 1. Both people who were thinking of leaving are still on the team. We already paid a flat weekly stipend plus comp time after night pages, and that hadn’t fixed anything on its own—and we’re all in one time zone, so follow-the-sun handoffs weren’t an option.
 
@@ -169,6 +194,8 @@ So we moved pages to symptoms. The main ones now are: can customers search for a
 *Source: The On-Call Hour, episode 42 (fictional example for the Open Artifacts gallery), host Dana Brooks, guest Priya Raman.*`;
 
 const glossaryMd = `# People & terms
+
+<?oa block chapterMap?>
 
 ## Speakers
 
@@ -262,6 +289,44 @@ const ruleSvg = `<svg viewBox="0 0 760 210" aria-label="Three-test paging rule a
   </g>
 </svg>`;
 
+
+// The episode's chapters on one line, each as long as it runs (8:09 in all), for the People & terms tab.
+const CHAPTERS = [
+  ['00:00', 0, 'The 412-page', 'audit', '#0f9f8a'],
+  ['02:01', 121, 'The three-test', 'paging rule', '#e8961e'],
+  ['03:15', 195, 'Symptom alerts', '& error budgets', '#e05d5d'],
+  ['05:05', 305, 'The Monday', 'handover', '#7c5cdb'],
+  ['06:05', 365, 'Trade-offs, AI', '& small teams', '#2f74d0'],
+];
+const LENGTH_S = 489;
+const mapSvg = (() => {
+  const x0 = 28, span = 704, scale = span / LENGTH_S;
+  const parts = CHAPTERS.map(([at, s, l1, l2, col], i) => {
+    const x = x0 + s * scale;
+    const w = ((CHAPTERS[i + 1]?.[1] ?? LENGTH_S) - s) * scale;
+    const lx = x0 + i * 142;
+    return `  <g data-anchor="ch${i + 1}">
+    <rect x="${(x + 1).toFixed(1)}" y="84" width="${(w - 2).toFixed(1)}" height="34" rx="6" fill="${col}"/>
+    <text x="${(x + w / 2).toFixed(1)}" y="106" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle" data-text-id="ch${i + 1}-n">${i + 1}</text>
+    <circle cx="${lx + 7}" cy="160" r="7" fill="${col}"/>
+    <text x="${lx + 20}" y="165" font-size="13" font-weight="700" fill="#f4f1ea" data-text-id="ch${i + 1}-at">${at}</text>
+    <text x="${lx}" y="190" font-size="12.5" fill="#c9cde6">
+      <tspan x="${lx}" dy="0" data-text-id="ch${i + 1}-l1">${l1}</tspan>
+      <tspan x="${lx}" dy="18" data-text-id="ch${i + 1}-l2">${l2.replace('&', '&amp;')}</tspan>
+    </text>
+  </g>`;
+  });
+  const ticks = [0, 120, 240, 360, 480].map((t) => `  <text x="${(x0 + t * scale).toFixed(1)}" y="138" font-size="11" fill="#8f95b8" text-anchor="${t ? 'middle' : 'start'}" data-text-id="tick-${t}">${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}</text>`);
+  return `<svg viewBox="0 0 760 236" aria-label="The episode's five chapters on a timeline of 8 minutes 9 seconds">
+  <rect x="0" y="0" width="760" height="236" rx="14" fill="#141a3d"/>
+  <text x="28" y="44" font-size="16" font-weight="700" fill="#ffffff" data-text-id="map-title">Episode map</text>
+  <text x="732" y="44" font-size="13" fill="#ffcf7a" text-anchor="end" data-text-id="map-length">8 min 9 s · 5 chapters · 2 speakers</text>
+  <rect x="28" y="84" width="704" height="34" rx="6" fill="#262d5c"/>
+${parts.join('\n')}
+${ticks.join('\n')}
+</svg>`;
+})();
+
 const birth = {
   name: 'How one on-call team cut its pages from 30 a week to 8',
   doc: {
@@ -321,11 +386,29 @@ const birth = {
     },
     { $lid: 'glossary', verb: 'create', object: 'file', payload: { name: 'People & terms' } },
     {
+      $lid: 'wMap',
+      verb: 'create',
+      object: 'node',
+      engine: 'widget',
+      payload: {
+        parent: { object: 'file', id: '$lid:glossary' },
+        description: 'The episode’s chapters on a timeline',
+        visual: { svg: mapSvg },
+      },
+    },
+    {
       verb: 'create',
       object: 'node',
       payload: {
         parent: { object: 'file', id: '$lid:glossary' },
         markdown: glossaryMd,
+        blocks: {
+          chapterMap: {
+            type: 'embed',
+            ref: 'node/$lid:wMap',
+            caption: 'Editable diagram: where each of the five chapters starts and how long it runs.',
+          },
+        },
       },
     },
     {
@@ -342,11 +425,28 @@ const birth = {
   ],
 };
 
+// Each key frame and the caption under it become one figure, as the template's reference/visuals-and-media.md says.
+function wrapFigures(tab) {
+  const outline = run('read', tab);
+  const blocks = [...outline.matchAll(/<(\w+) id='([^']+)'[^>]*>(.*)/g)].map(([, tag, id, rest]) => ({ tag, id, rest }));
+  const ops = [];
+  blocks.forEach((block, i) => {
+    const next = blocks[i + 1];
+    if (block.tag === 'paragraph' && block.rest.startsWith('<media') && next?.rest.startsWith('Key frame'))
+      ops.push({ op: 'wrap', target: { kind: 'blocks', ids: [block.id, next.id] }, in: { type: 'figure' } });
+  });
+  if (ops.length) run('update', JSON.stringify({ tab, ops }));
+  return ops.length;
+}
+
 try {
-  run('create', JSON.stringify(birth));
+  const made = JSON.parse(run('create', JSON.stringify(birth)));
+  const tabs = JSON.parse(run('read')).files.map((file) => file.id);
+  console.log('figures:', tabs.map(wrapFigures).join(' + '), 'in', made.created.name);
   process.stdout.write(run('check'));
   rmSync(destination, { recursive: true, force: true });
   cpSync(join(root, 'doc'), join(destination, 'doc'), { recursive: true, filter: (name) => basename(name) !== 'history' });
+  if (existsSync(join(root, '_blobs'))) cpSync(join(root, '_blobs'), join(destination, '_blobs'), { recursive: true });
 } finally {
   rmSync(scratch, { recursive: true, force: true });
 }

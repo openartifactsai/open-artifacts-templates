@@ -1,138 +1,153 @@
 {
-  "rev": 2,
+  "rev": 3,
   "blocks": [
     {
-      "id": "iyub3he3qu3.5124",
+      "id": "l5meayu22dx.5238",
       "type": "paragraph",
       "attrs": {
         "heading": 1
       },
       "inline": [
         {
-          "id": "iyub3he3qu3.5125",
+          "id": "l5meayu22dx.5239",
           "text": "Transcript: Fewer pages, better sleep ("
         },
         {
-          "id": "iyub3he3qu3.5164",
+          "id": "l5meayu22dx.5278",
           "text": "The On-Call Hour",
           "marks": {
             "italic": true
           }
         },
         {
-          "id": "iyub3he3qu3.5180",
+          "id": "l5meayu22dx.5294",
           "text": ", Ep. 42)"
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.5189",
+      "id": "l5meayu22dx.5303",
+      "type": "paragraph",
+      "inline": [
+        {
+          "id": "l5meayu22dx.5304",
+          "atom": "media",
+          "attrs": {
+            "blob": "blob/619418c2fe939b111f2999df8ce29a69",
+            "alt": "The On-Call Hour, episode 42: trailer",
+            "mime": "video/mp4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l5meayu22dx.5305",
       "type": "blockquote",
       "children": [
         {
-          "id": "iyub3he3qu3.5190",
+          "id": "l5meayu22dx.5306",
           "type": "paragraph",
           "inline": [
             {
-              "id": "iyub3he3qu3.5191",
+              "id": "l5meayu22dx.5307",
               "text": "Episode:",
               "marks": {
                 "bold": true
               }
             },
             {
-              "id": "iyub3he3qu3.5199",
+              "id": "l5meayu22dx.5315",
               "text": " "
             },
             {
-              "id": "iyub3he3qu3.5200",
+              "id": "l5meayu22dx.5316",
               "text": "The On-Call Hour",
               "marks": {
                 "italic": true
               }
             },
             {
-              "id": "iyub3he3qu3.5216",
+              "id": "l5meayu22dx.5332",
               "text": ", Episode 42 — “Fewer pages, better sleep” (08:09) · "
             },
             {
-              "id": "iyub3he3qu3.5269",
+              "id": "l5meayu22dx.5385",
               "atom": "date",
               "attrs": {
                 "ts": "2026-12-15"
               }
             },
             {
-              "id": "iyub3he3qu3.5270",
+              "id": "l5meayu22dx.5386",
               "text": " · Fictional gallery example"
             },
             {
-              "id": "iyub3he3qu3.5298",
+              "id": "l5meayu22dx.5414",
               "atom": "hardBreak"
             },
             {
-              "id": "iyub3he3qu3.5299",
+              "id": "l5meayu22dx.5415",
               "text": "Speakers:",
               "marks": {
                 "bold": true
               }
             },
             {
-              "id": "iyub3he3qu3.5308",
+              "id": "l5meayu22dx.5424",
               "text": " Dana Brooks (Host) × Priya Raman (Head of SRE, freight-booking software company)"
             },
             {
-              "id": "iyub3he3qu3.5389",
+              "id": "l5meayu22dx.5505",
               "atom": "hardBreak"
             },
             {
-              "id": "iyub3he3qu3.5390",
+              "id": "l5meayu22dx.5506",
               "text": "Chapters:",
               "marks": {
                 "bold": true
               }
             },
             {
-              "id": "iyub3he3qu3.5399",
+              "id": "l5meayu22dx.5515",
               "text": " 00:00 The 412-page audit · 02:01 The three-test paging rule · 03:15 Symptom alerts & error budgets · 05:05 The Monday handover · 06:05 Trade-offs, AI triage & where small teams start"
             },
             {
-              "id": "iyub3he3qu3.5582",
+              "id": "l5meayu22dx.5698",
               "atom": "hardBreak"
             },
             {
-              "id": "iyub3he3qu3.5583",
+              "id": "l5meayu22dx.5699",
               "text": "Reading note:",
               "marks": {
                 "bold": true
               }
             },
             {
-              "id": "iyub3he3qu3.5596",
+              "id": "l5meayu22dx.5712",
               "text": " Full chaptered speaker transcript cleaned for readability. For value-ordered takeaways, see "
             },
             {
-              "id": "iyub3he3qu3.5689",
+              "id": "l5meayu22dx.5805",
               "atom": "mention",
               "attrs": {
                 "principal": null,
-                "ref": "file/c3e3771e-2ea0"
+                "ref": "file/487479ab-adfd"
               }
             },
             {
-              "id": "iyub3he3qu3.5690",
+              "id": "l5meayu22dx.5806",
               "text": "; for bios and terms, see "
             },
             {
-              "id": "iyub3he3qu3.5716",
+              "id": "l5meayu22dx.5832",
               "atom": "mention",
               "attrs": {
                 "principal": null,
-                "ref": "file/e79b025f-d4de"
+                "ref": "file/ce7747d4-8c12"
               }
             },
             {
-              "id": "iyub3he3qu3.5717",
+              "id": "l5meayu22dx.5833",
               "text": "."
             }
           ]
@@ -140,7 +155,7 @@
       ]
     },
     {
-      "id": "iyub3he3qu3.5718",
+      "id": "l5meayu22dx.5834",
       "type": "codeBlock",
       "attrs": {
         "language": "toc"
@@ -148,24 +163,24 @@
       "inline": []
     },
     {
-      "id": "iyub3he3qu3.5719",
+      "id": "l5meayu22dx.5835",
       "type": "paragraph",
       "attrs": {
         "heading": 2
       },
       "inline": [
         {
-          "id": "iyub3he3qu3.5720",
+          "id": "l5meayu22dx.5836",
           "text": "1. Auditing 412 pages to find out why engineers wanted to quit"
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.5782",
+      "id": "l5meayu22dx.5898",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.5783",
+          "id": "l5meayu22dx.5899",
           "text": "Episode timestamps: 00:00 – 02:01",
           "marks": {
             "italic": true
@@ -174,118 +189,149 @@
       ]
     },
     {
-      "id": "iyub3he3qu3.5816",
+      "id": "l5meayu22dx.14395",
+      "type": "figure",
+      "children": [
+        {
+          "id": "l5meayu22dx.5932",
+          "type": "paragraph",
+          "inline": [
+            {
+              "id": "l5meayu22dx.5933",
+              "atom": "media",
+              "attrs": {
+                "blob": "blob/ee8fbd268fde02f36f80bb8b98b0323a",
+                "alt": "Illustration: host and guest at their microphones in the studio",
+                "mime": "image/jpeg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "l5meayu22dx.5934",
+          "type": "paragraph",
+          "inline": [
+            {
+              "id": "l5meayu22dx.5935",
+              "text": "Key frame (0:06): host Dana Brooks and guest Priya Raman (illustration; the episode is fictional)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l5meayu22dx.6033",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.5817",
+          "id": "l5meayu22dx.6034",
           "text": "Dana Brooks (Host):",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.5836",
+          "id": "l5meayu22dx.6053",
           "text": " Welcome to "
         },
         {
-          "id": "iyub3he3qu3.5848",
+          "id": "l5meayu22dx.6065",
           "text": "The On-Call Hour",
           "marks": {
             "italic": true
           }
         },
         {
-          "id": "iyub3he3qu3.5864",
+          "id": "l5meayu22dx.6081",
           "text": ". I’m Dana Brooks. My guest today is Priya Raman, who runs the site reliability team at a freight-booking software company of about 120 engineers. A year ago her team was getting paged around thirty times a week; now it’s about eight. Priya, welcome."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.6114",
+      "id": "l5meayu22dx.6331",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.6115",
+          "id": "l5meayu22dx.6332",
           "text": "Priya Raman (Head of SRE):",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.6141",
+          "id": "l5meayu22dx.6358",
           "text": " Thanks for having me. And to be fair, eight is a bad week now—most weeks it’s five or six."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.6232",
+      "id": "l5meayu22dx.6449",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.6233",
+          "id": "l5meayu22dx.6450",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.6245",
+          "id": "l5meayu22dx.6462",
           "text": " Let’s start with how bad it was. What did on-call look like a year ago?"
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.6317",
+      "id": "l5meayu22dx.6534",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.6318",
+          "id": "l5meayu22dx.6535",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.6330",
+          "id": "l5meayu22dx.6547",
           "text": " Honestly, people were scared of it. You’d get paged three or four times a night, often for something that had fixed itself by the time you opened your laptop. Two people on the team told me in their one-on-ones that on-call was the reason they were thinking about leaving. That was the moment I said: okay, this is the top priority, above any project."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.6682",
+      "id": "l5meayu22dx.6899",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.6683",
+          "id": "l5meayu22dx.6900",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.6695",
+          "id": "l5meayu22dx.6912",
           "text": " So what did you do first?"
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.6721",
+      "id": "l5meayu22dx.6938",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.6722",
+          "id": "l5meayu22dx.6939",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.6734",
+          "id": "l5meayu22dx.6951",
           "text": " We did something very boring. We exported every page from the previous three months—412 of them—into a spreadsheet, and the whole team sat down for two afternoons and labelled each one. For every page we asked: "
         },
         {
-          "id": "iyub3he3qu3.6946",
+          "id": "l5meayu22dx.7163",
           "text": "did a human have to do something, within the hour, to protect a customer?",
           "marks": {
             "italic": true
@@ -294,58 +340,58 @@
       ]
     },
     {
-      "id": "iyub3he3qu3.7019",
+      "id": "l5meayu22dx.7236",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.7020",
+          "id": "l5meayu22dx.7237",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.7032",
+          "id": "l5meayu22dx.7249",
           "text": " And the answer?"
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.7048",
+      "id": "l5meayu22dx.7265",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.7049",
+          "id": "l5meayu22dx.7266",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.7061",
+          "id": "l5meayu22dx.7278",
           "text": " About one in five: 83 of the 412. The rest were things like a disk at 85 percent that would have been fine for another week, a CPU spike during the nightly batch job, or a health check that flapped. Nobody had to do anything. They were information, and we were delivering information at 3 a.m. by waking people up."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.7376",
+      "id": "l5meayu22dx.7593",
       "type": "paragraph",
       "attrs": {
         "heading": 2
       },
       "inline": [
         {
-          "id": "iyub3he3qu3.7377",
+          "id": "l5meayu22dx.7594",
           "text": "2. Demoting noisy alerts with the three-test rule"
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.7426",
+      "id": "l5meayu22dx.7643",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.7427",
+          "id": "l5meayu22dx.7644",
           "text": "Episode timestamps: 02:01 – 03:15",
           "marks": {
             "italic": true
@@ -354,125 +400,125 @@
       ]
     },
     {
-      "id": "iyub3he3qu3.7460",
+      "id": "l5meayu22dx.7677",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.7461",
+          "id": "l5meayu22dx.7678",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.7473",
+          "id": "l5meayu22dx.7690",
           "text": " A lot of teams recognise that, yet it’s scary to delete alerts. What if the disk really does fill up?"
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.7575",
+      "id": "l5meayu22dx.7792",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.7576",
+          "id": "l5meayu22dx.7793",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.7588",
+          "id": "l5meayu22dx.7805",
           "text": " That was the main argument against. So we made a rule with three parts: a page has to be "
         },
         {
-          "id": "iyub3he3qu3.7678",
+          "id": "l5meayu22dx.7895",
           "text": "urgent",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.7684",
+          "id": "l5meayu22dx.7901",
           "text": " (it can’t wait until morning), "
         },
         {
-          "id": "iyub3he3qu3.7716",
+          "id": "l5meayu22dx.7933",
           "text": "actionable",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.7726",
+          "id": "l5meayu22dx.7943",
           "text": " (there is something a human can do), and "
         },
         {
-          "id": "iyub3he3qu3.7768",
+          "id": "l5meayu22dx.7985",
           "text": "customer-visible",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.7784",
+          "id": "l5meayu22dx.8001",
           "text": " (about something a customer would notice). If an alert fails any of the three, it doesn’t page—it becomes a ticket someone looks at during working hours. The disk alert didn’t disappear; it opens a ticket at 85 percent and pages at 97."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.8020",
+      "id": "l5meayu22dx.8237",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.8021",
+          "id": "l5meayu22dx.8238",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.8033",
+          "id": "l5meayu22dx.8250",
           "text": " So you didn’t delete them, you demoted them."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.8078",
+      "id": "l5meayu22dx.8295",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.8079",
+          "id": "l5meayu22dx.8296",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.8091",
+          "id": "l5meayu22dx.8308",
           "text": " Most of them, yes. Some we did delete because nobody could explain what they were for—one was watching a server we’d turned off two years earlier."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.8238",
+      "id": "l5meayu22dx.8455",
       "type": "paragraph",
       "attrs": {
         "heading": 2
       },
       "inline": [
         {
-          "id": "iyub3he3qu3.8239",
+          "id": "l5meayu22dx.8456",
           "text": "3. Moving from internal causes to customer symptoms and error budgets"
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.8308",
+      "id": "l5meayu22dx.8525",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.8309",
+          "id": "l5meayu22dx.8526",
           "text": "Episode timestamps: 03:15 – 05:05",
           "marks": {
             "italic": true
@@ -481,60 +527,60 @@
       ]
     },
     {
-      "id": "iyub3he3qu3.8342",
+      "id": "l5meayu22dx.8559",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.8343",
+          "id": "l5meayu22dx.8560",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.8355",
+          "id": "l5meayu22dx.8572",
           "text": " You also changed what you alert on—moving toward symptoms."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.8414",
+      "id": "l5meayu22dx.8631",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.8415",
+          "id": "l5meayu22dx.8632",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.8427",
+          "id": "l5meayu22dx.8644",
           "text": " That was the second big change. Most of our old alerts watched internal causes: CPU, memory, queue length, a lagging database replica. A cause can look bad without any customer noticing, and customers can be hurting without any cause alert firing."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.8675",
+      "id": "l5meayu22dx.8892",
       "type": "table",
       "children": [
         {
-          "id": "iyub3he3qu3.8676",
+          "id": "l5meayu22dx.8893",
           "type": "tableRow",
           "children": [
             {
-              "id": "iyub3he3qu3.8677",
+              "id": "l5meayu22dx.8894",
               "type": "cell",
               "attrs": {
                 "header": true
               },
               "children": [
                 {
-                  "id": "iyub3he3qu3.8678",
+                  "id": "l5meayu22dx.8895",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "iyub3he3qu3.8679",
+                      "id": "l5meayu22dx.8896",
                       "text": "Dimension"
                     }
                   ]
@@ -542,18 +588,18 @@
               ]
             },
             {
-              "id": "iyub3he3qu3.8688",
+              "id": "l5meayu22dx.8905",
               "type": "cell",
               "attrs": {
                 "header": true
               },
               "children": [
                 {
-                  "id": "iyub3he3qu3.8689",
+                  "id": "l5meayu22dx.8906",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "iyub3he3qu3.8690",
+                      "id": "l5meayu22dx.8907",
                       "text": "Old approach (cause-based)"
                     }
                   ]
@@ -561,18 +607,18 @@
               ]
             },
             {
-              "id": "iyub3he3qu3.8716",
+              "id": "l5meayu22dx.8933",
               "type": "cell",
               "attrs": {
                 "header": true
               },
               "children": [
                 {
-                  "id": "iyub3he3qu3.8717",
+                  "id": "l5meayu22dx.8934",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "iyub3he3qu3.8718",
+                      "id": "l5meayu22dx.8935",
                       "text": "New approach (symptom-based)"
                     }
                   ]
@@ -582,19 +628,19 @@
           ]
         },
         {
-          "id": "iyub3he3qu3.8746",
+          "id": "l5meayu22dx.8963",
           "type": "tableRow",
           "children": [
             {
-              "id": "iyub3he3qu3.8747",
+              "id": "l5meayu22dx.8964",
               "type": "cell",
               "children": [
                 {
-                  "id": "iyub3he3qu3.8748",
+                  "id": "l5meayu22dx.8965",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "iyub3he3qu3.8749",
+                      "id": "l5meayu22dx.8966",
                       "text": "What triggers a page",
                       "marks": {
                         "bold": true
@@ -605,15 +651,15 @@
               ]
             },
             {
-              "id": "iyub3he3qu3.8769",
+              "id": "l5meayu22dx.8986",
               "type": "cell",
               "children": [
                 {
-                  "id": "iyub3he3qu3.8770",
+                  "id": "l5meayu22dx.8987",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "iyub3he3qu3.8771",
+                      "id": "l5meayu22dx.8988",
                       "text": "CPU spikes, disk at 85%, queue length, replica lag"
                     }
                   ]
@@ -621,15 +667,15 @@
               ]
             },
             {
-              "id": "iyub3he3qu3.8821",
+              "id": "l5meayu22dx.9038",
               "type": "cell",
               "children": [
                 {
-                  "id": "iyub3he3qu3.8822",
+                  "id": "l5meayu22dx.9039",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "iyub3he3qu3.8823",
+                      "id": "l5meayu22dx.9040",
                       "text": "External checks every minute on search, booking, confirmation"
                     }
                   ]
@@ -639,19 +685,19 @@
           ]
         },
         {
-          "id": "iyub3he3qu3.8884",
+          "id": "l5meayu22dx.9101",
           "type": "tableRow",
           "children": [
             {
-              "id": "iyub3he3qu3.8885",
+              "id": "l5meayu22dx.9102",
               "type": "cell",
               "children": [
                 {
-                  "id": "iyub3he3qu3.8886",
+                  "id": "l5meayu22dx.9103",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "iyub3he3qu3.8887",
+                      "id": "l5meayu22dx.9104",
                       "text": "Alert ownership",
                       "marks": {
                         "bold": true
@@ -662,15 +708,15 @@
               ]
             },
             {
-              "id": "iyub3he3qu3.8902",
+              "id": "l5meayu22dx.9119",
               "type": "cell",
               "children": [
                 {
-                  "id": "iyub3he3qu3.8903",
+                  "id": "l5meayu22dx.9120",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "iyub3he3qu3.8904",
+                      "id": "l5meayu22dx.9121",
                       "text": "Whoever originally wrote the alert"
                     }
                   ]
@@ -678,15 +724,15 @@
               ]
             },
             {
-              "id": "iyub3he3qu3.8938",
+              "id": "l5meayu22dx.9155",
               "type": "cell",
               "children": [
                 {
-                  "id": "iyub3he3qu3.8939",
+                  "id": "l5meayu22dx.9156",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "iyub3he3qu3.8940",
+                      "id": "l5meayu22dx.9157",
                       "text": "The outgoing on-call engineer who was actually woken up"
                     }
                   ]
@@ -696,19 +742,19 @@
           ]
         },
         {
-          "id": "iyub3he3qu3.8995",
+          "id": "l5meayu22dx.9212",
           "type": "tableRow",
           "children": [
             {
-              "id": "iyub3he3qu3.8996",
+              "id": "l5meayu22dx.9213",
               "type": "cell",
               "children": [
                 {
-                  "id": "iyub3he3qu3.8997",
+                  "id": "l5meayu22dx.9214",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "iyub3he3qu3.8998",
+                      "id": "l5meayu22dx.9215",
                       "text": "Noise handling",
                       "marks": {
                         "bold": true
@@ -719,15 +765,15 @@
               ]
             },
             {
-              "id": "iyub3he3qu3.9012",
+              "id": "l5meayu22dx.9229",
               "type": "cell",
               "children": [
                 {
-                  "id": "iyub3he3qu3.9013",
+                  "id": "l5meayu22dx.9230",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "iyub3he3qu3.9014",
+                      "id": "l5meayu22dx.9231",
                       "text": "Delivered at 3 a.m. as wake-up pages"
                     }
                   ]
@@ -735,15 +781,15 @@
               ]
             },
             {
-              "id": "iyub3he3qu3.9050",
+              "id": "l5meayu22dx.9267",
               "type": "cell",
               "children": [
                 {
-                  "id": "iyub3he3qu3.9051",
+                  "id": "l5meayu22dx.9268",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "iyub3he3qu3.9052",
+                      "id": "l5meayu22dx.9269",
                       "text": "Demoted to working-hours tickets or morning budget reports"
                     }
                   ]
@@ -753,19 +799,19 @@
           ]
         },
         {
-          "id": "iyub3he3qu3.9110",
+          "id": "l5meayu22dx.9327",
           "type": "tableRow",
           "children": [
             {
-              "id": "iyub3he3qu3.9111",
+              "id": "l5meayu22dx.9328",
               "type": "cell",
               "children": [
                 {
-                  "id": "iyub3he3qu3.9112",
+                  "id": "l5meayu22dx.9329",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "iyub3he3qu3.9113",
+                      "id": "l5meayu22dx.9330",
                       "text": "Weekly load",
                       "marks": {
                         "bold": true
@@ -776,15 +822,15 @@
               ]
             },
             {
-              "id": "iyub3he3qu3.9124",
+              "id": "l5meayu22dx.9341",
               "type": "cell",
               "children": [
                 {
-                  "id": "iyub3he3qu3.9125",
+                  "id": "l5meayu22dx.9342",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "iyub3he3qu3.9126",
+                      "id": "l5meayu22dx.9343",
                       "text": "~30 pages/week (~6 at night)"
                     }
                   ]
@@ -792,15 +838,15 @@
               ]
             },
             {
-              "id": "iyub3he3qu3.9154",
+              "id": "l5meayu22dx.9371",
               "type": "cell",
               "children": [
                 {
-                  "id": "iyub3he3qu3.9155",
+                  "id": "l5meayu22dx.9372",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "iyub3he3qu3.9156",
+                      "id": "l5meayu22dx.9373",
                       "text": "~8 pages/week (~1 at night; 5–6 in typical weeks)"
                     }
                   ]
@@ -812,79 +858,79 @@
       ]
     },
     {
-      "id": "iyub3he3qu3.9205",
+      "id": "l5meayu22dx.9422",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.9206",
+          "id": "l5meayu22dx.9423",
           "text": "So we moved pages to symptoms. The main ones now are: can customers search for a shipment, can they book one, and are booking confirmations going out? We check each from the outside every minute, with a target—for booking, 99.5 percent of attempts succeeding over a rolling 30 days. That leaves a small allowance for failures called an "
         },
         {
-          "id": "iyub3he3qu3.9542",
+          "id": "l5meayu22dx.9759",
           "text": "error budget",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.9554",
+          "id": "l5meayu22dx.9771",
           "text": ". We page only when we’re burning through that allowance fast enough to exhaust it within a few hours; a short 2 a.m. blip shows up in the morning report instead."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.9716",
+      "id": "l5meayu22dx.9933",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.9717",
+          "id": "l5meayu22dx.9934",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.9729",
+          "id": "l5meayu22dx.9946",
           "text": " That sounds like it needs a lot of new tooling."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.9777",
+      "id": "l5meayu22dx.9994",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.9778",
+          "id": "l5meayu22dx.9995",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.9790",
+          "id": "l5meayu22dx.10007",
           "text": " Less than you’d think. Our monitoring system already supported it; we just hadn’t used it. The slow part—about six weeks of meetings for the three main flows—was agreeing the targets with product managers. They wanted 100 percent, and we had to explain that 100 percent means paging on every single failed request."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.10105",
+      "id": "l5meayu22dx.10322",
       "type": "paragraph",
       "attrs": {
         "heading": 2
       },
       "inline": [
         {
-          "id": "iyub3he3qu3.10106",
+          "id": "l5meayu22dx.10323",
           "text": "4. The 15-minute Monday handover"
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.10138",
+      "id": "l5meayu22dx.10355",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.10139",
+          "id": "l5meayu22dx.10356",
           "text": "Episode timestamps: 05:05 – 06:05",
           "marks": {
             "italic": true
@@ -893,103 +939,134 @@
       ]
     },
     {
-      "id": "iyub3he3qu3.10172",
+      "id": "l5meayu22dx.14396",
+      "type": "figure",
+      "children": [
+        {
+          "id": "l5meayu22dx.10389",
+          "type": "paragraph",
+          "inline": [
+            {
+              "id": "l5meayu22dx.10390",
+              "atom": "media",
+              "attrs": {
+                "blob": "blob/51ad838dce4ed6e203d72c9dbec309bf",
+                "alt": "The Monday handover: 15 minutes, and the person who was woken up decides",
+                "mime": "image/jpeg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "l5meayu22dx.10391",
+          "type": "paragraph",
+          "inline": [
+            {
+              "id": "l5meayu22dx.10392",
+              "text": "Key frame (0:18): the 15-minute Monday handover."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l5meayu22dx.10440",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.10173",
+          "id": "l5meayu22dx.10441",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.10185",
+          "id": "l5meayu22dx.10453",
           "text": " The third change you mentioned before recording was the handover."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.10251",
+      "id": "l5meayu22dx.10519",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.10252",
+          "id": "l5meayu22dx.10520",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.10264",
+          "id": "l5meayu22dx.10532",
           "text": " This is the one I’d recommend to anyone, even if you do nothing else. Every Monday, the person coming off on-call and the person going on spend fifteen minutes together. The outgoing engineer reads every page from their week out loud, and for each one they decide: keep it, fix what caused it, or change the alert. Crucially, "
         },
         {
-          "id": "iyub3he3qu3.10591",
+          "id": "l5meayu22dx.10859",
           "text": "the person who got woken up has the final say",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.10636",
+          "id": "l5meayu22dx.10904",
           "text": ". If they say an alert shouldn’t have woken them, it does not page next week."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.10713",
+      "id": "l5meayu22dx.10981",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.10714",
+          "id": "l5meayu22dx.10982",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.10726",
+          "id": "l5meayu22dx.10994",
           "text": " The person who suffered gets to decide."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.10766",
+      "id": "l5meayu22dx.11034",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.10767",
+          "id": "l5meayu22dx.11035",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.10779",
+          "id": "l5meayu22dx.11047",
           "text": " Exactly. Before, alerts were owned by whoever wrote them—often someone not even on the rotation. Now the cost and the decision sit with the same person. In the first two months of handovers, we changed or removed about sixty alerts."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.11012",
+      "id": "l5meayu22dx.11280",
       "type": "paragraph",
       "attrs": {
         "heading": 2
       },
       "inline": [
         {
-          "id": "iyub3he3qu3.11013",
+          "id": "l5meayu22dx.11281",
           "text": "5. Missed outage, pay, AI triage and where small teams start"
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.11073",
+      "id": "l5meayu22dx.11341",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.11074",
+          "id": "l5meayu22dx.11342",
           "text": "Episode timestamps: 06:05 – 08:09",
           "marks": {
             "italic": true
@@ -998,185 +1075,216 @@
       ]
     },
     {
-      "id": "iyub3he3qu3.11107",
+      "id": "l5meayu22dx.11375",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.11108",
+          "id": "l5meayu22dx.11376",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.11120",
+          "id": "l5meayu22dx.11388",
           "text": " Did anything go wrong? Did you miss an incident because an alert was gone?"
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.11195",
+      "id": "l5meayu22dx.11463",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.11196",
+          "id": "l5meayu22dx.11464",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.11208",
+          "id": "l5meayu22dx.11476",
           "text": " Once. We demoted an alert on a payment provider’s webhook, and a few weeks later the provider had a Saturday outage we learned about from a customer. That was bad. We added a symptom alert for “payments confirmed in the last 30 minutes,” which would have caught it—so I won’t pretend the transition was free."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.11517",
+      "id": "l5meayu22dx.11785",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.11518",
+          "id": "l5meayu22dx.11786",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.11530",
+          "id": "l5meayu22dx.11798",
           "text": " Where are the numbers now, and did on-call pay help?"
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.11583",
+      "id": "l5meayu22dx.14397",
+      "type": "figure",
+      "children": [
+        {
+          "id": "l5meayu22dx.11851",
+          "type": "paragraph",
+          "inline": [
+            {
+              "id": "l5meayu22dx.11852",
+              "atom": "media",
+              "attrs": {
+                "blob": "blob/1557d944d2aa1855768db67441da511e",
+                "alt": "Pages per week: 30 before, 8 now",
+                "mime": "image/jpeg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "l5meayu22dx.11853",
+          "type": "paragraph",
+          "inline": [
+            {
+              "id": "l5meayu22dx.11854",
+              "text": "Key frame (0:22): two quarters later, from 30 pages a week to 8."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l5meayu22dx.11918",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.11584",
+          "id": "l5meayu22dx.11919",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.11596",
+          "id": "l5meayu22dx.11931",
           "text": " Two quarters later: from around 30 pages a week down to around 8, and night-time pages (10 p.m. to 7 a.m.) dropped from about 6 a week to about 1. Both people who were thinking of leaving are still on the team. We already paid a flat weekly stipend plus comp time after night pages, and that hadn’t fixed anything on its own—and we’re all in one time zone, so follow-the-sun handoffs weren’t an option."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.11999",
+      "id": "l5meayu22dx.12334",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.12000",
+          "id": "l5meayu22dx.12335",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.12012",
+          "id": "l5meayu22dx.12347",
           "text": " Everyone asks about AI—are you using a model to triage alerts?"
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.12075",
+      "id": "l5meayu22dx.12410",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.12076",
+          "id": "l5meayu22dx.12411",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.12088",
+          "id": "l5meayu22dx.12423",
           "text": " We tried two things. We use a model to draft the first incident summary afterwards from the chat channel and timeline, saving roughly half an hour per incident. We also tried letting it decide whether an alert should page someone, and stopped: when it got a call wrong, nobody could explain why, and the whole point of the handover is that a person owns the decision."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.12456",
+      "id": "l5meayu22dx.12791",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.12457",
+          "id": "l5meayu22dx.12792",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.12469",
+          "id": "l5meayu22dx.12804",
           "text": " Last question: a five-engineer startup with no SRE team—where do they start?"
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.12546",
+      "id": "l5meayu22dx.12881",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.12547",
+          "id": "l5meayu22dx.12882",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.12559",
+          "id": "l5meayu22dx.12894",
           "text": " Export your pages, label them with the three questions, and start the Monday handover. You don’t need any new tool for that. Symptom alerts and targets can come later."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.12727",
+      "id": "l5meayu22dx.13062",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.12728",
+          "id": "l5meayu22dx.13063",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.12740",
+          "id": "l5meayu22dx.13075",
           "text": " Priya Raman, thank you."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.12764",
+      "id": "l5meayu22dx.13099",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.12765",
+          "id": "l5meayu22dx.13100",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "iyub3he3qu3.12777",
+          "id": "l5meayu22dx.13112",
           "text": " Thank you."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.12788",
+      "id": "l5meayu22dx.13123",
       "type": "horizontalRule"
     },
     {
-      "id": "iyub3he3qu3.12789",
+      "id": "l5meayu22dx.13124",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.12790",
+          "id": "l5meayu22dx.13125",
           "text": "Source: The On-Call Hour, episode 42 (fictional example for the Open Artifacts gallery), host Dana Brooks, guest Priya Raman.",
           "marks": {
             "italic": true

@@ -1,108 +1,123 @@
 {
-  "rev": 2,
+  "rev": 3,
   "blocks": [
     {
-      "id": "iyub3he3qu3.3",
+      "id": "l5meayu22dx.3",
       "type": "paragraph",
       "attrs": {
         "heading": 1
       },
       "inline": [
         {
-          "id": "iyub3he3qu3.4",
+          "id": "l5meayu22dx.4",
           "text": "How one on-call team cut its pages from 30 a week to 8"
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.58",
+      "id": "l5meayu22dx.58",
+      "type": "paragraph",
+      "inline": [
+        {
+          "id": "l5meayu22dx.59",
+          "atom": "media",
+          "attrs": {
+            "blob": "blob/619418c2fe939b111f2999df8ce29a69",
+            "alt": "The On-Call Hour, episode 42: trailer",
+            "mime": "video/mp4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l5meayu22dx.60",
       "type": "blockquote",
       "children": [
         {
-          "id": "iyub3he3qu3.59",
+          "id": "l5meayu22dx.61",
           "type": "paragraph",
           "inline": [
             {
-              "id": "iyub3he3qu3.60",
+              "id": "l5meayu22dx.62",
               "text": "Episode:",
               "marks": {
                 "bold": true
               }
             },
             {
-              "id": "iyub3he3qu3.68",
+              "id": "l5meayu22dx.70",
               "text": " "
             },
             {
-              "id": "iyub3he3qu3.69",
+              "id": "l5meayu22dx.71",
               "text": "The On-Call Hour",
               "marks": {
                 "italic": true
               }
             },
             {
-              "id": "iyub3he3qu3.85",
-              "text": ", Episode 42 — “Fewer pages, better sleep” (08:09) · "
+              "id": "l5meayu22dx.87",
+              "text": ", Ep. 42 — “Fewer pages, better sleep” (08:09) · "
             },
             {
-              "id": "iyub3he3qu3.138",
+              "id": "l5meayu22dx.136",
               "atom": "date",
               "attrs": {
                 "ts": "2026-12-15"
               }
             },
             {
-              "id": "iyub3he3qu3.139",
-              "text": " · Fictional gallery example"
+              "id": "l5meayu22dx.137",
+              "text": " · Fictional example"
             },
             {
-              "id": "iyub3he3qu3.167",
+              "id": "l5meayu22dx.157",
               "atom": "hardBreak"
             },
             {
-              "id": "iyub3he3qu3.168",
+              "id": "l5meayu22dx.158",
               "text": "Speakers:",
               "marks": {
                 "bold": true
               }
             },
             {
-              "id": "iyub3he3qu3.177",
-              "text": " Host Dana Brooks · Guest Priya Raman (Head of SRE, freight-booking software company, ~120 engineers)"
+              "id": "l5meayu22dx.167",
+              "text": " Host Dana Brooks · Guest Priya Raman (Head of SRE, freight-booking software company)"
             },
             {
-              "id": "iyub3he3qu3.278",
+              "id": "l5meayu22dx.252",
               "atom": "hardBreak"
             },
             {
-              "id": "iyub3he3qu3.279",
+              "id": "l5meayu22dx.253",
               "text": "Tabs:",
               "marks": {
                 "bold": true
               }
             },
             {
-              "id": "iyub3he3qu3.284",
-              "text": " Highlights (this tab) · Full chaptered conversation in "
+              "id": "l5meayu22dx.258",
+              "text": " Highlights (this tab) · Chaptered conversation in "
             },
             {
-              "id": "iyub3he3qu3.340",
+              "id": "l5meayu22dx.309",
               "atom": "mention",
               "attrs": {
                 "principal": null,
-                "ref": "file/f9791b9f-6b94"
+                "ref": "file/4ac8c875-feea"
               }
             },
             {
-              "id": "iyub3he3qu3.341",
+              "id": "l5meayu22dx.310",
               "text": " · Glossary in "
             },
             {
-              "id": "iyub3he3qu3.356",
+              "id": "l5meayu22dx.325",
               "atom": "mention",
               "attrs": {
                 "principal": null,
-                "ref": "file/e79b025f-d4de"
+                "ref": "file/ce7747d4-8c12"
               }
             }
           ]
@@ -110,207 +125,269 @@
       ]
     },
     {
-      "id": "iyub3he3qu3.357",
+      "id": "l5meayu22dx.326",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.358",
+          "id": "l5meayu22dx.327",
           "text": "Most of the alerts that wake on-call engineers at night need nobody to do anything. Priya Raman’s team found that out the slow way: they exported three months of pages, 412 of them, and labelled each one by hand. Only 83 had needed a person to act within the hour to protect a customer. The rest had fixed themselves, or could have waited until morning."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.711",
+      "id": "l5meayu22dx.14393",
+      "type": "figure",
+      "children": [
+        {
+          "id": "l5meayu22dx.680",
+          "type": "paragraph",
+          "inline": [
+            {
+              "id": "l5meayu22dx.681",
+              "atom": "media",
+              "attrs": {
+                "blob": "blob/0134f0644ade259f86e1cd4e7da4cf1b",
+                "alt": "412 pages labelled by hand; 83 needed a human",
+                "mime": "image/jpeg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "l5meayu22dx.682",
+          "type": "paragraph",
+          "inline": [
+            {
+              "id": "l5meayu22dx.683",
+              "text": "Key frame from the episode video (0:10): the 412-page audit, one dot per page."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l5meayu22dx.761",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.712",
+          "id": "l5meayu22dx.762",
           "text": "Raman runs site reliability at a freight-booking software company with about 120 engineers. A year ago her team was paged about 30 times a week, and two engineers had told her on-call was the reason they were thinking of leaving. Two quarters after the changes she describes, it is about 8 pages a week, and about one a week at night. For anyone who carries a pager, or manages people who do, the useful part is how little of it needed new tools: a rule for what may page, alerts on what customers notice, and a 15-minute meeting every Monday."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.1255",
+      "id": "l5meayu22dx.1305",
       "type": "paragraph",
       "attrs": {
         "heading": 2
       },
       "inline": [
         {
-          "id": "iyub3he3qu3.1256",
+          "id": "l5meayu22dx.1306",
           "text": "A page must be urgent, actionable and something a customer would notice"
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.1327",
+      "id": "l5meayu22dx.1377",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.1328",
+          "id": "l5meayu22dx.1378",
           "text": "The labelling produced a rule with three tests. A page has to be urgent, meaning it cannot wait until morning; actionable, meaning there is something a person can do; and about something a customer would notice. An alert that fails any of the three no longer pages. It opens a ticket that someone looks at during working hours."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.1655",
+      "id": "l5meayu22dx.14394",
+      "type": "figure",
+      "children": [
+        {
+          "id": "l5meayu22dx.1705",
+          "type": "paragraph",
+          "inline": [
+            {
+              "id": "l5meayu22dx.1706",
+              "atom": "media",
+              "attrs": {
+                "blob": "blob/2d96f5a5f08dda080308e9d4ea6470f8",
+                "alt": "A page must pass all three tests: urgent, actionable, customer-visible",
+                "mime": "image/jpeg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "l5meayu22dx.1707",
+          "type": "paragraph",
+          "inline": [
+            {
+              "id": "l5meayu22dx.1708",
+              "text": "Key frame (0:14): the three tests every page now has to pass."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l5meayu22dx.1769",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.1656",
+          "id": "l5meayu22dx.1770",
           "text": "Most alerts were demoted rather than deleted, which answered the team’s main worry, that a slow problem such as a filling disk would go unnoticed. The disk alert now opens a ticket at 85 percent and pages at 97. Some alerts were deleted outright because nobody could say what they were for; one was watching a server the company had switched off two years earlier."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.2020",
-      "type": "embed",
-      "attrs": {
-        "ref": "node/b13f508d-d1dd-41b1-90d0-0cc4a2c9c254",
-        "caption": "On-call volume before vs. two quarters after the audit, symptom alerts, and Monday handovers (fictional example)."
-      }
-    },
-    {
-      "id": "iyub3he3qu3.2021",
+      "id": "l5meayu22dx.2134",
       "type": "paragraph",
       "attrs": {
         "heading": 2
       },
       "inline": [
         {
-          "id": "iyub3he3qu3.2022",
+          "id": "l5meayu22dx.2135",
           "text": "The person who was woken up decides whether the alert stays"
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.2081",
+      "id": "l5meayu22dx.2194",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.2082",
+          "id": "l5meayu22dx.2195",
           "text": "Raman called this the change she would recommend to any team, even one that does nothing else. Every Monday the engineer coming off on-call and the one going on meet for 15 minutes. The outgoing engineer reads out every page from their week, and for each one the two decide whether to keep the alert, fix what caused it, or change the alert. The person who was woken up has the final say: if they say a page should not have woken them, it does not page the next week."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.2549",
+      "id": "l5meayu22dx.2662",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.2550",
+          "id": "l5meayu22dx.2663",
           "text": "Before, she said, an alert belonged to whoever wrote it, often someone who was not on the rotation at all. With the handover, in her words, “the cost and the decision sit with the same person.”"
         },
         {
-          "id": "iyub3he3qu3.2743",
+          "id": "l5meayu22dx.2856",
           "atom": "footnote",
           "attrs": {
             "footnote": 1
           }
         },
         {
-          "id": "iyub3he3qu3.2744",
+          "id": "l5meayu22dx.2857",
           "text": " In the first two months of handovers the team changed or removed about sixty alerts."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.2829",
+      "id": "l5meayu22dx.2942",
       "type": "embed",
       "attrs": {
-        "ref": "node/f1be058b-d371-425f-9b99-8f39c5816718",
+        "ref": "node/a982e649-60c8-4c42-8b33-f503b82e90f7",
         "caption": "Editable diagram of the team’s three-test paging filter and Monday handover ownership loop."
       }
     },
     {
-      "id": "iyub3he3qu3.2830",
+      "id": "l5meayu22dx.2943",
       "type": "paragraph",
       "attrs": {
         "heading": 2
       },
       "inline": [
         {
-          "id": "iyub3he3qu3.2831",
+          "id": "l5meayu22dx.2944",
           "text": "Alerts moved from causes to what customers feel"
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.2878",
+      "id": "l5meayu22dx.2991",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.2879",
+          "id": "l5meayu22dx.2992",
           "text": "The team’s old alerts mostly watched causes: CPU, memory, queue length, a lagging database copy. Raman’s point was that a cause can look bad while no customer notices, and customers can be hurting while no cause alert fires. The pages now watch three things customers do, checked from outside every minute: searching for a shipment, booking one, and receiving the booking confirmation."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.3264",
+      "id": "l5meayu22dx.3377",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.3265",
+          "id": "l5meayu22dx.3378",
           "text": "Each has a target. For booking, 99.5 percent of attempts should succeed over a rolling 30 days, which leaves a small allowance for failures, what engineers call an error budget. The team is paged only when that allowance is being used up fast enough to run out within a few hours; a short failure in the middle of the night shows up in the morning report instead. The monitoring system already supported this. The slow part, about six weeks of meetings, was agreeing the targets with product managers, who started out asking for 100 percent; Raman said that would have meant a page for every failed request."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.3872",
+      "id": "l5meayu22dx.3985",
+      "type": "embed",
+      "attrs": {
+        "ref": "node/429143e0-06cc-4bfc-83e2-73e28f9a85d6",
+        "caption": "On-call volume before vs. two quarters after the audit, symptom alerts, and Monday handovers (fictional example)."
+      }
+    },
+    {
+      "id": "l5meayu22dx.3986",
       "type": "paragraph",
       "attrs": {
         "heading": 2
       },
       "inline": [
         {
-          "id": "iyub3he3qu3.3873",
+          "id": "l5meayu22dx.3987",
           "text": "The change cost them one missed outage"
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.3911",
+      "id": "l5meayu22dx.4025",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.3912",
+          "id": "l5meayu22dx.4026",
           "text": "The team missed one incident because of the changes. An alert on a payment provider’s webhook had been demoted, and when the provider had an outage on a Saturday a few weeks later, the team learned about it from a customer. They added a symptom alert on payments confirmed in the last 30 minutes, which Raman said would have caught it. She did not say how the team looks for other gaps of the same kind."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.4315",
+      "id": "l5meayu22dx.4429",
       "type": "paragraph",
       "attrs": {
         "heading": 2
       },
       "inline": [
         {
-          "id": "iyub3he3qu3.4316",
+          "id": "l5meayu22dx.4430",
           "text": "Also in the episode"
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.4335",
+      "id": "l5meayu22dx.4449",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.4336",
+          "id": "l5meayu22dx.4450",
           "text": "Asked about AI, Raman said the team uses a model to draft each incident summary from the chat channel and the timeline, which saves about half an hour per incident, but stopped using one to decide whether an alert should page, because no one could explain its mistakes. The team already paid a flat weekly amount for on-call plus time off after a night page; she said that had not fixed anything on its own. Her advice to a small team with no reliability engineers was to export its pages, label them with the three tests and start the Monday handover, and leave targets and symptom alerts for later."
         }
       ]
     },
     {
-      "id": "iyub3he3qu3.4936",
+      "id": "l5meayu22dx.5050",
       "type": "horizontalRule"
     },
     {
-      "id": "iyub3he3qu3.4937",
+      "id": "l5meayu22dx.5051",
       "type": "paragraph",
       "inline": [
         {
-          "id": "iyub3he3qu3.4938",
+          "id": "l5meayu22dx.5052",
           "text": "Source: The On-Call Hour, episode 42 (fictional), host Dana Brooks, guest Priya Raman. The quotation is word for word; everything else is summarised, not quoted.",
           "marks": {
             "italic": true
@@ -319,14 +396,14 @@
       ]
     },
     {
-      "id": "iyub3he3qu3.5099",
+      "id": "l5meayu22dx.5213",
       "type": "paragraph",
       "attrs": {
         "footnote": 1
       },
       "inline": [
         {
-          "id": "iyub3he3qu3.5100",
+          "id": "l5meayu22dx.5214",
           "text": "At 05:46 in the episode."
         }
       ]
