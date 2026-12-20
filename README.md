@@ -66,18 +66,21 @@ what it would make and for whom. Every template here meets all of these:
 3. **It has previews**: one to six real screenshots (`.webp` or `.png`, at most 1 MiB each) of its example as the
    built-in type's editor or page draws it, listed in `gallery.preview`; the first is the card's picture. No mock-ups,
    no pictures made by hand.
-4. **It has an example.** `examples/<slug>/` holds the artifact the previews were taken from, and it passes its
+4. **It has an icon of its own**: `icon.svg` (or a `.png` or `.webp`, at most 512 KiB), square, named in the manifest
+   as `"icon": { "file": "icon.svg" }`. The home page shows it on the template's tile and in the New menu; it is not
+   another template's icon, and an SVG is a plain drawing (no scripts, no outside references).
+5. **It has an example.** `examples/<slug>/` holds the artifact the previews were taken from, and it passes its
    built-in type's check. A template with starter files is made from them. The example's content is your own, in the
    public domain, or made up and labelled as such: no excerpts of copyrighted books, articles or pictures, and no real
    people's private details.
-5. **Its `SKILL.md` says how it treats other people's material**, whenever it works from any: what is paraphrased,
+6. **Its `SKILL.md` says how it treats other people's material**, whenever it works from any: what is paraphrased,
    what may be quoted and how much, and how the source and its author are credited.
-6. **It is written for everyone.** English in the manifest; Simplified Chinese in `i18n["zh-CN"]` for the card's
+7. **It is written for everyone.** English in the manifest; Simplified Chinese in `i18n["zh-CN"]` for the card's
    title, summary and tags, the inputs' labels, help and options, and the start prompts' names. Other languages are
    welcome in the same way.
-7. **It has a licence that lets us redistribute it**: `license` is MIT (the project's own templates) or another OSI
+8. **It has a licence that lets us redistribute it**: `license` is MIT (the project's own templates) or another OSI
    licence, with `author` and `homepage` filled in. Everything in its folder is covered by it.
-8. **It passes the checks** below, and asks for no capability or network access it does not need.
+9. **It passes the checks** below, and asks for no capability or network access it does not need.
 
 The maintainers also read every template for quality: does it make something people would keep, and do its
 instructions produce that reliably?
@@ -97,9 +100,9 @@ instructions produce that reliably?
    ```
 
 4. The Check workflow (`.github/workflows/check.yml`) runs the first command for every template, the built-in check
-   for every example, and `open-artifacts marketplace build . --check`: against the `main` branch of
-   openartifactsai/open-artifacts on every push and every day (a change there that breaks a template shows here), and
-   against its latest release, the one people have installed.
+   for every example, `open-artifacts marketplace build . --check`, and `node scripts/check-icons.mjs`: against the
+   `main` branch of openartifactsai/open-artifacts on every push and every day (a change there that breaks a template
+   shows here), and against its latest release, the one people have installed.
 
 To change a template, raise its `version` (`1.0.0` → `1.0.1` for a fix, `1.1.0` for something new), rebuild the lock
 the same way. People who installed it see that a new version is there; nothing updates by

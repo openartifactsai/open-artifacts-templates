@@ -1,6 +1,7 @@
 # Checks the templates: every template in types/ passes the checks a shared type must pass
 # (`open-artifacts types check <dir> --for-share`), each example in examples/ passes its built-in type's own check, and
-# marketplace.lock.json matches the entries (`open-artifacts marketplace build . --check`).
+# marketplace.lock.json matches the entries (`open-artifacts marketplace build . --check`), and every template has an
+# icon of its own (`node scripts/check-icons.mjs`, which needs no runtime: it runs once, in the `main` job).
 #
 # Two runtimes check them. `main`: the main branch of openartifactsai/open-artifacts, built from source, on every push,
 # pull request and day, so a change there that breaks a template shows here before it is released. `release`: the
@@ -53,6 +54,9 @@ jobs:
 
       - name: Use a fresh Open Artifacts home
         run: echo "OPEN_ARTIFACTS_HOME=$RUNNER_TEMP/open-artifacts-home" >> "$GITHUB_ENV"
+
+      - name: Every template has an icon of its own
+        run: node scripts/check-icons.mjs
 
       - name: Check the examples with their built-in types
         run: |
