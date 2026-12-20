@@ -3,7 +3,7 @@
 Eight built-in layouts. Pick one by the **shape of the content**, not its topic: a cloud deployment whose point is how
 a request travels is a `pipeline`, not a `nested`. Each layout below says what it is for, what it is not for, its
 limits, and its skeleton. The exact numbers for each base (board units, canvas pixels, page grid cells) are in
-`reference/whiteboard.md`, `reference/design.md` and `reference/page.md`; the design canvas shows all eight on its
+`reference/whiteboard.md`, `reference/design-canvas.md` and `reference/page.md`; the design canvas shows all eight on its
 `Layouts` page, and `reference/page.md` gives each as markup for the page starter.
 
 Over a layout's limits, split the diagram: an overview plus one diagram per part (a whiteboard page, an artboard or a
@@ -23,8 +23,26 @@ page section each), linked by name.
 | two or more versions of the same system | `compare` |
 
 `kind` input → first choice: `cloud` → `nested`; `microservices` → `layered`, or `event` when a broker is central;
-`data` → `pipeline`; `ai` → `hub` (an agent and its tools) or `pipeline` (retrieval and generation);
-`network` → `network`; `kubernetes` → `nested`; `flow` → `sequence`, or `pipeline` when no reply matters.
+`data` → `pipeline`; `ai` → `hub` (an agent and its tools, or a chat product's orchestrating service) or `pipeline`
+(retrieval and generation); `network` → `network`; `kubernetes` → `nested`; `flow` → `sequence`, or `pipeline` when no
+reply matters.
+
+Two cases the table does not settle:
+
+- **A cloud deployment with nothing to nest**: managed and serverless services (object storage, a CDN, queues,
+  functions, a media service) sit in no VPC or subnet, so `nested` would be one box. Draw the request or the data as a
+  `pipeline` or `layered`, inside a single region boundary, with global services (a CDN, DNS) outside it.
+- **An entry chain in front of a hub**: a chat product's client → gateway, then a service that calls everything else.
+  Draw the chain as a column above the hub's centre, then the hub as usual; the hub's two-hop limit counts from the
+  hub.
+
+- **A platform overview**: the processes or machines of one product (an app, its local service, a browser, a hosted
+  site) and the loop one request makes through them. Draw `nested` boundaries for where each part runs, then the main
+  flow as one numbered loop through them; a part that more than four arrows meet is split into the cards it is made of
+  (an API and an inbox, say), or the arrows to a whole group end on the group's edge.
+
+A redraw of someone's picture keeps that picture's arrangement, squared onto the common grid, and takes no layout
+from this list.
 
 ## Common grid
 
@@ -111,7 +129,21 @@ go outside every boundary (bottom or right).
 - **Not for**: comparing two unrelated systems (draw two diagrams).
 - **Limits**: 2–4 panels; each panel follows the limits of the layout it uses.
 - **Skeleton**: equal panels side by side (stages: left to right in time order), each titled, all drawn on the same
-  skeleton so the same component sits in the same place in every panel. What a panel adds is in the accent colour (in
-  `sketch`, the green fill);
-  what it removes is dashed and faded; what stays the same is plain. A one-line verdict under each panel says what
-  changed and why.
+  skeleton (the same columns and rows) so the same component sits in the same place in every panel. Pick the skeleton
+  for the proposed panel and fit the current one into it; a column one panel does not use stays empty there.
+- **Marks**: in `compare` a card's colour says what happened to it, not its category (its icon still says that), in
+  every style and on every base:
+  - **kept**: the style's plain card (its `external` grey);
+  - **added**: green: `#ECFDF5` fill and `#10B981` edge in `clean` and `c4`, `#34D399` edge in `dark`, a 2 px
+    `#10B981` outline round the tile and its caption in `cloud`, `#B2F2BB` fill in `sketch`; `mono`, which has no
+    green, uses its blue;
+  - **changed** (the same part, now different): amber, `#FFFBEB` / `#F59E0B` (`dark` `#FBBF24`, `sketch` `#FFEC99`,
+    `mono` a 2 px black edge), with what changed on its second line;
+  - **removed**: no fill, a grey dashed edge, faded words, and "(removed)" after its name, where it stood. When parts
+    replace it in place (a monolith split into services, one database into three), its dashed frame goes round the
+    parts that replace it, with its name at the frame's bottom left.
+  An assumed part keeps its state's fill and takes a `?` after its name: never a dashed edge here, which means
+  removed. The legend lists the marks used.
+- **Under each panel**: its own step list (numbers start again in each), then what changes and why in two to four
+  lines; under the proposal, its cost too (eventual consistency, a new system to run). The legend, the questions and
+  the assumptions go once, under or beside all the panels.

@@ -77,7 +77,7 @@ function diagram(b, style, ox, oy) {
   b.card({ id: 'web', x: X(0), y: Y(64), w: sk ? 148 : 136, h: ch, cat: 'client', icon: 'browser', name: 'Web app', depth: 0, iconSize: sk ? 24 : undefined });
   b.card({ id: 'api', x: X(304), y: Y(64), w: cw, h: ch, cat: 'compute', icon: 'server', name: 'API', sub: style === 'sketch' ? null : 'Service', depth: 0 });
   b.card({ id: 'q', x: X(304), y: Y(190), w: cw, h: ch, cat: 'messaging', icon: 'queue', name: 'Queue', sub: style === 'sketch' ? null : 'Jobs', depth: mono ? 2 : 0 });
-  b.arrow({ from: ['web', 'r'], to: ['api', 'l'], main: mono, label: { step: 1, text: 'HTTPS', t: sk ? 0.32 : 0.35 } });
+  b.arrow({ from: ['web', 'r'], to: ['api', 'l'], main: mono, label: { step: 1, text: 'HTTPS', t: sk ? 0.314 : 0.35 } });
   b.arrow({ from: ['api', 'b'], to: ['q', 't'], dashed: true, label: { text: 'job', side: 'right' } });
 }
 

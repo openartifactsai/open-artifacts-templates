@@ -1,5 +1,5 @@
 // The eight layout boards (1200×800), each a small real diagram in one of the six styles.
-import { Board, S, CAT_NAMES, esc, tile, glyph } from './lib.mjs';
+import { Board, S, CAT_NAMES, esc, tile, glyph, stepList } from './lib.mjs';
 
 const W = 1200, H = 800;
 const GRID_DARK = 'background-color: #020617; background-image: linear-gradient(#1E293B 1px, transparent 1px), linear-gradient(90deg, #1E293B 1px, transparent 1px); background-size: 40px 40px';
@@ -12,18 +12,29 @@ function header(b, n, name, line) {
   b.block('front', { x: 64, y: sk ? 64 : 70, w: 900, h: sk ? 52 : 40, css: `font-size: ${sk ? 34 : 30}px; font-weight: 700; line-height: ${sk ? 52 : 40}px; color: ${st.text}`, html: esc(name), what: 'title' });
   b.block('front', { x: 64, y: sk ? 116 : 114, w: 1072, h: sk ? 28 : 22, css: `font-size: ${sk ? 18 : 15}px; line-height: ${sk ? 28 : 22}px; color: ${st.muted}`, html: esc(line), what: 'subtitle' });
 }
-/** A one-row legend at the bottom: items {swatch|line|tile, text}. */
+/** A legend at the bottom, one row or `rows`: items {swatch|line|tile, text}, or {br: true} to start a row. */
 function legendRow(b, items, { y = 712, x = 64, w = 1072, color, rows = 1 } = {}) {
   const st = b.st;
   const sk = b.styleName === 'sketch';
-  const it = items.map((i) => {
-    let mark;
-    if (i.swatch) mark = `<span style="flex: none; width: 16px; height: 16px; box-sizing: border-box; background: ${i.swatch.fill}; border: ${i.swatch.width ?? 1.5}px ${i.swatch.dash ?? 'solid'} ${i.swatch.edge}; border-radius: ${i.swatch.radius ?? 4}px"></span>`;
-    else if (i.tile) mark = tile(i.tile.icon, 18, i.tile.color, i.tile.shape);
-    else if (i.line) mark = `<svg width="32" height="10" viewBox="0 0 32 10" aria-hidden="true" style="flex: none"><path d="M 1 5 L ${i.line.head === false ? 31 : 25} 5" fill="none" stroke="${i.line.color}" stroke-width="${i.line.width}"${i.line.dash ? ` stroke-dasharray="${i.line.dash}"` : ''} stroke-linecap="round"/>${i.line.head === false ? '' : `<path d="M 24 1 L 31 5 L 24 9 Z" fill="${i.line.color}"/>`}</svg>`;
-    return `<span style="display: inline-flex; align-items: center; gap: 8px">${mark}<span>${esc(i.text)}</span></span>`;
-  }).join('');
-  b.block('front', { x, y, w, h: rows * 24 + (rows - 1) * 6, css: `display: flex; align-items: center; flex-wrap: wrap; column-gap: 22px; row-gap: 6px; font-size: ${sk ? 16 : 13}px; line-height: 24px; color: ${color ?? st.body}`, html: `<span style="font-size: ${sk ? 14 : 12}px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: ${st.muted}">Legend</span>${it}`, what: 'legend row' });
+  const mark = (i) => {
+    let m;
+    if (i.swatch) m = `<span style="flex: none; width: 16px; height: 16px; box-sizing: border-box; background: ${i.swatch.fill}; border: ${i.swatch.width ?? 1.5}px ${i.swatch.dash ?? 'solid'} ${i.swatch.edge}; border-radius: ${i.swatch.radius ?? 4}px"></span>`;
+    else if (i.tile) m = tile(i.tile.icon, 18, i.tile.color, i.tile.shape);
+    else if (i.line) m = `<svg width="32" height="10" viewBox="0 0 32 10" aria-hidden="true" style="flex: none"><path d="M 1 5 L ${i.line.head === false ? 31 : 25} 5" fill="none" stroke="${i.line.color}" stroke-width="${i.line.width}"${i.line.dash ? ` stroke-dasharray="${i.line.dash}"` : ''} stroke-linecap="round"/>${i.line.head === false ? '' : `<path d="M 24 1 L 31 5 L 24 9 Z" fill="${i.line.color}"/>`}</svg>`;
+    return `<span style="display: inline-flex; align-items: center; gap: 8px">${m}<span>${esc(i.text)}</span></span>`;
+  };
+  const head = `<span style="font-size: ${sk ? 14 : 12}px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: ${st.muted}">Legend</span>`;
+  const font = `font-size: ${sk ? 16 : 13}px; line-height: 24px; color: ${color ?? st.body}`;
+  const h = rows * 24 + (rows - 1) * 6;
+  // {br: true} splits the items into rows of their own, lined up after the heading.
+  const groups = [[]];
+  for (const i of items) i.br ? groups.push([]) : groups.at(-1).push(i);
+  if (groups.length > 1) {
+    const row = (g) => `<div style="display: flex; align-items: center; flex-wrap: wrap; column-gap: 22px">${g.map(mark).join('')}</div>`;
+    b.block('front', { x, y, w, h, css: `display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 22px; row-gap: 6px; ${font}`, html: head + groups.map((g, k) => (k ? '<span></span>' : '') + row(g)).join(''), what: 'legend row' });
+    return;
+  }
+  b.block('front', { x, y, w, h, css: `display: flex; align-items: center; flex-wrap: wrap; column-gap: 22px; row-gap: 6px; ${font}`, html: head + items.map(mark).join(''), what: 'legend row' });
 }
 const sw = (st, c) => ({ swatch: { fill: st.cat[c][0], edge: st.cat[c][1] }, text: CAT_NAMES[c] });
 const lines = (st, { main, async: a = true, sync = true } = {}) => [
@@ -39,7 +50,7 @@ export function layered() {
   header(b, 1, 'Layered', 'Tiers a request passes down through: clients, services, data; external systems in a column on the right. 3–6 bands, at most 6 cards a band.');
   const tops = [164, 340, 516];
   ['Clients', 'Services', 'Data'].forEach((name, i) => {
-    b.group({ x: 64, y: tops[i], w: 780, h: 160, fill: st.panel.fill, edge: st.panel.edge, name, upper: true, nameSize: 12, nameWeight: 700, nameAt: [84, tops[i] + 72] });
+    b.group({ x: 64, y: tops[i], w: 780, h: 160, fill: st.panel.fill, edge: st.panel.edge, name, upper: true, nameSize: 12, nameWeight: 700, nameAt: [84, tops[i] + 72], band: true });
     b.surface(64, tops[i], 780, 160, st.panel.fill);
   });
   b.block('back', { x: 944, y: 172, w: 180, h: 16, css: `font-size: 12px; font-weight: 700; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: ${st.muted}`, html: 'External', what: 'external heading' });
@@ -63,7 +74,7 @@ export function layered() {
   b.arrow({ from: ['catalog', 'b'], to: ['cache', 't'], label: { text: 'GET / SET' } });
   b.arrow({ from: ['pay', 'b'], to: ['ledger', 't'], label: { text: 'SQL' } });
   b.arrow({ from: ['pay', 'r', 0.25], to: ['psp', 'l', 0.25], label: { text: 'API' } });
-  b.arrow({ from: ['pay', 'r', 0.75], to: ['mail', 'l'], via: [[880, Y[1] + 48], [880, Y[2] + 32]], dashed: true, label: { text: 'receipt', seg: 2, side: 'below' } });
+  b.arrow({ from: ['pay', 'r', 0.75], to: ['mail', 'l'], via: [[880, Y[1] + 48], [880, Y[2] + 32]], dashed: true, label: { text: 'receipt', seg: 2, side: 'below', t: 0.3 } });
   legendRow(b, [sw(st, 'client'), sw(st, 'compute'), sw(st, 'data'), sw(st, 'external'), ...lines(st)]);
   return b;
 }
@@ -145,27 +156,38 @@ export function nested() {
   AZ.forEach((x, i) => bd('az', x, azY, azW, azH, `Availability Zone ${i ? 'b' : 'a'}`, null, { nameAt: [x + 10, azY + 6] }));
   const rows = [['public', 'Public subnet', 330], ['private', 'Private subnet (app)', 430], ['private', 'Private subnet (data)', 530]];
   for (const x of AZ) for (const [k, name, y] of rows) bd(k, x + 12, y, azW - 24, 90, name, `aws-subnet-${k}`, { badge: 20, nameSize: 11.5, nameWeight: 500 });
-  const tc = (id, cx, ty, cat, icon, name, w = 112) => b.card({ id, x: cx - w / 2, y: ty, w, h: 62, cat, icon, name, tileSize: 40 });
+  // Each card is as wide as its tile or caption, placed by the tile's centre. Users and CloudFront sit 164 apart so the
+  // 108 px between their tiles holds the 82 px step label with 13 px either side.
+  const tc = (id, cx, ty, cat, icon, name) => b.card({ id, cx, y: ty, cat, icon, name, tileSize: 40 });
   const A = 640, Bx = 1008;
-  tc('users', 100, 226, 'general', 'users', 'Users', 88);
-  tc('cf', 248, 226, 'networking', 'aws-cloudfront', 'CloudFront');
-  tc('r53', 248, 380, 'networking', 'aws-route53', 'Route 53');
-  tc('alb', A, 226, 'networking', 'aws-elb', 'Load balancer', 120);
-  tc('nata', 548, 344, 'networking', 'aws-nat-gateway', 'NAT gateway', 100);
-  tc('natb', 916, 344, 'networking', 'aws-nat-gateway', 'NAT gateway', 100);
-  tc('ec2a', A, 444, 'compute', 'aws-ec2', 'App server', 104);
-  tc('ec2b', Bx, 444, 'compute', 'aws-ec2', 'App server', 104);
-  tc('rdsa', A, 544, 'database', 'aws-rds', 'RDS primary', 104);
-  tc('rdsb', Bx, 544, 'database', 'aws-rds', 'RDS standby', 104);
+  tc('users', 96, 226, 'general', 'users', 'Users');
+  tc('cf', 260, 226, 'networking', 'aws-cloudfront', 'CloudFront');
+  tc('r53', 260, 380, 'networking', 'aws-route53', 'Route 53');
+  tc('alb', A, 226, 'networking', 'aws-elb', 'Load balancer');
+  tc('nata', 548, 344, 'networking', 'aws-nat-gateway', 'NAT gateway');
+  tc('natb', 916, 344, 'networking', 'aws-nat-gateway', 'NAT gateway');
+  tc('ec2a', A, 444, 'compute', 'aws-ec2', 'App server');
+  tc('ec2b', Bx, 444, 'compute', 'aws-ec2', 'App server');
+  tc('rdsa', A, 544, 'database', 'aws-rds', 'RDS primary');
+  tc('rdsb', Bx, 544, 'database', 'aws-rds', 'RDS standby');
   b.arrow({ from: ['users', 'r'], to: ['cf', 'l'], main: true, label: { step: 1, text: 'HTTPS' } });
   b.arrow({ from: ['users', 'b'], to: ['r53', 'l'], label: { text: 'DNS', seg: 1 } });
   b.arrow({ from: ['cf', 'r'], to: ['alb', 'l'], main: true, label: { step: 2, text: 'origin', t: 0.75 } });
   b.arrow({ from: ['alb', 'b'], to: ['ec2a', 't'], main: true, label: { step: 3, side: 'right' } });
-  b.arrow({ from: ['alb', 'r'], to: ['ec2b', 't'], main: true, label: { step: 3, seg: 1, side: 'right' } });
-  b.arrow({ from: ['ec2a', 'b'], to: ['rdsa', 't'], main: true, label: { step: 4, text: 'SQL', at: [581, 568] } });
-  b.arrow({ from: ['ec2b', 'l', 476], to: ['rdsa', 'r', 556], via: [[736, 476], [736, 556]], label: { text: 'SQL', at: [959, 454] } });
+  b.arrow({ from: ['alb', 'r'], to: ['ec2b', 't'], main: true, label: { step: 3, seg: 1, side: 'right', t: 0.6 } });
+  b.arrow({ from: ['ec2a', 'b'], to: ['rdsa', 't'], main: true, label: { step: 4, text: 'SQL', at: [579, 568] } });
+  // Two lines on RDS primary's right side: 8 px either side of the tile's middle (564).
+  b.arrow({ from: ['ec2b', 'l'], to: ['rdsa', 'r', 556], via: [[736, 464], [736, 556]], label: { text: 'SQL', at: [942, 484] } });
   b.arrow({ from: ['rdsa', 'r', 572], to: ['rdsb', 'l', 572], dashed: true, label: { text: 'sync replication', side: 'below', t: 0.6 } });
+  // The legend names the vendor categories of the tiles drawn (solid squares in the tile colours), then the
+  // boundaries and the line kinds.
+  const vendor = (c, text) => ({ swatch: { fill: st.tile[c], edge: st.tile[c], width: 0 }, text });
   legendRow(b, [
+    vendor('general', 'General, users'),
+    vendor('networking', 'Networking & content delivery'),
+    vendor('compute', 'Compute'),
+    vendor('database', 'Database'),
+    { br: true },
     { swatch: { fill: 'none', edge: '#00A4A6', dash: 'dashed', width: 1.5, radius: 0 }, text: 'Region, AZ' },
     { swatch: { fill: 'none', edge: '#8C4FFF', width: 1.5, radius: 0 }, text: 'VPC' },
     { swatch: { fill: '#F2F6E8', edge: '#7AA116', width: 1, radius: 0 }, text: 'Public subnet' },
@@ -173,7 +195,7 @@ export function nested() {
     { line: { color: st.accent, width: st.mw }, text: 'Request path' },
     { line: { color: st.arrow, width: st.aw }, text: 'Call' },
     { line: { color: st.arrow, width: st.aw, dash: '4 4' }, text: 'Replication' },
-  ], { y: 700 });
+  ], { y: 690, rows: 2 });
   return b;
 }
 
@@ -250,7 +272,7 @@ export function network() {
   link('fw', 'b', 'core', 't', 'inside · 10 Gb/s', { w: 2.5 });
   link('fw', 'r', 'web', 'l', 'dmz');
   link('web', 'r', 'mail', 'l', null);
-  link('core', 'l', 'files', 'r', 'VLAN 10');
+  link('core', 'l', 'files', 'r', 'VLAN 10', { label: { t: 0.4 } });
   link('core', 'b', 'acc1', 't', null, { w: 2.5, via: [[520, 500], [382, 500]] });
   link('core', 'b', 'acc2', 't', null, { w: 2.5, via: [[520, 500], [658, 500]] });
   link('acc1', 'b', 'desks', 't', '1 Gb/s');
@@ -311,49 +333,69 @@ export function sequence() {
 
 // 8 ------------------------------------------------------------------------------------------------------------ compare
 export function compare() {
-  const b = new Board({ w: W, h: H, style: 'sketch', title: 'Layout: compare', wobble: true });
+  // Taller than the other layouts: each panel has its own step list and notes under it.
+  const H8 = 960;
+  const b = new Board({ w: W, h: H8, style: 'sketch', title: 'Layout: compare', wobble: true });
   const st = S.sketch;
   b.raw('defs', `<svg width="0" height="0" aria-hidden="true" style="position: absolute; left: 0px; top: 0px; width: 0px; height: 0px"><filter id="sketch-wobble" x="-10%" y="-60%" width="120%" height="220%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.5"/></filter></svg>`);
-  header(b, 8, 'Before and after', 'The same skeleton twice: what stays is plain, what the proposal adds is green, what it removes is dashed and faded. 2–4 panels.');
+  header(b, 8, 'Before and after', 'The same skeleton in every panel. A card\'s fill says what happened to it; its icon says what it is. 2–4 panels.');
   const panels = [[64, 'Today: one monolith'], [616, 'Proposed: payments on its own']];
-  const sketchy = 'border-radius: 18px 8px 16px 6px / 8px 16px 6px 18px';
   panels.forEach(([x, name]) => {
     b.group({ x, y: 160, w: 520, h: 470, fill: 'transparent', edge: '#1E1E1E', width: 2, radius: '18px 8px 16px 6px / 8px 16px 6px 18px', name, nameColor: st.text, nameSize: 20, nameWeight: 700, nameAt: [x + 18, 172] });
   });
-  for (const [px, , ] of panels) {
+  // Marks: kept grey, added green, changed yellow with what changed on its second line, removed dashed and faded
+  // with "(removed)" after its name. Today's panel is all kept.
+  const KEPT = { fill: 'grey' }, ADDED = { fill: 'green' }, CHANGED = { fill: 'yellow' }, REMOVED = { removed: true };
+  for (const [px] of panels) {
     const L = px === 64 ? 'a' : 'b';
     const cx1 = px + 150, cx2 = px + 390;
     const card = (id, cx, y, o) => b.card({ id: L + id, x: cx - 108, y, w: 216, h: 64, ...o });
-    card('client', cx1, 216, { fill: 'plain', icon: 'browser', name: 'Web app' });
-    if (L === 'b') card('gw', cx1, 324, { fill: 'green', icon: 'api-gateway', name: 'API gateway', sub: 'new' });
-    card('mono', cx1, 432, { fill: 'plain', icon: 'server', name: 'Monolith', sub: L === 'a' ? 'orders, payments, users' : 'orders, users' });
-    card('db', cx1, 540, { fill: 'plain', icon: 'database', name: 'Database' });
-    if (L === 'a') card('cron', cx2, 216, { fill: 'plain', icon: 'cron', name: 'Billing cron', sub: 'nightly' });
-    else card('cron', cx2, 216, { removed: true, icon: 'cron', name: 'Billing cron', sub: 'removed' });
+    card('client', cx1, 216, { ...KEPT, icon: 'browser', name: 'Web app' });
+    if (L === 'b') card('gw', cx1, 324, { ...ADDED, icon: 'api-gateway', name: 'API gateway', sub: 'routes by path' });
+    if (L === 'a') card('mono', cx1, 432, { ...KEPT, icon: 'server', name: 'Monolith', sub: 'orders, payments' });
+    else card('mono', cx1, 432, { ...CHANGED, icon: 'server', name: 'Monolith', sub: 'payments moved out' });
+    card('db', cx1, 540, { ...KEPT, icon: 'database', name: 'Database' });
+    if (L === 'a') card('cron', cx2, 216, { ...KEPT, icon: 'cron', name: 'Billing cron', sub: 'nightly' });
+    else card('cron', cx2, 216, { ...REMOVED, icon: 'cron', name: 'Billing cron (removed)' });
     if (L === 'b') {
-      card('pay', cx2, 432, { fill: 'green', icon: 'server', name: 'Payments', sub: 'new service' });
-      card('paydb', cx2, 540, { fill: 'green', icon: 'database', name: 'Payments DB', sub: 'new' });
+      card('pay', cx2, 432, { ...ADDED, icon: 'server', name: 'Payments', sub: 'charges, refunds' });
+      card('paydb', cx2, 540, { ...ADDED, icon: 'database', name: 'Payments DB' });
     }
     if (L === 'a') {
-      b.arrow({ from: ['aclient', 'b'], to: ['amono', 't'], label: { text: 'HTTPS' } });
-      b.arrow({ from: ['acron', 'b'], to: ['amono', 'r'], label: { text: 'billing run', seg: 0, t: 0.62 } });
-      b.arrow({ from: ['amono', 'b'], to: ['adb', 't'], label: { text: 'SQL' } });
+      b.arrow({ from: ['aclient', 'b'], to: ['amono', 't'], label: { step: 1, text: 'HTTPS' } });
+      b.arrow({ from: ['amono', 'b'], to: ['adb', 't'], label: { step: 2, text: 'SQL' } });
+      b.arrow({ from: ['acron', 'b'], to: ['amono', 'r'], label: { step: 3, text: 'billing run', seg: 0, t: 0.62 } });
     } else {
-      b.arrow({ from: ['bclient', 'b'], to: ['bgw', 't'], label: { text: 'HTTPS' } });
-      b.arrow({ from: ['bgw', 'b'], to: ['bmono', 't'], label: { text: '/orders' } });
-      b.arrow({ from: ['bgw', 'r'], to: ['bpay', 't'], label: { text: '/payments', seg: 0, t: 0.45 } });
+      b.arrow({ from: ['bclient', 'b'], to: ['bgw', 't'], label: { step: 1, text: 'HTTPS' } });
+      b.arrow({ from: ['bgw', 'b'], to: ['bmono', 't'], label: { step: 2, text: '/orders' } });
       b.arrow({ from: ['bmono', 'b'], to: ['bdb', 't'], label: { text: 'SQL' } });
-      b.arrow({ from: ['bpay', 'b'], to: ['bpaydb', 't'], label: { text: 'SQL' } });
+      b.arrow({ from: ['bgw', 'r'], to: ['bpay', 't'], label: { step: 3, text: '/payments', seg: 0, t: 0.5 } });
+      b.arrow({ from: ['bpay', 'b'], to: ['bpaydb', 't'], label: { step: 4, text: 'SQL' } });
     }
   }
-  b.block('front', { x: 64, y: 642, w: 520, h: 48, css: `font-size: 16px; line-height: 22px; color: ${st.text}`, html: 'One deploy for everything; a nightly billing run locks the shared database.', what: 'verdict a' });
-  b.block('front', { x: 616, y: 642, w: 520, h: 48, css: `font-size: 16px; line-height: 22px; color: ${st.text}`, html: 'Payments gets its own service and database behind a gateway; the cron goes.', what: 'verdict b' });
+  // Under each panel: its own steps (numbered from 1), then what changes and why; under the proposal, its cost.
+  const steps = {
+    a: [[1, 'The web app calls the monolith over HTTPS.'], [2, 'The monolith reads and writes the one database.'], [3, 'Each night the billing cron runs billing in it.']],
+    b: [[1, 'The web app calls the new gateway over HTTPS.'], [2, 'Order requests go to the monolith, as before.'], [3, 'Payment requests go to the new Payments service,'], [4, 'which keeps its own database.']],
+  };
+  // Rows 26 tall: a sketch step badge is 24.
+  const listH = Math.max(...Object.values(steps).map((s) => 24 + s.length * 26 + (s.length - 1) * 8));
+  const notes = {
+    a: 'One deploy for everything, and the nightly billing run locks the tables that orders use.',
+    b: 'Payments deploys on its own and the cron goes. Cost: a second database to run, and an order and its payment now agree only eventually.',
+  };
+  panels.forEach(([x], i) => {
+    const L = i ? 'b' : 'a';
+    stepList(b, { x, y: 654, w: 520, h: listH, steps: steps[L], size: 16, rowH: 26 });
+    b.block('front', { x, y: 654 + listH + 16, w: 520, h: 66, css: `font-size: 16px; line-height: 22px; color: ${st.text}`, html: esc(notes[L]), what: 'notes ' + L });
+  });
   legendRow(b, [
-    { swatch: { fill: '#B2F2BB', edge: '#1E1E1E', width: 2, radius: 6 }, text: 'Added' },
+    { swatch: { fill: st.fill.grey, edge: '#1E1E1E', width: 2, radius: 6 }, text: 'Kept' },
+    { swatch: { fill: st.fill.green, edge: '#1E1E1E', width: 2, radius: 6 }, text: 'Added' },
+    { swatch: { fill: st.fill.yellow, edge: '#1E1E1E', width: 2, radius: 6 }, text: 'Changed' },
     { swatch: { fill: 'transparent', edge: '#9A9A9A', width: 2, dash: 'dashed', radius: 6 }, text: 'Removed' },
-    { swatch: { fill: '#FFFFFF', edge: '#1E1E1E', width: 2, radius: 6 }, text: 'Unchanged' },
     { line: { color: st.text, width: 2 }, text: 'Call' },
-  ], { y: 712 });
+  ], { y: 888 });
   return b;
 }
 

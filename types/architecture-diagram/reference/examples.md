@@ -45,6 +45,30 @@ stays out (or goes in as a question, see SKILL.md, What you do not know).
   key-value store), and a planner / task queue for long work; human approval where a tool has side effects.
 - **Number**: the online path; draw the offline indexing row with dashed lines and its own numbers (A, B, C).
 
+## Chat product with an LLM (`dark` or `clean`, an entry chain above a `hub`)
+
+- **Parts**: web or mobile client; API gateway (the one way in, rate limits); identity / auth; the conversation
+  service that runs each turn (the hub); input and output moderation; the model: a hosted API, or an inference cluster
+  on GPUs; memory: recent turns kept by the conversation service, long-term memory in a vector store; conversation
+  history in a database; usage metering and tracing.
+- **Connections**: client → gateway (HTTPS), gateway → auth (check the token), gateway → conversation service; the
+  service → moderation (the user's message), → memory (top-k), → the model (the prompt); the model streams tokens back
+  to the service, which checks the output and streams it to the client over SSE or a WebSocket through the gateway.
+  The streamed reply is a second arrow back, beside the request.
+- **Number**: the request and the streamed answer; writing new memories after the answer is asynchronous, with its
+  own letter (A).
+
+## Video platform (`cloud` or `clean`, `pipeline` in a region boundary)
+
+- **Parts**: creator app; upload API that signs upload URLs; object storage for originals; a workflow that starts on
+  each upload; transcoding into several bitrates and a streaming format (HLS / DASH); a moderation check; storage for
+  the renditions; the CDN, outside the region; the player; video metadata; recommendations; playback events into a
+  stream, a data lake and analytics.
+- **Connections**: the creator uploads straight to storage with the signed URL; storage → workflow (event) →
+  transcode and moderate (often in parallel: 4a, 4b) → renditions; CDN ← renditions (origin pull); viewer ← CDN;
+  viewer → recommendations → metadata; viewer → playback events → analytics → recommendations (batch).
+- **Number**: upload to playback; the analytics loop is dashed, with its own letters.
+
 ## Kubernetes deployment (`cloud` or `dark`, `nested` layout)
 
 - **Components**: users → DNS → cloud load balancer → ingress controller; cluster ⊃ namespaces (`prod`, `staging`

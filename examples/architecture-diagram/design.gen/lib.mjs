@@ -138,6 +138,11 @@ export const S = {
 };
 export const CAT_NAMES = { client: 'Client', edge: 'Edge', compute: 'Compute', data: 'Data', messaging: 'Messaging', ai: 'AI', security: 'Security', observability: 'Observability', external: 'External' };
 
+/** A cloud card's caption line height, and how far an assumed card's dashed outline sits outside its tile and caption. */
+const CLOUD_LINE = 16, CLOUD_PAD = 8;
+/** How far an arrow label stays from what a card shows (a box card's box; a cloud card's tile and caption lines, which
+ * have no edge to read against, a little more), and from a boundary's edge. */
+const LABEL_CLEAR = 6, LABEL_CLEAR_TILE = 8, LABEL_CLEAR_BOUNDARY = 8;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 export { esc };
 const fmt = (n) => (Math.round(n * 100) / 100).toString();
@@ -158,11 +163,11 @@ export class Board {
 
   // ---- boundaries and plain blocks (painted first)
   /** A boundary panel; `name` sits at its top-left as a separate label. */
-  group({ x, y, w, h, fill = 'none', edge, width = 1, dash = 'solid', radius = 12, name, nameColor, nameSize = 12.5, nameWeight = 600, icon, upper = false, nameAt, extra = '', chip }) {
+  group({ x, y, w, h, fill = 'none', edge, width = 1, dash = 'solid', radius = 12, name, nameColor, nameSize = 12.5, nameWeight = 600, icon, upper = false, nameAt, extra = '', chip, band = false }) {
     const st = this.st;
     const border = edge ? `${width}px ${dash} ${edge}` : 'none';
     this.L.back.push(`<div style="position: absolute; left: ${x}px; top: ${y}px; width: ${w}px; height: ${h}px; box-sizing: border-box; background: ${fill}; border: ${border}; border-radius: ${typeof radius === 'number' ? radius + 'px' : radius}${extra}"></div>`);
-    this.m.groups.push({ x, y, w, h });
+    this.m.groups.push({ x, y, w, h, name, band });
     if (name) {
       const color = nameColor ?? st.muted;
       const f = this.font(nameSize, nameWeight);
@@ -189,6 +194,7 @@ export class Board {
   // ---- cards
   card(c) {
     const st = this.st, sn = this.styleName;
+    if (sn === 'cloud') c = this.fitCloud(c);
     const { id, x, y, w, h } = c;
     let html;
     const name = esc(c.name);
@@ -210,9 +216,9 @@ export class Board {
       if (c.stack) html = this.stackBehind(c, `background: ${st.under}; border: ${st.bw}px solid ${edge}; border-radius: ${st.radius}px; opacity: 0.55`) + html;
     } else if (sn === 'cloud') {
       const color = st.tile[c.cat];
-      const ts = c.tileSize ?? 48;
-      html = `<div style="${base}; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; color: ${st.text}; font-size: ${st.name[0]}px; line-height: ${st.name[2]}px">${tile(c.icon, ts, color, c.shape)}<span><b style="font-weight: 600">${name}</b>${sub ? `<br><span style="font-size: ${st.sub[0]}px; line-height: ${st.sub[2]}px; color: ${st.muted}">${sub}</span>` : ''}</span></div>`;
-      c.tileSize = ts;
+      // An assumed component: its tile and caption inside a dashed outline, 8 px out (1 px border + 7 px padding).
+      const outline = c.assumed ? `padding: ${CLOUD_PAD - 1}px; border: 1px dashed ${st.tile.generic}; border-radius: 8px; ` : '';
+      html = `<div style="${base}; ${outline}display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; color: ${st.text}; font-size: ${st.name[0]}px; line-height: ${st.name[2]}px">${tile(c.icon, c.tileSize, color, c.shape)}<span><b style="font-weight: 600">${name}</b>${sub ? `<br><span style="font-size: ${st.sub[0]}px; line-height: ${st.sub[2]}px; color: ${st.muted}">${sub}</span>` : ''}</span></div>`;
     } else if (sn === 'c4') {
       const kind = c.kind ?? 'container';
       const fill = st.kind[kind];
@@ -239,18 +245,34 @@ export class Board {
     }
     this.L.cards.push(html);
     const card = { ...c, l: x, t: y, r: x + w, b: y + h, cx: x + w / 2, cy: y + h / 2 };
-    // Where arrows meet a tile-and-caption card: the tile's edges.
+    // Where arrows meet a tile-and-caption card: a horizontal line meets the tile's side at the tile's middle, a
+    // vertical one the top of the tile or the bottom of the caption. With an outline, the outline is the card.
     let boxes = null;
     if (sn === 'cloud') {
-      const ts = c.tileSize;
-      card.hit = { l: card.cx - ts / 2, r: card.cx + ts / 2, t: y, b: y + ts };
-      card.anchorY = y + ts / 2;
-      const cw = Math.min(w, textW(this.font(st.name[0], st.name[1]), c.name) + 4);
-      boxes = [{ x: card.cx - ts / 2, y, w: ts, h: ts }, { x: card.cx - cw / 2, y: y + ts + 4, w: cw, h: h - ts - 4 }];
+      const ts = c.tileSize, pad = c.assumed ? CLOUD_PAD : 0;
+      card.hit = c.assumed ? { l: x, r: x + w, t: y, b: y + h } : { l: card.cx - ts / 2, r: card.cx + ts / 2, t: y, b: y + ts };
+      card.anchorY = y + pad + ts / 2;
+      // What can be seen: the tile and each caption line at its own width, or the outline.
+      boxes = c.assumed ? [{ x, y, w, h }] : [{ x: card.cx - ts / 2, y, w: ts, h: ts }, ...c.lineW.map((lw, i) => ({ x: card.cx - lw / 2, y: y + ts + 6 + i * CLOUD_LINE, w: lw, h: CLOUD_LINE }))];
     }
     this.cards[id] = card;
-    this.m.cards.push({ id, x, y, w, h, hit: card.hit, boxes });
+    this.m.cards.push({ id, x, y, w, h, hit: card.hit, boxes, tileSize: c.tileSize, anchorPad: c.assumed ? CLOUD_PAD : 0 });
     return card;
+  }
+  /**
+   * A cloud card's box fitted to what it shows: as wide as the tile or the widest caption line (rounded up to even),
+   * as tall as the tile, the 6 px gap and 16 px a line; an assumed one 8 px bigger all round for its outline. `cx`
+   * places it by the tile's centre. A width or height given is kept.
+   */
+  fitCloud(c) {
+    const st = this.st;
+    const ts = c.tileSize ?? 48;
+    const lineW = [Math.ceil(textW(this.font(st.name[0], st.name[1]), c.name)), ...(c.sub ? [Math.ceil(textW(this.font(st.sub[0], st.sub[1]), c.sub))] : [])];
+    const pad = c.assumed ? CLOUD_PAD : 0;
+    const w = c.w ?? even(Math.max(ts, ...lineW)) + 2 * pad;
+    const h = c.h ?? ts + 6 + lineW.length * CLOUD_LINE + 2 * pad;
+    const x = c.cx != null ? Math.round(c.cx - w / 2) : c.x;
+    return { ...c, tileSize: ts, lineW, w, h, x };
   }
   /** The card drawn twice behind itself (offset 6 and 12 px): replicas, "× 3". */
   stackBehind(c, css) {
@@ -472,9 +494,28 @@ class Component extends DCLogic {}
       const own = c.id === s.from || c.id === s.to;
       for (const r of hitRect(c)) if (segHits(s, own ? inflate(r, -1) : inflate(r, 2))) P.push(`segment of "${s.name}" crosses card ${c.id}`);
     }
-    const others = [...this.m.cards.flatMap((c) => (c.boxes ?? [c]).map((r) => ({ ...r, what: 'card ' + c.id }))), ...this.m.texts.filter((t) => !t.stackOf)];
+    // A label keeps clear of what a card shows (its box; a cloud card's tile, caption lines or outline, not the empty
+    // width of its box) and of other text, and 8 px off a boundary's edge.
+    const seen = this.m.cards.flatMap((c) => (c.boxes ?? [c]).map((r) => ({ ...r, what: 'card ' + c.id, clear: c.boxes ? LABEL_CLEAR_TILE : LABEL_CLEAR })));
+    const texts = this.m.texts.filter((t) => !t.stackOf);
+    const onEdge = (r, g) => {
+      const acrossX = (x) => r.x < x && r.x + r.w > x && r.y < g.y + g.h && r.y + r.h > g.y;
+      const acrossY = (y) => r.y < y && r.y + r.h > y && r.x < g.x + g.w && r.x + r.w > g.x;
+      return acrossX(g.x) || acrossX(g.x + g.w) || acrossY(g.y) || acrossY(g.y + g.h);
+    };
+    // A line meets a cloud tile's side at the tile's middle (two on one side: 8 px either side of it), never lower.
+    for (const sg of this.m.segs) for (const [end, id] of [[sg.a, sg.from], [sg.b, sg.to]]) {
+      const c = id && this.m.cards.find((k) => k.id === id);
+      if (!c?.boxes || !c.hit) continue;
+      if (Math.abs(end[0] - c.hit.l) > 1 && Math.abs(end[0] - c.hit.r) > 1) continue;
+      const mid = c.hit.t + (c.anchorPad ?? 0) + c.tileSize / 2;
+      if (Math.abs(end[1] - mid) > 8) P.push(`${sg.name} meets card ${id} at y ${end[1]}, ${Math.abs(end[1] - mid)}px off the tile's middle`);
+    }
     for (const l of this.m.labels) {
-      for (const o of others) if (overlap(inflate(l, 3), o)) P.push(`${l.what} overlaps ${o.what}`);
+      for (const o of seen) if (overlap(inflate(l, o.clear), o)) P.push(`${l.what} is within ${o.clear}px of ${o.what}`);
+      for (const o of texts) if (overlap(inflate(l, 3), o)) P.push(`${l.what} overlaps ${o.what}`);
+      // A band is a row, not a boundary: a label on an arrow between two bands sits centred on the gap between them.
+      for (const g of this.m.groups) if (!g.band && onEdge(inflate(l, LABEL_CLEAR_BOUNDARY), g)) P.push(`${l.what} sits on the edge of boundary ${g.name ?? `at ${g.x},${g.y}`}`);
       for (const s of this.m.segs) if (segHits(s, inflate(l, 2))) P.push(`${l.what} touches arrow "${s.name}"`);
       for (const k of this.m.labels) if (k !== l && overlap(l, k)) P.push(`${l.what} overlaps ${k.what}`);
     }

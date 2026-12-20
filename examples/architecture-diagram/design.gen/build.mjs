@@ -20,7 +20,8 @@ function emit(dir, file, board) {
 
 // Starter boards, by page.
 const starterBoards = () => [
-  { file: 'Main.dc.html', page: 'diagram', title: 'Diagram (rewrite for your system)', board: mainBoard() },
+  // No `title`: the artboard's name strip then shows Main.dc.html's <title>, which the agent rewrites with the board.
+  { file: 'Main.dc.html', page: 'diagram', board: mainBoard() },
   ...LAYOUTS.map(([file, title, fn]) => ({ file, page: 'layouts', title, board: fn(), perRow: 4 })),
   { file: 'Styles.dc.html', page: 'styles', title: 'Styles: the six built-in styles', board: stylesBoard() },
 ];
@@ -47,7 +48,9 @@ if (which === 'starter' || which === 'all') {
   for (const e of boards) emit(STARTER, e.file, e.board);
   const es = ELEMENTS_SIZE();
   const elements = es ? [{ file: 'Elements.dc.html', page: 'elements', title: 'Elements: every icon, by group', w: es.w, h: es.h }] : [];
-  write(path.join(STARTER, 'canvas.json'), JSON.stringify(canvas('Architecture diagram', boards, elements), null, 2) + '\n');
+  // No canvas `title`: the design type keeps a title it finds, and the host would rename the artifact to it. The agent
+  // writes the artifact's own name there (reference/design-canvas.md, The starter).
+  write(path.join(STARTER, 'canvas.json'), JSON.stringify(canvas(undefined, boards, elements), null, 2) + '\n');
 }
 if (which === 'example' || which === 'all') {
   const boards = [

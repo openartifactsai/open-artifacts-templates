@@ -1,1 +1,1 @@
-{"page":"p2","type":"arrow","from":"e124","to":"e128","fromSide":"right","toSide":"left","head":"end","dash":false,"color":"#475569","label":"gRPC"}
+{"page":"p2","type":"arrow","from":"e124","to":"e128","fromSide":"right","toSide":"left","head":"end","dash":false,"color":"#475569","weight":1.5,"label":"gRPC"}

@@ -37,6 +37,7 @@ export const CATEGORIES = {
 // Tile colours by provider family.
 const AWS = {
   compute: '#ED7100', // compute and containers
+  media: '#ED7100', // media services
   storage: '#7AA116',
   database: '#C925D1',
   networking: '#8C4FFF', // networking and content delivery
@@ -92,6 +93,17 @@ function cube(cx, cy, s) {
   return `<path d="M${pt(t)}L${pt(ur)}L${pt(lr)}L${pt(b)}L${pt(ll)}L${pt(ul)}ZM${pt(ul)}L${pt(c)}L${pt(ur)}M${pt(c)}L${pt(b)}"/>`;
 }
 
+/** A five-pointed star around (cx, cy): points at radius `outer`, notches at `inner`, the first point straight up. */
+function star(cx, cy, outer, inner) {
+  const points = [];
+  for (let i = 0; i < 10; i++) {
+    const a = -Math.PI / 2 + (i * Math.PI) / 5;
+    const r = i % 2 ? inner : outer;
+    points.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+  }
+  return `<path d="M${points.map(pt).join('L')}Z"/>`;
+}
+
 /** A cloud outline, its flat bottom at y = 20.5 + dy, x 2.5–22.3. */
 const cloudPath = (dy = 0) => `<path d="M7 ${n(20.5 + dy)}a4.25 4.25 0 0 1-.45-8.48 5.75 5.75 0 0 1 11.15-1.45A4.75 4.75 0 0 1 17 ${n(20.5 + dy)}z"/>`;
 
@@ -123,6 +135,10 @@ const generic = [
     glyph: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>' },
   { id: 'desktop', name: 'Desktop app', category: 'client', keywords: ['PC', 'monitor', 'computer', '桌面端', '电脑'],
     glyph: '<rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M12 16.5v4M8 20.5h8"/>' },
+  { id: 'video-player', name: 'Video player', category: 'client', keywords: ['play', 'playback', 'streaming', 'VOD', 'HLS', 'DASH', '播放器', '播放', '视频播放'],
+    glyph: `<rect x="2.5" y="3.5" width="19" height="13.5" rx="2"/><path d="M10.25 7v6.5l5.25-3.25z" fill="currentColor" stroke-width="1"/><path d="M2.5 20.5h19"/>${dot(9, 20.5, 1.6)}` },
+  { id: 'window', name: 'Embedded window', category: 'client', keywords: ['iframe', 'embed', 'frame', 'browser window', 'widget', 'panel', '窗口', '内嵌页面', '嵌入'],
+    glyph: '<rect x="2.5" y="3.5" width="19" height="17" rx="2"/><path d="M2.5 8h19"/><path d="M5 5.75h2.5"/><rect x="6" y="11" width="12" height="6.5" rx="1"/>' },
 
   // Compute
   { id: 'server', name: 'Server', category: 'compute', keywords: ['service', 'host', 'backend', 'app server', '服务器', '服务'],
@@ -139,6 +155,8 @@ const generic = [
     glyph: '<path d="M20.5 12a8.5 8.5 0 1 1-2.49-6.01"/><path d="M18 2.5V6h-3.5"/><path d="M12 7.5V12l3 2"/>' },
   { id: 'batch', name: 'Batch job', category: 'compute', keywords: ['batch', 'jobs', 'bulk', '批处理'],
     glyph: '<rect x="3" y="9" width="12" height="12" rx="1.75"/><path d="M7 9V6.75c0-.69.56-1.25 1.25-1.25h9.25c.69 0 1.25.56 1.25 1.25V16c0 .69-.56 1.25-1.25 1.25H15"/><path d="M11 5.5V3.75c0-.69.56-1.25 1.25-1.25h7.5c.69 0 1.25.56 1.25 1.25v8.5c0 .69-.56 1.25-1.25 1.25h-1"/>' },
+  { id: 'film', name: 'Video processing', category: 'compute', keywords: ['transcode', 'encode', 'film', 'frames', 'media pipeline', 'clapper', '转码', '视频处理', '剪辑'],
+    glyph: `<rect x="2.5" y="4" width="19" height="16" rx="1.75"/><path d="M2.5 8h19M2.5 16h19M8.83 8v8M15.17 8v8"/>${[5, 8.5, 12, 15.5, 19].flatMap((x) => [6, 18].map((y) => `<rect x="${n(x - 0.7)}" y="${n(y - 0.7)}" width="1.4" height="1.4" rx=".3" fill="currentColor" stroke="none"/>`)).join('')}` },
   { id: 'workload', name: 'Workload', category: 'compute', keywords: ['pod', 'task', 'unit', 'package', '工作负载'],
     glyph: cube(12, 12, 9.25) },
   { id: 'rollout', name: 'Rolling deployment', category: 'compute', keywords: ['deployment', 'release', 'rollout', 'replicas', '部署', '滚动发布'],
@@ -159,6 +177,8 @@ const generic = [
     glyph: '<path d="M14 2.5H6.5c-.83 0-1.5.67-1.5 1.5v16c0 .83.67 1.5 1.5 1.5h11c.83 0 1.5-.67 1.5-1.5V7.5z"/><path d="M14 2.5v5h5"/><path d="M10 11.5 7.75 14 10 16.5M14 11.5l2.25 2.5L14 16.5"/>' },
   { id: 'feature-flag', name: 'Feature flag', category: 'compute', keywords: ['toggle', 'experiment', 'A/B test', '功能开关', '灰度'],
     glyph: '<path d="M5 21.5V3"/><path d="M5 4h13l-3 4 3 4H5"/>' },
+  { id: 'plugin', name: 'Plugin', category: 'compute', keywords: ['extension', 'add-on', 'module', 'integration', 'marketplace', '插件', '扩展', '扩展程序'],
+    glyph: '<path d="M3.5 7.5H8.5a2.25 2.25 0 1 1 3 0h5v4a2.25 2.25 0 1 1 0 3v6h-13z"/>' },
   { id: 'group', name: 'Logical group', category: 'compute', keywords: ['namespace', 'boundary', 'tenant', 'module', '命名空间', '分组'],
     glyph: '<rect x="2.75" y="2.75" width="18.5" height="18.5" rx="3" stroke-dasharray="2.25 3.25"/><rect x="7" y="7" width="4" height="4" rx=".75"/><rect x="13" y="7" width="4" height="4" rx=".75"/><rect x="7" y="13" width="4" height="4" rx=".75"/><rect x="13" y="13" width="4" height="4" rx=".75"/>' },
 
@@ -231,6 +251,8 @@ const generic = [
     glyph: '<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M14.5 2.75v6.75h6.75a6.75 6.75 0 0 0-6.75-6.75z"/>' },
   { id: 'document', name: 'Document', category: 'data', keywords: ['file', 'report', 'PDF', 'content', '文档'],
     glyph: '<path d="M13.5 2.5h-7C5.67 2.5 5 3.17 5 4v16c0 .83.67 1.5 1.5 1.5h11c.83 0 1.5-.67 1.5-1.5V8z"/><path d="M13.5 2.5V8H19"/><path d="M8.5 12.5h7M8.5 16h7M8.5 9h2.5"/>' },
+  { id: 'video', name: 'Video', category: 'data', keywords: ['video file', 'clip', 'recording', 'live video', 'media asset', 'camera', '视频', '录像', '视频文件'],
+    glyph: `<rect x="2.5" y="6" width="13" height="12" rx="2.25"/><path d="M15.5 10.25 21.5 7v10l-6-3.25"/>${dot(6.25, 9.5, 1.1)}` },
   { id: 'registry', name: 'Artifact registry', category: 'data', keywords: ['container registry', 'packages', 'npm', 'Docker Hub', 'ECR', '镜像仓库', '制品库'],
     glyph: '<path d="M2.5 20.5h19"/><rect x="4" y="13.5" width="7" height="7" rx="1"/><rect x="13" y="13.5" width="7" height="7" rx="1"/><rect x="8.5" y="4.75" width="7" height="7" rx="1"/>' },
   { id: 'config', name: 'Configuration', category: 'data', keywords: ['settings', 'config store', 'parameters', 'ConfigMap', '配置'],
@@ -245,12 +267,14 @@ const generic = [
     glyph: '<path d="M3 6.5h11M11.5 4 14 6.5 11.5 9M6.5 12h14.5M18.5 9.5 21 12l-2.5 2.5M3 17.5h13M13.5 15l2.5 2.5-2.5 2.5"/>' },
   { id: 'event-bus', name: 'Event bus', category: 'messaging', keywords: ['events', 'EventBridge', 'broker', 'router', '事件总线'],
     glyph: '<rect x="2.5" y="10.25" width="19" height="3.5" rx="1.75"/><path d="M6.5 10.25V6M12 10.25V6M17.5 10.25V6M9.25 13.75V18M14.75 13.75V18"/><circle cx="6.5" cy="4.25" r="1.75"/><circle cx="12" cy="4.25" r="1.75"/><circle cx="17.5" cy="4.25" r="1.75"/><circle cx="9.25" cy="19.75" r="1.75"/><circle cx="14.75" cy="19.75" r="1.75"/>' },
-  { id: 'webhook', name: 'Webhook', category: 'messaging', keywords: ['callback', 'HTTP hook', 'integration', '回调'],
+  { id: 'webhook', name: 'Webhook', category: 'messaging', keywords: ['hook', 'callback', 'HTTP hook', 'event hook', 'integration', '回调', '钩子'],
     glyph: '<circle cx="15.5" cy="4.5" r="2"/><path d="M15.5 6.5v7a5 5 0 0 1-10 0v-3"/><path d="M3 13l2.5-2.5L8 13"/>' },
   { id: 'email', name: 'Email', category: 'messaging', keywords: ['mail', 'SMTP', 'SES', 'SendGrid', '邮件'],
     glyph: '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/>' },
   { id: 'notification', name: 'Notification', category: 'messaging', keywords: ['push', 'alert', 'SMS', 'bell', '通知', '推送'],
     glyph: '<path d="M6 16.5v-5.75a6 6 0 0 1 12 0v5.75M4 16.5h16M12 3.25v1.5"/><path d="M10 19.5a2 2 0 0 0 4 0"/>' },
+  { id: 'inbox', name: 'Inbox', category: 'messaging', keywords: ['mailbox', 'message box', 'notification inbox', 'unread', 'outbox', '收件箱', '消息箱', '站内信'],
+    glyph: '<path d="M8.5 4.5H6.4c-.64 0-1.2.4-1.4 1L2.5 13v5c0 .83.67 1.5 1.5 1.5h16c.83 0 1.5-.67 1.5-1.5v-5L19 5.5c-.2-.6-.76-1-1.4-1h-2.1"/><path d="M2.5 13h5l1.5 2.5h6l1.5-2.5h5"/><path d="M12 3v7.5M9.25 7.75 12 10.5l2.75-2.75"/>' },
 
   // Observability
   { id: 'logs', name: 'Logs', category: 'observability', keywords: ['logging', 'log store', 'Loki', 'ELK', '日志'],
@@ -281,6 +305,10 @@ const generic = [
     glyph: `<rect x="2.5" y="5" width="19" height="12" rx="1.5"/><circle cx="8.25" cy="11" r="3.25"/><circle cx="15.75" cy="11" r="3.25"/>${dot(8.25, 11, 0.8)}${dot(15.75, 11, 0.8)}<path d="M6.5 17v3h9v-3"/>` },
   { id: 'notebook', name: 'Notebook', category: 'ai', keywords: ['Jupyter', 'data science', 'experiment', '笔记本'],
     glyph: '<rect x="5" y="2.5" width="14.5" height="19" rx="2"/><path d="M3 7h4M3 12h4M3 17h4"/><path d="M10 8h6M10 11.5h6M10 15h3.5"/>' },
+  { id: 'vision', name: 'Image recognition', category: 'ai', keywords: ['computer vision', 'image analysis', 'video analysis', 'content moderation', 'OCR', 'face detection', '图像识别', '内容审核', '视觉'],
+    glyph: '<path d="M2.5 6.5V4c0-.83.67-1.5 1.5-1.5h2.5M17.5 2.5H20c.83 0 1.5.67 1.5 1.5v2.5M21.5 17.5V20c0 .83-.67 1.5-1.5 1.5h-2.5M6.5 21.5H4c-.83 0-1.5-.67-1.5-1.5v-2.5"/><path d="M5.5 12c1.6-2.9 3.9-4.5 6.5-4.5s4.9 1.6 6.5 4.5c-1.6 2.9-3.9 4.5-6.5 4.5S7.1 14.9 5.5 12z"/><circle cx="12" cy="12" r="2.25"/>' },
+  { id: 'recommendation', name: 'Recommendations', category: 'ai', keywords: ['recommender', 'personalization', 'ranking', 'feed', 'for you', '推荐', '个性化', '推荐系统'],
+    glyph: `${star(7.5, 8, 5.25, 2.3)}<path d="M15 5.5h6.5M15 9.5h4.5M3 15.5h18.5M3 20h12.5"/>` },
 
   // External
   { id: 'cloud', name: 'Cloud', category: 'external', keywords: ['cloud provider', 'hosted', 'public cloud', 'AWS Cloud', '云'],
@@ -352,6 +380,9 @@ const aws = [
   { id: 'aws-ecs', name: 'Amazon ECS', category: 'compute', uses: 'container', tile: tile(AWS.compute), keywords: ['containers', 'tasks', '容器服务'] },
   { id: 'aws-eks', name: 'Amazon EKS', category: 'compute', uses: 'cluster', tile: tile(AWS.compute), keywords: ['Kubernetes', 'k8s cluster'] },
   { id: 'aws-fargate', name: 'AWS Fargate', category: 'compute', uses: 'workload', tile: tile(AWS.compute), keywords: ['serverless containers'] },
+  { id: 'aws-mediaconvert', name: 'AWS Elemental MediaConvert', category: 'compute', uses: 'film', tile: tile(AWS.media), keywords: ['transcoding', 'video encoding', 'VOD', 'media services', '转码'] },
+  { id: 'aws-mediapackage', name: 'AWS Elemental MediaPackage', category: 'compute', uses: 'video-player', tile: tile(AWS.media), keywords: ['HLS', 'DASH', 'packaging', 'origin', 'media services', '视频打包'] },
+  { id: 'aws-ivs', name: 'Amazon IVS', category: 'compute', uses: 'video', tile: tile(AWS.media), keywords: ['Interactive Video Service', 'live streaming', 'low latency', 'RTMP', 'media services', '直播'] },
   { id: 'aws-s3', name: 'Amazon S3', category: 'data', uses: 'object-storage', tile: tile(AWS.storage), keywords: ['bucket', 'object storage', '对象存储'] },
   { id: 'aws-efs', name: 'Amazon EFS', category: 'data', uses: 'file-storage', tile: tile(AWS.storage), keywords: ['NFS', 'file system'] },
   { id: 'aws-rds', name: 'Amazon RDS', category: 'data', uses: 'database', tile: tile(AWS.database), keywords: ['Postgres', 'MySQL', 'relational'] },
@@ -376,6 +407,8 @@ const aws = [
   { id: 'aws-cloudwatch', name: 'Amazon CloudWatch', category: 'observability', uses: 'metrics', tile: tile(AWS.management), keywords: ['monitoring', 'logs', 'alarms', '监控'] },
   { id: 'aws-bedrock', name: 'Amazon Bedrock', category: 'ai', uses: 'llm', tile: tile(AWS.ai), keywords: ['foundation models', 'LLM', '大模型'] },
   { id: 'aws-sagemaker', name: 'Amazon SageMaker', category: 'ai', uses: 'model', tile: tile(AWS.ai), keywords: ['ML', 'training', 'inference'] },
+  { id: 'aws-rekognition', name: 'Amazon Rekognition', category: 'ai', uses: 'vision', tile: tile(AWS.ai), keywords: ['image analysis', 'video analysis', 'content moderation', 'face detection', '图像识别', '内容审核'] },
+  { id: 'aws-personalize', name: 'Amazon Personalize', category: 'ai', uses: 'recommendation', tile: tile(AWS.ai), keywords: ['recommendations', 'personalization', 'ranking', '推荐', '个性化推荐'] },
   { id: 'aws-glue', name: 'AWS Glue', category: 'data', uses: 'pipeline', tile: tile(AWS.analytics), keywords: ['ETL', 'data catalog'] },
   { id: 'aws-athena', name: 'Amazon Athena', category: 'data', uses: 'query', tile: tile(AWS.analytics), keywords: ['SQL on S3', 'query'] },
   { id: 'aws-opensearch', name: 'Amazon OpenSearch Service', category: 'data', uses: 'search', tile: tile(AWS.analytics), keywords: ['Elasticsearch', 'search', 'logs'] },

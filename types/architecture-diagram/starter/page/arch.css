@@ -36,6 +36,8 @@
   --security-fill: #FEF2F2;  --security-edge: #EF4444;
   --observability-fill: #FEFCE8;  --observability-edge: #CA8A04;
   --external-fill: #F1F5F9;  --external-edge: #64748B;
+  /* compare: added, changed, removed */
+  --add-fill: #ECFDF5;  --add-edge: #10B981;  --chg-fill: #FFFBEB;  --chg-edge: #F59E0B;  --del-edge: #94A3B8;  --mark-bw: 1.5px;
   --arch-card-w: 156;  --arch-gap-x: 64;  --arch-gap-y: 60;  --arch-group-radius: 12;
 }
 
@@ -60,8 +62,12 @@
   --security-fill: rgba(136, 19, 55, .4);  --security-edge: #FB7185;
   --observability-fill: rgba(54, 83, 20, .4);  --observability-edge: #A3E635;
   --external-fill: rgba(30, 41, 59, .5);  --external-edge: #94A3B8;
+  --add-fill: rgba(6, 78, 59, .4);  --add-edge: #34D399;  --chg-fill: rgba(120, 53, 15, .3);  --chg-edge: #FBBF24;  --del-edge: #64748B;  --mark-bw: 1.5px;
   --arch-card-w: 168;  --arch-gap-x: 64;  --arch-gap-y: 60;  --arch-group-radius: 8;
 }
+/* Chinese, Japanese and Korean have no monospaced letters to match: their pages take the sans face, so a space between
+   a Latin word and a CJK one ("Web 客户端") stays a normal space. */
+:root[data-style="dark"]:is(:lang(zh), :lang(ja), :lang(ko)) { --font-head: var(--font-sans);  --font-diagram: var(--font-sans); }
 
 /* ------------------------------------------------------------------ cloud: vendor tiles with captions, no boxes */
 :root[data-style="cloud"] {
@@ -79,6 +85,8 @@
   --client-tile: #232F3E;  --edge-tile: #8C4FFF;  --compute-tile: #ED7100;  --data-tile: #C925D1;
   --messaging-tile: #E7157B;  --ai-tile: #01A88D;  --security-tile: #DD344C;  --observability-tile: #E7157B;
   --external-tile: #7D8998;
+  /* compare: an outline round the tile and its caption */
+  --add-fill: #FFFFFF;  --add-edge: #10B981;  --chg-fill: #FFFFFF;  --chg-edge: #F59E0B;  --del-edge: #7D8998;  --mark-bw: 2px;
   --arch-card-w: 128;  --arch-gap-x: 56;  --arch-gap-y: 52;  --arch-anchor: icon;  --arch-group-radius: 0;
 }
 
@@ -95,6 +103,7 @@
   --grp-fill: none;  --grp-fill-2: none;  --grp-line: #444444;  --grp-dash-line: #444444;  --grp-label: #444444;
   --lane-fill: #F7F7F7;
   --c4-person: #08427B;  --c4-system: #1168BD;  --c4-container: #3878C0;  --c4-component: #85BBF0;  --c4-external: #6E6779;
+  --add-fill: #ECFDF5;  --add-edge: #10B981;  --chg-fill: #FFFBEB;  --chg-edge: #F59E0B;  --del-edge: #8A8A8A;  --mark-bw: 1.5px;
   --arch-card-w: 196;  --arch-gap-x: 72;  --arch-gap-y: 64;  --arch-group-label-at: bottom;  --arch-group-radius: 4;
 }
 
@@ -115,6 +124,7 @@
   --external-fill: #E9ECEF;
   --client-edge: #1E1E1E;  --edge-edge: #1E1E1E;  --compute-edge: #1E1E1E;  --data-edge: #1E1E1E;  --messaging-edge: #1E1E1E;
   --ai-edge: #1E1E1E;  --security-edge: #1E1E1E;  --observability-edge: #1E1E1E;  --external-edge: #1E1E1E;
+  --add-fill: #B2F2BB;  --add-edge: #1E1E1E;  --chg-fill: #FFEC99;  --chg-edge: #1E1E1E;  --del-edge: #868E96;  --mark-bw: 2px;
   --arch-card-w: 164;  --arch-gap-x: 66;  --arch-gap-y: 62;  --arch-group-radius: 14;
 }
 
@@ -135,6 +145,8 @@
   --security-fill: #F3F4F6;  --observability-fill: #F3F4F6;  --data-fill: #E5E7EB;  --messaging-fill: #E5E7EB;
   --client-edge: #111827;  --edge-edge: #111827;  --compute-edge: #111827;  --data-edge: #111827;  --messaging-edge: #111827;
   --ai-edge: #111827;  --security-edge: #111827;  --observability-edge: #111827;  --external-edge: #111827;
+  /* No green or amber here: added takes the blue, changed a heavier black edge. */
+  --add-fill: #EFF6FF;  --add-edge: #2563EB;  --chg-fill: #FFFFFF;  --chg-edge: #111827;  --del-edge: #6B7280;  --mark-bw: 2px;
   --arch-card-w: 152;  --arch-gap-x: 64;  --arch-gap-y: 60;  --arch-group-radius: 2;
 }
 
@@ -149,11 +161,21 @@
 }
 .arch:not(.is-ready) { visibility: hidden; min-height: 240px; }
 .arch-scroll { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; }
-.arch.is-scrolling::after {
-  content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 36px; pointer-events: none;
-  background: linear-gradient(to right, transparent, var(--surface)); transition: opacity .2s ease;
+/* Too wide even at the smallest scale: the drawing scrolls sideways, each edge with more beyond it fades, and a line
+   under it says so. The page itself never scrolls sideways. */
+.arch.is-scrolling::before, .arch.is-scrolling::after {
+  content: ""; position: absolute; z-index: 4; top: 0; bottom: 0; width: 48px; pointer-events: none; transition: opacity .2s ease;
 }
-.arch.is-scrolling.at-end::after { opacity: 0; }
+.arch.is-scrolling::before { left: 0; background: linear-gradient(to left, transparent, var(--surface) 80%); }
+.arch.is-scrolling::after { right: 0; background: linear-gradient(to right, transparent, var(--surface) 80%); }
+.arch.is-scrolling.at-start::before, .arch.is-scrolling.at-end::after { opacity: 0; }
+.arch-swipe {
+  display: flex; justify-content: center; align-items: center; gap: 8px; margin: 0;
+  font: 500 12.5px/1.3 var(--font-ui); color: var(--muted);
+}
+.arch-swipe[hidden] { display: none; }
+.arch-swipe::before { content: "\2190"; }
+.arch-swipe::after { content: "\2192"; }
 .arch-stage { position: relative; margin: 0 auto; }
 .arch-canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 .arch-under, .arch-lines { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
@@ -209,13 +231,15 @@
 .arch .node:focus-visible { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--accent); }
 .arch .node[data-assumed] { border-style: dashed; }
 .arch .node[data-assumed] b::after { content: " ?"; }
-.arch .node[data-change="removed"] { opacity: .5; border-style: dashed; }
-.arch .node[data-change="added"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
-.arch .node .tag {
-  position: absolute; top: -9px; right: 8px; padding: 0 6px; border-radius: 999px;
-  background: var(--accent); color: var(--accent-ink); font: 700 10px/16px var(--font-ui);
-}
-.arch .node[data-change="removed"] .tag { background: var(--muted); }
+.arch .node[data-assumed][data-change="removed"] b::after { content: none; }
+/* compare: a card's colour says what happened to it, not its category (its icon still says that). Kept cards take the
+   style's plain grey; an assumed card keeps a solid edge, since a dashed one means removed here. */
+.arch.is-compare .node { --fill: var(--external-fill); --edge: var(--external-edge); --tile: var(--external-tile); }
+.arch.is-compare .node[data-assumed] { border-style: solid; }
+.arch .node[data-change="added"] { --fill: var(--add-fill); --edge: var(--add-edge); border-width: var(--mark-bw); }
+.arch .node[data-change="changed"] { --fill: var(--chg-fill); --edge: var(--chg-edge); border-width: var(--mark-bw); }
+.arch .node[data-change="removed"], .arch.is-compare .node[data-change="removed"] { background: none; border-style: dashed; border-color: var(--del-edge); }
+.arch .node[data-change="removed"] .txt, .arch .node[data-change="removed"] .ico { opacity: .55; }
 .arch .node[data-count] { box-shadow: 4px 4px 0 -1.5px var(--surface), 4px 4px 0 0 var(--edge), 8px 8px 0 -1.5px var(--surface), 8px 8px 0 0 var(--edge); }
 .arch .node .count {
   position: absolute; bottom: -9px; right: -6px; padding: 0 5px; border-radius: 999px; background: var(--badge-bg);
@@ -225,6 +249,7 @@
 /* dark: an opaque under-layer so no line shows through the translucent fill */
 [data-style="dark"] .arch .node { background: linear-gradient(var(--fill), var(--fill)), var(--under); font-size: 12.5px; }
 [data-style="dark"] .arch .node small { font-size: 11px; }
+[data-style="dark"] .arch .node[data-change="removed"] { background: none; }
 
 /* cloud: the tile, its name under it, no box */
 [data-style="cloud"] .arch .node {
@@ -249,6 +274,11 @@
 [data-style="cloud"] .arch .node[data-count] { box-shadow: none; }
 [data-style="cloud"] .arch .node[data-count] .ico { box-shadow: 4px -4px 0 -1px #FFFFFF, 4px -4px 0 0 var(--tile); }
 [data-style="cloud"] .arch .node:focus-visible { box-shadow: 0 0 0 2px var(--accent); border-radius: 6px; }
+[data-style="cloud"] .arch .node[data-change] { border-radius: 8px; outline-offset: 4px; }
+[data-style="cloud"] .arch .node[data-change="added"] { outline: var(--mark-bw) solid var(--add-edge); }
+[data-style="cloud"] .arch .node[data-change="changed"] { outline: var(--mark-bw) solid var(--chg-edge); }
+[data-style="cloud"] .arch .node[data-change="removed"] { outline: 1.5px dashed var(--del-edge); }
+[data-style="cloud"] .arch .node[data-change="removed"] .ico { background: none; color: var(--del-edge); }
 
 /* c4: name, [type], one sentence; colour by C4 element, not by category */
 [data-style="c4"] .arch .node {
@@ -266,6 +296,10 @@
 [data-style="c4"] .arch .node .c4type { display: block; font-size: 11px; font-weight: 400; opacity: .9; margin-top: 1px; }
 [data-style="c4"] .arch .node p { display: block; margin: 6px 0 0; font-size: 11.5px; font-weight: 400; line-height: 1.35; }
 [data-style="c4"] .arch .node .chip { border-color: currentColor; }
+[data-style="c4"] .arch.is-compare .node { --c4-fill: var(--c4-external); }
+[data-style="c4"] .arch .node[data-change="added"] { background: var(--add-fill); border: var(--mark-bw) solid var(--add-edge); color: var(--ink); }
+[data-style="c4"] .arch .node[data-change="changed"] { background: var(--chg-fill); border: var(--mark-bw) solid var(--chg-edge); color: var(--ink); }
+[data-style="c4"] .arch .node[data-change="removed"] { background: none; border: 1px dashed var(--del-edge); color: var(--ink); }
 
 /* sketch: a wobbly ink outline drawn behind the words */
 [data-style="sketch"] .arch .node { border: 0; background: none; font-size: 14px; font-weight: 700; }
@@ -275,11 +309,15 @@
   background: var(--fill); filter: var(--arch-rough);
 }
 [data-style="sketch"] .arch .node[data-assumed]::before { border-style: dashed; }
+[data-style="sketch"] .arch.is-compare .node[data-assumed]::before { border-style: solid; }
+[data-style="sketch"] .arch .node[data-change="removed"]::before,
+[data-style="sketch"] .arch.is-compare .node[data-change="removed"]::before { background: none; border-style: dashed; border-color: var(--del-edge); }
 [data-style="sketch"] .arch .node .ico { color: var(--ink); }
 [data-style="sketch"] .arch .node small { color: var(--body); font-size: 12.5px; }
 
 /* mono: greys and ink */
 [data-style="mono"] .arch .node .ico { color: var(--ink); }
+[data-style="mono"] .arch .node[data-change="added"] .ico { color: var(--add-edge); }
 
 /* ------------------------------------------------------------------ groups and lanes */
 .arch-under .grp { fill: var(--grp-fill); stroke: var(--grp-line); stroke-width: 1px; }
@@ -348,12 +386,19 @@
 /* mono: thin ink, dashed greys */
 [data-style="mono"] .arch-under .grp { stroke-width: 1.25px; }
 
+/* compare: a removed part's frame round the parts that replace it, in every style */
+:root[data-style] .arch-under .grp.is-removed { fill: none; stroke: var(--del-edge); stroke-width: 1.5px; stroke-dasharray: 6 4; }
+:root[data-style] .arch-labels .glabel.is-removed { color: var(--muted); }
+
 /* ------------------------------------------------------------------ lines */
 .arch-lines .wire { fill: none; stroke: var(--arrow); stroke-width: var(--wire-w); stroke-linejoin: round; transition: opacity .18s ease; }
 .arch-lines .wire.k-async { stroke-dasharray: 6 4; }
 .arch-lines .wire.k-stream { stroke-dasharray: 1.5 4.5; stroke-linecap: round; stroke-width: calc(var(--wire-w) + .75px); }
 .arch-lines .wire.main { stroke: var(--accent); stroke-width: var(--main-w); }
 .arch-lines .wire.thick { stroke-width: 3px; }
+/* An inferred link: fainter, its label dashed and ending in "?". */
+.arch-lines .wire.assumed { opacity: .45; }
+.arch.is-trace .wire.assumed.on, .arch.is-step .wire.assumed.cur { opacity: .85; }
 .arch-lines .wire-flow { fill: none; stroke: none; }
 .arch-lines .tip { stroke: none; }
 .arch-lines .tip-n { fill: var(--arrow); }
@@ -384,6 +429,8 @@
 [data-style="sketch"] .arch-pills .pill { font-size: 13px; font-weight: 700; }
 [data-style="sketch"] .arch-pills .pill .badge { border: 1.5px solid var(--ink); }
 [data-style="mono"] .arch-pills .pill .badge { border-radius: 3px; }
+.arch-pills .pill.assumed { border-style: dashed; }
+[data-style="sketch"] .arch-pills .pill.assumed { border-color: var(--muted); }
 
 /* ------------------------------------------------------------------ tracing and stepping */
 .arch.is-trace .node:not(.on), .arch.is-trace .wire:not(.on), .arch.is-trace .pill:not(.on) { opacity: .16; }
@@ -423,10 +470,15 @@
 .arch-legend .lsw-c4[data-c4role="container"] { background: var(--c4-container); }
 .arch-legend .lsw-c4[data-c4role="component"] { background: var(--c4-component); }
 .arch-legend .lsw-c4[data-c4role="external"] { background: var(--c4-external); }
+.arch-legend .lsw-chg { width: 18px; height: 12px; border-radius: 3px; border: var(--mark-bw) solid var(--external-edge); background: var(--external-fill); }
+.arch-legend .lsw-chg[data-change="added"] { border-color: var(--add-edge); background: var(--add-fill); }
+.arch-legend .lsw-chg[data-change="changed"] { border-color: var(--chg-edge); background: var(--chg-fill); }
+.arch-legend .lsw-chg[data-change="removed"] { border: 1.5px dashed var(--del-edge); background: none; }
 .arch-legend .lsw-line { width: 28px; height: 0; border-top: var(--wire-w) solid var(--arrow); }
 .arch-legend .lsw-line.k-async { border-top-style: dashed; }
 .arch-legend .lsw-line.k-stream { border-top: 2px dotted var(--arrow); }
 .arch-legend .lsw-line.main { border-top: var(--main-w) solid var(--accent); }
+.arch-legend .lsw-line.assumed { opacity: .45; }
 .arch-legend .lsw-line.both { position: relative; }
 .arch-legend .lsw-line.both::before, .arch-legend .lsw-line.both::after {
   content: ""; position: absolute; top: -4.5px; border: 4px solid transparent;

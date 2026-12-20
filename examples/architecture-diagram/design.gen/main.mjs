@@ -9,17 +9,19 @@ export function mainBoard() {
   // Bands: Clients, Edge, Services, Data. Cards sit on each band's centre line; the band's name is in the left rail.
   const bands = [['Clients', 152], ['Edge', 310], ['Services', 468], ['Data', 626]];
   for (const [name, top] of bands) {
-    b.group({ x: 64, y: top, w: 1472, h: 144, fill: st.panel.fill, edge: st.panel.edge, radius: 12, name, upper: true, nameSize: 12, nameWeight: 700, nameAt: [88, top + 64] });
+    b.group({ x: 64, y: top, w: 1472, h: 144, fill: st.panel.fill, edge: st.panel.edge, radius: 12, name, upper: true, nameSize: 12, nameWeight: 700, nameAt: [88, top + 64], band: true });
     b.surface(64, top, 1472, 144, st.panel.fill);
   }
-  const X = [196, 476, 756, 1036, 1316], Y = [192, 350, 508, 666];
+  // Columns 284 apart: an 88 px gap between cards fits a 72 px label with 8 px on each side.
+  const X = [180, 464, 748, 1032, 1316], Y = [192, 350, 508, 666];
   const W = 196, H = 64;
+  const cx = (col) => X[col] + W / 2;
   const card = (id, col, row, cat, icon, name, sub, extra = {}) => b.card({ id, x: X[col], y: Y[row], w: W, h: H, cat, icon, name, sub, ...extra });
 
   card('web', 1, 0, 'client', 'browser', 'Web app', 'Browser');
   card('mobile', 2, 0, 'client', 'mobile', 'Mobile app', 'iOS and Android');
   card('cdn', 0, 1, 'edge', 'cdn', 'CDN', 'Static files');
-  b.card({ id: 'gw', x: 476, y: Y[1], w: 440, h: H, cat: 'edge', icon: 'api-gateway', name: 'API gateway', sub: 'Routing, rate limits' });
+  b.card({ id: 'gw', x: X[1], y: Y[1], w: 440, h: H, cat: 'edge', icon: 'api-gateway', name: 'API gateway', sub: 'Routing, rate limits' });
   card('idp', 3, 1, 'security', 'identity', 'Identity provider', 'Sign-in, tokens');
   card('svcA', 1, 2, 'compute', 'server', 'Service A', 'Core API');
   card('svcB', 2, 2, 'compute', 'server', 'Service B', 'Domain service');
@@ -29,11 +31,11 @@ export function mainBoard() {
   card('queue', 3, 3, 'messaging', 'queue', 'Queue', 'Job queue');
   card('store', 4, 3, 'data', 'object-storage', 'Object storage', 'Files, uploads');
 
-  b.arrow({ from: ['web', 'b'], to: ['gw', 't', 574], main: true, label: { text: 'HTTPS', step: 1 } });
-  b.arrow({ from: ['mobile', 'b'], to: ['gw', 't', 854], label: { text: 'HTTPS' } });
+  b.arrow({ from: ['web', 'b'], to: ['gw', 't', cx(1)], main: true, label: { text: 'HTTPS', step: 1 } });
+  b.arrow({ from: ['mobile', 'b'], to: ['gw', 't', cx(2)], label: { text: 'HTTPS' } });
   b.arrow({ from: ['web', 'l'], to: ['cdn', 't'], label: { text: 'static files', seg: 0 } });
   b.arrow({ from: ['gw', 'r'], to: ['idp', 'l'], label: { text: 'verify JWT', step: 2 } });
-  b.arrow({ from: ['gw', 'b', 574], to: ['svcA', 't'], main: true, label: { text: 'REST', step: 3 } });
+  b.arrow({ from: ['gw', 'b', cx(1)], to: ['svcA', 't'], main: true, label: { text: 'REST', step: 3 } });
   b.arrow({ from: ['svcA', 'l'], to: ['cache', 't'], label: { text: 'read', step: 4, seg: 0 } });
   b.arrow({ from: ['svcA', 'b'], to: ['db', 't'], main: true, label: { text: 'SQL', step: 5 } });
   b.arrow({ from: ['svcA', 'r'], to: ['svcB', 'l'], label: { text: 'gRPC', step: 6 } });

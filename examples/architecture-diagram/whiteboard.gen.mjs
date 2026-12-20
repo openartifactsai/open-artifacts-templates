@@ -114,13 +114,14 @@ function panel(x, y, w, h, { edge, label, labelColor, iconId }) {
  * An arrow between two ids (or points). Its label rides on the line, except on an upright stretch (`at`, the
  * stretch's middle): there the line would show between the letters, so the words are a text centred on the line
  * instead, and the board cuts the line around a text it crosses. Such an arrow spells out its heads (`heads`): an
- * arrow with them keeps its route, where one with `head` would be drawn around the text.
+ * arrow with them keeps its route, where one with `head` would be drawn around the text. Every line names its weight:
+ * one without is drawn 3 wide, as heavy as the main path.
  */
-function arrow(from, to, { fromSide, toSide, label, at, dash = false, flow, color = '#475569', weight, head = 'end', bends } = {}) {
+function arrow(from, to, { fromSide, toSide, label, at, dash = false, flow, color = '#475569', weight = 1.5, head = 'end', bends } = {}) {
   const id = add({
     type: 'arrow', from, to, ...(fromSide ? { fromSide } : {}), ...(toSide ? { toSide } : {}), ...(bends ? { bends } : {}),
     ...(at ? { heads: [head === 'both' ? 'arrow' : 'none', head === 'none' ? 'none' : 'arrow'] } : { head }),
-    dash, ...(flow ? { flow: true } : {}), color: hex(color), ...(weight ? { weight } : {}), ...(label && !at ? { label } : {}),
+    dash, ...(flow ? { flow: true } : {}), color: hex(color), weight, ...(label && !at ? { label } : {}),
   });
   if (label && at) lineWords(at[0], at[1], label, color);
   return id;
@@ -142,30 +143,37 @@ function badge(cx, cy, n, { fill = '#475569' } = {}) {
   return add({ type: 'shape', kind: 'ellipse', x: cx - w / 2, y: cy - 14, w, h: 28, color: hex(fill), ink: '#ffffff', size: 14, text: `**${n}**` });
 }
 
-/** About how wide an arrow label is (14 px): 14 a CJK character, 9 a capital or digit, 7.5 a small letter, 4 a space or dot. */
-function labelWidth(words) {
-  let w = 0;
-  for (const ch of words) w += /[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 14 : /[A-Z0-9]/.test(ch) ? 9 : /[ .,:;'|!il]/.test(ch) ? 4 : 7.5;
-  return w;
+/** How wide 14 px words are, in board units: w14 in reference/whiteboard.md (Text widths). */
+function labelWidth(s) {
+  return [...s].reduce((w, c) => w +
+    (/[\u2e80-\u9fff\uac00-\ud7af\u3000-\u303f\uff00-\uffef]/.test(c) ? 14
+    : /[MW]/.test(c) ? 13 : /[mw]/.test(c) ? 12
+    : /[\s.,:;'|!ilIj]/.test(c) ? 4
+    : /[A-Z0-9#$%&?@]/.test(c) ? 9
+    : /[frt()[\]/\-"]/.test(c) ? 5 : 7.5), 0);
 }
 
-/** A step number just before a label centred at (mx, my), the middle of its line: 16 clear of the label's left end. */
-function stepBefore(mx, my, label, n, opts) {
-  return badge(Math.round(mx - labelWidth(label) / 2 - 16 - badgeWidth(n) / 2), my, n, opts);
+/**
+ * A step number on its label's tail side (the end its line comes from), 16 clear of the label, the label centred at
+ * (mx, my): before it on a line running right (`dir` 1) or down, after it on one running left (`dir` -1).
+ */
+function stepBefore(mx, my, label, n, { dir = 1, ...opts } = {}) {
+  return badge(Math.round(mx - dir * (labelWidth(label) / 2 + 16 + badgeWidth(n) / 2)), my, n, opts);
 }
 
-/** A legend: a plain section titled 图例 with one row (a sample, then its words) every 28. */
-function legend(x, y, w, rows) {
-  const h = 24 + rows.length * 28 + 4;
+/** A legend: a plain section titled 图例 with one row (a sample, then its words) every 28, as wide as its longest words need. */
+function legend(x, y, rows) {
+  const w = 2 * Math.ceil((92 + Math.max(...rows.map((row) => labelWidth(row.label))) + 24) / 2);
+  const h = 28 + rows.length * 28;
   add({ type: 'container', x, y, w, h, color: 'white', text: '图例' });
   rows.forEach((row, i) => {
     const cy = y + 24 + i * 28 + 10;
     row.sample(x + 24, cy);
     text(x + 92, cy - 10, row.label, { size: 14, color: '#334155' });
   });
-  return y + h;
+  return { bottom: y + h, right: x + w };
 }
-const lineSample = (opts) => (x, cy) => add({ type: 'arrow', from: [x, cy], to: [x + 52, cy], head: opts.head ?? 'end', dash: Boolean(opts.dash), ...(opts.flow ? { flow: true } : {}), color: hex(opts.color), ...(opts.weight ? { weight: opts.weight } : {}) });
+const lineSample = (opts) => (x, cy) => add({ type: 'arrow', from: [x, cy], to: [x + 52, cy], head: opts.head ?? 'end', dash: Boolean(opts.dash), ...(opts.flow ? { flow: true } : {}), color: hex(opts.color), weight: opts.weight ?? 1.5 });
 const panelSample = (edge) => (x, cy) => add({ type: 'container', x, y: cy - 10, w: 52, h: 20, color: hex(edge), text: '' });
 const boxSample = (opts) => (x, cy) => add({ type: 'shape', kind: opts.kind ?? 'rect', x, y: cy - 10, w: 52, h: 20, color: hex(opts.fill ?? 'white'), ...(opts.fill ? {} : { hollow: true }), stroke: hex(opts.edge), ...(opts.solid ? { solid: true } : {}), text: '' });
 
@@ -244,7 +252,7 @@ startPage('p1', 'AWS 三层 Web 应用');
   step(836, 947, 'SQL', 7);
 
   // Outside every boundary: the legend and the steps.
-  const end = legend(-340, 452, 280, [
+  const end = legend(-340, 452, [
     { sample: lineSample({ color: C.line }), label: '同步请求' },
     { sample: lineSample({ color: C.line, dash: true }), label: '后台复制' },
     { sample: lineSample({ color: C.ink, head: 'none', weight: 2 }), label: 'AWS Cloud（账号）' },
@@ -254,7 +262,7 @@ startPage('p1', 'AWS 三层 Web 应用');
     { sample: panelSample(C.teal), label: '私有子网' },
     { sample: lineSample({ color: C.asg, dash: true, head: 'none', weight: 1.5 }), label: 'Auto Scaling 组' },
   ]);
-  text(-340, end + 32, '**一个请求怎么走**\n**1** 浏览器向 Route 53 查询域名\n**2** 请求先经 AWS WAF 过滤，再到 CloudFront\n**3** 静态文件由 CloudFront 从 S3 取回\n**4** 动态请求转给负载均衡器\n**5** 负载均衡器分给两个可用区的 EC2\n**6** 先读 ElastiCache 缓存\n**7** 未命中再读写 RDS 主库\n\n主库把数据复制到可用区 B 的备库，出故障时自动切换。第 6、7 步只沿可用区 A 画出。', { size: 14, wrap: 280, color: '#334155' });
+  text(-340, end.bottom + 40, '**一个请求怎么走**\n**1** 浏览器向 Route 53 查询域名\n**2** 请求先经 AWS WAF 过滤，再到 CloudFront\n**3** 静态文件由 CloudFront 从 S3 取回\n**4** 动态请求转给负载均衡器\n**5** 负载均衡器分给两个可用区的 EC2\n**6** 先读 ElastiCache 缓存\n**7** 未命中再读写 RDS 主库\n\n主库把数据复制到可用区 B 的备库，出故障时自动切换。第 6、7 步只沿可用区 A 画出。', { size: 14, wrap: 360, color: '#334155' });
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -337,8 +345,10 @@ startPage('p2', '事件驱动的订单系统');
   // Each consumer writes its own store.
   [pay, stock, ship, notify].forEach((svc, i) => arrow(svc, stores[i], { fromSide: 'bottom', toSide: 'top', label: ['SQL', 'SQL', '写运单', '写发送记录'][i], at: [cx(i), (row2 + 72 + row3) / 2], color: LINE }));
 
-  // Legend and steps under the diagram, outside the bus.
-  const end = legend(0, 920, 300, [
+  // The notes band, 64 under the lowest cards (y0 904): the legend (its title at y0, its box 24 lower), then the step
+  // list and the note, 48 apart, wrap 360.
+  const y0 = row3 + 72 + 64;
+  const end = legend(0, y0 + 24, [
     { sample: lineSample({ color: LINE }), label: '同步调用' },
     { sample: lineSample({ color: LINE, dash: true }), label: '异步事件' },
     { sample: boxSample({ kind: 'rounded', fill: K.client.fill, edge: K.client.edge, solid: true }), label: '客户端' },
@@ -347,9 +357,8 @@ startPage('p2', '事件驱动的订单系统');
     { sample: boxSample({ kind: 'rounded', fill: K.data.fill, edge: K.data.edge, solid: true }), label: '数据' },
     { sample: panelSample(K.messaging.edge), label: '消息' },
   ]);
-  void end;
-  text(412, 944, '**一笔订单怎么走**\n**1** 客户端提交订单\n**2** 网关转给订单服务\n**3** 订单服务写入订单库\n**4** 订单服务发布 order.created\n**5a** 支付服务收到后扣款\n**5b** 库存服务同时锁定库存\n**6** 支付成功，发布 payment.succeeded\n**7** 物流服务收到后创建运单\n**8** 通知服务订阅两类事件，给用户发消息', { size: 14, wrap: 420, color: '#334155' });
-  text(892, 944, '实线：调用方等待结果。\n虚线：发布后不等待，消费者各自处理，各自的库只有自己读写。', { size: 14, wrap: 420, color: '#64748b' });
+  text(end.right + 48, y0, '**一笔订单怎么走**\n**1** 客户端提交订单\n**2** 网关转给订单服务\n**3** 订单服务写入订单库\n**4** 订单服务发布 order.created\n**5a** 支付服务收到后扣款\n**5b** 库存服务同时锁定库存\n**6** 支付成功，发布 payment.succeeded\n**7** 物流服务收到后创建运单\n**8** 通知服务订阅两类事件，给用户发消息', { size: 14, wrap: 360, color: '#334155' });
+  text(end.right + 48 + 360 + 48, y0, '实线：调用方等待结果。\n虚线：发布后不等待，消费者各自处理，各自的库只有自己读写。', { size: 14, wrap: 360, color: '#64748b' });
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -397,7 +406,7 @@ startPage('p3', '办公网络拓扑');
   // Links, top to bottom. Each says what matters on it: the medium, the port, the speed or the VLAN.
   link(internet, router, '光纤 1 Gbps', { fromSide: 'bottom', toSide: 'top', at: [640, 291] });
   link(router, fwMain, '外网口 1G', { fromSide: 'bottom', toSide: 'top', at: [640, 441] });
-  link(fwSpare, fwMain, 'HA 心跳', { fromSide: 'right', toSide: 'left', dash: true });
+  link(fwSpare, fwMain, '主备心跳', { fromSide: 'right', toSide: 'left', dash: true });
   link(fwMain, [884, 516], 'DMZ 口', { fromSide: 'right' });
   link(fwMain, core, 'Trunk 10G', { fromSide: 'bottom', toSide: 'top', at: [640, 606], trunk: true });
   link(core, [884, 696], 'VLAN 40', { fromSide: 'right', trunk: true });
@@ -405,11 +414,11 @@ startPage('p3', '办公网络拓扑');
   link(core, sw2, 'Trunk 1G', { fromSide: 'bottom', toSide: 'top', trunk: true });
   link(sw1, [392, 1002], 'VLAN 20', { fromSide: 'bottom', at: [392, 962] });
   link(sw2, [888, 1002], 'VLAN 30', { fromSide: 'bottom', at: [888, 962] });
-  // The tunnel to the branch: dashed, with a lock before its label (placed like a step number).
+  // The tunnel to the branch: dashed, with a lock on its label's tail side (placed like a step number: the line runs left).
   link(router, branch, 'IPsec VPN', { fromSide: 'left', toSide: 'right', dash: true });
-  icon('lock', Math.round(420 - labelWidth('IPsec VPN') / 2 - 16 - 20), 356, { size: 20, color: INK, alt: '加密隧道' });
+  icon('lock', Math.round(420 + labelWidth('IPsec VPN') / 2 + 16), 356, { size: 20, color: INK, alt: '加密隧道' });
 
-  legend(1164, 1002, 224, [
+  legend(1164, 1002, [
     { sample: lineSample({ color: INK, head: 'none', weight: 1.5 }), label: '链路' },
     { sample: lineSample({ color: INK, head: 'none', weight: 3 }), label: '主干 Trunk' },
     { sample: lineSample({ color: INK, head: 'none', weight: 1.5, dash: true }), label: 'VPN / 心跳' },
@@ -445,8 +454,8 @@ startPage('p4', 'RAG 知识库问答');
   const mid = 384; // what the offline row stores
   const low = 616; // online row: far enough down that the label between 问答服务 and 原文库 clears both frames' lines
 
-  frame(-24, 160, 1376, 320, { edge: '#94a3b8', labelColor: '#64748b', label: '**离线建索引** · 每晚运行', dash: true });
-  frame(-24, 560, 1752, 208, { edge: '#94a3b8', labelColor: '#64748b', label: '**在线问答** · 每次提问', dash: true });
+  frame(-24, 160, 1376, 320, { edge: '#94a3b8', labelColor: '#64748b', label: '**离线建索引** · 每晚运行', dash: true, weight: 1 });
+  frame(-24, 560, 1752, 208, { edge: '#94a3b8', labelColor: '#64748b', label: '**在线问答** · 每次提问', dash: true, weight: 1 });
 
   const docs = card(cx(0) - 100, top, { w: W, name: '知识库文档', detail: 'Confluence · PDF', glyph: 'document', ...dark('external') });
   const chunk = card(cx(1) - 100, top, { w: W, name: '解析与切块', detail: '每块约 500 字', glyph: 'pipeline', ...dark('compute') });
@@ -485,16 +494,17 @@ startPage('p4', 'RAG 知识库问答');
   arrow(search, vectors, { fromSide: 'top', toSide: 'bottom', label: '相似度检索', at: [cx(3), (top + 72 + low) / 2], color: ACCENT, weight: 3 });
   stepBefore(cx(3), (top + 72 + low) / 2, '相似度检索', 4, { fill: ACCENT });
   across(search, llm, 3, '5 段原文', 5, { color: ACCENT, y: low });
-  // The answer streams back under the row: dashed with moving dashes, to the person's caption from below.
-  arrow(llm, user.caption, { fromSide: 'bottom', toSide: 'bottom', label: '流式回答 + 出处', dash: true, flow: true, color: ACCENT, weight: 3 });
-  stepBefore((cx(0) + cx(4)) / 2, 730, '流式回答 + 出处', 6, { fill: ACCENT }); // its long leg runs at y 730, 23 under the caption
+  // The answer streams back under the row, dashed, to the person's caption from below. Its long leg runs left at y 730,
+  // 23 under the caption, so its number goes after the label (the tail side), clear of the head.
+  arrow(llm, user.caption, { fromSide: 'bottom', toSide: 'bottom', label: '流式回答与出处', dash: true, color: ACCENT, weight: 3 });
+  stepBefore((cx(0) + cx(4)) / 2, 730, '流式回答与出处', 6, { fill: ACCENT, dir: -1 });
   // The service looks up where each passage came from (not a numbered step).
   arrow(api, sources, { fromSide: 'top', toSide: 'bottom', label: '查出处', at: [cx(1), (mid + 72 + low) / 2], color: LINE });
 
-  legend(1428, 192, 300, [
+  legend(1428, 192, [
     { sample: lineSample({ color: LINE, dash: true }), label: '离线（建索引）' },
     { sample: lineSample({ color: ACCENT, weight: 3 }), label: '在线（回答）' },
-    { sample: lineSample({ color: ACCENT, weight: 3, dash: true, flow: true }), label: '流式返回' },
+    { sample: lineSample({ color: ACCENT, weight: 3, dash: true }), label: '流式返回' },
     { sample: boxSample({ kind: 'rounded', fill: D.external.fill, edge: D.external.edge, solid: true }), label: '数据源' },
     { sample: boxSample({ kind: 'rounded', fill: D.compute.fill, edge: D.compute.edge, solid: true }), label: '处理' },
     { sample: boxSample({ kind: 'rounded', fill: D.ai.fill, edge: D.ai.edge, solid: true }), label: '模型' },

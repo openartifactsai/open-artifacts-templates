@@ -867,7 +867,7 @@
       "uid": "9274fbd3-11a9-46b3-824e-05a16f52c276",
       "name": "Architecture diagram",
       "version": "1.0.0",
-      "description": "Draws a software or infrastructure architecture diagram from a description, a code repository, a design document or a picture of an old diagram. It models the system first (components, connections, where each runs, the question the diagram answers), then picks one of eight layouts (layered, pipeline, hub, nested cloud boundaries, event-driven, network topology, sequence, before and after) and one of six styles (clean, dark, cloud, C4, sketch, mono), and draws it with 189 original icons for gene…",
+      "description": "Draws a software or infrastructure architecture diagram from a description, a code repository, a design document or a picture of an old diagram. It models the system first (components, connections, where each runs, the question the diagram answers), then picks one of eight layouts (layered, pipeline, hub, nested cloud boundaries, event-driven, network topology, sequence, before and after) and one of six styles (clean, dark, cloud, C4, sketch, mono), and draws it with 202 original icons for gene…",
       "base": [
         "whiteboard",
         "design",
@@ -896,7 +896,7 @@
       "when": "The person wants a diagram of how a software system or an infrastructure is built: its components, where they run and how requests or data move between them, from their description, their code, a design document or a picture of an existing diagram; including cloud (AWS, Google Cloud, Azure) and Kubernetes deployments, microservices and event-driven systems, data pipelines, LLM and RAG applications, network topologies, request sequences and before/after comparisons.",
       "gallery": {
         "title": "Turn a description, a repo or an old picture into a clean architecture diagram",
-        "summary": "Six styles (clean, dark, cloud, C4, sketch, mono), eight layouts (layered, pipeline, hub, nested cloud boundaries, event-driven, network, sequence, before/after) and 189 original icons for AWS, Google Cloud, Azure, Kubernetes, network devices and generic parts. Edit it on a whiteboard, polish it on ",
+        "summary": "Six styles (clean, dark, cloud, C4, sketch, mono), eight layouts (layered, pipeline, hub, nested cloud boundaries, event-driven, network, sequence, before/after) and 202 original icons for AWS, Google Cloud, Azure, Kubernetes, network devices and generic parts. Edit it on a whiteboard, polish it on ",
         "category": "engineering",
         "tags": [
           "architecture",
@@ -1001,7 +1001,7 @@
         {
           "id": "redraw",
           "name": "Redraw a diagram from a picture or a sketch",
-          "prompt": "Redraw the diagram in {{system}} as a clean, editable architecture diagram on a whiteboard (style: {{style}}), keeping every component, connection and label it shows; mark anything unreadable as a question instead of guessing.",
+          "prompt": "Redraw the diagram in {{system}} as an editable architecture diagram on a whiteboard (style: {{style}}), keeping every component, connection and label it shows; mark anything unreadable as a question instead of guessing.",
           "base": "whiteboard"
         },
         {
@@ -1018,10 +1018,10 @@
           "name": "架构图",
           "title": "架构图：云、微服务、数据、AI 与网络",
           "summary": "描述一个系统、给一个代码仓库或上传一张旧图，得到一张带图标、箭头说明、编号步骤和图例的清爽架构图，可放在白板、画布或网页上。",
-          "description": "根据你的描述、代码仓库、设计文档或一张旧图，画出软件或基础设施的架构图。先把系统理清楚（有哪些组件、怎么连、各自跑在哪里、这张图要回答什么问题），再从八种布局（分层、流水线、中心辐射、云的嵌套边界、事件驱动、网络拓扑、请求时序、前后对比）和六套样式（清爽、暗色、云厂商、C4、手绘、黑白）里选，用 189 个自绘的通用组件、网络设备、AWS、Google Cloud、Azure 和 Kubernetes 图标，加上写明内容的箭头、编号步骤和图例画出来。默认画在白板上，大家一起改、一起评论；也可以画在设计画布上，精修后导出 PNG、SVG 或 PDF；或者做成可交互的讲解页，读者能追踪连线、逐步播放流程。",
+          "description": "根据你的描述、代码仓库、设计文档或一张旧图，画出软件或基础设施的架构图。先把系统理清楚（有哪些组件、怎么连、各自跑在哪里、这张图要回答什么问题），再从八种布局（分层、流水线、中心辐射、云的嵌套边界、事件驱动、网络拓扑、请求时序、前后对比）和六套样式（清爽、暗色、云厂商、C4、手绘、黑白）里选，用 202 个自绘的通用组件、网络设备、AWS、Google Cloud、Azure 和 Kubernetes 图标，加上写明内容的箭头、编号步骤和图例画出来。默认画在白板上，大家一起改、一起评论；也可以画在设计画布上，精修后导出 PNG、SVG 或 PDF；或者做成可交互的讲解页，读者能追踪连线、逐步播放流程。",
           "gallery": {
             "title": "把描述、代码仓库或一张旧图变成清爽的架构图",
-            "summary": "六套样式（清爽、暗色、云厂商、C4、手绘、黑白）、八种布局（分层、流水线、中心辐射、云的嵌套边界、事件驱动、网络拓扑、请求时序、前后对比），189 个自绘的 AWS、Google Cloud、Azure、Kubernetes、网络设备和通用组件图标。白板上一起改，画布上精修导出，或者做成可交互的讲解页分享。",
+            "summary": "六套样式（清爽、暗色、云厂商、C4、手绘、黑白）、八种布局（分层、流水线、中心辐射、云的嵌套边界、事件驱动、网络拓扑、请求时序、前后对比），202 个自绘的 AWS、Google Cloud、Azure、Kubernetes、网络设备和通用组件图标。白板上一起改，画布上精修导出，或者做成可交互的讲解页分享。",
             "tags": [
               "架构图",
               "系统设计",
@@ -1096,13 +1096,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 9907,
-          "sha256": "0c755a7233647cc977e017250dd4ce108541269bb4441b10d66eb2d7eecfb972"
+          "size": 12374,
+          "sha256": "de479efcb5e764727598dd94e9efe53a99814f38a803f20086186cb322811a3b"
         },
         {
           "path": "artifact-type.json",
-          "size": 10766,
-          "sha256": "aae062654f596f5e5fffd968510ba9de5ff514b70ce08543e8c52d931f91aa4a"
+          "size": 10760,
+          "sha256": "23642850ada063a01626698d0ab632c956c17fc012daf9262971edca090c84e2"
         },
         {
           "path": "icon.svg",
@@ -1111,8 +1111,8 @@
         },
         {
           "path": "preview/1.webp",
-          "size": 68662,
-          "sha256": "0e39c4059f58ad96c07a2fd2e2774020067d5494742df7273470d13eb2101efa"
+          "size": 67226,
+          "sha256": "00a04ac5f4ffd734f8d4741a0e005ab929d809df00a6e8f789b25cc8d01f7c47"
         },
         {
           "path": "preview/2.webp",
@@ -1121,43 +1121,43 @@
         },
         {
           "path": "preview/3.webp",
-          "size": 66800,
-          "sha256": "919a54c2776c998367bbf220292937007ece76442c345473f2fdd7286572bc3d"
+          "size": 67142,
+          "sha256": "ddd1e6135c489be4a795ec2bc36e72e84ee645bb8d93c18d70966707f652d804"
         },
         {
           "path": "preview/4.webp",
-          "size": 54750,
-          "sha256": "8735f3a7d133a260f368f544b75ccbf33c6a25196b0ab15cb7d44f31668e22c9"
+          "size": 53294,
+          "sha256": "119f180826789cb50482b889938a3a739545c3c47c8aa65e44529d8029573ac1"
         },
         {
           "path": "preview/5.webp",
-          "size": 86864,
-          "sha256": "0a81a7f5b1e40978459f4aef733bdc8cc3bd9bb876eec73156f05bd3e856d327"
+          "size": 87184,
+          "sha256": "b6508f54df419c752d663b69e725d7eed2da74902f76281fd571769bbdf1eedb"
         },
         {
           "path": "preview/6.webp",
-          "size": 98572,
-          "sha256": "d2ba25b12d6747f87c4f00ce81d6297cce66571a07dc7dbb81e27335db4c736e"
+          "size": 98610,
+          "sha256": "2bdd738e21d75f6350f9ff3b4f4049e614b67bf760c1f1861b9095cb358b3fbc"
         },
         {
-          "path": "reference/design.md",
-          "size": 14994,
-          "sha256": "86026e4863bd5feed42d8a15dd204e91d7d6e32e85c4bd8ec5fe8c627c00f0fd"
-        },
-        {
-          "path": "reference/elements.md",
-          "size": 21617,
-          "sha256": "4a3cb7302cb9964da94922a8cf57920619dbbb1ed6f0068d07c983d62ed9d41d"
+          "path": "reference/design-canvas.md",
+          "size": 25000,
+          "sha256": "38cdd37c6c69b9e0bb5deb9eedd614515ea1a33f6f518aa9e2505f750ebb52c2"
         },
         {
           "path": "reference/examples.md",
-          "size": 5802,
-          "sha256": "3140c3fd3ce440336c60f4f04759d338da3bca55c7d5aa4b961c2a164c073896"
+          "size": 7733,
+          "sha256": "9953f77df65bc70f76c70b220797280f0fe348965e17acf8b40596a955bbd204"
+        },
+        {
+          "path": "reference/icon-catalog.md",
+          "size": 25460,
+          "sha256": "42cb997ef3d963aeab524cb46c5c947d11d4652dd8ade67205406172db86f55f"
         },
         {
           "path": "reference/icons/aws.json",
-          "size": 25025,
-          "sha256": "06b01c0bb81acb7c23407bdf86cd5389c6f4164ba3f375d6f1fb729a61e37014"
+          "size": 29119,
+          "sha256": "a65ec1fc7f6cf77fad2f1056f84329e3dbbf9cb773e7b700be8a92e64373ec00"
         },
         {
           "path": "reference/icons/azure.json",
@@ -1171,8 +1171,8 @@
         },
         {
           "path": "reference/icons/generic.json",
-          "size": 45463,
-          "sha256": "5a0b48cd152bca13735cad474a179e5070f1b56bcb98aaf620c6b8ce68e0c4f8"
+          "size": 50579,
+          "sha256": "db9f9df3391a55c6f26fa33d5eee2a4e19c8c3143f8aaab3952eee3484437f68"
         },
         {
           "path": "reference/icons/k8s.json",
@@ -1186,48 +1186,48 @@
         },
         {
           "path": "reference/layouts.md",
-          "size": 7525,
-          "sha256": "0290c6e27b58a0dbd9cd9ae2c3d0b70adf7eb18d848145fc2d958714cce399a8"
+          "size": 10101,
+          "sha256": "d863c50e4ddbd8a6f8a137f68b316f7bbd5ea3102660c480e4dd485197ac7d09"
         },
         {
           "path": "reference/page.md",
-          "size": 15172,
-          "sha256": "ba891e892a0d8627d836957715bb554cb75814d8ffc6726001ee8b06038d8f90"
+          "size": 21589,
+          "sha256": "9e3ad95b1fe3fabaab98a5a9db3e0bddcf7fd41195a5c0ea759f5d62129355e9"
         },
         {
           "path": "reference/styles.md",
-          "size": 8720,
-          "sha256": "6d34f2cb89364eff38066fdc291e1daf5044b2e952bc2dba1bbbf4bd6acdea9a"
+          "size": 9835,
+          "sha256": "9f627f5cdb9e9a9482dcd5c5253076c0284a0dc2496fb1db45986226f6c2be6a"
         },
         {
           "path": "reference/whiteboard.md",
-          "size": 18445,
-          "sha256": "524bb09311413f66af7ee75e9e757b30fcf4ddb30ae5cfb54905519e39825561"
+          "size": 31043,
+          "sha256": "f671ea8c6499d1f67d4294bcad5c81b0e1b818193f521f92e7ac1fb2f1653485"
         },
         {
           "path": "starter/design/project/Elements.dc.html",
-          "size": 177353,
-          "sha256": "7eaf5d63006e1fa48b3cd54c5ffa089d09eaf75592768ee6603ae140a87c7acd"
+          "size": 190043,
+          "sha256": "de8a8455553cfb9086743e59a18576863dd0d30986f092201d6eb15e4bdb0bc9"
         },
         {
           "path": "starter/design/project/Main.dc.html",
           "size": 34058,
-          "sha256": "488e27ab3692696ee372ed5dd02db306b3f95dcb13a821420e7b2b28acd9dd1a"
+          "sha256": "69a77af4ac016982459a4eba4a21fb13563a927e72a0467be2928b2dd05c79ec"
         },
         {
           "path": "starter/design/project/Styles.dc.html",
           "size": 69228,
-          "sha256": "c3399f1327f17637e43d7cd4496e0ee97fe7e7455c97c048b7c0ebea91b98da4"
+          "sha256": "2284751f234e7320d59552503eaa7d487d3c755b80f7574b8765a2fb829111af"
         },
         {
           "path": "starter/design/project/canvas.json",
-          "size": 2734,
-          "sha256": "4e74ba78398b8139a006dfd83e2c3d7235782fa4ac18f3f7ba2c96a66a31d8f4"
+          "size": 2647,
+          "sha256": "f8646b29bae2842071304fa0df3c8bb33a7e74d89f38e5c1464ddea64839ca35"
         },
         {
           "path": "starter/design/project/layout-compare.dc.html",
-          "size": 22881,
-          "sha256": "e5a5bc3d8fb49807e00ca44d9a39abdf727193c4a5c2d602c979a285cbf5d907"
+          "size": 28708,
+          "sha256": "f3c7ff1f0b7520d88a05de8c75a7d7cc8fe78b8f6e426354dc56d971649c27f2"
         },
         {
           "path": "starter/design/project/layout-event.dc.html",
@@ -1242,17 +1242,17 @@
         {
           "path": "starter/design/project/layout-layered.dc.html",
           "size": 23162,
-          "sha256": "747c54492133fba27407b29088174941f4e57409030f2328b9a73adf03bd3b4f"
+          "sha256": "a2e1983de4f80c6ea5b45fcf86e5cb0799f51ae1f244b26d133c96951769cba6"
         },
         {
           "path": "starter/design/project/layout-nested.dc.html",
-          "size": 30799,
-          "sha256": "d9871b30fd4fd671bf3810f862f568a68fcbc2779928cf0365d2067c2c935acc"
+          "size": 32006,
+          "sha256": "9f247a9d9c5327012fb0131b4d132a7505dfecf61cb3091785922a9a703b22cc"
         },
         {
           "path": "starter/design/project/layout-network.dc.html",
           "size": 22479,
-          "sha256": "f81d98c4517621e6af22721a75b3078cc017d90441316283bec0ff333b959b7f"
+          "sha256": "b57c6e492c44841162330d2f6fba2753b39525b026587c0918ccb68d7970a075"
         },
         {
           "path": "starter/design/project/layout-pipeline.dc.html",
@@ -1266,26 +1266,26 @@
         },
         {
           "path": "starter/page/arch.css",
-          "size": 35265,
-          "sha256": "60febb10c16adb272d40eb68b9d06016eb5d319c46f882e960e4100805684dc1"
+          "size": 40422,
+          "sha256": "addb4c61c36512e046e73f4eab879602a3128af23838d6f8f511a93e28af7805"
         },
         {
           "path": "starter/page/arch.js",
-          "size": 70330,
-          "sha256": "bfce1aaadfab00c72ca47e859e58dd355761a23acb61e60f66daf54452cb0247"
+          "size": 78994,
+          "sha256": "784b3198b932f6f7259a570c19c673751986e25655f114d6c5abaa6b0bbc237c"
         },
         {
           "path": "starter/page/icons.svg",
-          "size": 82012,
-          "sha256": "757a9c0618b542f5aa195294facc973fedaf9e3c75e6d2fab689469a10d9165d"
+          "size": 88690,
+          "sha256": "d699740e93fd097f45541992e9322a5fb18d76d62130670c4b4f5818a2fe4356"
         },
         {
           "path": "starter/page/index.html",
-          "size": 8222,
-          "sha256": "5ce87f6bc411ddce452f383df82831c91cb6175719a52beb046ae270372a7571"
+          "size": 9084,
+          "sha256": "eda96f10cacf71f9fae091b681e49ebfcb1caed547370cdf61aebfabe8ce5e9e"
         }
       ],
-      "digest": "eb8c57ddfe87b5308d1a31a0b9a9cb71653ca271b4f79a4320b44c89be98a9c9"
+      "digest": "479b0bd41889092cf26657c802904b44b27ba5f075547ddbaf6ca3d0f7b10611"
     }
   ]
 }

@@ -4,7 +4,7 @@
   "name": "Architecture diagram",
   "title": "Architecture diagrams: cloud, microservices, data, AI and networks",
   "version": "1.0.0",
-  "description": "Draws a software or infrastructure architecture diagram from a description, a code repository, a design document or a picture of an old diagram. It models the system first (components, connections, where each runs, the question the diagram answers), then picks one of eight layouts (layered, pipeline, hub, nested cloud boundaries, event-driven, network topology, sequence, before and after) and one of six styles (clean, dark, cloud, C4, sketch, mono), and draws it with 189 original icons for generic components, network devices, AWS, Google Cloud, Azure and Kubernetes, labelled arrows, numbered steps and a legend. Made on a whiteboard to edit and comment on together (the default), on a design canvas for a polished picture to export as PNG, SVG or PDF, or as an interactive page where readers trace connections and step through the flow.",
+  "description": "Draws a software or infrastructure architecture diagram from a description, a code repository, a design document or a picture of an old diagram. It models the system first (components, connections, where each runs, the question the diagram answers), then picks one of eight layouts (layered, pipeline, hub, nested cloud boundaries, event-driven, network topology, sequence, before and after) and one of six styles (clean, dark, cloud, C4, sketch, mono), and draws it with 202 original icons for generic components, network devices, AWS, Google Cloud, Azure and Kubernetes, labelled arrows, numbered steps and a legend. Made on a whiteboard to edit and comment on together (the default), on a design canvas for a polished picture to export as PNG, SVG or PDF, or as an interactive page where readers trace connections and step through the flow.",
   "summary": "Describe a system, point at a repository or upload an old diagram; get a clean architecture diagram with icons, labelled arrows, numbered steps and a legend, on a whiteboard, a canvas or a page.",
   "artifactTitle": "Untitled architecture",
   "icon": { "file": "icon.svg" },
@@ -88,7 +88,7 @@
       "id": "redraw",
       "name": "Redraw a diagram from a picture or a sketch",
       "base": "whiteboard",
-      "prompt": "Redraw the diagram in {{system}} as a clean, editable architecture diagram on a whiteboard (style: {{style}}), keeping every component, connection and label it shows; mark anything unreadable as a question instead of guessing."
+      "prompt": "Redraw the diagram in {{system}} as an editable architecture diagram on a whiteboard (style: {{style}}), keeping every component, connection and label it shows; mark anything unreadable as a question instead of guessing."
     },
     {
       "id": "compare",
@@ -99,7 +99,7 @@
   ],
   "gallery": {
     "title": "Turn a description, a repo or an old picture into a clean architecture diagram",
-    "summary": "Six styles (clean, dark, cloud, C4, sketch, mono), eight layouts (layered, pipeline, hub, nested cloud boundaries, event-driven, network, sequence, before/after) and 189 original icons for AWS, Google Cloud, Azure, Kubernetes, network devices and generic parts. Edit it on a whiteboard, polish it on a canvas, or share it as an interactive page.",
+    "summary": "Six styles (clean, dark, cloud, C4, sketch, mono), eight layouts (layered, pipeline, hub, nested cloud boundaries, event-driven, network, sequence, before/after) and 202 original icons for AWS, Google Cloud, Azure, Kubernetes, network devices and generic parts. Edit it on a whiteboard, polish it on a canvas, or share it as an interactive page.",
     "category": "engineering",
     "tags": ["architecture", "system design", "cloud", "AWS", "microservices", "network topology", "diagram"],
     "preview": ["preview/1.webp", "preview/2.webp", "preview/3.webp", "preview/4.webp", "preview/5.webp", "preview/6.webp"]
@@ -112,12 +112,12 @@
     "zh-CN": {
       "name": "架构图",
       "title": "架构图：云、微服务、数据、AI 与网络",
-      "description": "根据你的描述、代码仓库、设计文档或一张旧图，画出软件或基础设施的架构图。先把系统理清楚（有哪些组件、怎么连、各自跑在哪里、这张图要回答什么问题），再从八种布局（分层、流水线、中心辐射、云的嵌套边界、事件驱动、网络拓扑、请求时序、前后对比）和六套样式（清爽、暗色、云厂商、C4、手绘、黑白）里选，用 189 个自绘的通用组件、网络设备、AWS、Google Cloud、Azure 和 Kubernetes 图标，加上写明内容的箭头、编号步骤和图例画出来。默认画在白板上，大家一起改、一起评论；也可以画在设计画布上，精修后导出 PNG、SVG 或 PDF；或者做成可交互的讲解页，读者能追踪连线、逐步播放流程。",
+      "description": "根据你的描述、代码仓库、设计文档或一张旧图，画出软件或基础设施的架构图。先把系统理清楚（有哪些组件、怎么连、各自跑在哪里、这张图要回答什么问题），再从八种布局（分层、流水线、中心辐射、云的嵌套边界、事件驱动、网络拓扑、请求时序、前后对比）和六套样式（清爽、暗色、云厂商、C4、手绘、黑白）里选，用 202 个自绘的通用组件、网络设备、AWS、Google Cloud、Azure 和 Kubernetes 图标，加上写明内容的箭头、编号步骤和图例画出来。默认画在白板上，大家一起改、一起评论；也可以画在设计画布上，精修后导出 PNG、SVG 或 PDF；或者做成可交互的讲解页，读者能追踪连线、逐步播放流程。",
       "summary": "描述一个系统、给一个代码仓库或上传一张旧图，得到一张带图标、箭头说明、编号步骤和图例的清爽架构图，可放在白板、画布或网页上。",
       "artifactTitle": "未命名架构图",
       "gallery": {
         "title": "把描述、代码仓库或一张旧图变成清爽的架构图",
-        "summary": "六套样式（清爽、暗色、云厂商、C4、手绘、黑白）、八种布局（分层、流水线、中心辐射、云的嵌套边界、事件驱动、网络拓扑、请求时序、前后对比），189 个自绘的 AWS、Google Cloud、Azure、Kubernetes、网络设备和通用组件图标。白板上一起改，画布上精修导出，或者做成可交互的讲解页分享。",
+        "summary": "六套样式（清爽、暗色、云厂商、C4、手绘、黑白）、八种布局（分层、流水线、中心辐射、云的嵌套边界、事件驱动、网络拓扑、请求时序、前后对比），202 个自绘的 AWS、Google Cloud、Azure、Kubernetes、网络设备和通用组件图标。白板上一起改，画布上精修导出，或者做成可交互的讲解页分享。",
         "tags": ["架构图", "系统设计", "云架构", "AWS", "微服务", "网络拓扑", "图解"]
       },
       "inputs": {

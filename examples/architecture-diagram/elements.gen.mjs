@@ -6,7 +6,7 @@
 //
 // It rewrites, byte for byte the same on every run (boundary badges go in their provider's files and tables, and in a
 // section of their own on the artboard and in the catalog):
-//   types/architecture-diagram/reference/elements.md                    the catalog the agent reads
+//   types/architecture-diagram/reference/icon-catalog.md                the catalog the agent reads
 //   types/architecture-diagram/reference/icons/<group>.json             ready-made whiteboard images, one file a group
 //   types/architecture-diagram/starter/design/project/Elements.dc.html  the design canvas's Elements artboard
 //   types/architecture-diagram/starter/page/icons.svg                   the page starter's <symbol> sprite
@@ -124,7 +124,7 @@ write('starter/page/icons.svg', `<svg xmlns="http://www.w3.org/2000/svg" aria-hi
 // The design canvas's Elements artboard: every icon in a cell, grouped, with its id under it.
 
 const ARTBOARD_WIDTH = 1600;
-const ARTBOARD_HEIGHT = 3216; // the content needs 3210 at this width (measured in Chrome); change both together
+const ARTBOARD_HEIGHT = 3320; // the content needs 3314 at this width (measured in Chrome); change both together
 const COLUMNS = 10;
 const escapeHtml = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
@@ -141,6 +141,7 @@ const sectionList = [
 ];
 const sections = sectionList.map((group) => {
   const { icons, kind } = group;
+  // Each icon's <svg> stays on a line of its own: reference/design-canvas.md tells the agent to grep for it.
   const cells = icons.map((icon) => `      <div style="height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px">
         ${cellSvg(icon)}
         <div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; line-height: 14px; color: #475569; white-space: nowrap">${icon.id}</div>
@@ -224,9 +225,13 @@ of them, only so every entry has one: a boundary is not a component. \`own\`: a 
 ${badgeRows}
 `;
 
+/** A generic glyph drawn white on a tile of the AWS shape (48 × 48, corners 8) in `color`, as the design canvas writes
+ * it: the glyph's inner markup goes into the <g> unchanged (its `currentColor` is the white). */
+const genericTile = (id, color) => `<svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" style="flex: none"><rect x="2" y="2" width="44" height="44" rx="8" fill="${color}"/><g transform="translate(10 10) scale(1.16667)" ${GLYPH_ATTRS} style="color: #FFFFFF">${byId.get(id).glyph}</g></svg>`;
+
 const categoryRows = Object.entries(CATEGORIES).map(([id, c]) => `| ${id} | ${c.what} | \`${c.stroke}\` on \`${c.fill}\` |`).join('\n');
 
-write('reference/elements.md', `# Elements
+write('reference/icon-catalog.md', `# Icon catalog
 
 ${ICONS.length} icons in six groups: ${GROUPS.map((g) => `${g.id} (${ICONS.filter((i) => i.group === g.id).length})`).join(', ')}, ${badgeCount} of them boundary badges. Ids are
 lower case; every group but \`generic\` is the id's prefix (\`aws-s3\`, \`network-router\`). Every icon is an original drawing
@@ -263,12 +268,39 @@ ${categoryRows}
   "plain", "alt", "src"}\`, sized to fit (a glyph 32 in a card, a tile 48), with \`alt\` in the diagram's language. A
   glyph draws in \`currentColor\`, which the board paints with its ink: to colour it by category, replace every
   \`currentColor\` in its \`src\` with \`%23\` and the hex digits (\`reference/whiteboard.md\`). Tiles keep their colours.
-- **Design**: the canvas's \`Elements.dc.html\` artboard holds each icon as an inline \`<svg data-icon="<id>">\`. Copy it
-  into your artboard, then set its \`width\` and \`height\`, and for a glyph the \`color\` in its \`style\`.
+- **Design**: the canvas's \`Elements.dc.html\` artboard holds each icon as an inline \`<svg data-icon="<id>">\`, one
+  per line. The file is large: take only the icons you need, \`grep -E 'data-icon="(user|aws-s3)"'
+  <root>/project/Elements.dc.html\` (PowerShell: \`Select-String -Path <root>\\project\\Elements.dc.html -Pattern
+  'data-icon="(user|aws-s3)"' | ForEach-Object { $_.Line.Trim() }\`). Copy each into your artboard, then set its
+  \`width\` and \`height\`, and for a glyph the \`color\` in its \`style\` (\`reference/design-canvas.md\`, Icons).
 - **Page**: the page starter loads \`icons.svg\`; draw an icon with \`<svg class="icon"><use href="#<id>"/></svg>\`.
   A glyph takes the CSS \`color\`; a tile keeps its own.
 - **Boundary badges**, cloud style only: a badge sits at 20–24 px at the boundary's top-left corner, the boundary's
   name right of it.
+
+## In the cloud style
+
+- **Tile colours** are the vendor categories of \`reference/styles.md\` (cloud), and the tiles here are drawn in them.
+  The \`category\` column below is what a component is in the other styles; it is not a tile's colour, and a cloud
+  legend names the vendor categories instead.
+- **A person**: no vendor tile draws one. Draw the \`user\` glyph (\`users\` for a group) white on a \`#232F3E\` tile
+  of the AWS shape. On the design canvas, with the \`user\` glyph's inner markup in the \`<g>\`:
+
+  \`\`\`html
+  ${genericTile('user', '#232F3E')}
+  \`\`\`
+
+  On a whiteboard a person is a \`person\` block, never a tile.
+- **A component with no tile of its own** (software you run yourself, a third party): the same tile in \`#7D8998\` with
+  the glyph of what it is (\`database\` for a MySQL on EC2, \`third-party\` for a SaaS API), its name under it.
+
+## When nothing fits
+
+No icon here for a component: take the generic glyph of the same kind (a transcoder \`film\`, a live channel
+\`video\`, a feature store \`database\`, a rules engine \`workflow\`) and write the real name beside it. In \`cloud\`, put
+that glyph on a tile in the colour of the service's vendor category (the markup above, its \`fill\` changed; on a
+whiteboard, the glyph's image coloured as \`reference/whiteboard.md\` says). Never draw or paste a vendor's own icon
+or logo, and never borrow the tile of a different service.
 
 ${tables}
 ${badgeTable}`);

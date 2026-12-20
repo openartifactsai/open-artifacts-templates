@@ -5,7 +5,7 @@ description: >-
   a picture of an old diagram: on a whiteboard people edit and comment on (the default), on a design canvas for a
   polished picture to export into docs and slides, or as an interactive explainer page. Six built-in styles (clean,
   dark, cloud, C4, sketch, mono), eight layouts (layered, pipeline, hub, nested boundaries, event-driven, network
-  topology, sequence, before/after) and 189 original icons for generic components, network devices, AWS,
+  topology, sequence, before/after) and 202 original icons for generic components, network devices, AWS,
   Google Cloud, Azure and Kubernetes. Use when someone asks for an architecture diagram, a system design or cloud
   diagram, a network topology, a deployment or data-flow diagram, or to redraw one.
 ---
@@ -28,7 +28,7 @@ and use the defaults for the rest:
 | `system` | (required) | What to draw: a description, a repository or folder, a design document, a web address, or a picture of a diagram (a screenshot, a photo of a whiteboard). |
 | `kind` | auto | `cloud`, `microservices`, `data` (pipelines), `ai` (LLM, RAG, agents), `network`, `kubernetes`, `flow` (how one request travels). Picks the first layout to try (`reference/layouts.md`). |
 | `style` | auto | `clean`, `dark`, `cloud`, `c4`, `sketch` or `mono` (`reference/styles.md`). |
-| `detail` | overview | `overview`: the system on one screen, about 6–15 components, internals merged. `detailed`: every component, with its technology, protocols and ports. |
+| `detail` | overview | `overview`: the system on one screen, about 6–15 components, internals merged; a card is its name, plus a short grey line (a few words) only where the name alone does not say what the part is. `detailed`: every component, with its technology, protocols and ports. |
 
 Write the diagram in the language the person writes to you in (Simplified Chinese when the request is in Chinese).
 Product and service names stay as their makers write them (Amazon S3, Kafka, PostgreSQL); roles and explanations
@@ -57,12 +57,17 @@ switch.
      HTTP clients), configuration and environment variable names (`DATABASE_URL`, `KAFKA_BROKERS`), API routes and
      message handlers. Each of these is evidence of a component or a connection. Never put a secret, a key or a
      password you find onto the diagram.
-   - A **picture of a diagram**: transcribe every box, line, label and boundary before redrawing; keep its
-     arrangement unless it is the problem; an unreadable label becomes a question, not a guess.
+   - A **picture of a diagram**: transcribe every box, line, label and boundary before redrawing, and count them.
+     A redraw keeps the original's arrangement, squared onto a grid (no layout from `reference/layouts.md`), unless
+     the arrangement is the problem; keeps every label, even at `overview`; and keeps each name as its author wrote
+     it (a product's full name may go on the card's second line). Line kinds and outlines whose meaning the picture
+     does not say (a dashed box, a dotted line) are drawn in this template's kinds and listed as questions. An
+     unreadable label is written `?` in its place and becomes a question, never a guess. Step numbers the original
+     did not have may be added, and the step list says they were.
 2. **Model the system before drawing.** Write down, in your own notes:
    - the **question** the diagram answers, as its subtitle ("How an order is placed and paid for");
    - **components**: the name exactly as the material says it, its category (`reference/styles.md`), its icon id
-     (`reference/elements.md`), and the boundary it sits in;
+     (`reference/icon-catalog.md`), and the boundary it sits in;
    - **connections**: from, to, what travels (protocol or payload), synchronous or asynchronous, and the step number
      when it is on the main flow;
    - **boundaries**: accounts, regions, networks, clusters, zones, teams; and who sits outside them (people, third
@@ -72,11 +77,14 @@ switch.
    layout's limits: make an overview plus one diagram per part.
 3. **Choose the layout and the style.** The layout by the content's shape (`reference/layouts.md`, Choosing), the
    style by the input or by where it will be read (`reference/styles.md`, Picking one). One layout per diagram.
-4. **Draw it** on your base, following its reference: `reference/whiteboard.md`, `reference/design.md` or
+4. **Draw it** on your base, following its reference: `reference/whiteboard.md`, `reference/design-canvas.md` or
    `reference/page.md`. `reference/examples.md` has the usual parts of common systems to check your model against;
-   `reference/elements.md` lists every icon. Every diagram has:
+   `reference/icon-catalog.md` lists every icon. Arrows point the way the thing on them travels: a request's way for
+   calls (a reply that matters is its own arrow back), the data's way for delivery and pipelines; when a reader could
+   take it the other way, the legend's title says which ("Arrows: the way the data moves"). Every diagram has:
    - a title and a one-line subtitle (the question it answers);
-   - one card per component: its icon and its name, plus a short line of role or technology when `detailed`;
+   - one card per component: its icon and its name, plus a short line of role or technology when `detailed` (or,
+     at `overview`, where the name alone is vague);
    - an arrow for every connection, labelled with what travels, solid for synchronous and dashed for asynchronous;
    - numbered steps on the main flow and the same numbers in a short step list;
    - boundaries for where things run, named at their top-left;
@@ -86,28 +94,43 @@ switch.
 
 ## What you do not know
 
-Never invent a component, a version, a count, a region or a connection the material does not show. When the diagram
-needs one to make sense (a load balancer in front of two app servers, say), draw it as an assumption: a dashed outline
-and a `?` after its name, or a note "Assumed: …". List the assumptions and the open questions in your reply; on a
-whiteboard, also leave each question on the board with an empty answer under it, as the whiteboard's instructions
-describe.
+Never invent a component, a version, a count, a region or a connection the material does not show. Three cases:
+
+- **A part the material names by its job but not its technology** ("a transcoding pipeline", "a recommendation
+  service"): draw it under that name. When `detailed` asks for technology, pick the usual choice, write it on the
+  card, and list every such choice in one note on the diagram ("Technology assumed: …"); no dashed outline. Leave out
+  ports that say nothing (443 on every managed service).
+- **A part the material never mentions** but the diagram needs to make sense (a load balancer in front of two app
+  servers, say): a dashed outline and a `?` after its name.
+- **A connection you infer**: its label ends with `?` (on a page, `data-assumed` on the link).
+
+List the assumptions and the open questions in your reply. On a whiteboard, also leave each question on the board
+with an empty answer under it (the whiteboard's `reference/existing-board.md`, Questions left on the board).
+
+The person's choices come before a design system: a `style` they picked is the look, even where the base would use a
+default design system. With `style` auto and a default design system, take the system's fonts and accent colour into
+`clean`.
 
 ## Checking
 
-Run the base's check (the create result names it) and fix every error. Then look at the diagram itself when you can
-(the base's reference says how) and go through this list:
+Run the base's check (the create result names it) and fix every error. Then look at the diagram itself once, at the
+end, with the base's `snapshot` action (`Artifact {action: "call", url, name: "snapshot"}`; on a page, the one call in
+`reference/page.md`), even where the base's own instructions skip pictures for small changes: a diagram's faults
+(a label on a line, a clipped word, a glyph that does not draw) show only in a picture. Go through this list:
 
 - Every arrow starts and ends on the cards it joins; no line runs through a card, a label or another arrow's label.
 - No two labels overlap, and every word is readable at the size it will be seen.
 - Cards in a row line up; spacing is even; nothing sits on a boundary's edge or name.
 - Every colour and line kind on the diagram is in the legend, and the legend has nothing the diagram does not use.
+  The category colours are one key: on a whiteboard they count as one of its marks, not one each.
 - The step numbers run without gaps and match the step list.
 - Each component is inside the boundary the model says, and the counts match the material.
 
 ## Handing over
 
-Reply with the link to the artifact and, in a few lines: what the diagram shows and the question it answers, the
-layout and style you chose, the assumptions you made and the questions still open. Then what the person can do next on
+Reply with the link to the artifact and, as briefly as the base's own instructions ask: what the diagram shows and
+the question it answers, the layout and style you chose, the assumptions you made and the questions still open (on a
+whiteboard they are already on the board: say how many and where). Then what the person can do next on
 their base: on a whiteboard, move and edit anything, comment, and export a PNG from Share → Export; on a design canvas,
 retype any card and export PNG, SVG or PDF from Share → Export; on a page, hover and step through it, switch the
 style, and share the link.
@@ -123,13 +146,16 @@ style, and share the link.
 
 ## Reference
 
+These files are this template's own; none shares a name with a file of the base's `reference/`, so a
+name here always means the template's file.
+
 | Read | When |
 | --- | --- |
 | `reference/layouts.md` | Choosing the layout: the eight layouts, what each is for and not for, their limits and skeletons |
 | `reference/styles.md` | Choosing the style: the six styles' colours, fonts and line rules, and what every style means the same way |
-| `reference/elements.md` | Picking icons: every icon by group (generic, network, AWS, Google Cloud, Azure, Kubernetes) and how to place one on each base |
-| `reference/examples.md` | Checking your model of a common system: three-tier web, microservices, data pipeline, RAG and agents, Kubernetes, network, CI/CD, OAuth |
+| `reference/icon-catalog.md` | Picking icons: every icon by group (generic, network, AWS, Google Cloud, Azure, Kubernetes) and how to place one on each base |
+| `reference/examples.md` | Checking your model of a common system: three-tier web, microservices, data pipeline, RAG and agents, a chat product, a video platform, Kubernetes, network, CI/CD, OAuth |
 | `reference/whiteboard.md` | Drawing on a whiteboard: cards, icons, boundaries, steps, legend, each style and layout in board units |
-| `reference/design.md` | Drawing on the design canvas: the starter's pages, the artboard format for cards and arrows, each style and layout in pixels, export |
+| `reference/design-canvas.md` | Drawing on the design canvas: the starter's pages, the artboard format for cards and arrows, each style and layout in pixels, export |
 | `reference/page.md` | Building the page: the starter's markup for groups, cards and links, themes, the step player, checking it with a snapshot |
 | `reference/icons/<group>.json` | Placing icons on a whiteboard: ready image elements for each icon of a group |

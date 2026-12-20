@@ -2,7 +2,7 @@
 
 Six built-in styles. Each has one name and one set of colours across the three bases, so a diagram keeps its look when
 it moves from a whiteboard to a canvas or a page. How a style is written on each base is in that base's reference
-(`reference/whiteboard.md`, `reference/design.md`, `reference/page.md`); the design canvas also shows every style
+(`reference/whiteboard.md`, `reference/design-canvas.md`, `reference/page.md`); the design canvas also shows every style
 side by side on its `Styles` page, and the page starter switches between them with `data-style`.
 
 ## Picking one
@@ -16,8 +16,10 @@ side by side on its `Styles` page, and the page starter switches between them wi
 | `sketch` | Hand-drawn lines on paper, bright marker fills | Early design, workshops, "napkin" proposals: it says the design is still open. |
 | `mono` | Black and greys, one blue main path | Papers, print, black-and-white documents, anything that will be photocopied. |
 
-`auto`: the material's own world first (a C4 request → `c4`; an AWS/GCP/Azure deployment → `cloud`; a picture of a
-whiteboard → `sketch`), then where it will be read (a dark slide or README → `dark`; print → `mono`), else `clean`.
+`auto`: the material's own world first (a C4 request → `c4`; a deployment made mostly of a cloud's own managed
+services → `cloud`; a picture of a whiteboard → `sketch`), then where it will be read (a dark slide or README →
+`dark`; print → `mono`), else `clean`. Software you run yourself on a cloud (MySQL and RabbitMQ on EC2, Celery
+workers, a cron box) is `clean` with a region boundary: `cloud` has tiles for the vendor's own services only.
 
 ## What every style means the same way
 
@@ -46,6 +48,7 @@ whiteboard → `sketch`), then where it will be read (a dark slide or README →
 | rule | `#CBD5E1` |
 | arrow | `#475569`, 1.5 px, filled head |
 | group panel | fill `#F8FAFC`, 1 px `#E2E8F0`, label 13 px / 600 in muted |
+| boundary | deployment or trust boundary: 1.5 px `#94A3B8`, solid; logical group: 1 px `#94A3B8`, dashed `6 4`; name 13 px / 600 `#475569` |
 | step badge | `#1E293B` circle, white numeral |
 | card | radius 10, 1.5 px edge in the category colour, fill the category tint |
 | type | Inter, Noto Sans SC for Chinese |
@@ -95,13 +98,13 @@ Main-path accent: `#22D3EE`; step badges are the accent with `#020617` numerals.
 
 ## cloud
 
-A component is its service tile (from `reference/elements.md`) with its name under it, and no box around them. Text
+A component is its service tile (from `reference/icon-catalog.md`) with its name under it, and no box around them. Text
 `#232F3E`, arrows `#545B64` 1.5 px with filled heads, step badges `#232F3E`, main-path accent `#0972D3`. Type:
 Inter.
 
 | Tile colour | AWS categories |
 | --- | --- |
-| `#ED7100` | Compute, Containers |
+| `#ED7100` | Compute, Containers, Media services |
 | `#7AA116` | Storage |
 | `#C925D1` | Database |
 | `#8C4FFF` | Networking & content delivery, Analytics |
@@ -110,6 +113,13 @@ Inter.
 | `#01A88D` | AI and machine learning |
 | `#232F3E` | General |
 | `#7D8998` | Generic resource |
+
+In `cloud`, a tile's colour is its vendor category from this table, not the `category` column of
+`reference/icon-catalog.md` (API Gateway and Step Functions are both pink here), and the legend names these vendor
+categories. A component with no vendor tile (software you run yourself, a third party) is a `#7D8998` generic tile
+with its generic glyph, or the tile of what it runs on with the software named under it; never the tile of a managed
+service it is not (no `aws-rds` tile for a MySQL on EC2). An assumed component is its tile and caption inside a dashed
+`#7D8998` outline, 1 px, radius 8, with a `?` after its name. People are a `#232F3E` tile with the `user` glyph.
 
 | Boundary | Edge | Fill | Line |
 | --- | --- | --- | --- |
@@ -151,7 +161,7 @@ Draw one level at a time (context, container or component) and say which in the 
 | --- | --- |
 | paper / ink | `#FFFDF7` / `#1E1E1E`, 2 px lines |
 | fills | yellow `#FFEC99`, blue `#A5D8FF`, green `#B2F2BB`, red `#FFC9C9`, violet `#D0BFFF`, orange `#FFD8A8`, grey `#E9ECEF` |
-| type | Kalam, with a Kaiti fallback for Chinese |
+| type | Kalam, with a Kaiti fallback for Chinese (on a canvas and a page; a whiteboard has its own hand) |
 
 Categories take the fills in the order client blue, edge violet, compute orange, data green, messaging yellow,
 security red, everything else grey.

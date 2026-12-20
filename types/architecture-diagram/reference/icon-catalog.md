@@ -1,6 +1,6 @@
-# Elements
+# Icon catalog
 
-189 icons in six groups: generic (84), network (17), aws (39), gcp (16), azure (20), k8s (13), 12 of them boundary badges. Ids are
+202 icons in six groups: generic (92), network (17), aws (44), gcp (16), azure (20), k8s (13), 12 of them boundary badges. Ids are
 lower case; every group but `generic` is the id's prefix (`aws-s3`, `network-router`). Every icon is an original drawing
 made for this template, not a vendor's official icon; AWS, Google Cloud, Azure and Kubernetes names are trademarks of
 their owners and only say which service a tile stands for. An icon says what a component is: its name still goes in
@@ -43,14 +43,41 @@ Category colours in the clean style (the other styles map the same categories to
   "plain", "alt", "src"}`, sized to fit (a glyph 32 in a card, a tile 48), with `alt` in the diagram's language. A
   glyph draws in `currentColor`, which the board paints with its ink: to colour it by category, replace every
   `currentColor` in its `src` with `%23` and the hex digits (`reference/whiteboard.md`). Tiles keep their colours.
-- **Design**: the canvas's `Elements.dc.html` artboard holds each icon as an inline `<svg data-icon="<id>">`. Copy it
-  into your artboard, then set its `width` and `height`, and for a glyph the `color` in its `style`.
+- **Design**: the canvas's `Elements.dc.html` artboard holds each icon as an inline `<svg data-icon="<id>">`, one
+  per line. The file is large: take only the icons you need, `grep -E 'data-icon="(user|aws-s3)"'
+  <root>/project/Elements.dc.html` (PowerShell: `Select-String -Path <root>\project\Elements.dc.html -Pattern
+  'data-icon="(user|aws-s3)"' | ForEach-Object { $_.Line.Trim() }`). Copy each into your artboard, then set its
+  `width` and `height`, and for a glyph the `color` in its `style` (`reference/design-canvas.md`, Icons).
 - **Page**: the page starter loads `icons.svg`; draw an icon with `<svg class="icon"><use href="#<id>"/></svg>`.
   A glyph takes the CSS `color`; a tile keeps its own.
 - **Boundary badges**, cloud style only: a badge sits at 20–24 px at the boundary's top-left corner, the boundary's
   name right of it.
 
-## Generic (84)
+## In the cloud style
+
+- **Tile colours** are the vendor categories of `reference/styles.md` (cloud), and the tiles here are drawn in them.
+  The `category` column below is what a component is in the other styles; it is not a tile's colour, and a cloud
+  legend names the vendor categories instead.
+- **A person**: no vendor tile draws one. Draw the `user` glyph (`users` for a group) white on a `#232F3E` tile
+  of the AWS shape. On the design canvas, with the `user` glyph's inner markup in the `<g>`:
+
+  ```html
+  <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" style="flex: none"><rect x="2" y="2" width="44" height="44" rx="8" fill="#232F3E"/><g transform="translate(10 10) scale(1.16667)" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color: #FFFFFF"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.6-3.9 3.7-6.5 7.5-6.5s6.9 2.6 7.5 6.5"/></g></svg>
+  ```
+
+  On a whiteboard a person is a `person` block, never a tile.
+- **A component with no tile of its own** (software you run yourself, a third party): the same tile in `#7D8998` with
+  the glyph of what it is (`database` for a MySQL on EC2, `third-party` for a SaaS API), its name under it.
+
+## When nothing fits
+
+No icon here for a component: take the generic glyph of the same kind (a transcoder `film`, a live channel
+`video`, a feature store `database`, a rules engine `workflow`) and write the real name beside it. In `cloud`, put
+that glyph on a tile in the colour of the service's vendor category (the markup above, its `fill` changed; on a
+whiteboard, the glyph's image coloured as `reference/whiteboard.md` says). Never draw or paste a vendor's own icon
+or logo, and never borrow the tile of a different service.
+
+## Generic (92)
 
 Line glyphs for component cards in any style. `user` and `users` are the only people: never on a whiteboard.
 
@@ -61,6 +88,8 @@ Line glyphs for component cards in any style. `user` and `users` are the only pe
 | `browser` | Web browser | client | web app, SPA, frontend, 浏览器, 网页 |
 | `mobile` | Mobile app | client | phone, iOS, Android, 手机, 移动端 |
 | `desktop` | Desktop app | client | PC, monitor, computer, 桌面端, 电脑 |
+| `video-player` | Video player | client | play, playback, streaming, VOD, HLS, DASH, 播放器, 播放, 视频播放 |
+| `window` | Embedded window | client | iframe, embed, frame, browser window, widget, panel, 窗口, 内嵌页面, 嵌入 |
 | `server` | Server | compute | service, host, backend, app server, 服务器, 服务 |
 | `vm` | Virtual machine | compute | VM, instance, EC2, 虚拟机, 云主机 |
 | `container` | Container | compute | Docker, image, task, 容器 |
@@ -68,6 +97,7 @@ Line glyphs for component cards in any style. `user` and `users` are the only pe
 | `worker` | Worker | compute | background job, consumer, daemon, 后台任务, 工作进程 |
 | `cron` | Cron job | compute | scheduled job, timer, recurring, 定时任务 |
 | `batch` | Batch job | compute | batch, jobs, bulk, 批处理 |
+| `film` | Video processing | compute | transcode, encode, film, frames, media pipeline, clapper, 转码, 视频处理, 剪辑 |
 | `workload` | Workload | compute | pod, task, unit, package, 工作负载 |
 | `rollout` | Rolling deployment | compute | deployment, release, rollout, replicas, 部署, 滚动发布 |
 | `stateful` | Stateful workload | data | StatefulSet, stateful service, replica set, 有状态服务 |
@@ -78,6 +108,7 @@ Line glyphs for component cards in any style. `user` and `users` are the only pe
 | `ci-cd` | CI/CD pipeline | compute | build, deploy, DevOps, GitHub Actions, 持续集成, 持续交付 |
 | `iac` | Infrastructure as code | compute | Terraform, CloudFormation, Pulumi, IaC, 基础设施即代码 |
 | `feature-flag` | Feature flag | compute | toggle, experiment, A/B test, 功能开关, 灰度 |
+| `plugin` | Plugin | compute | extension, add-on, module, integration, marketplace, 插件, 扩展, 扩展程序 |
 | `group` | Logical group | compute | namespace, boundary, tenant, module, 命名空间, 分组 |
 | `load-balancer` | Load balancer | edge | LB, ALB, NLB, traffic distribution, 负载均衡 |
 | `api-gateway` | API gateway | edge | gateway, API, BFF, ingress, 网关 |
@@ -111,15 +142,17 @@ Line glyphs for component cards in any style. `user` and `users` are the only pe
 | `pipeline` | Data pipeline | data | ETL, ELT, transform, Dataflow, Glue, 数据管道 |
 | `analytics` | Analytics | data | BI, reporting, insights, 分析, 报表 |
 | `document` | Document | data | file, report, PDF, content, 文档 |
+| `video` | Video | data | video file, clip, recording, live video, media asset, camera, 视频, 录像, 视频文件 |
 | `registry` | Artifact registry | data | container registry, packages, npm, Docker Hub, ECR, 镜像仓库, 制品库 |
 | `config` | Configuration | data | settings, config store, parameters, ConfigMap, 配置 |
 | `queue` | Message queue | messaging | queue, SQS, RabbitMQ, jobs, 消息队列 |
 | `topic` | Pub/sub topic | messaging | topic, pub/sub, channel, fan-out, SNS, 主题, 发布订阅 |
 | `stream` | Event stream | messaging | Kafka, Kinesis, log, streaming, 流, 流处理 |
 | `event-bus` | Event bus | messaging | events, EventBridge, broker, router, 事件总线 |
-| `webhook` | Webhook | messaging | callback, HTTP hook, integration, 回调 |
+| `webhook` | Webhook | messaging | hook, callback, HTTP hook, event hook, integration, 回调, 钩子 |
 | `email` | Email | messaging | mail, SMTP, SES, SendGrid, 邮件 |
 | `notification` | Notification | messaging | push, alert, SMS, bell, 通知, 推送 |
+| `inbox` | Inbox | messaging | mailbox, message box, notification inbox, unread, outbox, 收件箱, 消息箱, 站内信 |
 | `logs` | Logs | observability | logging, log store, Loki, ELK, 日志 |
 | `metrics` | Metrics | observability | monitoring, Prometheus, CloudWatch, 指标, 监控 |
 | `tracing` | Tracing | observability | distributed tracing, spans, OpenTelemetry, Jaeger, 链路追踪 |
@@ -133,6 +166,8 @@ Line glyphs for component cards in any style. `user` and `users` are the only pe
 | `model` | ML model | ai | neural network, inference, training, classifier, 模型, 机器学习 |
 | `gpu` | GPU | ai | accelerator, CUDA, training cluster, 显卡, 算力 |
 | `notebook` | Notebook | ai | Jupyter, data science, experiment, 笔记本 |
+| `vision` | Image recognition | ai | computer vision, image analysis, video analysis, content moderation, OCR, face detection, 图像识别, 内容审核, 视觉 |
+| `recommendation` | Recommendations | ai | recommender, personalization, ranking, feed, for you, 推荐, 个性化, 推荐系统 |
 | `cloud` | Cloud | external | cloud provider, hosted, public cloud, AWS Cloud, 云 |
 | `building` | Building | external | office, on-premises, data center, branch, site, 机房, 办公室 |
 | `folder` | Folder | external | project, account, workspace, organizational unit, 项目, 账号 |
@@ -165,7 +200,7 @@ Devices for network topology diagrams.
 | `network-patch-panel` | Patch panel | edge | cabling, ports, structured cabling, 配线架 |
 | `network-satellite` | Satellite link | external | satellite, dish, uplink, ground station, 卫星 |
 
-## AWS (32 + 7 boundary badges)
+## AWS (37 + 7 boundary badges)
 
 Rounded-square tiles in AWS family colours.
 
@@ -176,6 +211,9 @@ Rounded-square tiles in AWS family colours.
 | `aws-ecs` | Amazon ECS | compute | `container` | containers, tasks, 容器服务 |
 | `aws-eks` | Amazon EKS | compute | `cluster` | Kubernetes, k8s cluster |
 | `aws-fargate` | AWS Fargate | compute | `workload` | serverless containers |
+| `aws-mediaconvert` | AWS Elemental MediaConvert | compute | `film` | transcoding, video encoding, VOD, media services, 转码 |
+| `aws-mediapackage` | AWS Elemental MediaPackage | compute | `video-player` | HLS, DASH, packaging, origin, media services, 视频打包 |
+| `aws-ivs` | Amazon IVS | compute | `video` | Interactive Video Service, live streaming, low latency, RTMP, media services, 直播 |
 | `aws-s3` | Amazon S3 | data | `object-storage` | bucket, object storage, 对象存储 |
 | `aws-efs` | Amazon EFS | data | `file-storage` | NFS, file system |
 | `aws-rds` | Amazon RDS | data | `database` | Postgres, MySQL, relational |
@@ -200,6 +238,8 @@ Rounded-square tiles in AWS family colours.
 | `aws-cloudwatch` | Amazon CloudWatch | observability | `metrics` | monitoring, logs, alarms, 监控 |
 | `aws-bedrock` | Amazon Bedrock | ai | `llm` | foundation models, LLM, 大模型 |
 | `aws-sagemaker` | Amazon SageMaker | ai | `model` | ML, training, inference |
+| `aws-rekognition` | Amazon Rekognition | ai | `vision` | image analysis, video analysis, content moderation, face detection, 图像识别, 内容审核 |
+| `aws-personalize` | Amazon Personalize | ai | `recommendation` | recommendations, personalization, ranking, 推荐, 个性化推荐 |
 | `aws-glue` | AWS Glue | data | `pipeline` | ETL, data catalog |
 | `aws-athena` | Amazon Athena | data | `query` | SQL on S3, query |
 | `aws-opensearch` | Amazon OpenSearch Service | data | `search` | Elasticsearch, search, logs |

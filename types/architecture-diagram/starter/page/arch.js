@@ -12,6 +12,7 @@
   const STYLES = ['clean', 'dark', 'cloud', 'c4', 'sketch', 'mono'];
   const CATEGORIES = ['client', 'edge', 'compute', 'data', 'messaging', 'ai', 'security', 'observability', 'external'];
   const LINK_KINDS = ['sync', 'async', 'stream'];
+  const CHANGES = ['added', 'changed', 'removed'];
 
   const WORDS = {
     en: {
@@ -22,12 +23,13 @@
         security: 'Security', observability: 'Observability', external: 'External',
       },
       c4: { person: 'Person', system: 'Software system', container: 'Container', component: 'Component', external: 'External system' },
-      lines: { sync: 'Call', async: 'Async / event', stream: 'Stream', main: 'Main path', both: 'Two-way' },
-      added: 'new', removed: 'removed',
+      lines: { sync: 'Call', async: 'Async / event', stream: 'Stream', main: 'Main path', both: 'Two-way', assumed: 'Inferred link' },
+      change: { added: 'Added', changed: 'Changed', removed: 'Removed' }, gone: ' (removed)', assumed: 'inferred',
       prev: 'Previous step', next: 'Next step', play: 'Play', pause: 'Pause', all: 'Show all',
       step: 'Step', of: 'of',
       hint: 'Hover or tab to a part to trace its connections, or step through the flow.',
       connections: 'Connections', legend: 'Legend', to: 'to', from: 'from',
+      swipe: 'Scroll sideways to see the whole diagram',
     },
     zh: {
       style: '样式',
@@ -37,17 +39,21 @@
         security: '安全', observability: '可观测', external: '外部',
       },
       c4: { person: '人', system: '软件系统', container: '容器', component: '组件', external: '外部系统' },
-      lines: { sync: '同步调用', async: '异步 / 事件', stream: '数据流', main: '主路径', both: '双向' },
-      added: '新增', removed: '去掉',
+      lines: { sync: '同步调用', async: '异步 / 事件', stream: '数据流', main: '主路径', both: '双向', assumed: '推断的连线' },
+      change: { added: '新增', changed: '有改动', removed: '已移除' }, gone: '（已移除）', assumed: '推断',
       prev: '上一步', next: '下一步', play: '播放', pause: '暂停', all: '看全图',
       step: '第', of: '/',
       hint: '把鼠标移到（或用 Tab 选中）一个组件，看它连着谁；或者一步步播放流程。',
       connections: '连线', legend: '图例', to: '到', from: '来自',
+      swipe: '左右滑动查看全图',
     },
   };
   const LANG = /^zh/i.test(document.documentElement.lang || '') ? 'zh' : 'en';
   const T = WORDS[LANG];
   const stepLabel = (key, n, total) => (LANG === 'zh' ? `第 ${key} 步 · ${n}/${total}` : `Step ${key} · ${n} of ${total}`);
+  const stepName = (key) => (LANG === 'zh' ? `第 ${key} 步` : `Step ${key}`);
+  /** An aside after a name: " (HTTPS)", or full-width "（HTTPS）" in Chinese. */
+  const paren = (text) => (LANG === 'zh' ? `（${text}）` : ` (${text})`);
 
   const fail = (msg) => console.error(`arch: ${msg}`);
 
@@ -207,6 +213,7 @@
   const SIDE_DIR = { right: 0, bottom: 1, left: 2, top: 3 };
   const BEND = 34;
   const CLEAR = 12; // how far a line keeps from a card
+  const PILL_SIDE = 5; // how far a label set beside its line keeps from it
 
   function uniqSorted(values) {
     const out = [];
@@ -415,8 +422,11 @@
     return out;
   }
 
-  /** Spreads links that share a stretch of the same channel side by side, so each stays a line of its own. */
-  function nudge(routes, spacing, pairOf) {
+  /**
+   * Spreads links that share a stretch of the same channel side by side, so each stays a line of its own. `room(ri, k)`
+   * gives, for a stretch that ends on a card, how far across it may move and still meet that card ({ lo, hi }).
+   */
+  function nudge(routes, spacing, pairOf, room = () => null) {
     const groups = new Map();
     routes.forEach((r, ri) => {
       if (!r) return;
@@ -472,7 +482,14 @@
       // Two links between the same two cards (a request and its reply) sit far enough apart for a label each.
       const pairs = cluster.map((s) => pairOf(s.ri));
       const twins = pairs.some((p, i) => pairs.indexOf(p) !== i && cluster[pairs.indexOf(p)].ri !== cluster[i].ri);
-      const gap = twins ? Math.max(spacing, 24) : spacing;
+      let gap = twins ? Math.max(spacing, 24) : spacing;
+      // Lines that meet a card spread no wider than its side: past it they would end in the air.
+      for (const s of cluster) {
+        const r = room(s.ri, s.k), t = s.track - (n - 1) / 2;
+        if (!r || !t) continue;
+        const c = s.vert ? routes[s.ri].pts[s.k].x : routes[s.ri].pts[s.k].y;
+        gap = Math.min(gap, Math.max(5, (t > 0 ? r.hi - c : c - r.lo) / Math.abs(t)));
+      }
       for (const s of cluster) moves.push({ s, off: (s.track - (n - 1) / 2) * gap });
     }
     for (const { s, off } of moves) {
@@ -521,6 +538,7 @@
   // ---------------------------------------------------------------- the diagram
 
   const diagrams = [];
+  const reported = new Set(); // layout problems already said in the console
   let uid = 0;
 
   class Diagram {
@@ -551,14 +569,21 @@
         const [spanC = 1, spanR = 1] = nums(e.dataset.span);
         const cat = CATEGORIES.includes(e.dataset.cat) ? e.dataset.cat : 'compute';
         if (e.dataset.cat && !CATEGORIES.includes(e.dataset.cat)) fail(`node "${e.id}": data-cat="${e.dataset.cat}" is not one of ${CATEGORIES.join(', ')}.`);
-        const node = { el: e, id: e.id, col, row, spanC, spanR, cat, icon: e.dataset.icon || '', links: [] };
+        const change = e.dataset.change || '';
+        if (change && !CHANGES.includes(change)) fail(`node "${e.id}": data-change="${change}" is not one of ${CHANGES.join(', ')}.`);
+        const node = { el: e, id: e.id, col, row, spanC, spanR, cat, icon: e.dataset.icon || '', change: CHANGES.includes(change) ? change : '', links: [] };
         this.nodes.push(node);
         this.byId.set(e.id, node);
       }
       this.groups = [...root.querySelectorAll('.group')].map((e) => {
         const [c1 = 1, r1 = 1, c2 = c1, r2 = r1] = nums(e.dataset.area);
-        return { el: e, kind: e.dataset.kind || 'boundary', label: e.dataset.label || '', icon: e.dataset.icon || '', c1: Math.min(c1, c2), r1: Math.min(r1, r2), c2: Math.max(c1, c2), r2: Math.max(r1, r2) };
+        // A removed part that others replace in place: a grey dashed frame round them, its name at the bottom left.
+        if (e.dataset.change && e.dataset.change !== 'removed') fail(`group "${e.dataset.label || ''}": data-change on a group can only be "removed".`);
+        const removed = e.dataset.change === 'removed';
+        return { el: e, kind: removed ? 'group' : e.dataset.kind || 'boundary', label: e.dataset.label || '', icon: e.dataset.icon || '', removed, c1: Math.min(c1, c2), r1: Math.min(r1, r2), c2: Math.max(c1, c2), r2: Math.max(r1, r2) };
       });
+      // A diagram that marks changes (compare) colours its cards by what happened to them, not by category.
+      this.compare = this.nodes.some((n) => n.change) || this.groups.some((g) => g.removed);
       this.lanes = [...root.querySelectorAll('.lane')].map((e) => ({ el: e, row: +e.dataset.row || 0, col: +e.dataset.col || 0, label: e.dataset.label || '' }));
       this.links = [];
       for (const e of root.querySelectorAll('.link')) {
@@ -576,6 +601,7 @@
           main: e.hasAttribute('data-main'),
           both: e.hasAttribute('data-both'),
           thick: e.hasAttribute('data-thick'),
+          assumed: e.hasAttribute('data-assumed'),
           exit: side(e.dataset.exit), enter: side(e.dataset.enter),
           phase: e.dataset.phase || '',
         };
@@ -625,9 +651,13 @@
       const root = this.root;
       root.classList.add('arch');
       if (this.sequence) root.classList.add('is-sequence');
+      if (this.compare) root.classList.add('is-compare');
       const scroll = el('div', 'arch-scroll');
-      // On a narrow screen the drawing scrolls sideways; the fade at its right edge goes once the end is in view.
-      scroll.addEventListener('scroll', () => root.classList.toggle('at-end', scroll.scrollLeft + scroll.clientWidth >= scroll.scrollWidth - 2), { passive: true });
+      // On a narrow screen the drawing scrolls sideways, and says so: a fade on each edge with more beyond it, and a
+      // line under the drawing (shown only while it scrolls).
+      scroll.addEventListener('scroll', () => this.edges(), { passive: true });
+      this.swipe = el('p', 'arch-swipe', T.swipe);
+      this.swipe.setAttribute('aria-hidden', 'true');
       const stage = el('div', 'arch-stage');
       const canvas = el('div', 'arch-canvas');
       this.under = svgEl('svg', { class: 'arch-under', 'aria-hidden': 'true' });
@@ -658,9 +688,9 @@
 
       for (const n of this.nodes) this.buildNode(n);
       for (const g of this.groups) {
-        g.labelEl = el('span', `glabel kind-${g.kind}`);
+        g.labelEl = el('span', `glabel kind-${g.kind}${g.removed ? ' is-removed' : ''}`);
         if (g.icon) g.labelEl.append(iconSvg(g.icon, 'gicon'));
-        g.labelEl.append(el('span', 'gname', g.label));
+        g.labelEl.append(el('span', 'gname', g.removed ? `${g.label}${T.gone}` : g.label));
         if (g.el.dataset.c4) g.labelEl.append(el('span', 'gc4', `[${g.el.dataset.c4}]`));
         g.labelEl.title = g.label;
         this.labelsLayer.append(g.labelEl);
@@ -670,13 +700,14 @@
         this.labelsLayer.append(lane.labelEl);
       }
       for (const l of this.links) {
-        l.path = svgEl('path', { class: `wire k-${l.kind}${l.main ? ' main' : ''}${l.thick ? ' thick' : ''}` });
+        l.path = svgEl('path', { class: `wire k-${l.kind}${l.main ? ' main' : ''}${l.thick ? ' thick' : ''}${l.assumed ? ' assumed' : ''}` });
         l.flow = svgEl('path', { class: 'wire-flow' });
         this.lines.append(l.path, l.flow);
         if (l.label || l.step) {
-          l.pill = el('span', `pill k-${l.kind}${l.main ? ' main' : ''}`);
+          l.pill = el('span', `pill k-${l.kind}${l.main ? ' main' : ''}${l.assumed ? ' assumed' : ''}`);
           if (l.step) l.pill.append(el('b', 'badge', l.step));
-          if (l.label) l.pill.append(el('span', 'ptext', l.label));
+          // An inferred link says so after its label, as an inferred card does after its name.
+          if (l.label) l.pill.append(el('span', 'ptext', l.assumed ? `${l.label}?` : l.label));
           l.pill.addEventListener('pointerenter', () => this.traceLink(l));
           l.pill.addEventListener('pointerleave', () => this.trace(null));
           l.pill.addEventListener('click', () => l.step && this.go(this.steps.indexOf(l.step)));
@@ -689,7 +720,7 @@
       // A text list of the connections, for screen readers.
       const sr = el('ul', 'arch-sr');
       sr.setAttribute('aria-label', T.connections);
-      for (const l of this.links) sr.append(el('li', null, `${this.nameOf(l.a)} → ${this.nameOf(l.b)}${l.label ? `: ${l.label}` : ''}${l.step ? ` (${T.step} ${l.step})` : ''}`));
+      for (const l of this.links) sr.append(el('li', null, `${this.nameOf(l.a)} → ${this.nameOf(l.b)}${l.label ? `: ${l.label}` : ''}${l.step ? paren(stepName(l.step)) : ''}${l.assumed ? paren(T.assumed) : ''}`));
       root.append(scroll, sr);
 
       // The player and the legend: in the elements the page names, or right after the diagram.
@@ -709,15 +740,21 @@
         }
         this.buildPlayer();
       } else if (this.playerBox) this.playerBox.hidden = true;
+      this.swipe.hidden = true;
+      root.after(this.swipe);
       for (const [key, items] of this.stepItems) {
         for (const li of items) {
           li.tabIndex = 0;
           li.classList.add('step-item');
-          li.addEventListener('click', () => this.go(this.steps.indexOf(key)));
+          li.addEventListener('click', () => {
+            this.go(this.steps.indexOf(key));
+            this.reveal();
+          });
           li.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
               this.go(this.steps.indexOf(key));
+              this.reveal();
             }
           });
           li.addEventListener('pointerenter', () => this.traceStep(key));
@@ -742,18 +779,19 @@
       const role = this.c4Role(n);
       n.c4role = role;
       e.dataset.c4role = role;
-      const typeText = e.dataset.c4 ? e.dataset.c4 : role === 'person' ? T.c4.person : `${T.c4[role]}${small ? `: ${small.textContent.trim()}` : ''}`;
+      const typeText = e.dataset.c4 ? e.dataset.c4 : role === 'person' ? T.c4.person : `${T.c4[role]}${small ? `${LANG === 'zh' ? '：' : ': '}${small.textContent.trim()}` : ''}`;
       const c4 = el('span', 'c4type', `[${typeText}]`);
       if (name) name.after(c4);
       else txt.prepend(c4);
       n.ico = el('span', 'ico');
       n.ico.setAttribute('aria-hidden', 'true');
       e.replaceChildren(n.ico, txt);
-      if (e.dataset.change === 'added' || e.dataset.change === 'removed') e.append(el('span', 'tag', T[e.dataset.change]));
+      // A removed part says so after its name; a part also marked assumed keeps its "?" before that.
+      if (n.change === 'removed' && name) name.append(el('span', 'gone', `${e.hasAttribute('data-assumed') ? ' ?' : ''}${T.gone}`));
       if (e.dataset.count) e.append(el('span', 'count', `×${e.dataset.count}`));
       e.tabIndex = 0;
       e.setAttribute('role', 'button');
-      const label = [this.nameOf(n), small?.textContent.trim(), desc?.textContent.trim()].filter(Boolean).join('. ');
+      const label = [this.nameOf(n), n.change && n.change !== 'removed' ? T.change[n.change] : '', small?.textContent.trim(), desc?.textContent.trim()].filter(Boolean).join('. ');
       e.setAttribute('aria-label', label);
       e.dataset.cat = n.cat;
       this.nodesLayer.append(e);
@@ -761,12 +799,14 @@
     }
 
     c4Role(n) {
-      const v = (n.el.dataset.c4 || '').toLowerCase();
-      if (/^person|^user|^actor/.test(v)) return 'person';
-      if (/^external/.test(v)) return 'external';
-      if (/^component/.test(v)) return 'component';
-      if (/^(software )?system/.test(v)) return 'system';
-      if (/^container/.test(v)) return 'container';
+      // The type line's first word, in English or Chinese, with or without a colon after it: "Container: Go",
+      // "外部系统：Stripe", "人".
+      const v = (n.el.dataset.c4 || '').trim().toLowerCase();
+      if (/^(person|user|actor|人|用户|使用者)/.test(v)) return 'person';
+      if (/^(external|外部)/.test(v)) return 'external';
+      if (/^(component|组件)/.test(v)) return 'component';
+      if (/^((software )?system|(软件)?系统)/.test(v)) return 'system';
+      if (/^(container|容器)/.test(v)) return 'container';
       if (n.cat === 'external') return 'external';
       if (/^users?$|person/.test(n.icon)) return 'person';
       return 'container';
@@ -781,7 +821,7 @@
         return;
       }
       if (iconsReady && !icons.has(id)) {
-        fail(`icon "${id}" (node "${n.id}") is not in icons.svg: pick an id from reference/elements.md.`);
+        fail(`icon "${id}" (node "${n.id}") is not in icons.svg: pick an id from reference/icon-catalog.md.`);
         n.el.classList.add('no-icon');
         return;
       }
@@ -882,14 +922,24 @@
       let extraX = new Array(this.cols + 1).fill(0), extraY = new Array(this.rows + 1).fill(0);
       this.softUsed = new Set();
       let result;
-      for (let pass = 0; pass < 5; pass++) {
-        result = this.sequence ? this.layoutSequence(M) : this.layoutGrid(M, extraX, extraY);
+      for (let pass = 0; pass < 8; pass++) {
+        result = this.sequence ? this.layoutSequence(M) : this.layoutGrid(M, extraX, extraY, pass === 7);
         if (!result.widen) break;
         extraX = result.widen.x;
         extraY = result.widen.y;
       }
       this.extra = { x: extraX, y: extraY };
-      for (const miss of result.misses || []) console.warn(`arch: no clear place for the label of ${miss.a.id} → ${miss.b.id}; it may touch another line. Move the cards apart or add data-exit / data-enter.`);
+      // A label on another label or on a card is an error the author must fix; said once per style, and only once the
+      // icons are in (until then a card may not have its final size).
+      if (iconsReady) {
+        for (const clash of this.labelClashes(result.W, result.H)) {
+          const msg = `${clash} in the ${style} style: there is no room for it. Shorten the label, move a card so the line runs longer, or give the link data-exit / data-enter.`;
+          if (!reported.has(msg)) {
+            reported.add(msg);
+            fail(msg);
+          }
+        }
+      }
       this.W = Math.ceil(result.W);
       this.H = Math.ceil(result.H);
       this.paint();
@@ -918,7 +968,7 @@
       }
     }
 
-    layoutGrid(M, extraX, extraY) {
+    layoutGrid(M, extraX, extraY, last = false) {
       const { cols, rows } = this;
       const pads = (axis) => {
         // For each grid line between cells, the space the groups that start or end there need.
@@ -927,8 +977,9 @@
         for (const g of this.groups) {
           const s = axis === 'x' ? g.c1 : g.r1, e = axis === 'x' ? g.c2 : g.r2;
           const top = axis === 'y';
-          lead[s].push({ g, size: top && !M.labelAtBottom ? M.pad + M.labelH : M.pad });
-          trail[e].push({ g, size: top && M.labelAtBottom ? M.pad + M.labelH : M.pad });
+          const bottom = M.labelAtBottom || g.removed;
+          lead[s].push({ g, size: top && !bottom ? M.pad + M.labelH : M.pad });
+          trail[e].push({ g, size: top && bottom ? M.pad + M.labelH : M.pad });
         }
         for (const list of [...lead, ...trail]) list.sort((a, b) => a.g.depth - b.g.depth);
         return { lead, trail };
@@ -1047,12 +1098,27 @@
           l.route = { pts: [{ x: a.cx, y: a.box.b }, { x: b.cx, y: b.box.t }] };
         }
       }
-      nudge(this.links.map((l) => l.route), 9, (i) => [this.links[i].a.id, this.links[i].b.id].sort().join('|'));
+      const routes = this.links.map((l) => l.route);
+      const room = (ri, k) => {
+        const pts = routes[ri].pts, vert = Math.abs(pts[k].x - pts[k + 1].x) < 0.5;
+        const ends = [k === 0 && this.links[ri].a, k === pts.length - 2 && this.links[ri].b].filter(Boolean);
+        if (!ends.length) return null;
+        let lo = -Infinity, hi = Infinity;
+        for (const n of ends) {
+          // A line along x meets a card's left or right side (in cloud, the tile's), one along y its top or bottom.
+          const r = vert ? n.portBox || n.box : (n.solids || [n.box])[0];
+          lo = Math.max(lo, (vert ? r.l : r.t) + 5);
+          hi = Math.min(hi, (vert ? r.r : r.b) - 5);
+        }
+        return { lo, hi };
+      };
+      nudge(routes, 9, (i) => [this.links[i].a.id, this.links[i].b.id].sort().join('|'), room);
 
       // Labels on the lines, then group names where no line runs.
       const fixed = this.lanes.map((lane) => lane.labelBox);
-      const res = this.placePills(M, fixed);
-      if (res.widen.length) {
+      const res = this.placePills(M, fixed, W, H);
+      // The last pass keeps what it has: the drawing must come out, and layout() reports what still clashes.
+      if (res.widen.length && !last) {
         const wx = [...extraX], wy = [...extraY];
         let changed = false;
         // The most each gap needs in this pass; a gap is widened for a crossing only once.
@@ -1078,12 +1144,12 @@
         if (changed) return { widen: { x: wx, y: wy } };
       }
       this.placeGroupLabels(M);
-      return { W, H, misses: res.misses };
+      return { W, H };
     }
 
-    placePills(M, fixed) {
+    placePills(M, fixed, W, H) {
       const placed = [...fixed];
-      const widen = [], misses = [];
+      const widen = [];
       const nodeBoxes = this.nodes.flatMap((n) => (n.solids || [n.box]).map((r) => grow(r, 3)));
       const routed = this.links.filter((l) => l.route);
       const allSegs = routed.flatMap((l) => segmentsOf(l.route.pts).map((s) => ({ ...s, l })));
@@ -1108,21 +1174,28 @@
           const span = s.len - need;
           for (const t of [0.5, 0.36, 0.64, 0.22, 0.78, 0.08, 0.92]) {
             const along = lo + need / 2 + span * t;
-            const cx = s.vert ? s.a.x : along, cy = s.vert ? along : s.a.y;
-            const box = { l: cx - w / 2, r: cx + w / 2, t: cy - h / 2, b: cy + h / 2 };
-            let score = Math.abs(t - 0.5) * 30;
-            if (nodeBoxes.some((n) => overlaps(n, box))) continue;
-            if (placed.some((p) => overlaps(p, box, 3))) score += 600;
-            const end = s.k === 0 || s.k === segs.length - 1;
-            if (end && segs.length > 1) score += 40;
-            if (s.vert) score += 8;
-            score -= Math.min(s.len, 300) * 0.05;
-            for (const o of allSegs) if (o.l !== l && crossesRect(o, box)) score += 70;
-            for (const e of edges) if (crossesRect(e, grow(box, 3))) score += 45;
+            // On the line, or just beside it on either side. A line with another running next to it (a call and its
+            // reply, drawn as two links) takes its label on its own outer side, so the two labels never meet and
+            // neither covers the other line.
+            for (const side of [0, -1, 1]) {
+              const cx = s.vert ? s.a.x + side * (w / 2 + PILL_SIDE) : along;
+              const cy = s.vert ? along : s.a.y + side * (h / 2 + PILL_SIDE);
+              const box = { l: cx - w / 2, r: cx + w / 2, t: cy - h / 2, b: cy + h / 2 };
+              let score = Math.abs(t - 0.5) * 30 + (side ? 20 : 0);
+              if (nodeBoxes.some((n) => overlaps(n, box))) continue;
+              if (placed.some((p) => overlaps(p, box, 3))) score += 600;
+              if (box.l < 2 || box.t < 2 || box.r > W - 2 || box.b > H - 2) score += 300; // cut off at the drawing's edge
+              const end = s.k === 0 || s.k === segs.length - 1;
+              if (end && segs.length > 1) score += 40;
+              if (s.vert) score += 8;
+              score -= Math.min(s.len, 300) * 0.05;
+              for (const o of allSegs) if (o.l !== l && crossesRect(o, side ? grow(box, 2) : box)) score += 70;
+              for (const e of edges) if (crossesRect(e, grow(box, 3))) score += 45;
 
-            if (score < bestScore) {
-              bestScore = score;
-              best = { cx, cy, box };
+              if (score < bestScore) {
+                bestScore = score;
+                best = { cx, cy, box, s };
+              }
             }
           }
         }
@@ -1153,20 +1226,46 @@
           if (ask) widen.push(ask);
         }
         if (!best || bestScore >= 600) {
+          const longest = segs.reduce((m, x) => (x.len > m.len ? x : m), segs[0]);
           if (short) widen.push(short);
+          else {
+            // Every place that fits is taken by another label: ask for a wider gap where this one wants to sit, so its
+            // stretch of line grows long enough for both. Layout says so if the gap cannot grow enough.
+            const s = best ? best.s : longest;
+            const mid = best ? (s.vert ? best.cy : best.cx) : s.vert ? (s.a.y + s.b.y) / 2 : (s.a.x + s.b.x) / 2;
+            widen.push({ deficit: (s.vert ? h : w) + 12, vert: s.vert, mid, soft: false });
+          }
           if (!best) {
-            // Nothing fits: sit on the middle of the longest stretch and say so.
-            const s = segs.reduce((m, x) => (x.len > m.len ? x : m), segs[0]);
-            const cx = (s.a.x + s.b.x) / 2, cy = (s.a.y + s.b.y) / 2;
+            // Nothing fits: sit on the middle of the longest stretch (layout reports it if it covers something).
+            const cx = (longest.a.x + longest.b.x) / 2, cy = (longest.a.y + longest.b.y) / 2;
             best = { cx, cy, box: { l: cx - w / 2, r: cx + w / 2, t: cy - h / 2, b: cy + h / 2 } };
           }
-          if (!short) misses.push(l);
         }
         l.pillAt = best;
         placed.push(best.box);
       }
       this.pillBoxes = placed;
-      return { widen, misses };
+      return { widen };
+    }
+
+    /** What the reader would see wrong with the labels as placed: one on another, on a card, or cut off. */
+    labelClashes(W, H) {
+      const out = [];
+      const pills = this.links.filter((l) => l.pill && l.route && l.pillAt?.box);
+      const solids = this.nodes.filter((n) => n.box).flatMap((n) => (n.solids || [n.box]).map((r) => ({ n, r })));
+      const name = (l) => `${l.a.id} → ${l.b.id}${l.label ? ` ("${l.label}")` : ''}`;
+      for (let i = 0; i < pills.length; i++) {
+        const p = pills[i].pillAt.box;
+        for (let j = i + 1; j < pills.length; j++) {
+          if (overlaps(p, pills[j].pillAt.box, -1)) out.push(`the labels of ${name(pills[i])} and ${name(pills[j])} overlap`);
+        }
+        const card = solids.find(({ r }) => overlaps(p, r, -1));
+        if (card) out.push(`the label of ${name(pills[i])} covers the card "${card.n.id}"`);
+        const lane = this.lanes.find((ln) => ln.labelBox && overlaps(p, ln.labelBox, -1));
+        if (lane) out.push(`the label of ${name(pills[i])} covers the lane name "${lane.label}"`);
+        if (p.l < -1 || p.t < -1 || p.r > W + 1 || p.b > H + 1) out.push(`the label of ${name(pills[i])} runs past the edge of the drawing`);
+      }
+      return out;
     }
 
     placeGroupLabels(M) {
@@ -1180,7 +1279,7 @@
       const sorted = [...this.groups].sort((a, b) => a.depth - b.depth);
       for (const g of sorted) {
         const w = g.labelEl.offsetWidth, h = g.labelEl.offsetHeight;
-        const top = M.labelAtBottom ? g.box.b - 6 - h : g.box.t + 6;
+        const top = M.labelAtBottom || g.removed ? g.box.b - 6 - h : g.box.t + 6;
         const maxX = g.box.r - 10 - w;
         let x = g.box.l + 10;
         for (let guard = 0; guard < 60 && x <= maxX; guard++) {
@@ -1298,7 +1397,7 @@
           continue;
         }
         const b = g.box;
-        under.append(svgEl('rect', { class: `grp kind-${g.kind} depth-${Math.min(g.depth, 3)}`, x: b.l, y: b.t, width: b.r - b.l, height: b.b - b.t, rx: M.groupRadius }));
+        under.append(svgEl('rect', { class: `grp kind-${g.kind} depth-${Math.min(g.depth, 3)}${g.removed ? ' is-removed' : ''}`, x: b.l, y: b.t, width: b.r - b.l, height: b.b - b.t, rx: M.groupRadius }));
         g.labelEl.style.display = '';
         g.labelEl.style.left = `${g.labelAt.x}px`;
         g.labelEl.style.top = `${g.labelAt.y}px`;
@@ -1361,7 +1460,16 @@
       this.canvas.style.transform = `scale(${scale})`;
       this.stage.style.width = `${this.W * scale}px`;
       this.stage.style.height = `${this.H * scale}px`;
-      this.root.classList.toggle('is-scrolling', this.W * scale > avail + 1);
+      const scrolling = this.W * scale > avail + 1;
+      this.root.classList.toggle('is-scrolling', scrolling);
+      this.swipe.hidden = !scrolling;
+      this.edges();
+    }
+
+    edges() {
+      const s = this.scroll;
+      this.root.classList.toggle('at-start', s.scrollLeft <= 2);
+      this.root.classList.toggle('at-end', s.scrollLeft + s.clientWidth >= s.scrollWidth - 2);
     }
 
     legend() {
@@ -1384,7 +1492,10 @@
           return {};
         }
       })();
-      if (style === 'c4') {
+      if (this.compare) {
+        // In a compare the colours are the changes: list the ones used, in place of categories or C4 roles.
+        for (const c of CHANGES) if (this.nodes.some((n) => n.change === c) || (c === 'removed' && this.groups.some((g) => g.removed))) add('lsw-chg', names[c] || T.change[c], { change: c });
+      } else if (style === 'c4') {
         const roles = ['person', 'system', 'container', 'component', 'external'].filter((r) => this.nodes.some((n) => n.c4role === r));
         for (const r of roles) add('lsw-c4', names[r] || T.c4[r], { c4role: r });
       } else if (style !== 'mono') {
@@ -1395,6 +1506,7 @@
       for (const k of kinds) add(`lsw-line k-${k}`, names[k] || T.lines[k]);
       if (this.links.some((l) => l.main)) add('lsw-line main', names.main || T.lines.main);
       if (this.links.some((l) => l.both)) add('lsw-line both', names.both || T.lines.both);
+      if (this.links.some((l) => l.assumed)) add('lsw-line assumed', names.assumed || T.lines.assumed);
       box.append(...items);
       box.hidden = !items.length;
     }
@@ -1429,6 +1541,21 @@
       this.state.step = Math.max(-1, Math.min(this.steps.length - 1, index));
       // The line under the player shows the step's text, so the page stays where the reader put it.
       this.apply();
+    }
+
+    /**
+     * A step picked in a list below the diagram lights it up there; when the diagram is out of view, bring it in (with
+     * its player and legend when they fit): smoothly, or at once for a reader who asked for less motion.
+     */
+    reveal() {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const r = this.root.getBoundingClientRect();
+      const seen = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+      if (seen >= Math.min(r.height, vh) * 0.9) return;
+      const fig = this.root.closest('figure');
+      const target = fig && fig.getBoundingClientRect().height <= vh ? fig : this.root;
+      const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({ behavior: still ? 'instant' : 'smooth', block: target.getBoundingClientRect().height <= vh ? 'center' : 'start' });
     }
 
     play() {
@@ -1469,13 +1596,17 @@
       this.allBtn.hidden = this.state.step < 0;
       if (tr?.node) {
         const n = tr.node;
-        const out = n.links.filter((l) => l.a === n).map((l) => `→ ${this.nameOf(l.b)}${l.label ? ` (${l.label})` : ''}`);
-        const inn = n.links.filter((l) => l.b === n).map((l) => `← ${this.nameOf(l.a)}${l.label ? ` (${l.label})` : ''}`);
+        // Its connections in the order of the steps (links without a step after them, as written).
+        const at = (l) => (l.step && this.steps.includes(l.step) ? this.steps.indexOf(l.step) : this.steps.length);
+        const conns = [...n.links].sort((p, q) => at(p) - at(q) || p.n - q.n).map((l) => {
+          const label = l.label ? paren(`${l.label}${l.assumed ? '?' : ''}`) : '';
+          return l.a === n ? `→ ${this.nameOf(l.b)}${label}` : `← ${this.nameOf(l.a)}${label}`;
+        });
         const desc = n.el.querySelector('.txt p')?.textContent.trim();
         this.info.replaceChildren();
         this.info.append(el('b', null, this.nameOf(n)));
         if (desc) this.info.append(document.createTextNode(` ${desc}`));
-        if (inn.length || out.length) this.info.append(el('span', 'pconn', [...inn, ...out].join('  ·  ')));
+        if (conns.length) this.info.append(el('span', 'pconn', conns.join('  ·  ')));
         return;
       }
       if (key) {

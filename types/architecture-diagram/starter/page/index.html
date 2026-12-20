@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Untitled architecture</title>
+<title>Untitled architecture</title> <!-- A placeholder: put the artifact's name here. -->
 <meta name="description" content="An interactive architecture diagram of an example web system: clients, an API gateway, two services and their data. Hover a component to trace what it talks to, step through how a request flows, and switch between six diagram styles (clean, dark, cloud, C4, sketch, mono). A system design explainer with notes on the key decisions.">
 <link rel="stylesheet" href="arch.css">
 <style>
@@ -26,6 +26,7 @@
   <figure class="arch-figure" id="figure">
     <!--
       THE DIAGRAM. Write meaning, never coordinates: arch.js places, routes and labels everything.
+      Keep this comment when you rewrite the page: it is the contract, for you and the next person who edits it.
       A grid of data-cols × data-rows cells, counted from 1 at the top left. data-flow="down" (default) or "right".
 
       A NODE (a component): one card in a cell.
@@ -33,17 +34,24 @@
           <b>Orders API</b><small>Go · gRPC</small><p>One sentence on what it does (shown on hover and in C4).</p>
         </div>
         data-at="col,row"   data-span="2" (columns) or "2,1"   data-cat: client edge compute data messaging ai
-        security observability external   data-icon: an id from reference/elements.md
-        optional: data-c4="Container: Go"  data-count="3"  data-assumed  data-change="added|removed"
+        security observability external   data-icon: an id from reference/icon-catalog.md
+        optional: data-c4="Container: Go"  data-count="3"  data-assumed  data-change="added|changed|removed"
+        data-change (compare): cards are then coloured by change, not category; a removed card gets "(removed)".
+        In the c4 style <small> is read as the technology; when it says what the part does, add data-c4 (also in
+        Chinese: 人, 外部系统：Stripe, 容器：Go, 组件).
       A GROUP (a boundary) over cells, from its top-left cell to its bottom-right cell:
         <div class="group" data-area="1,2 5,4" data-kind="vpc" data-label="VPC 10.0.0.0/16"></div>
         data-kind: boundary account cloud region az vpc subnet-public subnet-private security-group asg onprem
         cluster namespace dmz zone system panel   (dashed: group region az asg onprem namespace system security-group)
+        data-change="removed" on a group: a removed part's dashed frame round the parts that replace it.
       A LANE (a band with its name in a rail): <div class="lane" data-row="1" data-label="Clients"></div>
         or a column with its name on top: data-col="2".
       A LINK: <div class="link" data-from="web" data-to="gw" data-label="HTTPS" data-step="1"></div>
         data-kind="sync" (solid, default) | "async" (dashed) | "stream" (dotted, moving)
         optional: data-step="1"  data-main  data-both  data-thick  data-exit / data-enter="top|right|bottom|left"
+        data-assumed (a link you inferred: drawn fainter, "?" after its label, listed in the legend)
+      A REPLY: a second link from the target back, e.g. data-from="gw" data-to="web" data-label="SSE"; the two are drawn
+        side by side, each label on its own line's outer side.
       A STEP: give the link data-step, and add an <li data-step> with the same key to the step list below.
       The full contract, a skeleton for each layout and how to check the result: reference/page.md.
     -->

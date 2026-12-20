@@ -4,7 +4,6 @@
     "v": 1,
     "at": "2026-12-20T10:00:00Z"
   },
-  "title": "Architecture diagram",
   "launch": {
     "view": "canvas",
     "page": "diagram"
@@ -33,7 +32,6 @@
       "y": 0,
       "w": 1600,
       "h": 1000,
-      "title": "Diagram (rewrite for your system)",
       "page": "diagram"
     },
     "layout-layered.dc.html": {
@@ -96,7 +94,7 @@
       "x": 3840,
       "y": 920,
       "w": 1200,
-      "h": 800,
+      "h": 960,
       "title": "Layout 8 · compare (sketch)",
       "page": "layouts"
     },
@@ -112,7 +110,7 @@
       "x": 0,
       "y": 0,
       "w": 1600,
-      "h": 3216,
+      "h": 3320,
       "title": "Elements: every icon, by group",
       "page": "elements"
     }
