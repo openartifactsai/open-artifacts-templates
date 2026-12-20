@@ -2,9 +2,9 @@
   "v": 3,
   "createdOnFiles": {
     "v": 1,
-    "at": "2026-12-19T12:00:00Z"
+    "at": "2026-12-20T10:00:00Z"
   },
-  "title": "Book cards",
+  "title": "精读导图卡",
   "launch": {
     "view": "canvas",
     "page": "cards"
@@ -12,11 +12,15 @@
   "pages": [
     {
       "id": "cards",
-      "name": "卡片 Cards"
+      "name": "精读卡 Cards"
+    },
+    {
+      "id": "layouts",
+      "name": "版式库 Layouts"
     },
     {
       "id": "styles",
-      "name": "配色 Styles"
+      "name": "配色库 Styles"
     }
   ],
   "boards": {
@@ -25,74 +29,101 @@
       "y": 0,
       "w": 1080,
       "h": 1440,
-      "title": "01 Cover 封面",
+      "title": "01 杂志刊头与开篇",
       "page": "cards"
     },
-    "02-idea.dc.html": {
+    "02-spread.dc.html": {
       "x": 1160,
       "y": 0,
       "w": 1080,
       "h": 1440,
-      "title": "02 Core idea 核心观点",
+      "title": "02 双栏精读导图页",
       "page": "cards"
     },
-    "03-compare.dc.html": {
+    "03-focal-spread.dc.html": {
       "x": 2320,
       "y": 0,
       "w": 1080,
       "h": 1440,
-      "title": "03 Comparison 对比",
+      "title": "03 通栏全景模型页",
       "page": "cards"
     },
-    "04-quote.dc.html": {
+    "04-closing-spread.dc.html": {
       "x": 3480,
       "y": 0,
       "w": 1080,
       "h": 1440,
-      "title": "04 Quote 金句",
+      "title": "04 终页工作法与诊断表",
       "page": "cards"
     },
-    "05-checklist.dc.html": {
+    "layout-book-cover.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1440,
+      "title": "版式A 复古报刊封面与档案",
+      "page": "layouts"
+    },
+    "layout-vs-contrast.dc.html": {
+      "x": 1160,
+      "y": 0,
+      "w": 1080,
+      "h": 1440,
+      "title": "版式B 高反差冲突对比卡",
+      "page": "layouts"
+    },
+    "layout-quote-poster.dc.html": {
+      "x": 2320,
+      "y": 0,
+      "w": 1080,
+      "h": 1440,
+      "title": "版式C 暗夜鎏金大金句卡",
+      "page": "layouts"
+    },
+    "layout-bento-grid.dc.html": {
+      "x": 3480,
+      "y": 0,
+      "w": 1080,
+      "h": 1440,
+      "title": "版式D 瑞士网格四格要点卡",
+      "page": "layouts"
+    },
+    "layout-mindmap-canvas.dc.html": {
       "x": 4640,
       "y": 0,
       "w": 1080,
       "h": 1440,
-      "title": "05 Checklist 清单",
-      "page": "cards"
+      "title": "版式E 单页全书思维导图",
+      "page": "layouts"
     },
-    "06-diagram.dc.html": {
+    "layout-journal-notes.dc.html": {
       "x": 5800,
       "y": 0,
       "w": 1080,
       "h": 1440,
-      "title": "06 Diagram 图解",
-      "page": "cards"
-    },
-    "07-ending.dc.html": {
-      "x": 6960,
-      "y": 0,
-      "w": 1080,
-      "h": 1440,
-      "title": "07 Ending 结尾",
-      "page": "cards"
+      "title": "版式F 方格纸手账笔记卡",
+      "page": "layouts"
     },
     "Styles.dc.html": {
       "x": 0,
       "y": 0,
       "w": 1600,
-      "h": 1880,
-      "title": "Styles 配色与字体",
+      "h": 1240,
+      "title": "Styles 十套内置配色库",
       "page": "styles"
     }
   },
   "order": [
     "Main.dc.html",
-    "02-idea.dc.html",
-    "03-compare.dc.html",
-    "04-quote.dc.html",
-    "05-checklist.dc.html",
-    "06-diagram.dc.html",
-    "07-ending.dc.html",
+    "02-spread.dc.html",
+    "03-focal-spread.dc.html",
+    "04-closing-spread.dc.html",
+    "layout-book-cover.dc.html",
+    "layout-vs-contrast.dc.html",
+    "layout-quote-poster.dc.html",
+    "layout-bento-grid.dc.html",
+    "layout-mindmap-canvas.dc.html",
+    "layout-journal-notes.dc.html",
     "Styles.dc.html"
   ],
   "notes": {},

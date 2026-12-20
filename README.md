@@ -11,7 +11,7 @@ commenting and exporting.
 | Template | Built on | Makes |
 | --- | --- | --- |
 | [`translate`](types/translate/) | docs, page | A translation to read closely and revise, with its glossary; quick, normal or refined |
-| [`xhs-book-cards`](types/xhs-book-cards/) | design | 8–12 Xiaohongshu (RED) cards that break a book down, one idea per card |
+| [`xhs-book-cards`](types/xhs-book-cards/) | design | 6–10 Xiaohongshu reading cards with 10 curated palettes, 10 classic layout templates, bespoke diagrams and a closing self-check |
 | [`tech-talk-deck`](types/tech-talk-deck/) | slides | A tech talk sized to its time slot and audience, with speaker notes |
 | [`podcast-digest`](types/podcast-digest/) | docs | A digest of a podcast or interview that leads with what is worth keeping |
 

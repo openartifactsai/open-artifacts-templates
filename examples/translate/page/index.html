@@ -17,11 +17,13 @@
     --accent: #2f5d8a;
     --accent-ink: #ffffff;
     --mark: #e9eef4;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
     --serif: "Iowan Old Style", Charter, Georgia, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
     --sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
     --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     --step-0: 1.0625rem;
-    --step-1: 1.25rem;
+    --step-1: 1.2rem;
+    --step-2: 1.4rem;
     --step-3: clamp(1.75rem, 1.2rem + 2.2vw, 2.5rem);
     --space: 1.5rem;
     --measure: 42rem;
@@ -38,6 +40,7 @@
       --accent: #8db7e0;
       --accent-ink: #10202f;
       --mark: #23303d;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
   }
   * { box-sizing: border-box; }
@@ -50,11 +53,11 @@
   }
   a { color: var(--accent); }
 
-  /* The bar: which languages, and the three views. */
+  /* The bar: language pair, optional outline for long articles, and the three views. */
   .bar {
     position: sticky;
     top: 0;
-    z-index: 1;
+    z-index: 2;
     background: color-mix(in srgb, var(--bg) 92%, transparent);
     backdrop-filter: blur(6px);
     border-bottom: 1px solid var(--rule);
@@ -70,7 +73,50 @@
     justify-content: space-between;
     gap: 0.5rem 1rem;
   }
+  .bar-left { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
   .pair { margin: 0; font-size: 0.875rem; color: var(--muted); letter-spacing: 0.01em; }
+  .toc { position: relative; }
+  .toc summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--fg);
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--surface);
+    user-select: none;
+  }
+  .toc summary::-webkit-details-marker { display: none; }
+  .toc summary:hover { background: var(--mark); }
+  .toc summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .toc[open] summary { border-color: var(--accent); color: var(--accent); }
+  .toc ol {
+    position: absolute;
+    top: calc(100% + 0.45rem);
+    left: 0;
+    margin: 0;
+    padding: 0.45rem;
+    list-style: none;
+    min-width: 15rem;
+    max-width: min(26rem, calc(100vw - 2.5rem));
+    max-height: 70vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+  }
+  .toc li a {
+    display: block;
+    padding: 0.42rem 0.65rem;
+    border-radius: 6px;
+    color: var(--fg);
+    text-decoration: none;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+  .toc li a:hover { background: var(--mark); color: var(--accent); }
   .views { display: flex; gap: 0.25rem; padding: 0.2rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); }
   .views a {
     display: inline-block;
@@ -87,27 +133,47 @@
   .views a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .views a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); }
 
-  /* The text: one segment per paragraph, heading or list, its original (.o) and its translation (.t). */
+  /* The text: one segment per paragraph, heading, list, figure or code block. */
   main { max-width: var(--measure); margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
   body[data-view="side-by-side"] main { max-width: var(--wide); }
+  .seg, #glossary { scroll-margin-top: 4.5rem; }
   .seg { margin: 0 0 var(--space); }
   .seg > * { margin: 0; }
   .seg h1 { font-size: var(--step-3); line-height: 1.25; font-weight: 650; letter-spacing: -0.01em; }
-  .seg h2 { font-size: var(--step-1); line-height: 1.4; font-weight: 650; margin-top: 0.75rem; }
+  .seg h2 { font-size: var(--step-2); line-height: 1.35; font-weight: 650; margin-top: 1.5rem; }
+  .seg h3 { font-size: var(--step-1); line-height: 1.4; font-weight: 650; margin-top: 0.6rem; }
+  .seg .standfirst { font-size: 1.15rem; color: var(--muted); }
   .seg ul, .seg ol { padding-left: 1.4rem; }
+  .seg li + li { margin-top: 0.35rem; }
   .seg blockquote { border-left: 3px solid var(--rule); padding-left: 1rem; color: var(--muted); }
+  .seg code { font: 0.88em/1.4 var(--mono); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 0.08rem 0.32rem; }
   .seg pre { font: 0.9rem/1.6 var(--mono); background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 0.9rem 1rem; overflow-x: auto; }
-  .seg figure img { max-width: 100%; height: auto; border-radius: 6px; }
-  .seg figcaption { font: 0.875rem/1.5 var(--sans); color: var(--muted); margin-top: 0.4rem; }
+  .seg pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+  .seg figure { margin: 0.25rem 0; }
+  .seg figure img { display: block; max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--rule); background: var(--surface); }
+  .seg figcaption { font: 0.875rem/1.55 var(--sans); color: var(--muted); margin-top: 0.5rem; }
+  .seg figcaption b { color: var(--fg); font-weight: 650; margin-right: 0.45rem; letter-spacing: 0.03em; }
   .o { color: var(--original); }
-  .credit { font: 0.875rem/1.6 var(--sans); color: var(--muted); margin: -0.5rem 0 2.5rem; }
+  .credit { font: 0.875rem/1.6 var(--sans); color: var(--muted); margin: -0.5rem 0 2.25rem; }
 
   body[data-view="translation"] .o { display: none; }
   body[data-view="original"] .t { display: none; }
   body[data-view="original"] .o { color: var(--fg); }
   body[data-view="side-by-side"] .seg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; }
+  /* Shared media (.seg.media) and untranslated code (.seg.code) span full width instead of duplicating. */
+  body[data-view="side-by-side"] .seg.media,
+  body[data-view="side-by-side"] .seg.code { display: block; }
+  .seg.media figure img { margin: 0 auto; }
+  body[data-view="side-by-side"] .seg.media .caps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    margin-top: 0.5rem;
+  }
+  body[data-view="side-by-side"] .seg.media .caps figcaption { margin-top: 0; }
   @media (max-width: 760px) {
     body[data-view="side-by-side"] .seg { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+    body[data-view="side-by-side"] .seg.media .caps { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
     body[data-view="side-by-side"] .seg :is(p, blockquote, figure).o { font-size: 0.92em; }
     body[data-view="side-by-side"] .seg :is(ul, ol).o { font-size: 0.92em; }
     body[data-view="side-by-side"] .seg h1.o { font-size: var(--step-1); }
@@ -126,7 +192,13 @@
 <body data-default-view="side-by-side">
 <header class="bar">
   <div class="bar-inner">
-    <p class="pair" id="pair">English → 简体中文</p>
+    <div class="bar-left">
+      <p class="pair" id="pair">English → 简体中文</p>
+      <details class="toc" id="toc" hidden>
+        <summary id="toc-label">目录</summary>
+        <ol id="toc-list"></ol>
+      </details>
+    </div>
     <nav class="views" aria-label="视图">
       <a href="#translation" data-view="translation">译文</a>
       <a href="#original" data-view="original">原文</a>
@@ -214,19 +286,76 @@
     const body = document.body;
     const fallback = VIEWS.includes(body.dataset.defaultView) ? body.dataset.defaultView : 'translation';
     const hot = window.openArtifacts?.hot;
+    const storageKey = `oa-translate-view:${location.pathname}`;
     let current = fallback;
 
+    function readStoredView() {
+      try {
+        const v = sessionStorage.getItem(storageKey);
+        return VIEWS.includes(v) ? v : null;
+      } catch {
+        return null;
+      }
+    }
+    function writeStoredView(v) {
+      try { sessionStorage.setItem(storageKey, v); } catch { /* ignore */ }
+    }
+
+    function buildToc() {
+      const toc = document.getElementById('toc');
+      const list = document.getElementById('toc-list');
+      if (!toc || !list) return;
+      const headings = [...document.querySelectorAll('#text .seg')].filter((seg) => seg.id && seg.querySelector('h2'));
+      if (headings.length < 3) {
+        toc.hidden = true;
+        return;
+      }
+      const items = headings.map((seg) => {
+        const h = current === 'original'
+          ? (seg.querySelector('h2.o') || seg.querySelector('h2.t'))
+          : (seg.querySelector('h2.t') || seg.querySelector('h2.o'));
+        return h ? { id: seg.id, text: h.textContent.trim() } : null;
+      }).filter(Boolean);
+      const glossaryEl = document.getElementById('glossary');
+      const glossaryTitle = document.getElementById('glossary-title');
+      if (glossaryEl && !glossaryEl.hidden && glossaryTitle) {
+        items.push({ id: 'glossary', text: glossaryTitle.textContent.trim() });
+      }
+      list.replaceChildren(...items.map((item) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `#${item.id}`;
+        a.textContent = item.text;
+        a.addEventListener('click', () => { toc.open = false; });
+        li.append(a);
+        return li;
+      }));
+      toc.hidden = items.length === 0;
+    }
+
     function show(view) {
-      current = VIEWS.includes(view) ? view : current;
+      if (VIEWS.includes(view)) {
+        current = view;
+        writeStoredView(current);
+      }
       body.dataset.view = current;
       for (const link of document.querySelectorAll('.views a')) {
         if (link.dataset.view === current) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
       }
+      buildToc();
     }
     const named = () => location.hash.slice(1);
 
     addEventListener('hashchange', () => show(named()));
+    document.addEventListener('click', (event) => {
+      const toc = document.getElementById('toc');
+      if (toc?.open && !toc.contains(event.target)) toc.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      const toc = document.getElementById('toc');
+      if (event.key === 'Escape' && toc?.open) toc.open = false;
+    });
     hot?.snapshot(() => ({ view: current }));
 
     async function glossary() {
@@ -247,6 +376,7 @@
           return tr;
         }));
         document.getElementById('glossary').hidden = rows.children.length === 0;
+        buildToc();
       } catch {
         // No glossary yet, or the page was opened from a file: the text reads the same without it.
       }
@@ -254,7 +384,7 @@
 
     function start(saved) {
       const asked = named();
-      show(VIEWS.includes(asked) ? asked : saved?.view ?? fallback);
+      show(VIEWS.includes(asked) ? asked : saved?.view ?? readStoredView() ?? fallback);
       return glossary();
     }
     hot ? hot.ready(start) : start({});

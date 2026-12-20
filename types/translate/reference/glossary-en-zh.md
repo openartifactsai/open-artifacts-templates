@@ -7,6 +7,19 @@ out. The person's own glossary wins over this one, and the artifact's glossary r
 | --- | --- | --- |
 | AI agent | AI 智能体 | "Agent" alone, in an AI context: 智能体 |
 | agentic | 智能体化的 | Often better rephrased: 能自主行动的 |
+| agent harness | 智能体运行框架 | "Harness" alone, after first use: 运行框架 |
+| sub-agent | 子智能体 | |
+| tool call | 工具调用 | |
+| system prompt | 系统提示词 | |
+| interleaved thinking | 交错思考 | Thinking natively between tool calls |
+| long-horizon task | 长程任务 | Multi-step, long-running tasks |
+| token budget | Token 预算 | |
+| effort | 思考力度 | Keep `effort` when referring to the API parameter |
+| skill | 技能 | Reusable instruction/workflow package in coding agents |
+| eval / evaluation | 评测 | Automated evaluation test suite |
+| frontier model | 前沿模型 | |
+| anti-pattern | 反模式 | |
+| unattended run | 无人值守运行 | |
 | vibe coding | 凭感觉编程 | |
 | context engineering | 上下文工程 | |
 | context window | 上下文窗口 | |

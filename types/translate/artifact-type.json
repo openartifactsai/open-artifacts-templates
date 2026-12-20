@@ -3,7 +3,7 @@
   "uid": "7009ef5d-8bf6-4e77-ac58-13d011a1b262",
   "name": "Translate",
   "title": "Translate (a translation you can comment on)",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Turns a web address, some text or a document into a translation people can comment on and revise paragraph by paragraph, with its glossary kept beside it. Made as a doc (the default, with a Glossary tab, the original alternating with the translation when asked) or as a page (original, translation and side by side, aligned by paragraph; or a translated copy of a web page whose look matters). Three levels: quick, normal (analysis and glossary first) and refined (then review, revision and polish).",
   "summary": "Give a web address, some text or a document; get a translation you can comment on, paragraph by paragraph, with its glossary.",
   "artifactTitle": "Untitled translation",
@@ -49,7 +49,8 @@
       "id": "bilingual",
       "label": "Bilingual (original beside the translation)",
       "type": "boolean",
-      "default": false
+      "default": false,
+      "help": "Doc alternates original and translation; Page shows them side by side with view switching."
     },
     {
       "id": "level",
@@ -69,6 +70,7 @@
     {
       "id": "translate-web-page",
       "name": "Translate a web page, keeping its look",
+      "base": "page",
       "prompt": "Translate the web page {{source}} into {{to}} as a page that keeps the original's layout, pictures and styles{{#bilingual}}, with the original of each paragraph one click away{{/bilingual}}. Level: {{level}}."
     }
   ],
@@ -117,7 +119,10 @@
             "Russian": "俄语"
           }
         },
-        "bilingual": { "label": "双语对照（原文放在译文旁边）" },
+        "bilingual": {
+          "label": "双语对照（原文放在译文旁边）",
+          "help": "文档为逐段交替对照；页面支持左右并排与三视图切换。"
+        },
         "level": {
           "label": "精细程度",
           "help": "快速：直接翻；普通：先分析原文、建术语表再翻；精翻：再审校、修改、润色。",

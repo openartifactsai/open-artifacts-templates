@@ -9,7 +9,7 @@
       "slug": "translate",
       "uid": "7009ef5d-8bf6-4e77-ac58-13d011a1b262",
       "name": "Translate",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Turns a web address, some text or a document into a translation people can comment on and revise paragraph by paragraph, with its glossary kept beside it. Made as a doc (the default, with a Glossary tab, the original alternating with the translation when asked) or as a page (original, translation and side by side, aligned by paragraph; or a translated copy of a web page whose look matters). Three levels: quick, normal (analysis and glossary first) and refined (then review, revision and polish).",
       "base": [
         "docs",
@@ -92,7 +92,8 @@
           "id": "bilingual",
           "label": "Bilingual (original beside the translation)",
           "type": "boolean",
-          "default": false
+          "default": false,
+          "help": "Doc alternates original and translation; Page shows them side by side with view switching."
         },
         {
           "id": "level",
@@ -116,7 +117,8 @@
         {
           "id": "translate-web-page",
           "name": "Translate a web page, keeping its look",
-          "prompt": "Translate the web page {{source}} into {{to}} as a page that keeps the original's layout, pictures and styles{{#bilingual}}, with the original of each paragraph one click away{{/bilingual}}. Level: {{level}}."
+          "prompt": "Translate the web page {{source}} into {{to}} as a page that keeps the original's layout, pictures and styles{{#bilingual}}, with the original of each paragraph one click away{{/bilingual}}. Level: {{level}}.",
+          "base": "page"
         }
       ],
       "capabilities": [],
@@ -159,7 +161,8 @@
               }
             },
             "bilingual": {
-              "label": "双语对照（原文放在译文旁边）"
+              "label": "双语对照（原文放在译文旁边）",
+              "help": "文档为逐段交替对照；页面支持左右并排与三视图切换。"
             },
             "level": {
               "label": "精细程度",
@@ -184,13 +187,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 10839,
-          "sha256": "3ff66f205ee2b31ff76274310e0aacb5ed68c4b9827d273398714eedfc76a550"
+          "size": 11889,
+          "sha256": "d196dad894e45f35fe9a1c499033015f1c42a72c551e77002b599d1b671622a4"
         },
         {
           "path": "artifact-type.json",
-          "size": 6375,
-          "sha256": "ade4a8f26ef93db2e055362354ffbd31c307c55656f4903f11be57283b8ba48a"
+          "size": 6620,
+          "sha256": "bebd62d13943b5de82d8b526181c20e5ffc61a68a0e17af06ff33173d916415b"
         },
         {
           "path": "icon.svg",
@@ -214,13 +217,13 @@
         },
         {
           "path": "reference/glossary-en-zh.md",
-          "size": 1879,
-          "sha256": "f779e39ae92d813fc513dc869d3a1b3ba7d3e7946b8f194b3f79beafd8d72506"
+          "size": 2581,
+          "sha256": "ed8a5bc170c82154af694385404bbcedb00e02012fc5877e56d995aeeb9ec17f"
         },
         {
           "path": "reference/page-starter.md",
-          "size": 3836,
-          "sha256": "ca60a1453638206cf82083223a28694aad73ac3ad2c7158a68029777f9143ee2"
+          "size": 6060,
+          "sha256": "a3e7e3c92293f0422677166f9b4161262cfd42b2fca74fd27a8e884236fbad34"
         },
         {
           "path": "reference/workflow.md",
@@ -234,11 +237,11 @@
         },
         {
           "path": "starter/page/index.html",
-          "size": 9434,
-          "sha256": "01cbb15a2d47510645e52d03e34511f321662e201b11e92aa07126fd15749e6b"
+          "size": 14529,
+          "sha256": "d9d5eca52ccfea9a2b5eb456f6a1c7456b7d9559a0b0af430706bb3c249113c1"
         }
       ],
-      "digest": "fc031ba47f705406af8892593eb57f8fe314a9476c6ef4f36b263da18f2e3ee9"
+      "digest": "39c26c74e7fd82628d5629a9edd7e170b5e002a47d1dbbc0de976c25c0fab959"
     },
     {
       "ref": {
@@ -247,8 +250,8 @@
       "slug": "xhs-book-cards",
       "uid": "06b397de-6b33-4aee-a95d-4d1050789029",
       "name": "Book cards for Xiaohongshu",
-      "version": "1.0.0",
-      "description": "8 to 12 portrait cards that break a book down for a Xiaohongshu (RED) post: a cover, one idea per card in fixed layouts (core idea, comparison, quotation, checklist, diagram) and an ending that asks readers a question. Made on a design canvas from seven layouts and three palettes: the agent proposes an outline to confirm, fills each card within its word budget, checks every card for overflow and hands over cards to export as PNGs. Ideas are paraphrased; quotations are exact and attributed.",
+      "version": "2.4.0",
+      "description": "6 to 10 bookmark-worthy Xiaohongshu (RED) reading cards (1080 × 1440) on a design canvas, backed by 10 built-in curated palettes (5 editorial papers + vintage broadsheet, Swiss red-black, matcha journal, modern cobalt, and dark obsidian gold) and 10 classic Xiaohongshu layout templates (editorial masthead, twin-column spreads, full-width focal diagrams, closing diagnostic rubrics, book-dossier cover, high-contrast VS cards, museum quote posters, Swiss bento grids, full-book mind maps, and tacti…",
       "base": [
         "design"
       ],
@@ -256,25 +259,28 @@
         "xiaohongshu book cards",
         "RED book notes",
         "book breakdown cards",
+        "book field guide",
+        "editorial book cards",
         "book summary carousel",
         "reading notes carousel",
         "小红书读书卡片",
         "小红书拆书",
         "拆书卡片",
         "读书笔记卡片",
+        "精读拆解",
         "书摘卡片",
         "小红书图文"
       ],
-      "when": "The person wants a book (or their notes on one) turned into a series of portrait cards for a Xiaohongshu (RED) or similar carousel post, one idea per card, to edit on a canvas and export as images.",
+      "when": "The person wants a book (or their notes on one) turned into a series of high-value 3:4 portrait cards for Xiaohongshu (RED) or X, choosing from 10 curated palettes and 10 classic book-card layouts on a design canvas, with custom conceptual diagrams and concrete takeaways ready to export as PNGs.",
       "gallery": {
-        "title": "Break a book down into Xiaohongshu cards",
-        "summary": "8 to 12 portrait cards from a book or your notes: a cover, one idea per card in ready layouts (idea, comparison, quote, checklist, diagram) and an ending. Three palettes, checked for overflow, exported as images.",
+        "title": "Turn any book into magazine-grade Xiaohongshu reading cards",
+        "summary": "10 curated palettes (including vintage newsprint, Swiss grid and dark obsidian) + 10 classic Xiaohongshu layout templates (magazine spreads, VS contrast cards, quote posters, bento grids, mind maps and reading journals). Built fresh for each book, never cookie-cutter.",
         "category": "social",
         "tags": [
           "xiaohongshu",
           "book notes",
-          "carousel",
-          "cards",
+          "editorial",
+          "diagrams",
           "reading"
         ],
         "preview": [
@@ -303,105 +309,148 @@
           "type": "text",
           "required": true,
           "placeholder": "Title and author",
-          "help": "The book the cards break down. Its title and author appear on every card."
+          "help": "The book to break down. Its title and author appear in the folio on every card."
         },
         {
           "id": "material",
           "label": "Your notes or the text",
           "type": "source",
-          "placeholder": "Highlights, notes, a chapter, a web address or a file",
-          "help": "What the cards draw on. Without it they rest on what is widely known about the book and quote nothing."
+          "placeholder": "Highlights, notes, chapters, a web address or a file",
+          "help": "Optional source material. Without it, the guide draws on the book's well-established ideas and uses paraphrase instead of verbatim quotes."
         },
         {
           "id": "count",
           "label": "Cards",
           "type": "select",
           "options": [
+            "6",
             "8",
-            "10",
-            "12"
+            "10"
           ],
-          "default": "10"
+          "default": "6",
+          "help": "6 cards is the sweet spot for Xiaohongshu completion and saves; choose 8 or 10 for expansive works."
+        },
+        {
+          "id": "layout",
+          "label": "Layout style",
+          "type": "select",
+          "options": [
+            "auto",
+            "magazine",
+            "broadsheet",
+            "swiss-grid",
+            "journal"
+          ],
+          "default": "auto",
+          "help": "Auto freely mixes the 10 built-in layouts to match the book; or lock into editorial magazine spreads, vintage broadsheet, Swiss high-contrast grid, or airy reading journal."
         },
         {
           "id": "style",
-          "label": "Style",
+          "label": "Palette",
           "type": "select",
           "options": [
-            "paper",
-            "mint",
-            "night"
+            "auto",
+            "navy",
+            "terracotta",
+            "forest",
+            "slate",
+            "plum",
+            "kraft",
+            "swiss",
+            "matcha",
+            "cobalt",
+            "obsidian"
           ],
-          "default": "paper",
-          "help": "Paper: warm off-white with a red accent. Mint: fresh green. Night: dark blue with amber."
+          "default": "auto",
+          "help": "10 curated palettes (including vintage newsprint, Swiss red-black, matcha journal, cobalt blue, and dark obsidian gold); auto matches the book's temperament."
         }
       ],
       "templates": [
         {
           "id": "book-cards",
-          "name": "Break a book down into cards",
-          "prompt": "Make {{count}} Xiaohongshu cards that break down the book {{book}}{{#material}}, drawing on {{material}}{{/material}}, in the {{style}} style. Show me the outline before you fill the cards."
+          "name": "Break a book down into Xiaohongshu reading cards",
+          "prompt": "Make a {{count}}-card Xiaohongshu reading guide breaking down {{book}}{{#material}}, drawing on {{material}}{{/material}}, layout: {{layout}}, palette: {{style}}. Think from first principles about the book's own architecture, pick and adapt the best layouts from the 10 built-in templates, draw bespoke conceptual diagrams, and focus on real reader value."
         },
         {
           "id": "notes-to-cards",
-          "name": "Turn my reading notes into cards",
-          "prompt": "Turn my reading notes on {{book}}{{#material}} ({{material}}){{/material}} into {{count}} Xiaohongshu cards in the {{style}} style, keeping my own words where I wrote them and quoting only what my notes quote."
+          "name": "Turn my reading notes into Xiaohongshu cards",
+          "prompt": "Turn my reading notes on {{book}}{{#material}} ({{material}}){{/material}} into a {{count}}-card Xiaohongshu reading guide (layout: {{layout}}, palette: {{style}}), preserving my insights and quoting only what my notes quote."
         }
       ],
       "capabilities": [],
       "network": [],
       "i18n": {
         "zh-CN": {
-          "name": "小红书拆书卡片",
-          "title": "小红书拆书卡片",
-          "summary": "给一本书和你的笔记，得到 8–12 张小红书拆书卡片，一张讲一个点，可以直接导出成图片。",
-          "description": "把一本书拆成 8 到 12 张竖版卡片（1080 × 1440），用来发小红书图文：一张封面，中间每张讲一个点，用固定版式（核心观点、对比、金句、清单、图解），最后一张结尾向读者提问。基于设计画布，起步文件里有七种版式和三套配色（纸本、清新、深夜）：先读书或你的笔记，给出大纲让你确认，再按每种版式的字数上限逐张填写，逐张检查有没有溢出，最后交给你一页可以导出成 PNG 的卡片。观点用自己的话转述，引文一字不改并注明出处，每张卡都写明书名和作者。",
+          "name": "小红书拆书精读卡",
+          "title": "小红书拆书精读卡（多版式 · 十配色）",
+          "summary": "内置 10 套精选配色与 10 套经典小红书读书卡版式，按每本书的骨架定制专属图解、具象案例与实战自检表。",
+          "description": "把一本书拆成 6 到 10 张值得收藏转发的小红书 3:4 读书卡片（1080 × 1440）。内置 10 套精选配色（5 套编辑部纸本 + 复古旧报、瑞士黑白红、抹茶手账、现代钴蓝、暗夜鎏金）与 10 套经典小红书版式模板（杂志刊头开篇、双栏导图、通栏全景、终页双层诊断卡、图书档案封面、高反差 VS 对比卡、大字金句海报、瑞士四格要点卡、单页全书思维导图、方格纸手账笔记卡）。拒绝模板化套词与套图，可在设计画布中直接编辑文字、切换版式并导出高清 PNG。",
           "gallery": {
-            "title": "把一本书拆成小红书卡片",
-            "summary": "从一本书或你的读书笔记做出 8 到 12 张竖版卡片：封面、每张一个要点（观点、对比、金句、清单、图解）和结尾。三套配色，逐张检查溢出，导出成图片就能发。",
+            "title": "把一本书拆成值得收藏的小红书精读卡",
+            "summary": "内置 10 套配色（含复古报刊、瑞士黑白红与暗夜鎏金）与 10 套小红书经典版式（杂志双栏、VS 对比、大金句、四格网格、思维导图、方格手账），导出 PNG 即可发布。",
             "tags": [
               "小红书",
-              "读书笔记",
-              "拆书",
-              "卡片",
-              "图文"
+              "深度拆书",
+              "多版式模板",
+              "概念图解",
+              "读书笔记"
             ]
           },
           "inputs": {
             "book": {
-              "label": "书",
-              "placeholder": "书名和作者",
-              "help": "要拆的书。每张卡上都会写书名和作者。"
+              "label": "书名与作者",
+              "placeholder": "例如：《思考，快与慢》丹尼尔·卡尼曼",
+              "help": "要精读拆解的书。书名与作者会呈现在每页底部的刊眉/页脚中。"
             },
             "material": {
-              "label": "你的笔记或原文",
-              "placeholder": "划线、笔记、某一章、网址或文件",
-              "help": "卡片依据的内容。不给的话，只按这本书广为人知的内容来写，不放引文。"
+              "label": "你的笔记或原文素材",
+              "placeholder": "划线、读书笔记、章节文本、网址或文件",
+              "help": "可选。不提供时依据该书公认的核心思想用自己的话重构，不虚构原话引文。"
             },
             "count": {
-              "label": "张数",
+              "label": "页数",
+              "help": "6 页最适合小红书完读与收藏；大部头或深度展开可选 8 或 10 页。",
               "options": {
-                "8": "8 张",
-                "10": "10 张",
-                "12": "12 张"
+                "6": "6 页（精炼深度版）",
+                "8": "8 页（完整展开版）",
+                "10": "10 页（大部头全览）"
+              }
+            },
+            "layout": {
+              "label": "版式流派",
+              "help": "自动模式会按书的特点自由混搭 10 套内置版式；也可指定固定流派。",
+              "options": {
+                "auto": "自动（按书的气质混搭最优版式）",
+                "magazine": "深度杂志折页（双栏/通栏高密度导图）",
+                "broadsheet": "复古报刊书摘（档案封面 + 金句海报 + 深度拆解）",
+                "swiss-grid": "瑞士网格干货（VS 对比 + 四格模型 + 思维导图）",
+                "journal": "轻柔手账笔记（方格便签 + 轻阅读金句 + 微行动）"
               }
             },
             "style": {
-              "label": "风格",
-              "help": "纸本：暖白底、红色点缀；清新：浅绿；深夜：深蓝底、琥珀色点缀。",
+              "label": "刊物配色",
+              "help": "10 套内置精选配色（画布「配色库 Styles」页可全览对比），自动模式按书的气质匹配。",
               "options": {
-                "paper": "纸本",
-                "mint": "清新",
-                "night": "深夜"
+                "auto": "自动（按书的气质匹配）",
+                "navy": "典雅墨蓝（写作 / 战略 / 经济 / 非虚构）",
+                "terracotta": "砖红版画（历史 / 商业叙事 / 战略）",
+                "forest": "深松墨绿（心理 / 科学 / 认知系统）",
+                "slate": "炭灰琥珀（设计 / 产品 / 工程决策）",
+                "plum": "绛紫书卷（文学 / 传记 / 美学）",
+                "kraft": "复古旧报（名著 / 史料 / 怀旧报刊风）",
+                "swiss": "瑞士黑白红（干货方法论 / 强冲突对比）",
+                "matcha": "抹茶手账（个人成长 / 治愈小说 / 轻阅读）",
+                "cobalt": "现代钴蓝（科技 / AI / 思维模型画报）",
+                "obsidian": "暗夜鎏金（哲学 / 人性博弈 / 深夜暗黑版）"
               }
             }
           },
           "templates": {
             "book-cards": {
-              "name": "把一本书拆成卡片"
+              "name": "把一本书拆成小红书精读卡"
             },
             "notes-to-cards": {
-              "name": "把我的读书笔记做成卡片"
+              "name": "把我的读书笔记做成精读卡"
             }
           }
         }
@@ -409,13 +458,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 8903,
-          "sha256": "90d76abcc79999abcc9ca30f3d776122c271ead3386314134f1aad43e67ac03e"
+          "size": 12906,
+          "sha256": "565a8caf404f1ce658ec6e7a98814e4389f30f8a6ec8971147a9e2f45030aca1"
         },
         {
           "path": "artifact-type.json",
-          "size": 6229,
-          "sha256": "7b6c0e1bddddc30113c782d5072843603db6cd03d6d35fc4b67f88835ef05fcf"
+          "size": 9409,
+          "sha256": "fa93288f2992de1805423cf55adef0d7fb5a5be51df3594321c74212b178bbda"
         },
         {
           "path": "icon.svg",
@@ -424,91 +473,111 @@
         },
         {
           "path": "preview/1.webp",
-          "size": 44012,
-          "sha256": "8ce6bc43fd306041706718043689b78807ed422f5388f67675949608377709c7"
+          "size": 153322,
+          "sha256": "4be78c9df419609359886c155e92bb607fb84039395d7c9cc52c2744e845e752"
         },
         {
           "path": "preview/2.webp",
-          "size": 51354,
-          "sha256": "0fd6a5a976ac3979b8a96733b59bb6297c434572735c1808830d75a8846b81a8"
+          "size": 154262,
+          "sha256": "2239b9a325093658b6cbbf121d352afff6a5d7c6462a002ca7f50a4b98ac7ad1"
         },
         {
           "path": "preview/3.webp",
-          "size": 44970,
-          "sha256": "e205547a0fb0ce8d9f517bf8da54578345eff44cf8b8940c5da2713465dc0722"
+          "size": 141130,
+          "sha256": "077814bd33b3e8310a735b7021452a8875f9bf654b1c0fa7c19adc87d7989523"
         },
         {
           "path": "preview/4.webp",
-          "size": 58734,
-          "sha256": "a83feeb85e71582a0ce86aba26dd9d24da0b64a05252bdd792bbdacd4e408803"
+          "size": 152678,
+          "sha256": "8597dd9b815e70b415579042571ee30ecb70d46b2297d82238e8d1aa9ba30b28"
         },
         {
           "path": "preview/5.webp",
-          "size": 54430,
-          "sha256": "963d6b11ad51b091152594863f3e37fba9aaabe492924c9dee6accf658bc9e01"
+          "size": 148526,
+          "sha256": "d677a216ac203550c95597f55c3dabbd0c34d6711d88195d9c52e3907b7adb76"
+        },
+        {
+          "path": "reference/diagrams-guide.md",
+          "size": 7333,
+          "sha256": "1aeda15a21d3a0fd00af433669c63b289ef0d3a37726967b5c4dac9ffdec4a75"
         },
         {
           "path": "reference/layouts.md",
-          "size": 5814,
-          "sha256": "3a9e6d88a4aa4d6a09bf68d0c122b6fc177e2e8ad4bd40a435882af6f013b6fa"
+          "size": 10551,
+          "sha256": "ed5b7711a4e6222e2f76ca198795169143abefc606431434ed5689e433ddbc08"
         },
         {
           "path": "reference/styles.md",
-          "size": 2187,
-          "sha256": "6835fccae9dc8757cd804c39ddb33aa253fbae4a7025d0a9341012990b7e6f09"
+          "size": 5521,
+          "sha256": "27efc81a1492c4f9b223a4fee0c147af890192b81f2a50e21a86e1f5fc1d0aac"
         },
         {
           "path": "reference/writing.md",
-          "size": 4466,
-          "sha256": "b33c9ec1bf394473ed3ecdca2cc74142310dea47eea053a4246c918212f3075d"
+          "size": 5184,
+          "sha256": "c5cd7be0718accd38b1c2984ecd33725353833a29ecb081be390195aa1f9873a"
         },
         {
-          "path": "starter/project/02-idea.dc.html",
-          "size": 2661,
-          "sha256": "938e6a7f1ad2799f91cfd43d60999ea3e80ec507d9a706335f35b9ff69dced0e"
+          "path": "starter/project/02-spread.dc.html",
+          "size": 8963,
+          "sha256": "4463f8e5d2e4b62c52864330148b56faff3201c548ef46ad81ab5ce8bb9d3f4c"
         },
         {
-          "path": "starter/project/03-compare.dc.html",
-          "size": 3507,
-          "sha256": "0a918f5177cf88193cf6e42892bfccc378aacfd652ecbe53b29ae44bed5100bc"
+          "path": "starter/project/03-focal-spread.dc.html",
+          "size": 6510,
+          "sha256": "2a4c568875d379d04f4a35eb495a03af66bcb96067513fbd936e7bafe6825b2f"
         },
         {
-          "path": "starter/project/04-quote.dc.html",
-          "size": 2374,
-          "sha256": "f0b643373c88beefd20260ef730fcfb63b7775e8613af138ec221639ed773f2e"
-        },
-        {
-          "path": "starter/project/05-checklist.dc.html",
-          "size": 5426,
-          "sha256": "2b97260827731a873ac599afc2af03c1609ada4e67d6d709c857c3a9768ff04c"
-        },
-        {
-          "path": "starter/project/06-diagram.dc.html",
-          "size": 6321,
-          "sha256": "606e9a73632f44d85973c30c3902a7ef7b9c175886be6200500bb2bd7b62a421"
-        },
-        {
-          "path": "starter/project/07-ending.dc.html",
-          "size": 3152,
-          "sha256": "b3e6f207d0c716a40e2f26dd1f0207c0bdfc42bd1ff0d5ac752c21d675e70d13"
+          "path": "starter/project/04-closing-spread.dc.html",
+          "size": 11605,
+          "sha256": "924db3c04538b480ff1ba842ff116a8a83204b1a88dc4de553d987440a9e2bfb"
         },
         {
           "path": "starter/project/Main.dc.html",
-          "size": 2713,
-          "sha256": "ae7584ddfa63b441510bbc6700a9ebe690ef88a00df623e13023d81fd7b61ccf"
+          "size": 6968,
+          "sha256": "fd0a518b4c9232a9cae1e5f366c6f99cc6fdd72f1d424d4b64aa30bd7d644cf6"
         },
         {
           "path": "starter/project/Styles.dc.html",
-          "size": 15220,
-          "sha256": "e7c1f12fada15a904a46fac3922d67e98e9d29e2feb5e67b6aee90adc484db83"
+          "size": 17776,
+          "sha256": "5d4564573582262128b46f8f61c1df2c29e8e765d04f3aa6cf4e6bbf04aec1a2"
         },
         {
           "path": "starter/project/canvas.json",
-          "size": 1841,
-          "sha256": "3b4986b9dc8b14c19a23486fd1db0797b22cbb1a4c66d08476fe2e592f9c439f"
+          "size": 2744,
+          "sha256": "6987e78fe2e7327500da1029e30c2b767df059aec1ade267ca72525c4a208646"
+        },
+        {
+          "path": "starter/project/layout-bento-grid.dc.html",
+          "size": 8322,
+          "sha256": "e92fe0baf75a264cfaf8860ff4bb5ab6db497e8941d16312fce802cfb8bd5340"
+        },
+        {
+          "path": "starter/project/layout-book-cover.dc.html",
+          "size": 6746,
+          "sha256": "186b3c35d3e2f52716585e5c620ece3ed236e6e6e94bcd5928f682458489ddae"
+        },
+        {
+          "path": "starter/project/layout-journal-notes.dc.html",
+          "size": 7842,
+          "sha256": "5c3afd90c95800601aa52f5fe352f72f61aad6317465757a1ecf6cd835ca2414"
+        },
+        {
+          "path": "starter/project/layout-mindmap-canvas.dc.html",
+          "size": 11113,
+          "sha256": "df125957e6ac1488118ab0d3163e5399d403a6e398f7a5e764d244f5cac78751"
+        },
+        {
+          "path": "starter/project/layout-quote-poster.dc.html",
+          "size": 4582,
+          "sha256": "07587b77e830df5c55bb50745906af90ad8f8d39c60b1485c98271901d5f933e"
+        },
+        {
+          "path": "starter/project/layout-vs-contrast.dc.html",
+          "size": 8506,
+          "sha256": "83f0a8c2fa3a01d08898ac9bf673b60995a47fdfea1326118df202418e177797"
         }
       ],
-      "digest": "31b0d4f8be42a5082c2c7c27b033eefc804d697705607a451a30e20430ea9918"
+      "digest": "b6e9221e887cc446658c594f40611b50d913e05c20668d4d607d5f52e7627a1f"
     },
     {
       "ref": {
