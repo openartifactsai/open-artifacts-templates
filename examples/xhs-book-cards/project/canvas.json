@@ -2,33 +2,164 @@
   "v": 3,
   "createdOnFiles": {
     "v": 1,
-    "at": "2026-12-20T09:40:00Z"
+    "at": "2026-12-20T12:00:00Z"
   },
-  "title": "《富兰克林自传》精读卡",
+  "title": "《孙子兵法》暗夜精读卡",
   "launch": {
     "view": "canvas",
     "page": "cards"
   },
   "pages": [
-    { "id": "cards", "name": "精读卡 Cards" },
-    { "id": "styles", "name": "配色 Styles" }
+    {
+      "id": "cards",
+      "name": "精读卡 Cards"
+    },
+    {
+      "id": "layouts",
+      "name": "版式库 Layouts"
+    },
+    {
+      "id": "styles",
+      "name": "配色库 Styles"
+    }
   ],
   "boards": {
-    "Main.dc.html": { "page": "cards", "x": 0, "y": 0, "w": 1080, "h": 1440, "title": "01-用一个小本子管住自己" },
-    "02-virtues-axe.dc.html": { "page": "cards", "x": 1160, "y": 0, "w": 1080, "h": 1440, "title": "02-十三美德顺序与斑点斧头" },
-    "03-ledger-focal.dc.html": { "page": "cards", "x": 2320, "y": 0, "w": 1080, "h": 1440, "title": "03-每日复盘账本与十三周系统" },
-    "04-humility-junto.dc.html": { "page": "cards", "x": 3480, "y": 0, "w": 1080, "h": 1440, "title": "04-谦逊表达与共济社学习圈" },
-    "05-trust-civic.dc.html": { "page": "cards", "x": 4640, "y": 0, "w": 1080, "h": 1440, "title": "05-信用资本与公共杠杆" },
-    "06-closing.dc.html": { "page": "cards", "x": 5800, "y": 0, "w": 1080, "h": 1440, "title": "06-从自我实验到六道启动检验" },
-    "Styles.dc.html": { "page": "styles", "x": 0, "y": 0, "w": 1600, "h": 1240, "title": "Styles 十套内置配色库" }
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1440,
+      "title": "01 打赢之前，先把胜负算清",
+      "page": "cards"
+    },
+    "02-mindmap.dc.html": {
+      "x": 1160,
+      "y": 0,
+      "w": 1080,
+      "h": 1440,
+      "title": "02 一图看懂十三篇",
+      "page": "cards"
+    },
+    "03-vs-contrast.dc.html": {
+      "x": 2320,
+      "y": 0,
+      "w": 1080,
+      "h": 1440,
+      "title": "03 莽夫之战vs孙子之战",
+      "page": "cards"
+    },
+    "04-momentum-focal.dc.html": {
+      "x": 3480,
+      "y": 0,
+      "w": 1080,
+      "h": 1440,
+      "title": "04 千仞转石与奇正相生",
+      "page": "cards"
+    },
+    "05-water-detour.dc.html": {
+      "x": 4640,
+      "y": 0,
+      "w": 1080,
+      "h": 1440,
+      "title": "05 兵形象水与以迂为直",
+      "page": "cards"
+    },
+    "06-bento-tempo.dc.html": {
+      "x": 5800,
+      "y": 0,
+      "w": 1080,
+      "h": 1440,
+      "title": "06 风林火山四种节奏",
+      "page": "cards"
+    },
+    "07-quote-know.dc.html": {
+      "x": 6960,
+      "y": 0,
+      "w": 1080,
+      "h": 1440,
+      "title": "07 知彼知己四象限",
+      "page": "cards"
+    },
+    "08-closing.dc.html": {
+      "x": 8120,
+      "y": 0,
+      "w": 1080,
+      "h": 1440,
+      "title": "08 开战前的六道庙算",
+      "page": "cards"
+    },
+    "layout-book-cover.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 1440,
+      "title": "版式A 复古报刊封面与档案",
+      "page": "layouts"
+    },
+    "layout-vs-contrast.dc.html": {
+      "x": 1160,
+      "y": 0,
+      "w": 1080,
+      "h": 1440,
+      "title": "版式B 高反差冲突对比卡",
+      "page": "layouts"
+    },
+    "layout-quote-poster.dc.html": {
+      "x": 2320,
+      "y": 0,
+      "w": 1080,
+      "h": 1440,
+      "title": "版式C 暗夜鎏金大金句卡",
+      "page": "layouts"
+    },
+    "layout-bento-grid.dc.html": {
+      "x": 3480,
+      "y": 0,
+      "w": 1080,
+      "h": 1440,
+      "title": "版式D 瑞士网格四格要点卡",
+      "page": "layouts"
+    },
+    "layout-mindmap-canvas.dc.html": {
+      "x": 4640,
+      "y": 0,
+      "w": 1080,
+      "h": 1440,
+      "title": "版式E 单页全书思维导图",
+      "page": "layouts"
+    },
+    "layout-journal-notes.dc.html": {
+      "x": 5800,
+      "y": 0,
+      "w": 1080,
+      "h": 1440,
+      "title": "版式F 方格纸手账笔记卡",
+      "page": "layouts"
+    },
+    "Styles.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1600,
+      "h": 1240,
+      "title": "Styles 十套内置配色库",
+      "page": "styles"
+    }
   },
   "order": [
     "Main.dc.html",
-    "02-virtues-axe.dc.html",
-    "03-ledger-focal.dc.html",
-    "04-humility-junto.dc.html",
-    "05-trust-civic.dc.html",
-    "06-closing.dc.html",
+    "02-mindmap.dc.html",
+    "03-vs-contrast.dc.html",
+    "04-momentum-focal.dc.html",
+    "05-water-detour.dc.html",
+    "06-bento-tempo.dc.html",
+    "07-quote-know.dc.html",
+    "08-closing.dc.html",
+    "layout-book-cover.dc.html",
+    "layout-vs-contrast.dc.html",
+    "layout-quote-poster.dc.html",
+    "layout-bento-grid.dc.html",
+    "layout-mindmap-canvas.dc.html",
+    "layout-journal-notes.dc.html",
     "Styles.dc.html"
   ],
   "notes": {},

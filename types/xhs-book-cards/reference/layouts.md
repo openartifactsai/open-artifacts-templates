@@ -83,6 +83,9 @@ Mix at least 3 of these **4 column micro-rhythms** inside magazine spreads so tw
 
 1. **Zero clipping & zero voids**: `scrollHeight <= 1440` on every artboard; no text touches the footer; `gapAboveBottom`
    sits between **`40 px` and `175 px`** on magazine columns (flag `< 24 px` as cramped and `> 200 px` as too sparse).
+   The other layouts get the same check: no empty band taller than ~200 px between a cover's blocks, inside a mind-map
+   panel, or inside a stretched (`flex: 1`) bento tile or VS row. Fill it with real content (a stats strip, a second
+   line per node, a "用错了" line, a large decorative glyph behind the text) or shrink the box; never stretch it empty.
 2. **Column & grid alignment**: Twin-column top headings start on the exact same `y`; bottom boxes align horizontally;
    Bento tiles and VS rows stretch cleanly (`flex: 1`) with even gaps.
 3. **SVG clarity**: Zero `<text>` overlaps, **zero lines/curves/polygon edges slicing through text** (use an opaque
