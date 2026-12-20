@@ -4,8 +4,9 @@
 #
 # Two runtimes check them. `main`: the main branch of openartifactsai/open-artifacts, built from source, on every push,
 # pull request and day, so a change there that breaks a template shows here before it is released. `release`: the
-# latest published @openartifactsai/cli, the one people have installed (skipped, with a notice, while the latest
-# release cannot read templates yet).
+# latest published @openartifactsai/cli, the one people have installed. A runtime from before templates has no
+# `marketplace build` command: its template and lock checks are skipped with a notice (the examples, which use only the
+# built-in types' own checks, still run), and they start by themselves once it has one.
 name: Check
 
 on:
@@ -53,7 +54,24 @@ jobs:
       - name: Use a fresh Open Artifacts home
         run: echo "OPEN_ARTIFACTS_HOME=$RUNNER_TEMP/open-artifacts-home" >> "$GITHUB_ENV"
 
+      - name: Check the examples with their built-in types
+        run: |
+          node platform/artifact-types/docs/scripts/cli.mjs check examples/translate/docs
+          node platform/artifact-types/design/scripts/cli.mjs check examples/xhs-book-cards
+          node platform/artifact-types/slides/scripts/cli.mjs check examples/tech-talk-deck
+          node platform/artifact-types/docs/scripts/cli.mjs check examples/podcast-digest/docs
+
+      - name: See whether it reads templates
+        id: reads
+        run: |
+          if node platform/packages/daemon/src/bin/open-artifacts.ts --help 2>&1 | grep -q 'marketplace build'; then
+            echo "yes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::open-artifacts main ($(git -C platform rev-parse --short HEAD)) does not read templates yet; checked the examples only."
+          fi
+
       - name: Check every template as a shared type
+        if: steps.reads.outputs.yes == 'true'
         run: |
           status=0
           for dir in types/*/; do
@@ -63,14 +81,8 @@ jobs:
           done
           exit $status
 
-      - name: Check the examples with their built-in types
-        run: |
-          node platform/artifact-types/docs/scripts/cli.mjs check examples/translate/docs
-          node platform/artifact-types/design/scripts/cli.mjs check examples/xhs-book-cards
-          node platform/artifact-types/slides/scripts/cli.mjs check examples/tech-talk-deck
-          node platform/artifact-types/docs/scripts/cli.mjs check examples/podcast-digest/docs
-
       - name: Check marketplace.lock.json
+        if: steps.reads.outputs.yes == 'true'
         run: node platform/packages/daemon/src/bin/open-artifacts.ts marketplace build . --check
 
   release:
@@ -90,7 +102,6 @@ jobs:
       - name: Use a fresh Open Artifacts home
         run: echo "OPEN_ARTIFACTS_HOME=$RUNNER_TEMP/open-artifacts-home" >> "$GITHUB_ENV"
 
-      # A release from before templates has no marketplace command: nothing to check against yet.
       - name: See whether it reads templates
         id: reads
         run: |
