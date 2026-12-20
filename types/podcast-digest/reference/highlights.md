@@ -1,123 +1,94 @@
-# Highlights, the opening and the sections
+# Highlights digest craft
+
+Use this guide when writing the **Highlights Digest** tab (in `digest` mode or as Tab 1 of `both` mode).
 
 ## The reader
 
 Unless the person says otherwise, write for a curious, educated reader who follows the episode's field from the
-outside: they read the news and use the mainstream products, but have never worked in the field or learned its
-jargon. They are smart; they simply have not studied this. Do not explain what they know, and do not let a term
-they do not know stop them.
+outside: they read the news and use mainstream products, but have not studied the field's internal jargon. Do not
+over-explain what they already know, and do not let unexplained insider terms stop them.
 
-The person can name another reader ("for our engineers", "for my investors"). That changes what counts as a
-highlight, which terms need explaining and how far each idea is unpacked.
+If the person names a specific audience (`"for our engineers"`, `"给投资人看"`), adapt which takeaways come first,
+which terms need explaining and how deeply mechanics are unpacked.
 
 ## Picking the highlights
 
-Ask: if the reader could hear only two or three things from this episode, which would they be?
+Ask: if the reader could remember only **two to four things** from this episode, which would they be?
 
-- Good highlights: a judgment that runs against what most people assume, detail only someone who was there could
-  give, a practice the reader could use, and the cases and numbers that back these up.
-- Not highlights, however long they ran: pleasantries, common knowledge, vague predictions, views already worn out
-  elsewhere.
-- Choose from the reader's seat, not an insider's. What only insiders care about goes late, or into the closing
-  sentences.
-- Two or three is normal; four is the most. If every topic looks equally important, you have not understood the
-  episode yet: read it again.
-
-For each highlight, find the reader's question it answers: what they assumed that the guest's experience
-contradicts, or what they are stuck on that the guest has a way through. That question is the way into the opening
-and into the section.
-
-Then sort the rest: material that supports a highlight goes into its section; material a reader may still want goes
-into the closing sentences; everything else is dropped. The test for each piece: if it were cut, what would the
-reader lose?
+- **Strong highlights:** a judgment that runs against common assumptions, first-hand operational detail only someone in
+  the room could know, concrete cases/numbers/trade-offs, or a practice the reader can apply.
+- **Not highlights** (however long the speakers spent on them): pleasantries, generic truisms, vague hype, or talking
+  points already repeated everywhere.
+- **Order by reader value, not chronology.** Merge remarks about the same theme scattered across the episode. (The
+  companion `Transcript` tab preserves the episode's chronological flow.)
+- **Two or three is normal; four is the most.** If every chapter feels equally important, zoom out and identify the
+  real spine of the conversation.
 
 ## The opening
 
-Two or three short paragraphs, about 150–200 words (`brief`: one or two paragraphs, about 100). It has to tell the
-reader what the episode said that is worth keeping and how that touches their work or life.
+Two or three tight paragraphs directly beneath the opening metadata card (no heading), about 150–200 English words
+(~300–450 Chinese characters; `brief`: ~100 words / ~200 Chinese characters):
 
-- Start with the most valuable thing. Ways in: a concrete scene or story from the episode that carries the point; a
-  judgment set against the common belief; a question the reader is torn over that the episode answers; a surprising
-  number. Pick by what this episode offers.
-- Connect the points (because, so, but); do not list them.
-- Introduce the guest by the experience that makes their view worth hearing on this subject, in a clause, not a
-  résumé. Say what kind of conversation it is when it matters (peers comparing notes, a skeptic pressing an expert).
-- No "In this episode…", "This episode features…", no teasing (an answer follows its question within two or three
-  sentences), no inflating what the guest said.
-- Test it: replace the names. If the paragraph would fit another episode unchanged, it is a formula; rewrite it from
-  what is particular to this one.
+- Lead with the **most valuable takeaway** and why it touches the reader's work or thinking. A reader who stops after
+  the opening still leaves with the core.
+- Enter via a concrete scene, a surprising number, a counter-intuitive judgment, or a tension the reader cares about.
+- Connect the core points causally (`because`, `so`, `yet`) rather than listing them like a table of contents.
+- Introduce the guest by the specific experience that earns them credibility here (one clause, not a résumé).
+- Avoid clichés: never open with `"In this episode..."`, `"本期播客邀请了..."`, empty teasing, or hype.
+- **Specificity test:** Swap out the guest's name — if the opening could describe any episode in the genre, rewrite it.
 
 ## The sections
 
-One section per highlight, most valuable first. Each explains its highlight fully: the speaker's conclusion, what it
-rests on (their argument, first-hand experience, cases, numbers) and what a reader could take from it. Length follows
-value: the first section may run four or five paragraphs, a lesser one two.
+One `##` section per highlight, most valuable first:
 
-- The heading states the section's conclusion, so a reader who scans only the headings still learns something.
-- Paragraphs, not lists. Name the speaker with neutral verbs (said, thinks, in her view), not verbs that add an
-  attitude (admitted, confessed, bluntly said).
-- Name the source of a claim in passing when it adds weight ("in the first two months of the new rota"), not the
-  speaker's whole career.
-- A host's challenge, figure or analogy is the host's: say so.
-- The guest's own analogy is often the best explanation there is: use it where its point is, not as a curiosity at
-  the end.
-- Where a reader will ask the obvious next question and the conversation did not answer it, say so in one neutral
-  sentence ("She did not say how the team looks for other gaps of the same kind"). Do not answer it on the speaker's
-  behalf.
-
-## Terms and names
-
-For each term, product, company, person and event, decide whether the reader needs it to follow the point:
-
-- Not needed: leave it out. Most tools, frameworks and passing names are here.
-- Needed only for its meaning: say what it means in plain words, without the term.
-- Needed: keep it and explain it in one sentence the first time it appears (what it is and why it matters here), in
-  words the reader can picture, not in other terms.
-
-More than two or three explained terms in one paragraph means the writing is too close to the transcript: step back
-and say what the thing is and why it matters.
+- **Headings state conclusions**, not vague topics (`"Why abandoning a finished AI browser unlocked Cursor's
+  breakthrough"` or `"放弃已完工的 AI 浏览器，才是赢得时间窗口的关键"`, never `"On pivoting"` or `"关于转型"`).
+- **Rich narrative paragraphs** (not bullet dumps): state the speaker's conclusion, the evidence/story/numbers behind
+  it, and its practical implication. Use a Markdown table or native visual only when structured comparison or data
+  genuinely clarifies.
+- **Neutral attribution:** Keep speakers distinct (`said`, `argues`, `in her view` / `认为`, `回忆`, `指出`); avoid
+  editorializing verbs (`admitted`, `confessed`, `brilliantly argued`).
+- **Note gaps neutrally:** When a reader will immediately ask `"how exactly?"` and the conversation did not answer it,
+  say so in one neutral sentence (`"He did not specify how they measure..."`). Never fill in gaps from guesswork.
+- **Plain language for jargon:** Drop unneeded insider terms; paraphrase minor ones; explain essential terms once,
+  when they first appear, in words a reader can picture. (In `deep` / multi-tab docs, collect them in `People & terms`.)
+- **Weave visuals purposefully:** Place 1–3 high-impact visuals across the digest (e.g., an establishing video
+  screenshot, a native Docs data chart for concrete numbers, an editable SVG diagram for a mental model, or an
+  overview AI infographic when enabled) — never decorate every heading mechanically.
 
 ## The ending
 
-When the last section is done, the digest ends: no recap, no "In short", no lesson. Anything else a reader may want
-goes in three or four sentences under a last heading ("Also in the episode"), without a verdict on the episode. Then
-the source line (`reference/doc-shape.md`).
+Stop cleanly when the last highlight lands — no `"In summary"`, no moralizing wrap-up, no `"Hope this helps"`.
 
-## Length
+- Add **`## Also in the episode`** (`## 节目里还聊到`, 3–4 tight sentences) only if genuinely useful points did not
+  warrant a full highlight section.
+- End with `---`, the italicized source line, and timed footnotes `[^1]` for direct quotations.
 
-| `length` | Words | Holds |
+## Length tiers (`depth`)
+
+| `depth` | English words (Chinese chars ≈ 2×) | Holds |
 | --- | --- | --- |
-| `brief` | 300–600 | The opening and two highlights, each a short section; no closing sentences unless something important is left |
-| `standard` | 600–1,500 | The opening, two or three highlights, the closing sentences |
-| `deep` | 1,500–3,000 | The opening, three or four highlights told fully with their cases and numbers, the closing sentences, and the People and terms tab |
+| `brief` | 300–600 words (600–1,200 字) | Opening + 2 highlights; concise visuals (0–1); closing sentences only if vital |
+| `standard` | 600–1,500 words (1,200–3,000 字) | Opening + 2–3 highlights + 1–3 purposeful visuals + closing sentences |
+| `deep` | 1,500–3,000 words (3,000–6,000 字) | Opening + 3–4 deep highlights with full cases/numbers + 2–4 purposeful visuals + closing sentences + **`People & terms` tab** |
 
-Length follows the value of the highlights, not the length of the recording: a thin episode gets a short digest
-whatever was chosen, and your reply says so in a line. Explaining a point clearly to an outsider takes words; they
-are paid for by the detail you cut.
+Length tracks actual substance, not runtime: a thin episode gets a concise digest regardless of depth (mention this in
+one line at handover).
 
 ## Avoid
 
-- Following the episode's order or chapters, or covering every topic at equal length.
-- Opening with the guest's biography.
-- Background from memory that could have been checked.
-- Carrying over every tool, framework and passing name.
-- Lists in the body.
-- Every paragraph starting with the guest's name.
-- Empty praise ("renowned expert", "deep insight"): say what the person did.
-- Fancy verbs where the ordinary one says the same ("forged", "unpacked", "dove into").
-- Evaluation slipped into the retelling: "better still", "ironically", "remarkably".
-- Anything the transcript does not contain, above all a person's title, history or achievements filled in by guess.
+- Retelling the episode chronologically in the Highlights tab (that belongs in the `Transcript` tab).
+- Slipping your own opinions, advice, first-person voice, or evaluative adverbs (`remarkably`, `ironically`, `绝妙的是`).
+- Opening with a biography or empty praise (`renowned expert`, `顶级大咖`).
+- Bullet-list walls in body prose or generic headings (`Part 1`, `Key takeaways`).
+- Inventing numbers, titles, or facts absent from the transcript and verified background.
 
-## Before you hand it over
+## Final checklist (before handover)
 
-- Does the opening alone tell the reader the two or three things worth keeping, and how they touch the reader?
-- Replace the names in the opening: does it still fit only this episode?
-- Read only the headings: do they give each section's conclusion, most valuable first?
-- Is there a sentence that is your opinion, advice or experience, or a first person? Remove it.
-- Can the reader always tell the guest's words from the host's? Is every named person backed by two signals, every
-  line pinned on the right speaker?
-- Is every gap noted neutrally, not filled in?
-- Is every term left in needed and explained once? Would the reader stop anywhere to look something up?
-- Is every piece of background from the transcript, the show's page or a check you made?
-- Is every quotation short, exact, attributed and timed, and the source line in place?
-- Is the length right for `length`, and is the whole digest in the person's language?
+- Does the opening alone deliver the 2–4 things worth keeping and why they matter?
+- Do the `##` headings alone tell the episode's conclusions, most valuable first?
+- Is every claim accurately attributed to the right speaker, with zero ungrounded opinions?
+- Is the **entire** tab (title, metadata, prose, charts, SVG labels, captions, source line, footnotes) in the user's
+  preferred `language`?
+- Are all quotations short, exact, attributed and timed in footnotes, and is the source line present?
+- Have all uploaded screenshots and generated images been visually inspected for quality and relevance?

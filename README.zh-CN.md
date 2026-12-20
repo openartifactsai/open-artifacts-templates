@@ -11,7 +11,7 @@
 | [`translate`](types/translate/) | docs、page | 可以细读、逐段修改的译文，带术语表；快翻、普通、精翻三档 |
 | [`xhs-book-cards`](types/xhs-book-cards/) | design | 6–10 张小红书精读卡：内置 10 套配色与 10 套经典版式（杂志、报刊、VS 对比、金句、四格、导图、手账）及专属图解 |
 | [`tech-talk-deck`](types/tech-talk-deck/) | slides | 按时长和听众定制、带演讲者备注的技术分享幻灯片 |
-| [`podcast-digest`](types/podcast-digest/) | docs | 先讲最值得记住的内容的播客、访谈导读 |
+| [`podcast-digest`](types/podcast-digest/) | docs | 按偏好语言生成的多标签页播客精华摘要与分章节精编文稿，内置视频嵌入、关键截图与内容图表 |
 
 ## 怎么用
 

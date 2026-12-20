@@ -13,7 +13,7 @@ commenting and exporting.
 | [`translate`](types/translate/) | docs, page | A translation to read closely and revise, with its glossary; quick, normal or refined |
 | [`xhs-book-cards`](types/xhs-book-cards/) | design | 6–10 Xiaohongshu reading cards with 10 curated palettes, 10 classic layout templates, bespoke diagrams and a closing self-check |
 | [`tech-talk-deck`](types/tech-talk-deck/) | slides | A tech talk sized to its time slot and audience, with speaker notes |
-| [`podcast-digest`](types/podcast-digest/) | docs | A digest of a podcast or interview that leads with what is worth keeping |
+| [`podcast-digest`](types/podcast-digest/) | docs | Multi-tab Highlights Digest & chaptered speaker Transcript in your preferred language, with video embed, screenshots, charts & diagrams |
 
 ## Using it
 

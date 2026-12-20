@@ -1,0 +1,470 @@
+{
+  "rev": 2,
+  "blocks": [
+    {
+      "id": "iyub3he3qu3.12915",
+      "type": "paragraph",
+      "attrs": {
+        "heading": 1
+      },
+      "inline": [
+        {
+          "id": "iyub3he3qu3.12916",
+          "text": "People & terms"
+        }
+      ]
+    },
+    {
+      "id": "iyub3he3qu3.12930",
+      "type": "paragraph",
+      "attrs": {
+        "heading": 2
+      },
+      "inline": [
+        {
+          "id": "iyub3he3qu3.12931",
+          "text": "Speakers"
+        }
+      ]
+    },
+    {
+      "id": "iyub3he3qu3.12939",
+      "type": "table",
+      "children": [
+        {
+          "id": "iyub3he3qu3.12940",
+          "type": "tableRow",
+          "children": [
+            {
+              "id": "iyub3he3qu3.12941",
+              "type": "cell",
+              "attrs": {
+                "header": true
+              },
+              "children": [
+                {
+                  "id": "iyub3he3qu3.12942",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "iyub3he3qu3.12943",
+                      "text": "Name"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "iyub3he3qu3.12947",
+              "type": "cell",
+              "attrs": {
+                "header": true
+              },
+              "children": [
+                {
+                  "id": "iyub3he3qu3.12948",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "iyub3he3qu3.12949",
+                      "text": "Who they are"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "iyub3he3qu3.12961",
+              "type": "cell",
+              "attrs": {
+                "header": true
+              },
+              "children": [
+                {
+                  "id": "iyub3he3qu3.12962",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "iyub3he3qu3.12963",
+                      "text": "Role in this episode"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "iyub3he3qu3.12983",
+          "type": "tableRow",
+          "children": [
+            {
+              "id": "iyub3he3qu3.12984",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "iyub3he3qu3.12985",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "iyub3he3qu3.12986",
+                      "text": "Dana Brooks",
+                      "marks": {
+                        "bold": true
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "iyub3he3qu3.12997",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "iyub3he3qu3.12998",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "iyub3he3qu3.12999",
+                      "text": "Host of "
+                    },
+                    {
+                      "id": "iyub3he3qu3.13007",
+                      "text": "The On-Call Hour",
+                      "marks": {
+                        "italic": true
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "iyub3he3qu3.13023",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "iyub3he3qu3.13024",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "iyub3he3qu3.13025",
+                      "text": "Interviewer; probes practical trade-offs, missed incidents, pay, and AI triage"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "iyub3he3qu3.13103",
+          "type": "tableRow",
+          "children": [
+            {
+              "id": "iyub3he3qu3.13104",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "iyub3he3qu3.13105",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "iyub3he3qu3.13106",
+                      "text": "Priya Raman",
+                      "marks": {
+                        "bold": true
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "iyub3he3qu3.13117",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "iyub3he3qu3.13118",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "iyub3he3qu3.13119",
+                      "text": "Head of Site Reliability Engineering at a ~120-engineer freight-booking software company"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "iyub3he3qu3.13207",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "iyub3he3qu3.13208",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "iyub3he3qu3.13209",
+                      "text": "Guest; led the 412-page audit, symptom alerts, and Monday handover changes"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iyub3he3qu3.13283",
+      "type": "paragraph",
+      "attrs": {
+        "heading": 2
+      },
+      "inline": [
+        {
+          "id": "iyub3he3qu3.13284",
+          "text": "Terms in plain words"
+        }
+      ]
+    },
+    {
+      "id": "iyub3he3qu3.13304",
+      "type": "table",
+      "children": [
+        {
+          "id": "iyub3he3qu3.13305",
+          "type": "tableRow",
+          "children": [
+            {
+              "id": "iyub3he3qu3.13306",
+              "type": "cell",
+              "attrs": {
+                "header": true
+              },
+              "children": [
+                {
+                  "id": "iyub3he3qu3.13307",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "iyub3he3qu3.13308",
+                      "text": "Term"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "iyub3he3qu3.13312",
+              "type": "cell",
+              "attrs": {
+                "header": true
+              },
+              "children": [
+                {
+                  "id": "iyub3he3qu3.13313",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "iyub3he3qu3.13314",
+                      "text": "Plain-language explanation"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "iyub3he3qu3.13340",
+          "type": "tableRow",
+          "children": [
+            {
+              "id": "iyub3he3qu3.13341",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "iyub3he3qu3.13342",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "iyub3he3qu3.13343",
+                      "text": "Error budget",
+                      "marks": {
+                        "bold": true
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "iyub3he3qu3.13355",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "iyub3he3qu3.13356",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "iyub3he3qu3.13357",
+                      "text": "The small share of failures a service is allowed over a rolling window (e.g., 0.5% allowed failure for a 99.5% 30-day target), used to decide when degradation is fast enough to wake a human"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "iyub3he3qu3.13546",
+          "type": "tableRow",
+          "children": [
+            {
+              "id": "iyub3he3qu3.13547",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "iyub3he3qu3.13548",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "iyub3he3qu3.13549",
+                      "text": "Symptom vs. cause alert",
+                      "marks": {
+                        "bold": true
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "iyub3he3qu3.13572",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "iyub3he3qu3.13573",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "iyub3he3qu3.13574",
+                      "text": "A "
+                    },
+                    {
+                      "id": "iyub3he3qu3.13576",
+                      "text": "cause",
+                      "marks": {
+                        "italic": true
+                      }
+                    },
+                    {
+                      "id": "iyub3he3qu3.13581",
+                      "text": " alert watches internal health (CPU, disk, queue length); a "
+                    },
+                    {
+                      "id": "iyub3he3qu3.13641",
+                      "text": "symptom",
+                      "marks": {
+                        "italic": true
+                      }
+                    },
+                    {
+                      "id": "iyub3he3qu3.13648",
+                      "text": " alert watches what customers actually experience (searching, booking, receiving confirmations)"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "iyub3he3qu3.13743",
+          "type": "tableRow",
+          "children": [
+            {
+              "id": "iyub3he3qu3.13744",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "iyub3he3qu3.13745",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "iyub3he3qu3.13746",
+                      "text": "Monday handover",
+                      "marks": {
+                        "bold": true
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "iyub3he3qu3.13761",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "iyub3he3qu3.13762",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "iyub3he3qu3.13763",
+                      "text": "A 15-minute weekly review where the outgoing on-call engineer reviews every page and holds final veto power over alerts that should not have woken them"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "iyub3he3qu3.13914",
+          "type": "tableRow",
+          "children": [
+            {
+              "id": "iyub3he3qu3.13915",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "iyub3he3qu3.13916",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "iyub3he3qu3.13917",
+                      "text": "Demoting an alert",
+                      "marks": {
+                        "bold": true
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "iyub3he3qu3.13934",
+              "type": "cell",
+              "children": [
+                {
+                  "id": "iyub3he3qu3.13935",
+                  "type": "paragraph",
+                  "inline": [
+                    {
+                      "id": "iyub3he3qu3.13936",
+                      "text": "Downgrading a noisy wake-up page into a working-hours ticket or morning report rather than deleting visibility altogether"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

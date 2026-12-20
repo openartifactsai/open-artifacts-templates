@@ -1,70 +1,149 @@
-# The doc's shape
+# Document layout & multi-tab architecture
 
-There is no starter: you make the doc with the docs type's create call, as its instructions say, skeleton first.
+There is no starter file: create the doc with the `docs` type's `create` call (skeleton first with `pending` blocks,
+then fill section by section).
 
-## The skeleton
+## Multi-tab birth skeleton (`both` mode)
+
+When creating a multi-tab doc (`Highlights` + `Transcript`, optionally + `People & terms`), create the tabs in the
+initial `batch`, rename Tab 1 (`$lid:f`) to its real name, and set `["display", "tabsLocation"]` to `"left"` so the
+tab sidebar is immediately visible on the page.
+
+Example (Simplified Chinese output — localize every tab name and label to the target `language`):
 
 ```json
 {
-  "name": "How one on-call team cut its pages from 30 a week to 8",
+  "name": "Cursor CEO 深度访谈：超越代码、超级智能体与产品品位",
   "doc": {
-    "markdown": "# How one on-call team cut its pages from 30 a week to 8\n\n*The On-Call Hour*, episode 42, “Fewer pages, better sleep” · <?oa block date?> · Host Dana Brooks, guest Priya Raman · [Episode page](https://example.com/episodes/42)\n\n<?oa block opening?>\n\n<?oa block s1?>\n\n<?oa block s2?>\n\n<?oa block s3?>\n\n<?oa block rest?>",
+    "markdown": "# Cursor CEO 深度访谈：超越代码、超级智能体与产品品位\n\n![Cursor CEO: Going Beyond Code](https://www.youtube.com/watch?v=oOylEw3tPQ8)\n\n> **原视频**：[Cursor CEO: Going Beyond Code（YouTube · 37:29）](https://www.youtube.com/watch?v=oOylEw3tPQ8) · 发布于 <?oa block pubdate?>\\\n> **嘉宾与主持**：Michael Truell（Cursor / Anysphere 联合创始人兼 CEO）｜主持：Garry Tan（Y Combinator CEO）\\\n> **章节直达**：[00:00 开场](https://www.youtube.com/watch?v=oOylEw3tPQ8&t=0s) · [03:40 Vibe Coding 隐忧](https://www.youtube.com/watch?v=oOylEw3tPQ8&t=220s) · [09:40 为何品位依然重要](https://www.youtube.com/watch?v=oOylEw3tPQ8&t=580s) · [13:30 创业起点与放弃 CAD](https://www.youtube.com/watch?v=oOylEw3tPQ8&t=810s) · [31:00 早期招聘与护城河](https://www.youtube.com/watch?v=oOylEw3tPQ8&t=1860s)\\\n> **导读说明**：本标签页为精华摘要；完整分章节对话实录见 <?oa block transcriptTab?>，人物与术语对照见 <?oa block glossaryTab?>。原视频为英文，本文以简体中文撰写。\n\n<?oa block opening?>\n\n<?oa block h1?>\n\n<?oa block h2?>\n\n<?oa block h3?>\n\n<?oa block closing?>",
     "blocks": {
-      "date": { "type": "date", "value": "2026-12-15" },
-      "opening": { "type": "pending", "intent": "Opening: what is worth keeping and why it matters" },
-      "s1": { "type": "pending", "intent": "Highlight 1: a page must be urgent, actionable and noticed by customers" },
-      "s2": { "type": "pending", "intent": "Highlight 2: the person woken up decides whether an alert stays" },
-      "s3": { "type": "pending", "intent": "Highlight 3: alerts on what customers feel, not on causes" },
-      "rest": { "type": "pending", "intent": "Also in the episode, then the source line" }
+      "pubdate": { "type": "date", "value": "2025-05-14" },
+      "transcriptTab": { "type": "mention", "ref": "file/$lid:transcript" },
+      "glossaryTab": { "type": "mention", "ref": "file/$lid:glossary" },
+      "opening": { "type": "pending", "intent": "Opening: the core thesis and why it matters to the reader" },
+      "h1": { "type": "pending", "intent": "Highlight 1 with supporting screenshot or diagram" },
+      "h2": { "type": "pending", "intent": "Highlight 2 with evidence and data chart" },
+      "h3": { "type": "pending", "intent": "Highlight 3" },
+      "closing": { "type": "pending", "intent": "Also in the episode + source credit + timed footnotes" }
     }
-  }
+  },
+  "batch": [
+    { "$lid": "transcript", "verb": "create", "object": "file", "payload": { "name": "精编文稿" } },
+    {
+      "verb": "create",
+      "object": "node",
+      "payload": {
+        "parent": { "object": "file", "id": "$lid:transcript" },
+        "markdown": "# Cursor CEO 深度访谈实录：从放弃 CAD 到重塑软件工程\n\n![Cursor CEO: Going Beyond Code](https://www.youtube.com/watch?v=oOylEw3tPQ8)\n\n> **原视频**：[Cursor CEO: Going Beyond Code（YouTube · 37:29）](https://www.youtube.com/watch?v=oOylEw3tPQ8) · 发布于 <?oa block tdate?>\\\n> **对话嘉宾**：Garry Tan（Y Combinator 总裁兼 CEO，主持）× Michael Truell（Anysphere / Cursor 联合创始人兼 CEO）\\\n> **阅读说明**：按主题章节与发言人精编的完整实录（译自英文原声），保留一手细节与表达张力，剔除口语冗余与转写错漏；要点提炼见 <?oa block digestTab?>。\n\n```toc\n```\n\n<?oa block c1?>\n\n<?oa block c2?>\n\n<?oa block c3?>\n\n<?oa block c4?>",
+        "blocks": {
+          "tdate": { "type": "date", "value": "2025-05-14" },
+          "digestTab": { "type": "mention", "ref": "file/$lid:f" },
+          "c1": { "type": "pending", "intent": "Chapter 1: Going beyond code & the limits of vibe coding" },
+          "c2": { "type": "pending", "intent": "Chapter 2: Superhuman agent bottlenecks & why taste matters" },
+          "c3": { "type": "pending", "intent": "Chapter 3: Origin story — abandoning CAD & pivoting to Cursor" },
+          "c4": { "type": "pending", "intent": "Chapter 4: Early hiring, hacker culture & AI coding moats" }
+        }
+      }
+    },
+    { "$lid": "glossary", "verb": "create", "object": "file", "payload": { "name": "人物与术语" } },
+    {
+      "verb": "create",
+      "object": "node",
+      "payload": {
+        "parent": { "object": "file", "id": "$lid:glossary" },
+        "markdown": "# 人物、公司与术语对照\n\n<?oa block g1?>",
+        "blocks": {
+          "g1": { "type": "pending", "intent": "Verified speaker bios, mentioned companies/products and plain-language glossary" }
+        }
+      }
+    },
+    {
+      "verb": "update",
+      "ref": { "object": "project", "id": "$lid:p" },
+      "payload": {
+        "kind": "patch",
+        "patch": [
+          { "op": "set", "path": ["tabs", "$lid:f", "name"], "value": "精华摘要" },
+          { "op": "set", "path": ["display", "tabsLocation"], "value": "left" }
+        ]
+      }
+    }
+  ]
 }
 ```
 
-A pending block stands alone on its line, so a section's heading arrives with its text: replace each pending block
-with `## <the conclusion>` and its paragraphs, one per update.
+> **Note on line breaks inside blockquotes:** Use a trailing backslash (`\`) at the end of lines inside the metadata
+> blockquote so each metadata field sits cleanly on its own compact line rather than sprawling into separate boxes.
+>
+> **Tab naming:** Always rename the first tab (`$lid:f`) to its real localized name (`精华摘要` / `精编文稿` or
+> `Highlights` / `Transcript`) — even in single-tab mode — rather than leaving bare `Tab 1`. Turn on
+> `["display", "tabsLocation"] = "left"` whenever the doc has 2+ tabs.
 
-## The parts, in order
+## Anatomy of each tab
 
-1. **Title** (`#`): the digest's own headline, stating its core point ("How one on-call team cut its pages from 30 a
-   week to 8"), not "Podcast summary" or the episode's title. It is also the doc's `name`.
-2. **Meta line**, one paragraph under the title: the show in italics, the episode's number and title in quotation
-   marks, the date as a `date` chip, the host and guests, and a link to the episode (or the page you read) when you
-   have one. Items separated by ` · `.
-3. **The opening**: two or three paragraphs, no heading.
-4. **One `##` section per highlight**, its heading stating the conclusion.
-5. **Also in the episode** (`##`), three or four sentences, only when there is something worth it.
-6. **A rule (`---`), then the source line** in italics: "*Source: The On-Call Hour, episode 42, host Dana Brooks,
-   guest Priya Raman. Quotations are word for word; everything else is summarised, not quoted.*"
-7. **Footnotes** for quotation times: the docs type numbers them and puts them after the rest of the tab.
+### Opening header (shared across Highlights and Transcript tabs)
 
-No table of contents, toggles or tables in the digest itself: it is read top to bottom. A picture only when the
-person gives you one they may use (the show's cover art from its own page, with credit, is fine when they ask).
+1. **Title (`#` H1):** An editorial headline stating the episode's real thesis — never bare `"Podcast summary"` or raw
+   YouTube clickbait. Matches the doc's `name` on Tab 1.
+2. **YouTube video embed** (whenever the source is a YouTube URL):
+   - Place `![<Original Video Title>](https://www.youtube.com/watch?v=<ID>)` directly under the H1 on its own line.
+   - Docs renders an inline playable YouTube player automatically — **never clip or re-encode the video**.
+   - If the source is a non-YouTube URL or an uploaded `.srt`/transcript file with no YouTube URL, omit the video
+     embed and put the episode link (if any) in the metadata card.
+3. **Opening metadata card** (one compact blockquote right below the video):
+   - **Highlights tab metadata card (keep compact: 3–4 lines):** Show/episode link + duration + `date` chip, verified speakers, and a 1-line reading note with `mention` chip links to companion tabs. Keeping Tab 1's metadata card tight brings the opening paragraph right above the fold. Put the full clickable chapter-jump bar (`&t=Xs`) on the **Transcript** tab (or include only 4–5 core jumps when `digest` is the sole tab).
+- **Transcript tab metadata card:** Source link + duration + `date` chip, speakers, 4–7 clickable `&t=<seconds>s` chapter jump links, and a 1-line reading note with cross-tab `mention` chip back to `Highlights`.
+4. **Automatic Table of Contents** (on the Structured Transcript tab, and on any long tab with 4+ sections):
+   - Place an empty fenced ` ```toc ``` ` block right under the metadata card. Docs automatically builds and updates a
+     clickable hierarchical outline from H2/H3 headings — never hand-write a manual bullet list of headings.
 
-## Deep: the People and terms tab
+### Tab 1: Highlights Digest (`Highlights` / `精华摘要`)
 
-For `length` `deep`, add a second tab in the same doc (the docs type's `reference/tabs.md`, In the birth), named
-"People and terms", and name the first tab "Digest". It holds two tables:
+1. Header (Title + YouTube embed + Metadata card).
+2. **Opening** (2–3 crisp paragraphs, no heading): lead with what is most worth keeping and how it touches the reader.
+3. **One `##` section per highlight** (2–4 highlights, ordered by reader value, headings stating conclusions).
+   Weave in 1–3 high-leverage visuals (a key video screenshot, a native Docs data chart, an editable SVG diagram, a
+   comparison table, or an overview AI infographic when enabled).
+4. **`## Also in the episode`** (`## 节目里还聊到`, 3–4 sentences, only when worthwhile).
+5. **Rule (`---`) + Source credit** in italics: show, episode, date, host/guests, what is directly quoted vs
+   paraphrased, and translation note if cross-language.
+6. **Footnotes (`[^1]`)** for timed quotations.
 
-| Name | Who they are | Why they matter here |
+### Tab 2 (or sole tab in `transcript` mode): Structured Transcript (`Transcript` / `精编文稿`)
+
+1. Header (Title + YouTube embed + Metadata card with clickable `&t=Xs` chapter jumps).
+2. Automatic ` ```toc ``` ` block.
+3. **Hierarchical chapters (`##` major chapters, `###` sub-sections for long episodes > 25 min)**:
+   - Major chapters (`## 第一章 · ...` / `## Chapter 1: ...` or crisp themed `##` headings with start timestamp link,
+     e.g. `## 1. Beyond the chat box ([01:00](https://www.youtube.com/watch?v=ID&t=60s))` or timestamp right under
+     the heading). Note: keep heading text clean so `toc` stays crisp — put clickable jump links in the metadata card
+     and/or a short italic timestamp line under each `##` chapter heading (`*本节对应原视频 [08:08](...&t=488s) – [25:46](...&t=1546s)*`).
+   - Speaker-attributed paragraphs (`**Speaker (Role):** ...` on first appearance, `**Speaker:** ...` thereafter; or
+     fluent first-person monologue chapters for solo lectures switching to explicit speaker labels for roundtable/Q&A).
+   - Inline **video screenshots** (`![caption](blob/<id>)` + short italicized caption with timestamp link), **editable
+     SVG diagrams**, **native Docs charts**, and **comparison tables** placed right where the speaker introduces a
+     framework, milestone or data point.
+4. **Rule (`---`) + Source & editorial note** in italics at the end.
+
+### Tab 3 (optional / `deep`): People & terms (`People & terms` / `人物与术语`)
+
+Two clean tables covering only people, organizations, products and terms actually discussed in the episode:
+
+| Name | Who they are | Role in this episode |
 | --- | --- | --- |
-| Priya Raman | Runs site reliability at a freight-booking software company | The guest; her team made the changes |
+| Michael Truell | Co-founder & CEO of Anysphere (maker of Cursor) | Guest; shares Cursor's origin story and view of post-code software |
 
-| Term | In plain words |
+| Term / Reference | Plain-language explanation |
 | --- | --- |
-| Error budget | The small share of failures a service is allowed over a period, set by its target |
+| Vibe coding | Building software by prompting an AI without reading or verifying the underlying code |
 
-Only people, companies and terms the digest mentions, each checked as `reference/speakers-and-sources.md` says. The
-digest's first mention can link to the tab with a `mention` chip when a reader will want it.
+## Localized typography & conventions
 
-`brief` and `standard` digests are one tab.
-
-## Writing in Chinese
-
-- Count characters: about two for each English word in this template's counts (standard: 1,200–3,000 characters).
-- Chinese punctuation in Chinese text (，。：；“”), a space between Chinese and Latin letters or digits, and the
-  names of people, companies and products in the form Chinese readers use, which is often the original spelling.
-  Do not coin a Chinese name for a person or product that has none.
-- The meta line and source line in Chinese too: "*来源：《The On-Call Hour》第 42 期，主持人 Dana Brooks，嘉宾
-  Priya Raman。引文为原话（本文作者译），其余为转述。*"
-- Quotations translated from another language say so in the footnote ("本文作者译").
+- **Simplified Chinese (`zh-CN`)**:
+  - Full-width Chinese punctuation (`，。：；“”（）`), a single space between Chinese characters and Latin letters or digits (`ARR 逼近 5000 万美元`, `Claude 3.7`).
+  - Keep people, company and product names in the form Chinese readers use (`Cursor`, `Garry Tan`, `Y Combinator`, `Anthropic`); never invent awkward Chinese transliterations.
+  - Localize tab names (`精华摘要`, `精编文稿`, `人物与术语`), figure labels (`图 1：...`), source credits (`*来源：...*`), and footnotes (`[^1]: 见原视频 05:46（译自英文原话）。`).
+- **English (`en`)**:
+  - Standard English punctuation, sentence-case headings, localized tab names (`Highlights`, `Transcript`, `People & terms`), figure labels (`Figure 1: ...`), and source notes (`*Source: ...*`).
+- **Other target languages (`ja`, `ko`, `es`, `fr`, `de`, `pt`, `zh-TW`)**:
+  - Follow each language's native punctuation, spacing and idiomatic register throughout every tab, diagram label and caption.
