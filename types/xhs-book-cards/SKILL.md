@@ -92,7 +92,7 @@ Every card shares a header (book and author, page number), a footer (the person'
 - Never invent numbers, studies, quotations or stories; what the book does not say does not go on a card.
 - No emoji in the cards, no stock photos and no picture of the book's cover unless the person gives you their own
   photo: the cover's picture slot is for that. A cover without a photo can carry a small drawing made of shapes and
-  type that echoes the book's idea, as the example in the gallery does.
+  type that echoes the book's idea, as the template's own example does.
 
 ## Sources, quotations and credit
 

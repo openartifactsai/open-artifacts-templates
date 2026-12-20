@@ -410,7 +410,7 @@
         {
           "path": "SKILL.md",
           "size": 8903,
-          "sha256": "985343c5be5758b2508e815df7ba5f7fbf1f32b59195e00a878ec5de87382075"
+          "sha256": "90d76abcc79999abcc9ca30f3d776122c271ead3386314134f1aad43e67ac03e"
         },
         {
           "path": "artifact-type.json",
@@ -508,7 +508,7 @@
           "sha256": "3b4986b9dc8b14c19a23486fd1db0797b22cbb1a4c66d08476fe2e592f9c439f"
         }
       ],
-      "digest": "8a5cb961dc51fbced2074b20b8c88f35f22d492e2fbd15c5df7bceae801fd726"
+      "digest": "31b0d4f8be42a5082c2c7c27b033eefc804d697705607a451a30e20430ea9918"
     },
     {
       "ref": {
