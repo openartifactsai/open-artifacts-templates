@@ -9,8 +9,8 @@
       "slug": "translate",
       "uid": "7009ef5d-8bf6-4e77-ac58-13d011a1b262",
       "name": "Translate",
-      "version": "1.1.0",
-      "description": "Turns a web address, some text or a document into a translation people can comment on and revise paragraph by paragraph, with its glossary kept beside it. Made as a doc (the default, with a Glossary tab, the original alternating with the translation when asked) or as a page (original, translation and side by side, aligned by paragraph; or a translated copy of a web page whose look matters). Three levels: quick, normal (analysis and glossary first) and refined (then review, revision and polish).",
+      "version": "2.0.0",
+      "description": "Turn any web page, X Article, blog post, text or document into a commentable translation with a consistent glossary. Works three ways: (1) Living Doc (default) preserving headings, links, cover and inline images, automatic TOC for long articles, and a separate Glossary tab; (2) Faithful Web Page capturing the original layout, stylesheets, images, SVGs, fonts, CSS/JS animations and interactive demos and translating them in place; (3) Three-view Bilingual Reader (Translation / Original / Side by …",
       "base": [
         "docs",
         "page"
@@ -20,6 +20,8 @@
         "translation",
         "translate an article",
         "translate a web page",
+        "translate interactive web page",
+        "translate webpage with animations",
         "bilingual",
         "side-by-side translation",
         "localize",
@@ -30,24 +32,31 @@
         "双语对照",
         "中英对照",
         "翻译文章",
+        "翻译长文",
         "翻译网页",
+        "网页保留原样翻译",
         "本地化"
       ],
-      "when": "The person wants an article, a web page, some text or a document translated into another language as something they will read closely, comment on and revise (a doc by default, or a page with original, translation and side-by-side views), optionally bilingual, with a glossary that stays with it.",
+      "when": "Translate a web page (keeping its layout, animations and interactive demos), an article, a post or a file into a living doc or bilingual reader page with a glossary.",
       "gallery": {
-        "title": "Turn any article into a translation you can comment on",
-        "summary": "Give a web address, some text or a document. Get a translation you revise paragraph by paragraph, bilingual if you like, with a glossary that keeps terms consistent. Quick, normal or refined.",
+        "title": "Translate any article or animated web page, ready to read & revise",
+        "summary": "Make a living doc (with original images, automatic TOC and Glossary tab), a faithful translated web page that keeps original animations and interactive demos, or a three-view bilingual reader. Quick, normal or refined.",
         "category": "writing",
         "tags": [
           "translation",
           "bilingual",
           "glossary",
+          "web-page",
+          "animations",
           "localization"
         ],
         "preview": [
           "preview/1.webp",
           "preview/2.webp",
-          "preview/3.webp"
+          "preview/3.webp",
+          "preview/4.webp",
+          "preview/5.webp",
+          "preview/6.webp"
         ],
         "needs": [],
         "related": [
@@ -67,14 +76,15 @@
           "label": "Original",
           "type": "source",
           "required": true,
-          "placeholder": "A web address, the text itself, or a file",
-          "help": "What to translate. A web address is read as it is now; a file stays with the translation."
+          "placeholder": "A web address (article, X Article, interactive blog), pasted text, or a file",
+          "help": "What to translate. Web pages are captured as rendered; uploaded files stay with the translation."
         },
         {
           "id": "to",
           "label": "Translate into",
           "type": "select",
           "options": [
+            "Match my language",
             "Simplified Chinese",
             "Traditional Chinese",
             "English",
@@ -86,14 +96,15 @@
             "Portuguese",
             "Russian"
           ],
-          "default": "Simplified Chinese"
+          "default": "Match my language",
+          "help": "Target language for the translation, headings, UI controls, captions and glossary."
         },
         {
           "id": "bilingual",
-          "label": "Bilingual (original beside the translation)",
+          "label": "Bilingual (keep original alongside translation)",
           "type": "boolean",
           "default": false,
-          "help": "Doc alternates original and translation; Page shows them side by side with view switching."
+          "help": "Doc: original quote above each translated paragraph; Web page: unobtrusive toggle to show original; Reader page: opens side by side."
         },
         {
           "id": "level",
@@ -111,13 +122,20 @@
       "templates": [
         {
           "id": "translate",
-          "name": "Translate it",
-          "prompt": "Translate {{source}} into {{to}}{{#bilingual}}, with each paragraph of the original next to its translation{{/bilingual}}. Level: {{level}}."
+          "name": "Translate as a doc (articles, posts, files)",
+          "prompt": "Translate {{source}} into {{to}} as a living doc preserving headings, inline links, cover and inline images, with an automatic table of contents for long articles and a Glossary tab{{#bilingual}}, pairing each original paragraph with its translation{{/bilingual}}. Level: {{level}}.",
+          "base": "docs"
         },
         {
           "id": "translate-web-page",
-          "name": "Translate a web page, keeping its look",
-          "prompt": "Translate the web page {{source}} into {{to}} as a page that keeps the original's layout, pictures and styles{{#bilingual}}, with the original of each paragraph one click away{{/bilingual}}. Level: {{level}}.",
+          "name": "Translate a web page (keep layout, animations & demos)",
+          "prompt": "Translate the web page {{source}} into {{to}} as a page that preserves the original's layout, stylesheets, images, SVGs, fonts, CSS/JS animations and interactive demos in place{{#bilingual}}, with an unobtrusive toggle to inspect the original text{{/bilingual}}, plus a top attribution bar and glossary.json. Level: {{level}}.",
+          "base": "page"
+        },
+        {
+          "id": "translate-reader",
+          "name": "Bilingual reader page (Translation / Original / Side by side)",
+          "prompt": "Translate {{source}} into {{to}} using the three-view reader page (Translation, Original, and paragraph-aligned Side-by-side views, with local media, collapsible outline and glossary.json){{#bilingual}}, opening in side-by-side view{{/bilingual}}. Level: {{level}}.",
           "base": "page"
         }
       ],
@@ -126,15 +144,17 @@
       "i18n": {
         "zh-CN": {
           "name": "翻译",
-          "title": "翻译（可以评论修改的译文）",
-          "summary": "给网址、文字或文档，得到一份能逐段评论修改、带术语表的译文。",
-          "description": "把网址、一段文字或一份文档翻成可以逐段评论、修改的译文，术语表跟着作品走。默认做成文档（标题、段落、列表、表格、图片、代码；需要时原文和译文逐段交替，另有「术语表」标签页），也可以做成页面（原文、译文、对照三个视图，按段落对齐，附 glossary.json；或者保留原网页样子的译文副本）。三档：快速（直接翻）、普通（先分析、建术语表）、精翻（再审校、修改、润色）。",
+          "title": "翻译（文档、原样动画网页或双语对照阅读页）",
+          "summary": "将文章、带动画交互的网页、长帖或文件翻译为图文文档（含目录与术语表）、原样动画网页或三视图双语阅读页。",
+          "description": "把网址、X 长文、交互式技术博客、文字或文档翻成可以逐段评论修改的译文，术语表跟着作品走。支持三种形态：（1）可编辑文档（默认）：完整保留封面与正文配图、原文超链接、长文自动目录，并单设「术语表」标签页，可选逐段双语交替；（2）原样网页译版：抓取原网页并原地翻译，完整保留排版、样式、图片、SVG、字体以及原始 CSS/JS 动画与交互演示，附顶部译文说明条与 glossary.json；（3）三视图双语阅读页：支持译文、原文、左右并排对照一键切换。提供快速、普通、精翻三档。",
           "gallery": {
-            "title": "把任何文章变成可以批注的译文",
-            "summary": "给网址、文字或文档，得到一份能逐段评论、修改的译文，可以双语对照，术语表让译名前后一致。快速、普通、精翻三档。",
+            "title": "把文章或带动画交互的网页变成可批注的精良译文",
+            "summary": "支持做成保留配图与自动目录的多标签页文档、保留原始排版与动画交互的原样网页译版，或可切换译文/原文/并排的双语阅读页。术语表保证前后一致，快翻、普通、精翻三档可选。",
             "tags": [
               "翻译",
               "双语对照",
+              "网页翻译",
+              "原样动效",
               "术语表",
               "本地化"
             ]
@@ -142,12 +162,14 @@
           "inputs": {
             "source": {
               "label": "原文",
-              "placeholder": "网址、文字本身或文件",
-              "help": "要翻译的内容。网址按现在的样子读取；文件会和译文放在一起。"
+              "placeholder": "网址（文章、X 长文、交互式博客）、直接粘贴文字或拖入文件",
+              "help": "要翻译的内容。网页会按渲染后的真实内容读取或抓取；上传的文件会和译文放在一起。"
             },
             "to": {
               "label": "译成",
+              "help": "译文正文、标题、交互控件、图注与术语表统一使用的目标语言。",
               "options": {
+                "Match my language": "自动（跟随对话语言）",
                 "Simplified Chinese": "简体中文",
                 "Traditional Chinese": "繁體中文",
                 "English": "英语",
@@ -161,8 +183,8 @@
               }
             },
             "bilingual": {
-              "label": "双语对照（原文放在译文旁边）",
-              "help": "文档为逐段交替对照；页面支持左右并排与三视图切换。"
+              "label": "双语对照（保留原文与译文对照）",
+              "help": "文档为原文与译文逐段交替；原样网页在顶部增加一键原文对照开关；双语阅读页默认打开左右并排视图。"
             },
             "level": {
               "label": "精细程度",
@@ -176,10 +198,13 @@
           },
           "templates": {
             "translate": {
-              "name": "翻译它"
+              "name": "翻译为文档（文章、长帖、文件）"
             },
             "translate-web-page": {
-              "name": "翻译网页，保留原样"
+              "name": "翻译网页（保留原样、动画与交互演示）"
+            },
+            "translate-reader": {
+              "name": "双语对照阅读页（译文 / 原文 / 并排对照）"
             }
           }
         }
@@ -187,13 +212,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 11889,
-          "sha256": "d196dad894e45f35fe9a1c499033015f1c42a72c551e77002b599d1b671622a4"
+          "size": 16360,
+          "sha256": "68bf85f038094104b8b46daf6e7711a855b9baa51c90e81d138922529dea7c11"
         },
         {
           "path": "artifact-type.json",
-          "size": 6620,
-          "sha256": "bebd62d13943b5de82d8b526181c20e5ffc61a68a0e17af06ff33173d916415b"
+          "size": 8749,
+          "sha256": "c9ce171d46e5fe07ebbf8ff00046f76f6eb4f85baef210c16bb3e35e515c6962"
         },
         {
           "path": "icon.svg",
@@ -202,33 +227,58 @@
         },
         {
           "path": "preview/1.webp",
-          "size": 114018,
-          "sha256": "01cc62f269e6080c8a9731a09bdd049f2d921dcc32ba9c12f150788e6e6be597"
+          "size": 59946,
+          "sha256": "d8abb781bdf53e55f2091076e1a31cc3f67af839430ea60a9822eee512e829ac"
         },
         {
           "path": "preview/2.webp",
-          "size": 89712,
-          "sha256": "6a1455a64cdad26869a0020f733c991d07280136e2896730e0de0e911381759b"
+          "size": 53798,
+          "sha256": "ad142a5502b0e91a5b23cd18086eaff6c63a24b29b62d4e55c897a7553a56146"
         },
         {
           "path": "preview/3.webp",
-          "size": 54796,
-          "sha256": "5dc531aeb5f257ee3bbd5009885d44bd7d619879f5144dfc413113b5c07922bb"
+          "size": 80536,
+          "sha256": "e9d6ff68bc6c4f96db8d0a17e3f76713299bd7fe31616dafc69d287edd9b47ff"
+        },
+        {
+          "path": "preview/4.webp",
+          "size": 51940,
+          "sha256": "1a2691a767ce428603a8df618537118d2ee1cc2c99a7b8dfe4752b46d8cf8f91"
+        },
+        {
+          "path": "preview/5.webp",
+          "size": 64364,
+          "sha256": "b7b79c989331bfa431e86c52feac7b7ecbc4882cf0ce840dd4098c1173c14984"
+        },
+        {
+          "path": "preview/6.webp",
+          "size": 73898,
+          "sha256": "ea65d123dffc3301d8fae411a51a43a017ccb9a296b0c5258fa8c8c8797d8969"
+        },
+        {
+          "path": "reference/docs-layout.md",
+          "size": 8770,
+          "sha256": "3c975e785710cc135e4b1a29e0f6eb0c086b86db2ee861c73ebb2d2ca58ed590"
         },
         {
           "path": "reference/glossary-en-zh.md",
-          "size": 2581,
-          "sha256": "ed8a5bc170c82154af694385404bbcedb00e02012fc5877e56d995aeeb9ec17f"
+          "size": 3822,
+          "sha256": "ba621004cdd21ad58f3812bc6a7f29bbc725e3d73bd5c7954a3d1101c20322a7"
         },
         {
           "path": "reference/page-starter.md",
-          "size": 6060,
-          "sha256": "a3e7e3c92293f0422677166f9b4161262cfd42b2fca74fd27a8e884236fbad34"
+          "size": 6392,
+          "sha256": "312cc14a68ed72de29ecc9ddbbca4a33be65eafa637cd49b83ebb68e28c68dc2"
+        },
+        {
+          "path": "reference/web-page-fidelity.md",
+          "size": 14123,
+          "sha256": "32aafb097820727ab0ac5b87b1d038e00f3f1c646c22e6d94ccb8165516c6768"
         },
         {
           "path": "reference/workflow.md",
-          "size": 4585,
-          "sha256": "7f759267c4c02c94d1fc4d839870f6b9ee1545d9c9b205a006415b25667d03e2"
+          "size": 8281,
+          "sha256": "59ff3963272a36a548733440f0f58aac58af1ac14125cc7383b0018035da1daf"
         },
         {
           "path": "starter/page/glossary.json",
@@ -237,11 +287,11 @@
         },
         {
           "path": "starter/page/index.html",
-          "size": 14529,
-          "sha256": "d9d5eca52ccfea9a2b5eb456f6a1c7456b7d9559a0b0af430706bb3c249113c1"
+          "size": 15116,
+          "sha256": "433d66a52f5ec9259468676628f309010a9394cd56aa5f8428d506697702e43f"
         }
       ],
-      "digest": "39c26c74e7fd82628d5629a9edd7e170b5e002a47d1dbbc0de976c25c0fab959"
+      "digest": "48447ca1bdc75f0e6e1be6bba680ee8db26720a5dea10232fcaae7f2daf9c1c3"
     },
     {
       "ref": {
@@ -250,7 +300,7 @@
       "slug": "xhs-book-cards",
       "uid": "06b397de-6b33-4aee-a95d-4d1050789029",
       "name": "Book cards for Xiaohongshu",
-      "version": "2.4.1",
+      "version": "2.4.2",
       "description": "6 to 10 bookmark-worthy Xiaohongshu (RED) reading cards (1080 × 1440) on a design canvas, backed by 10 built-in curated palettes (5 editorial papers + vintage broadsheet, Swiss red-black, matcha journal, modern cobalt, and dark obsidian gold) and 10 classic Xiaohongshu layout templates (editorial masthead, twin-column spreads, full-width focal diagrams, closing diagnostic rubrics, book-dossier cover, high-contrast VS cards, museum quote posters, Swiss bento grids, full-book mind maps, and tacti…",
       "base": [
         "design"
@@ -288,7 +338,8 @@
           "preview/2.webp",
           "preview/3.webp",
           "preview/4.webp",
-          "preview/5.webp"
+          "preview/5.webp",
+          "preview/6.webp"
         ],
         "needs": [],
         "related": [
@@ -463,8 +514,8 @@
         },
         {
           "path": "artifact-type.json",
-          "size": 9409,
-          "sha256": "d12edca314f6636d96dab0e16b179b6ec21bd931b98a98284525c08a62eaf35a"
+          "size": 9427,
+          "sha256": "3d56a1410c3b6f53b5f5925e76ddb21cb8882c3b66f6f01e802aaa57ddfcff9b"
         },
         {
           "path": "icon.svg",
@@ -473,28 +524,33 @@
         },
         {
           "path": "preview/1.webp",
-          "size": 153322,
-          "sha256": "4be78c9df419609359886c155e92bb607fb84039395d7c9cc52c2744e845e752"
+          "size": 139106,
+          "sha256": "b0dca7c9226ae2cc3c49eec5d6611c86642b5a90e128f7e1c20c38d1c11712a2"
         },
         {
           "path": "preview/2.webp",
-          "size": 154262,
-          "sha256": "2239b9a325093658b6cbbf121d352afff6a5d7c6462a002ca7f50a4b98ac7ad1"
+          "size": 109074,
+          "sha256": "67ad8c5a53528863c44757894312eb3c6bf11e8a1baa4a249fb10fbf198a34fe"
         },
         {
           "path": "preview/3.webp",
-          "size": 141130,
-          "sha256": "077814bd33b3e8310a735b7021452a8875f9bf654b1c0fa7c19adc87d7989523"
+          "size": 106424,
+          "sha256": "bd08efb978468a3629d3dbb238909c2d1eb9651365f165116a7b4f11a3e0c8a2"
         },
         {
           "path": "preview/4.webp",
-          "size": 152678,
-          "sha256": "8597dd9b815e70b415579042571ee30ecb70d46b2297d82238e8d1aa9ba30b28"
+          "size": 70066,
+          "sha256": "6445d2124b552abd3223d99b301dad88dfec72a6f19c7afe400711dc3e1ae838"
         },
         {
           "path": "preview/5.webp",
-          "size": 148526,
-          "sha256": "d677a216ac203550c95597f55c3dabbd0c34d6711d88195d9c52e3907b7adb76"
+          "size": 83526,
+          "sha256": "c76671de53b292f40e512cef9aad2cc7dfd425eb9f649915a6264561f246ec52"
+        },
+        {
+          "path": "preview/6.webp",
+          "size": 105878,
+          "sha256": "2264cbe183fb7066e374e7d5eb4c9c0cb15ae8fdaecc6c594eb1780acadb0b89"
         },
         {
           "path": "reference/diagrams-guide.md",
@@ -503,8 +559,8 @@
         },
         {
           "path": "reference/layouts.md",
-          "size": 10551,
-          "sha256": "ed5b7711a4e6222e2f76ca198795169143abefc606431434ed5689e433ddbc08"
+          "size": 10910,
+          "sha256": "bb88b725f1886b93e976853411b8b7b119565eba5ada56ab1605b6298744447d"
         },
         {
           "path": "reference/styles.md",
@@ -577,7 +633,7 @@
           "sha256": "83f0a8c2fa3a01d08898ac9bf673b60995a47fdfea1326118df202418e177797"
         }
       ],
-      "digest": "c84dbb18646f2494c13eebabedadd46978cfbbd299b8af894beea8417ff336ac"
+      "digest": "0159ddf4b0bf7e7562ab24dce814823a5b256bbeff44552601dd24b832f3f19d"
     },
     {
       "ref": {
@@ -586,7 +642,7 @@
       "slug": "podcast-digest",
       "uid": "ecf4de6f-d372-43b0-95f8-0b57cb1f3f0f",
       "name": "Podcast digest & transcript",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "description": "Turn a podcast, interview, lecture or panel (YouTube/episode URL, .srt/.vtt subtitle or transcript) into a multi-tab doc in your preferred language. Choose a Highlights Digest, a chaptered Structured Transcript with inferred speaker names, or both in separate Docs tabs (plus People & terms). Opens with an embedded YouTube player (no video clipping), an episode metadata card with clickable chapter jumps, and curated visuals: video screenshots, interactive charts, editable SVG diagrams, and optio…",
       "base": [
         "docs"
@@ -631,7 +687,8 @@
           "preview/2.webp",
           "preview/3.webp",
           "preview/4.webp",
-          "preview/5.webp"
+          "preview/5.webp",
+          "preview/6.webp"
         ],
         "needs": [],
         "related": [
@@ -798,8 +855,8 @@
         },
         {
           "path": "artifact-type.json",
-          "size": 9386,
-          "sha256": "b4f6105e366d74f7f0b97a72b10a10bbc62198df68ee4973b46ded4bee5758e7"
+          "size": 9404,
+          "sha256": "1412badc7a49120e26d16e50f0e320bc45e6cf87cf06bfca8c3fe1db2c4a7602"
         },
         {
           "path": "icon.svg",
@@ -808,28 +865,33 @@
         },
         {
           "path": "preview/1.webp",
-          "size": 157548,
-          "sha256": "e748c7d8bef30d11e0eb177b6273510ed0510da3c2d986102798f46f8389b73d"
+          "size": 96620,
+          "sha256": "b8cf634c7e01d3cd928645e67529dfa0aa08ea525c5ff54046fac86378a71880"
         },
         {
           "path": "preview/2.webp",
-          "size": 106724,
-          "sha256": "77a156a4bd28f1f3bcf9d2f6390d57c3c9f37c8b21e1632f99cc0c0b8bef29b8"
+          "size": 139886,
+          "sha256": "64faf87b087f6653c0b143fc240cd2ac3f361dada92694855032eefe58156a60"
         },
         {
           "path": "preview/3.webp",
-          "size": 177304,
-          "sha256": "e8f2c0d57e50c0de6eaafd4b8f75b8b40f87828828f8244a8f4f27388af36ecb"
+          "size": 104914,
+          "sha256": "083a73416be1504798801a6fefdcd64f95e8b639a11e533561b27c573836a801"
         },
         {
           "path": "preview/4.webp",
-          "size": 139830,
-          "sha256": "ecf15c3ab18e595f1833c9bbaa762a54c6491d3426ddbf3ab9a33c7e1ba3ae16"
+          "size": 100558,
+          "sha256": "451ac982cfe42c7df33c70a7c61590af3f15e4ba1314844743770e54a7e3597f"
         },
         {
           "path": "preview/5.webp",
-          "size": 98658,
-          "sha256": "35210a56becb671a4556b2898c669d9d58c50be1b50360920d7c46fde3a644e1"
+          "size": 148920,
+          "sha256": "2b4c046e964eac83dc399c4fe1f7ec39ce4005f3b8dd84da8fb8c4e1392f726d"
+        },
+        {
+          "path": "preview/6.webp",
+          "size": 69814,
+          "sha256": "b830c545b51b0af4b8736b86095bd9bbfd755dce394acf71be6fe1c66563fb2c"
         },
         {
           "path": "reference/doc-shape.md",
@@ -857,7 +919,7 @@
           "sha256": "ee7dcced3625ce6be18d3aed0b96c77164e2baf952e8ed2567bc72707a785d06"
         }
       ],
-      "digest": "5aa70cc5567a62ae8736e56de789bc87a9b24f83478ef300437e85bdbdc93110"
+      "digest": "f39174d047af057fc595fe6890998182da672c241a88ee965bd3d210fb812656"
     },
     {
       "ref": {
@@ -867,7 +929,7 @@
       "uid": "9274fbd3-11a9-46b3-824e-05a16f52c276",
       "name": "Architecture diagram",
       "version": "1.0.0",
-      "description": "Draws a software or infrastructure architecture diagram from a description, a code repository, a design document or a picture of an old diagram. It models the system first (components, connections, where each runs, the question the diagram answers), then picks one of eight layouts (layered, pipeline, hub, nested cloud boundaries, event-driven, network topology, sequence, before and after) and one of six styles (clean, dark, cloud, C4, sketch, mono), and draws it with 202 original icons for gene…",
+      "description": "Draws a software or infrastructure architecture diagram from a description, a code repository, a design document or a picture of an old diagram. It models the system first (components, connections, where each runs, the question the diagram answers), then picks one of eight layouts (layered, pipeline, hub, nested cloud boundaries, event-driven, network topology, sequence, before and after) and one of six styles (clean, dark, cloud, C4, sketch, mono), and draws it with 212 original icons for gene…",
       "base": [
         "whiteboard",
         "design",
@@ -896,7 +958,7 @@
       "when": "The person wants a diagram of how a software system or an infrastructure is built: its components, where they run and how requests or data move between them, from their description, their code, a design document or a picture of an existing diagram; including cloud (AWS, Google Cloud, Azure) and Kubernetes deployments, microservices and event-driven systems, data pipelines, LLM and RAG applications, network topologies, request sequences and before/after comparisons.",
       "gallery": {
         "title": "Turn a description, a repo or an old picture into a clean architecture diagram",
-        "summary": "Six styles (clean, dark, cloud, C4, sketch, mono), eight layouts (layered, pipeline, hub, nested cloud boundaries, event-driven, network, sequence, before/after) and 202 original icons for AWS, Google Cloud, Azure, Kubernetes, network devices and generic parts. Edit it on a whiteboard, polish it on ",
+        "summary": "Six styles (clean, dark, cloud, C4, sketch, mono), eight layouts (layered, pipeline, hub, nested cloud boundaries, event-driven, network, sequence, before/after) and 212 original icons for AWS, Google Cloud, Azure, Kubernetes, network devices and generic parts. Edit it on a whiteboard, polish it on ",
         "category": "engineering",
         "tags": [
           "architecture",
@@ -1018,10 +1080,10 @@
           "name": "架构图",
           "title": "架构图：云、微服务、数据、AI 与网络",
           "summary": "描述一个系统、给一个代码仓库或上传一张旧图，得到一张带图标、箭头说明、编号步骤和图例的清爽架构图，可放在白板、画布或网页上。",
-          "description": "根据你的描述、代码仓库、设计文档或一张旧图，画出软件或基础设施的架构图。先把系统理清楚（有哪些组件、怎么连、各自跑在哪里、这张图要回答什么问题），再从八种布局（分层、流水线、中心辐射、云的嵌套边界、事件驱动、网络拓扑、请求时序、前后对比）和六套样式（清爽、暗色、云厂商、C4、手绘、黑白）里选，用 202 个自绘的通用组件、网络设备、AWS、Google Cloud、Azure 和 Kubernetes 图标，加上写明内容的箭头、编号步骤和图例画出来。默认画在白板上，大家一起改、一起评论；也可以画在设计画布上，精修后导出 PNG、SVG 或 PDF；或者做成可交互的讲解页，读者能追踪连线、逐步播放流程。",
+          "description": "根据你的描述、代码仓库、设计文档或一张旧图，画出软件或基础设施的架构图。先把系统理清楚（有哪些组件、怎么连、各自跑在哪里、这张图要回答什么问题），再从八种布局（分层、流水线、中心辐射、云的嵌套边界、事件驱动、网络拓扑、请求时序、前后对比）和六套样式（清爽、暗色、云厂商、C4、手绘、黑白）里选，用 212 个自绘的通用组件、网络设备、AWS、Google Cloud、Azure 和 Kubernetes 图标，加上写明内容的箭头、编号步骤和图例画出来。默认画在白板上，大家一起改、一起评论；也可以画在设计画布上，精修后导出 PNG、SVG 或 PDF；或者做成可交互的讲解页，读者能追踪连线、逐步播放流程。",
           "gallery": {
             "title": "把描述、代码仓库或一张旧图变成清爽的架构图",
-            "summary": "六套样式（清爽、暗色、云厂商、C4、手绘、黑白）、八种布局（分层、流水线、中心辐射、云的嵌套边界、事件驱动、网络拓扑、请求时序、前后对比），202 个自绘的 AWS、Google Cloud、Azure、Kubernetes、网络设备和通用组件图标。白板上一起改，画布上精修导出，或者做成可交互的讲解页分享。",
+            "summary": "六套样式（清爽、暗色、云厂商、C4、手绘、黑白）、八种布局（分层、流水线、中心辐射、云的嵌套边界、事件驱动、网络拓扑、请求时序、前后对比），212 个自绘的 AWS、Google Cloud、Azure、Kubernetes、网络设备和通用组件图标。白板上一起改，画布上精修导出，或者做成可交互的讲解页分享。",
             "tags": [
               "架构图",
               "系统设计",
@@ -1097,12 +1159,12 @@
         {
           "path": "SKILL.md",
           "size": 12374,
-          "sha256": "de479efcb5e764727598dd94e9efe53a99814f38a803f20086186cb322811a3b"
+          "sha256": "89c430ed40586e4989a3ff2e108bd8905c0d4e5873895e677bec4ead1d57a341"
         },
         {
           "path": "artifact-type.json",
           "size": 10760,
-          "sha256": "23642850ada063a01626698d0ab632c956c17fc012daf9262971edca090c84e2"
+          "sha256": "8b16b4db75f50a878d131664b4c7554aa6bac7002485026a8d6dbe4d51ea90f2"
         },
         {
           "path": "icon.svg",
@@ -1111,28 +1173,28 @@
         },
         {
           "path": "preview/1.webp",
-          "size": 67226,
-          "sha256": "00a04ac5f4ffd734f8d4741a0e005ab929d809df00a6e8f789b25cc8d01f7c47"
+          "size": 66650,
+          "sha256": "045869d200f22477c281cb9f09bfddc876de44d951447e86bdd397ebfb8afc8b"
         },
         {
           "path": "preview/2.webp",
-          "size": 64806,
-          "sha256": "72c830da8ce88129b15ec6f4804cce34561be95274ca158994292f386531e5e2"
+          "size": 75292,
+          "sha256": "1be1780684977758f10cfd6e169b673148379b8a1d5c55d06f9e3caa37860923"
         },
         {
           "path": "preview/3.webp",
-          "size": 67142,
-          "sha256": "ddd1e6135c489be4a795ec2bc36e72e84ee645bb8d93c18d70966707f652d804"
+          "size": 86532,
+          "sha256": "d395bb7a6369f85fdd37da34d9b90135c77bd17391aca9990e9d2f04145d5d75"
         },
         {
           "path": "preview/4.webp",
-          "size": 53294,
-          "sha256": "119f180826789cb50482b889938a3a739545c3c47c8aa65e44529d8029573ac1"
+          "size": 73340,
+          "sha256": "1209ed06ccedb98418c973491be917c2c569d3483db34b79c0ca699f9f4b1a26"
         },
         {
           "path": "preview/5.webp",
-          "size": 87184,
-          "sha256": "b6508f54df419c752d663b69e725d7eed2da74902f76281fd571769bbdf1eedb"
+          "size": 64772,
+          "sha256": "73bdc84e468d6c988017bb438e4b431245de48dbee0300cf55445e698cd0964f"
         },
         {
           "path": "preview/6.webp",
@@ -1141,8 +1203,8 @@
         },
         {
           "path": "reference/design-canvas.md",
-          "size": 25000,
-          "sha256": "38cdd37c6c69b9e0bb5deb9eedd614515ea1a33f6f518aa9e2505f750ebb52c2"
+          "size": 25906,
+          "sha256": "902c61b105cf5fee201d4e9af5905bd3658d959eef112c5287fa955b2f488afd"
         },
         {
           "path": "reference/examples.md",
@@ -1151,13 +1213,13 @@
         },
         {
           "path": "reference/icon-catalog.md",
-          "size": 25460,
-          "sha256": "42cb997ef3d963aeab524cb46c5c947d11d4652dd8ade67205406172db86f55f"
+          "size": 26554,
+          "sha256": "c2da4b80dfa692ee5c7fbdc3b20960fd172156bc9fa257d978d4bebf0362afc6"
         },
         {
           "path": "reference/icons/aws.json",
-          "size": 29119,
-          "sha256": "a65ec1fc7f6cf77fad2f1056f84329e3dbbf9cb773e7b700be8a92e64373ec00"
+          "size": 32762,
+          "sha256": "df541e9bd294518c8bd0b921b7019e6f8a63b380c10b3c2522095f88837a8221"
         },
         {
           "path": "reference/icons/azure.json",
@@ -1171,8 +1233,8 @@
         },
         {
           "path": "reference/icons/generic.json",
-          "size": 50579,
-          "sha256": "db9f9df3391a55c6f26fa33d5eee2a4e19c8c3143f8aaab3952eee3484437f68"
+          "size": 52896,
+          "sha256": "187ad4ee37c2b891a657e77de8240833813d2a33f462580d30eae0a861e47148"
         },
         {
           "path": "reference/icons/k8s.json",
@@ -1186,28 +1248,28 @@
         },
         {
           "path": "reference/layouts.md",
-          "size": 10101,
-          "sha256": "d863c50e4ddbd8a6f8a137f68b316f7bbd5ea3102660c480e4dd485197ac7d09"
+          "size": 10381,
+          "sha256": "adcb5dcb980351cab11191a5003af15c770554dd67ea800f407415a45a7cff9d"
         },
         {
           "path": "reference/page.md",
-          "size": 21589,
-          "sha256": "9e3ad95b1fe3fabaab98a5a9db3e0bddcf7fd41195a5c0ea759f5d62129355e9"
+          "size": 22605,
+          "sha256": "ab12bd2312b3805880eafb0520fe6a7a3350d208b0244dfdc42995cab020a939"
         },
         {
           "path": "reference/styles.md",
-          "size": 9835,
-          "sha256": "9f627f5cdb9e9a9482dcd5c5253076c0284a0dc2496fb1db45986226f6c2be6a"
+          "size": 9889,
+          "sha256": "6ff0f4c892cca3f61156a4e8f4cdad54d8d27fcf57ee166e84d0868121733b0b"
         },
         {
           "path": "reference/whiteboard.md",
-          "size": 31043,
-          "sha256": "f671ea8c6499d1f67d4294bcad5c81b0e1b818193f521f92e7ac1fb2f1653485"
+          "size": 32211,
+          "sha256": "13feda20473476f13651e679048b8db9a94e78e4466f90eafb9b081971e8eb04"
         },
         {
           "path": "starter/design/project/Elements.dc.html",
-          "size": 190043,
-          "sha256": "de8a8455553cfb9086743e59a18576863dd0d30986f092201d6eb15e4bdb0bc9"
+          "size": 198758,
+          "sha256": "eaab5205bf89729006d38802b22b1c44a35590adfda2ebfa9d113d6c7c0b6427"
         },
         {
           "path": "starter/design/project/Main.dc.html",
@@ -1222,7 +1284,7 @@
         {
           "path": "starter/design/project/canvas.json",
           "size": 2647,
-          "sha256": "f8646b29bae2842071304fa0df3c8bb33a7e74d89f38e5c1464ddea64839ca35"
+          "sha256": "e6701d7b007b19449f128a61e72a63f76baad7fc92724ede95d3daac471c2b76"
         },
         {
           "path": "starter/design/project/layout-compare.dc.html",
@@ -1266,26 +1328,26 @@
         },
         {
           "path": "starter/page/arch.css",
-          "size": 40422,
-          "sha256": "addb4c61c36512e046e73f4eab879602a3128af23838d6f8f511a93e28af7805"
+          "size": 42126,
+          "sha256": "c26eec63616d06289ac3c3cad947c5dbd9fb6ca5759549890006a86aea78c37d"
         },
         {
           "path": "starter/page/arch.js",
-          "size": 78994,
-          "sha256": "784b3198b932f6f7259a570c19c673751986e25655f114d6c5abaa6b0bbc237c"
+          "size": 84723,
+          "sha256": "06008ccbd4cb8e7219304d643d9369e7c3446dcfaeaa124f6edbfd2bf93adaa3"
         },
         {
           "path": "starter/page/icons.svg",
-          "size": 88690,
-          "sha256": "d699740e93fd097f45541992e9322a5fb18d76d62130670c4b4f5818a2fe4356"
+          "size": 92812,
+          "sha256": "c7c227c5c0ddd83bd543be5098dfb5fb2c94704271312b16ed679530b9ee43ec"
         },
         {
           "path": "starter/page/index.html",
-          "size": 9084,
-          "sha256": "eda96f10cacf71f9fae091b681e49ebfcb1caed547370cdf61aebfabe8ce5e9e"
+          "size": 9357,
+          "sha256": "5d2d1bc1a1119e8d294c8e4eb32d529348991c1f543e17af8fea31e610c4facb"
         }
       ],
-      "digest": "479b0bd41889092cf26657c802904b44b27ba5f075547ddbaf6ca3d0f7b10611"
+      "digest": "71c1a3e56fca49c4e1c77a68759528bddf9ff5ab532cf536e5dc553723bd690a"
     }
   ]
 }
