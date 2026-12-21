@@ -9,8 +9,8 @@
       "slug": "translate",
       "uid": "7009ef5d-8bf6-4e77-ac58-13d011a1b262",
       "name": "Translate",
-      "version": "2.0.0",
-      "description": "Turn any web page, X Article, blog post, text or document into a commentable translation with a consistent glossary. Works three ways: (1) Living Doc (default) preserving headings, links, cover and inline images, automatic TOC for long articles, and a separate Glossary tab; (2) Faithful Web Page capturing the original layout, stylesheets, images, SVGs, fonts, CSS/JS animations and interactive demos and translating them in place; (3) Three-view Bilingual Reader (Translation / Original / Side by …",
+      "version": "2.1.0",
+      "description": "Turn any web page, X post, thread or Article, blog post, text or document into a commentable translation with a consistent glossary. Works three ways: (1) Living Doc (default) preserving headings, links, cover and inline images, automatic TOC for long articles, and a separate Glossary tab; (2) Faithful Web Page capturing the original layout, stylesheets, images, SVGs, fonts, CSS/JS animations and interactive demos and translating them in place; (3) Three-view Bilingual Reader (Translation / Ori…",
       "base": [
         "docs",
         "page"
@@ -76,8 +76,8 @@
           "label": "Original",
           "type": "source",
           "required": true,
-          "placeholder": "A web address (article, X Article, interactive blog), pasted text, or a file",
-          "help": "What to translate. Web pages are captured as rendered; uploaded files stay with the translation."
+          "placeholder": "A web address (article, X post, thread or Article, interactive blog), pasted text, or a file",
+          "help": "What to translate. Web pages are read as rendered (X threads whole, from their first post); uploaded files stay with the translation."
         },
         {
           "id": "to",
@@ -146,7 +146,7 @@
           "name": "翻译",
           "title": "翻译（文档、原样动画网页或双语对照阅读页）",
           "summary": "将文章、带动画交互的网页、长帖或文件翻译为图文文档（含目录与术语表）、原样动画网页或三视图双语阅读页。",
-          "description": "把网址、X 长文、交互式技术博客、文字或文档翻成可以逐段评论修改的译文，术语表跟着作品走。支持三种形态：（1）可编辑文档（默认）：完整保留封面与正文配图、原文超链接、长文自动目录，并单设「术语表」标签页，可选逐段双语交替；（2）原样网页译版：抓取原网页并原地翻译，完整保留排版、样式、图片、SVG、字体以及原始 CSS/JS 动画与交互演示，附顶部译文说明条与 glossary.json；（3）三视图双语阅读页：支持译文、原文、左右并排对照一键切换。提供快速、普通、精翻三档。",
+          "description": "把网址、X 推文与 Thread、X 长文、交互式技术博客、文字或文档翻成可以逐段评论修改的译文，术语表跟着作品走。支持三种形态：（1）可编辑文档（默认）：完整保留封面与正文配图、原文超链接、长文自动目录，并单设「术语表」标签页，可选逐段双语交替；（2）原样网页译版：抓取原网页并原地翻译，完整保留排版、样式、图片、SVG、字体以及原始 CSS/JS 动画与交互演示，附顶部译文说明条与 glossary.json；（3）三视图双语阅读页：支持译文、原文、左右并排对照一键切换。提供快速、普通、精翻三档。",
           "gallery": {
             "title": "把文章或带动画交互的网页变成可批注的精良译文",
             "summary": "支持做成保留配图与自动目录的多标签页文档、保留原始排版与动画交互的原样网页译版，或可切换译文/原文/并排的双语阅读页。术语表保证前后一致，快翻、普通、精翻三档可选。",
@@ -162,8 +162,8 @@
           "inputs": {
             "source": {
               "label": "原文",
-              "placeholder": "网址（文章、X 长文、交互式博客）、直接粘贴文字或拖入文件",
-              "help": "要翻译的内容。网页会按渲染后的真实内容读取或抓取；上传的文件会和译文放在一起。"
+              "placeholder": "网址（文章、X 推文、Thread 或长文、交互式博客）、直接粘贴文字或拖入文件",
+              "help": "要翻译的内容。网页会按渲染后的真实内容读取或抓取（X 的 Thread 从第一条起完整获取）；上传的文件会和译文放在一起。"
             },
             "to": {
               "label": "译成",
@@ -212,13 +212,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 16360,
-          "sha256": "68bf85f038094104b8b46daf6e7711a855b9baa51c90e81d138922529dea7c11"
+          "size": 17742,
+          "sha256": "e82d6aa80e6dd7050de37dad1200cb1a9c77df02f6883e942db71a1c0d4b9922"
         },
         {
           "path": "artifact-type.json",
-          "size": 8749,
-          "sha256": "c9ce171d46e5fe07ebbf8ff00046f76f6eb4f85baef210c16bb3e35e515c6962"
+          "size": 8904,
+          "sha256": "c7704dac7837a9f213e62d4e08aa5c04ec7096177088308c72fcb83cbe30b74d"
         },
         {
           "path": "icon.svg",
@@ -257,8 +257,13 @@
         },
         {
           "path": "reference/docs-layout.md",
-          "size": 8770,
-          "sha256": "3c975e785710cc135e4b1a29e0f6eb0c086b86db2ee861c73ebb2d2ca58ed590"
+          "size": 9413,
+          "sha256": "9faba89882120cca1819e4e1756bd80073eb4ec1972799fb586659bda4cc39fc"
+        },
+        {
+          "path": "reference/fetching-urls.md",
+          "size": 14315,
+          "sha256": "5007eb9dc38d7ec1b25446fedeb3914cdad2b58c97e5b4eab30bd25f78af04cf"
         },
         {
           "path": "reference/glossary-en-zh.md",
@@ -272,13 +277,13 @@
         },
         {
           "path": "reference/web-page-fidelity.md",
-          "size": 14123,
-          "sha256": "32aafb097820727ab0ac5b87b1d038e00f3f1c646c22e6d94ccb8165516c6768"
+          "size": 14303,
+          "sha256": "eff3b066732e3ff9f78b3faec17ade670e9298c6237dd77720467d535fbbc583"
         },
         {
           "path": "reference/workflow.md",
-          "size": 8281,
-          "sha256": "59ff3963272a36a548733440f0f58aac58af1ac14125cc7383b0018035da1daf"
+          "size": 8471,
+          "sha256": "14497f80d18b273a5adaddd2f9c8f7c67d47c6943ff8d3dae1d53490e358e34d"
         },
         {
           "path": "starter/page/glossary.json",
@@ -291,7 +296,7 @@
           "sha256": "433d66a52f5ec9259468676628f309010a9394cd56aa5f8428d506697702e43f"
         }
       ],
-      "digest": "48447ca1bdc75f0e6e1be6bba680ee8db26720a5dea10232fcaae7f2daf9c1c3"
+      "digest": "665e438da24ac8ab92e851a00181c9dc366561ca3a680c0c8e6d698875a12982"
     },
     {
       "ref": {
@@ -661,7 +666,7 @@
       "slug": "podcast-digest",
       "uid": "ecf4de6f-d372-43b0-95f8-0b57cb1f3f0f",
       "name": "Podcast digest & transcript",
-      "version": "2.1.0",
+      "version": "2.2.0",
       "description": "Turn a podcast, interview, lecture or panel (YouTube/episode URL, .srt/.vtt subtitle or transcript) into a multi-tab doc in your preferred language. Choose a Highlights Digest, a chaptered Structured Transcript with inferred speaker names, or both in separate Docs tabs (plus People & terms). Opens with an embedded YouTube player (no video clipping), an episode metadata card with clickable chapter jumps, and curated visuals: video screenshots, interactive charts, editable SVG diagrams, and optio…",
       "base": [
         "docs"
@@ -869,13 +874,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 15164,
-          "sha256": "8c014625cdc3bcc66fd08c8791dc316b9d62d39803d3d4db1899b676e5b0554e"
+          "size": 16557,
+          "sha256": "4dd90eac86451119a175eb7682a5377ea2f40f1518dc0d7ff70e1b7256a1eef8"
         },
         {
           "path": "artifact-type.json",
           "size": 9404,
-          "sha256": "164432aa9f8ad1bcc0a6e262fd5b9e178128ac3d8d032f18dd5399040f774a01"
+          "sha256": "c45bc13bd3f20c97b1cb0d94f245d36f2b4db14a7a13c3c4f673521c6f581476"
         },
         {
           "path": "icon.svg",
@@ -924,8 +929,8 @@
         },
         {
           "path": "reference/speakers-and-sources.md",
-          "size": 9043,
-          "sha256": "46023a0ad555675b83c3dff18349b2db0d6df514c2f893136e2cfb5c177366fb"
+          "size": 22679,
+          "sha256": "177e9bde5b1e4f77da5d7a6191fc4763ddf27777c2e87a23514c253ba8d6467c"
         },
         {
           "path": "reference/transcript-editing.md",
@@ -938,7 +943,7 @@
           "sha256": "e3411ab2fe1de2c998c814f1a7bac034d54c2c7811028b5083218c326f557fbf"
         }
       ],
-      "digest": "098a53c9597dc8da5b8d9aebf906b3f76c6ff7862516e8c6892b974c96f14b41"
+      "digest": "908df3d214f237cba89e9bef56538b69658c646a27eb98f318c1ede2fcf7e94c"
     },
     {
       "ref": {
