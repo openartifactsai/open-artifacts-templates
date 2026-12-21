@@ -666,7 +666,7 @@
       "slug": "podcast-digest",
       "uid": "ecf4de6f-d372-43b0-95f8-0b57cb1f3f0f",
       "name": "Podcast digest & transcript",
-      "version": "2.2.0",
+      "version": "2.2.1",
       "description": "Turn a podcast, interview, lecture or panel (YouTube/episode URL, .srt/.vtt subtitle or transcript) into a multi-tab doc in your preferred language. Choose a Highlights Digest, a chaptered Structured Transcript with inferred speaker names, or both in separate Docs tabs (plus People & terms). Opens with an embedded YouTube player (no video clipping), an episode metadata card with clickable chapter jumps, and curated visuals: video screenshots, interactive charts, editable SVG diagrams, and optio…",
       "base": [
         "docs"
@@ -880,7 +880,7 @@
         {
           "path": "artifact-type.json",
           "size": 9404,
-          "sha256": "c45bc13bd3f20c97b1cb0d94f245d36f2b4db14a7a13c3c4f673521c6f581476"
+          "sha256": "30e60079e633462179a2b00aa32a7615b4af10dea3bdcc2c73af7ec4ae11892b"
         },
         {
           "path": "icon.svg",
@@ -943,7 +943,7 @@
           "sha256": "e3411ab2fe1de2c998c814f1a7bac034d54c2c7811028b5083218c326f557fbf"
         }
       ],
-      "digest": "f1d0b8b29ea1d13799e11e1fd9a403d0dda689b5ee4eb7a82843f85eb0d96d15"
+      "digest": "36b6d66766239ad74bedcc37b7c25ad1723a07c46fb5889a58c726993fe00d93"
     },
     {
       "ref": {
