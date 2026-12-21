@@ -28,6 +28,10 @@ open-artifacts types install translate@open-artifacts
 Each install shows what you are installing and asks first, as any install does. Adding a marketplace does not trust
 its contents.
 
+One template's folder also installs on its own, at the newest commit of a branch (a fork's, say):
+`open-artifacts types install openartifactsai/open-artifacts-templates/types/translate`. Only an install from the
+marketplace (`translate@open-artifacts`) is checked against `marketplace.lock.json`.
+
 If you removed it, add it back with:
 
 ```bash
@@ -87,10 +91,14 @@ instructions produce that reliably?
 
 ## Adding a template
 
-1. Make the template and move its folder to `types/<slug>/`. `open-artifacts types new <slug> --base <type>`
-   starts one from scratch; `open-artifacts types from <artifact> --as-template --id <slug>` makes one from an artifact
-   you made, and `open-artifacts types from-skill <folder> --base <type> --id <slug>` from an agent skill. Each prints
-   the folder it wrote. Put the template's example in `examples/<slug>/`.
+1. Make the template and move its folder to `types/<slug>/`. The quickest way is to tell your agent what it is for in
+   one sentence, `/open-artifacts new-template <what it makes>`: it follows the guide for making a template
+   ([for people](https://open-artifacts.ai/docs/templates/),
+   [for agents](https://open-artifacts.ai/docs/skills/new-template/)) and makes an example with it.
+   `open-artifacts types new <slug> --base <type>` starts one from scratch;
+   `open-artifacts types from <artifact> --as-template --id <slug>` makes one from an artifact you made, and
+   `open-artifacts types from-skill <folder> --base <type> --id <slug>` from an agent skill. Each prints the folder
+   it wrote. Put the template's example in `examples/<slug>/`.
 2. Add `{ "source": "./types/<slug>" }` to `entries` in `marketplace.json`.
 3. Run the two commands, fix what they report, and commit `marketplace.lock.json` with your change:
 
