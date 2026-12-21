@@ -79,63 +79,90 @@ before relying on raw ASR:
 
 ### 1.3 YouTube URLs — Metadata & native captions
 
-#### Method A — One-shot `yt-dlp --dump-json` (recommended when `yt-dlp` is installed)
+Supported URL forms: `youtube.com/watch?v=<ID>`, `youtu.be/<ID>`, `youtube.com/embed/<ID>`, `youtube.com/v/<ID>`,
+`youtube.com/shorts/<ID>`, or a bare 11-character video ID. Always single-quote URLs in `zsh` so `?` is not globbed.
+
+#### Method A — One-shot `yt-dlp -J` + `--load-info-json` (recommended when `yt-dlp` is available)
+
+If `yt-dlp` is not on `PATH`, check fallback launchers in order: `yt-dlp` → `uvx --from yt-dlp yt-dlp` →
+`python3 -m yt_dlp`.
 
 Fetch full metadata **once** — `meta.json` already carries `title`, `channel`, `upload_date`, `duration`, `chapters`,
 `description` (check for official transcript links first!), `language`, `formats` (including `sb1` storyboards), **and**
-direct `json3` caption URLs inside `subtitles` (manual) and `automatic_captions` (auto):
+all subtitle tracks inside `subtitles` (manual) and `automatic_captions` (auto):
 
 ```bash
 # Single-quote the URL so zsh does not glob '?'
-yt-dlp --skip-download --dump-json '<youtube-url>' > meta.json
+yt-dlp --skip-download -J '<youtube-url>' > meta.json
+# If YouTube rejects player JS challenges on an older setup, pass a JS runtime + EJS solver:
+# yt-dlp --skip-download -J --js-runtimes node --remote-components ejs:github '<youtube-url>' > meta.json
 ```
 
 - **Pick the right track from `meta.json`:**
   1. Find the original spoken language: `meta.language`, or the key ending in `-orig` in `meta.automatic_captions` (e.g.
      `en-orig`, `zh-Hans-orig`, `ja-orig`).
-  2. Prefer a **manual** caption track in `meta.subtitles[origLang]` (`ext === "json3"`) over ASR — manual tracks carry
-     real punctuation, cleaner proper nouns, and speaker hyphens (`- `).
-  3. Otherwise use `meta.automatic_captions[origLang + '-orig']` (`ext === "json3"`).
-  4. Fetch that `json3` URL directly (avoids a second `yt-dlp` call and extra rate-limit exposure) and parse `events`
-     into clean `[MM:SS] text` (zero rolling duplicates).
-- **Or download directly with `yt-dlp` flags** (name the **single** original language — avoid `en.*` wildcards that
-  download two tracks in back-to-back requests and trigger `429`):
+  2. Prefer a **manual** caption track in `meta.subtitles[origLang]` over ASR — manual tracks carry real punctuation,
+     cleaner proper nouns, and speaker hyphens (`- `). Otherwise use `meta.automatic_captions[origLang + '-orig']`.
+- **Download the subtitle in ~0.1s reusing `meta.json` (no second YouTube webpage fetch!):**
+  Using `--load-info-json meta.json` skips re-fetching the video page and player API, cutting runtime and rate-limit
+  risk in half. Request ONLY the single original track (avoid `en.*` wildcards that fire duplicate requests) with the
+  full format preference chain:
   ```bash
-  yt-dlp --skip-download --write-sub --write-auto-sub \
-    --sub-langs '<orig-lang>,<orig-lang>-orig' --sub-format json3/vtt \
-    --sleep-requests 1 --sleep-subtitles 5 \
-    -o '<temp-dir>/episode.%(ext)s' '<youtube-url>'
+  # Use --write-subs for a manual track, or --write-auto-subs for an ASR track (<orig-lang>-orig):
+  yt-dlp --load-info-json meta.json --skip-download --write-subs \
+    --sub-langs '<orig-lang>' --sub-format json3/srv3/srv2/srv1/vtt/ttml/best \
+    --sleep-subtitles 5 -o '<temp-dir>/%(id)s.%(ext)s'
   ```
+  *(Or fetch the `ext === "json3"` URL from `meta.subtitles[origLang]` directly.)* Prefer **`json3`** (zero rolling
+  duplicates); if only `srv3` XML is returned, note that modern YouTube `srv3` uses millisecond `<p t="ms" d="ms">`
+  paragraphs with optional `<s>` word tags rather than legacy `<text start="s" dur="s">`.
 
-#### Method B — Zero-dependency YouTube InnerTube (`ANDROID` / `IOS` client, Node 18+ built-in `fetch`)
+#### Method B — Zero-dependency YouTube InnerTube (session-aware `ANDROID` → `IOS` → `WEB`, Node 18+)
 
-Works in < 1 second with **no `yt-dlp` or third-party packages required**:
+Works in ~1 second with **no `yt-dlp` or third-party packages required**:
 
 > **Critical pitfall — do NOT fetch `captionTracks` URLs scraped from raw watch-page HTML:** Outside a browser session,
-> YouTube's web `captionTracks` URLs require a PO Token and silently return **`HTTP 200` with `0 bytes`**. Query
-> `/youtubei/v1/player` with the `ANDROID` (fallback `IOS`) client instead. Note that InnerTube `ANDROID` omits
-> `publishDate` — grab `"publishDate":"YYYY-MM-DD..."` from the watch-page HTML (or `yt-dlp --print "%(upload_date)s"`).
+> YouTube's web `captionTracks` URLs require a PO Token and silently return **`HTTP 200` with `0 bytes`**. Instead,
+> fetch the watch page **only** to handle EU consent (`CONSENT=YES+<v>`) and extract `INNERTUBE_API_KEY`,
+> `VISITOR_DATA`, `INNERTUBE_CLIENT_VERSION`, and `publishDate`, then POST to `/youtubei/v1/player` rotating
+> **`ANDROID` → `IOS` → `WEB`** with full `X-YouTube-Client-*` headers. If fetching a track's `baseUrl` still returns
+> 0 bytes / 0 snippets (`EMPTY_TRANSCRIPT`), immediately fall back to Method A (`yt-dlp`).
 
-- **Auto-detecting original spoken language (immune to 15+ auto-dubs & 30+ translated tracks):** InnerTube lists only
-  genuine tracks (not 150 machine translations). Read the `kind === "asr"` track (`vssId: "a.<lang>"`) or default audio
-  track (`audioIsDefault: true`) to get `origLang`, then pick the **manual** track (`kind !== "asr"`) matching
-  `origLang` if one exists, else the `asr` track.
-- **`fmt=json3` gotcha:** Android `baseUrl` already includes `fmt=srv3`. Always **replace** `fmt=...` with `fmt=json3`
-  (appending `&fmt=json3` fails because YouTube honors only the first `fmt` parameter).
+- **Auto-detecting original spoken language (immune to 15+ auto-dubs & 30+ translated tracks):** Read the
+  `kind === "asr"` track (`vssId: "a.<lang>"`) or default audio track (`audioIsDefault: true`) to get `orig`, then pick
+  the **manual** track (`kind !== "asr"`) matching `orig` if present, else the `asr` track.
+- **`fmt=json3` & CJK-joining gotchas:** Android `baseUrl` already includes `fmt=srv3` — always **replace** `fmt=...`
+  with `fmt=json3` (appending `&fmt=json3` fails because YouTube honors only the first `fmt`). Join `segs` without
+  inserting spaces between CJK characters (avoiding `"我 们 今 天"` spaced artifacts).
 
 ```bash
 node -e '
 const videoId = process.argv[1];
-const clients = [
-  { name: "ANDROID", version: "20.10.38", extra: { androidSdkVersion: 34 }, ua: "com.google.android.youtube/20.10.38 (Linux; U; Android 14)" },
-  { name: "IOS", version: "20.10.4", extra: {}, ua: "com.google.ios.youtube/20.10.4 (iPhone16,2; U; CPU iOS 18_3_2 like Mac OS X)" }
-];
+const WATCH_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36";
+const isCJK = ch => ch && /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/.test(ch);
+const joinSegs = ps => ps.reduce((a, s) => !a ? s : (isCJK(a.at(-1)) || isCJK(s[0]) ? a + s : `${a.trimEnd()} ${s.trimStart()}`), "");
 (async () => {
+  const watchUrl = `https://www.youtube.com/watch?v=${videoId}&hl=en&persist_hl=1&has_verified=1&bpctr=9999999999`;
+  let html = await (await fetch(watchUrl, { headers: { "User-Agent": WATCH_UA, "Accept-Language": "en-US,en;q=0.9" } })).text();
+  if (html.includes("action=\"https://consent.youtube.com/s\"")) {
+    const v = html.match(/name="v" value="(.*?)"/)?.[1];
+    if (v) html = await (await fetch(watchUrl, { headers: { "User-Agent": WATCH_UA, Cookie: `CONSENT=YES+${v}` } })).text();
+  }
+  const apiKey = html.match(/"INNERTUBE_API_KEY":\s*"([a-zA-Z0-9_-]+)"/)?.[1] || "";
+  const visitorData = html.match(/"VISITOR_DATA":"([^"]+)"/)?.[1] || "";
+  const webVer = html.match(/"INNERTUBE_CLIENT_VERSION":\s*"([^"]+)"/)?.[1] || "2.20260320.08.00";
+  const publishDate = html.match(/"publishDate":"([^"]+)"/)?.[1] || "";
+  const clients = [
+    { name: "ANDROID", hdr: "3", ver: "20.10.38", extra: { androidSdkVersion: 34, osName: "Android", osVersion: "14", platform: "MOBILE" }, ua: "com.google.android.youtube/20.10.38 (Linux; U; Android 14)" },
+    { name: "IOS", hdr: "5", ver: "20.10.4", extra: { deviceMake: "Apple", deviceModel: "iPhone16,2", osName: "iPhone", platform: "MOBILE" }, ua: "com.google.ios.youtube/20.10.4 (iPhone16,2; U; CPU iOS 18_3 like Mac OS X)" },
+    { name: "WEB", hdr: "1", ver: webVer, extra: {}, ua: WATCH_UA }
+  ];
   let data, ua;
   for (const c of clients) {
-    const r = await fetch("https://www.youtube.com/youtubei/v1/player?prettyPrint=false", {
-      method: "POST", headers: { "Content-Type": "application/json", "User-Agent": c.ua },
-      body: JSON.stringify({ videoId, context: { client: { clientName: c.name, clientVersion: c.version, hl: "en", ...c.extra } } })
+    const headers = { "Content-Type": "application/json", "User-Agent": c.ua, "X-YouTube-Client-Name": c.hdr, "X-YouTube-Client-Version": c.ver, Origin: "https://www.youtube.com", Referer: `https://www.youtube.com/watch?v=${videoId}`, ...(visitorData ? { "X-Goog-Visitor-Id": visitorData } : {}) };
+    const r = await fetch(`https://www.youtube.com/youtubei/v1/player?${apiKey ? `key=${apiKey}&` : ""}prettyPrint=false`, {
+      method: "POST", headers,
+      body: JSON.stringify({ videoId, context: { client: { clientName: c.name, clientVersion: c.ver, hl: "en", gl: "US", visitorData, ...c.extra } } })
     });
     const j = await r.json();
     if (j?.captions?.playerCaptionsTracklistRenderer?.captionTracks?.length) { data = j; ua = c.ua; break; }
@@ -149,10 +176,14 @@ const clients = [
     || tracks.find(t => t.kind !== "asr" && t.languageCode.split("-")[0] === orig.split("-")[0])
     || asr || tracks[0];
   const url = chosen.baseUrl.includes("fmt=") ? chosen.baseUrl.replace(/fmt=[^&]+/, "fmt=json3") : `${chosen.baseUrl}&fmt=json3`;
-  const j3 = await (await fetch(url, { headers: { "User-Agent": ua } })).json();
+  const raw = await (await fetch(url, { headers: { "User-Agent": ua } })).text();
+  if (!raw.trim()) throw new Error("EMPTY_TRANSCRIPT: retry with yt-dlp fallback");
+  const j3 = JSON.parse(raw);
+  if (publishDate) console.error(`publishDate=${publishDate.slice(0, 10)} track=${chosen.languageCode}:${chosen.kind || "manual"}`);
   for (const ev of j3.events || []) {
     if (!ev.segs) continue;
-    const text = ev.segs.map(s => s.utf8 || "").join("").replace(/\s+/g, " ").trim();
+    const parts = ev.segs.map(s => String(s.utf8 || "").replace(/\n+/g, " ").trim()).filter(Boolean);
+    const text = joinSegs(parts).replace(/\s+/g, " ").trim();
     if (!text) continue;
     const sec = Math.floor((ev.tStartMs || 0) / 1000);
     const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
@@ -165,11 +196,13 @@ const clients = [
 
 #### Method C — Existing YouTube transcript script/skill (e.g., `baoyu-youtube-transcript`)
 
-If the session has `baoyu-youtube-transcript`'s `scripts/main.ts`, run it (Node 22+ or `bun`) to cache `meta.json`,
-`transcript-raw.json`, `transcript-sentences.json`, and SRT-formatted `transcript.md`:
+If the session has `baoyu-youtube-transcript`'s `scripts/main.ts`, run it (`bun` or `npx -y bun` / Node 22+) — it
+handles EU consent, InnerTube `ANDROID → WEB → IOS`, `yt-dlp` fallback (with `YOUTUBE_TRANSCRIPT_COOKIES_FROM_BROWSER`
+support, including profiles like `chrome:Profile 1`), and caches `meta.json`, `transcript-raw.json`,
+`transcript-sentences.json`, and `imgs/cover.jpg`:
 ```bash
-node <path-to>/baoyu-youtube-transcript/scripts/main.ts '<youtube-url>' --list
-node <path-to>/baoyu-youtube-transcript/scripts/main.ts '<youtube-url>' --languages <original-lang> --chapters --speakers --output-dir <temp-dir>
+bun <path-to>/baoyu-youtube-transcript/scripts/main.ts '<youtube-url>' --list
+bun <path-to>/baoyu-youtube-transcript/scripts/main.ts '<youtube-url>' --languages <original-lang> --chapters --speakers --output-dir <temp-dir>
 ```
 - Always pick the **original spoken language** from `--list` (never an auto-dubbed track).
 - If `publishDate` in `meta.json` is blank, fill it via `yt-dlp --skip-download --print "%(upload_date)s" '<youtube-url>'`
@@ -178,17 +211,16 @@ node <path-to>/baoyu-youtube-transcript/scripts/main.ts '<youtube-url>' --langua
   to merge hundreds of cues into a few giant chunks with coarse timestamps — read `transcript-raw.json` or SRT
   `transcript.md` instead whenever `transcript-sentences.json` looks abnormally short.
 
-#### Method D — Recovering from YouTube `HTTP 429`, `LOGIN_REQUIRED`, age- or member-gated videos
+#### Method D — Error routing: when to retry vs. when to jump to Web Search / ASR
 
-1. **Never request auto-translated captions** (`&tlang=...` or `--sub-langs <other-lang>`): YouTube rate-limits
-   translated caption endpoints far more aggressively than native original tracks.
-2. **Pace & rotate clients:** Add `--sleep-requests 1 --sleep-subtitles 5 --extractor-args "youtube:player_client=android,ios,web"`
-   (or retry InnerTube `ANDROID` → `IOS`).
-3. **Browser cookies (with user consent):** Pass `--cookies-from-browser chrome` (or `safari`, `firefox`, `edge`) to
-   `yt-dlp`.
-4. **Logged-in browser UI fallback:** If the session has an authenticated browser tool (e.g., `ego-browser`, Chrome
-   DevTools, or built-in browser), open the video page → expand description → click **`Show transcript`** to copy the
-   timed transcript directly from the user's signed-in session, bypassing anonymous IP `429` and member/age gates.
+Classify failures instead of retrying blindly:
+
+| Error / Symptom | Meaning | Next step |
+| --- | --- | --- |
+| **`TRANSCRIPTS_DISABLED`** (playability `OK`, no `captionTracks`) | Video genuinely has no captions | **Do not retry clients or cookies.** Jump straight to **1.2 Web Search** → **1.5 Audio-only ASR** |
+| **`BOT_DETECTED` / `IP_BLOCKED` (`429`, `reCAPTCHA`) / `403` / `EMPTY_TRANSCRIPT`** (HTTP 200 with 0 bytes) | Captions likely exist, anonymous request blocked | Never request auto-translated tracks (`&tlang=`). Rotate `ANDROID → IOS → WEB` → `yt-dlp` with `--sleep-requests 1 --sleep-subtitles 5 --extractor-args "youtube:player_client=android,ios,web"` (+ `--js-runtimes` / `--cookies-from-browser chrome` or `chrome:Profile 1` with user consent) → **Logged-in browser UI (`Show transcript`)** |
+| **`AGE_RESTRICTED`** | Login required | Use `--cookies-from-browser <browser>` (with user consent) or read `Show transcript` in a logged-in browser |
+| **`VIDEO_UNAVAILABLE`** | Deleted, private, or region-locked | If private/unlisted with user access, use logged-in browser; otherwise inform the user clearly |
 
 ### 1.4 Other platforms (Bilibili, Xiaoyuzhou, Apple Podcasts / RSS, X, Vimeo, TED)
 

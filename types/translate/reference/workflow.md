@@ -7,6 +7,8 @@ itself holds only the finished translation and its glossary.
 
 Before translating, verify you have **100% of the source** and its media:
 
+- **Any URL:** get it as `reference/fetching-urls.md` says (X through the FxTwitter API, whole thread; other pages up
+  the fetch ladder) and run its completeness check after every attempt.
 - **Interactive web pages (Mode 2):** Capture with `capture` (or browser handoff with `html_file`, `collected_file`,
   `screens_dir` after scrolling to the bottom and stripping browser-extension DOM injections). Check `capture.json`'s
   `scripts.app`, `motion` and `left_out`.

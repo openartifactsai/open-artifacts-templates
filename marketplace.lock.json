@@ -929,8 +929,8 @@
         },
         {
           "path": "reference/speakers-and-sources.md",
-          "size": 22679,
-          "sha256": "177e9bde5b1e4f77da5d7a6191fc4763ddf27777c2e87a23514c253ba8d6467c"
+          "size": 26314,
+          "sha256": "03874c2f683ce670734e80b032ddcd4ba66a009ac1e6bca72add2c15bab92819"
         },
         {
           "path": "reference/transcript-editing.md",
@@ -943,7 +943,7 @@
           "sha256": "e3411ab2fe1de2c998c814f1a7bac034d54c2c7811028b5083218c326f557fbf"
         }
       ],
-      "digest": "908df3d214f237cba89e9bef56538b69658c646a27eb98f318c1ede2fcf7e94c"
+      "digest": "f1d0b8b29ea1d13799e11e1fd9a403d0dda689b5ee4eb7a82843f85eb0d96d15"
     },
     {
       "ref": {

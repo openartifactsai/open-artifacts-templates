@@ -115,10 +115,16 @@ that are essential to the argument:
 
 ## 5. Sourcing JS-rendered articles (X Articles, Substack, blogs) and files
 
-- **X Articles (`x.com/<user>/status/...`, `x.com/i/article/...`), Notion, Medium, Substack:** Plain HTTP fetches often
-  return only a login stub or truncated preview. Use a browser tool (when available) to open the page, scroll to the
-  bottom so lazy sections and images load completely, extract the full article DOM (text + links + image URLs in exact
-  order), and verify the ending paragraph matches the live page before translating.
+- **X posts, threads and Articles (`x.com/<user>/status/...`, `x.com/i/article/...`):** Plain HTTP fetches return a
+  sign-in shell. Use the FxTwitter API (`api.fxtwitter.com/2/thread/<id>`): it gives the whole thread from its first
+  post (walk past its ~30–40-post window), each post's full text, full-size pictures and quoted posts, and an Article's
+  title, cover and blocks. `reference/fetching-urls.md` has the calls, the fallbacks and how a thread is laid out in a
+  doc (one paragraph group per post, separated by `---`, pictures under their post).
+- **Notion, Medium, Substack and other script-drawn or metered pages:** Plain HTTP fetches often return a stub or a
+  truncated preview. Climb the ladder in `reference/fetching-urls.md` (a browser through CDP, the person's own browser
+  through an extension, then hosted URL-to-Markdown services for public URLs), scroll to the bottom so lazy sections and
+  images load completely, take the full article (text + links + image URLs in exact order), and verify the ending
+  paragraph matches the live page before translating.
 - **Long sources (4,000+ words):** Create the skeleton with one `pending` block per major section, open the doc
   immediately, then replace each `pending` block section by section with `update` so progress streams cleanly into the
   live editor.

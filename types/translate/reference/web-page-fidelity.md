@@ -39,7 +39,9 @@ visible asset into `assets/` (`css/`, `js/`, `fonts/`, `img/`, `media/`, `files/
 ### Option B: Browser handoff (Cloudflare / HTTP 403 / login wall / JS-heavy sites)
 
 When direct `capture` hits HTTP 403, anti-bot verification, a login wall, or incomplete JS rendering, capture from your
-browser tool (e.g. `ego-browser`, Chrome DevTools, or a user-saved complete page):
+browser tool (e.g. `ego-browser`, Chrome DevTools, the person's own browser through an extension when the page needs
+their sign-in, or a user-saved complete page; `reference/fetching-urls.md` section 2 says which to reach for and how to
+check you got all of it):
 
 1. Open the URL at desktop width (`1440 × 900`), dismiss cookie banners, and wait for network idle.
 2. Scroll step-by-step from top to bottom (so lazy `<img>`, responsive `<picture>`, web fonts and scroll-triggered

@@ -1,13 +1,14 @@
 ---
 name: translate
 description: >-
-  Translate any web page, X Article, blog post, text or document into a commentable translation with a consistent
-  glossary. Supports three formats across docs and page bases: (1) a living Doc (default) preserving original cover
-  and inline images, links, an automatic TOC for long articles, and a Glossary tab; (2) a faithful Web Page copy that
-  preserves the original layout, stylesheets, images, SVGs, fonts, CSS/JS animations and interactive demos in place;
-  and (3) a three-view Bilingual Reader page (Translation / Original / Side by side). Three levels: quick, normal
-  (analysis and glossary first) and refined (review, revision and polish). Use when someone asks to translate,
-  localize or proofread an article, interactive web page, post or file they will read closely, share or comment on.
+  Translate any web page, X post, thread or Article, blog post, text or document into a commentable translation with a
+  consistent glossary. Supports three formats across docs and page bases: (1) a living Doc (default) preserving
+  original cover and inline images, links, an automatic TOC for long articles, and a Glossary tab; (2) a faithful Web
+  Page copy that preserves the original layout, stylesheets, images, SVGs, fonts, CSS/JS animations and interactive
+  demos in place; and (3) a three-view Bilingual Reader page (Translation / Original / Side by side). Three levels:
+  quick, normal (analysis and glossary first) and refined (review, revision and polish). Use when someone asks to
+  translate, localize or proofread an article, interactive web page, post or file they will read closely, share or
+  comment on.
 ---
 
 # Translate
@@ -25,7 +26,7 @@ the rest:
 
 | Input | Default | Means |
 | --- | --- | --- |
-| `source` | (required) | A web address (article, X Article, interactive blog), pasted text, or a file (`.md`, `.txt`, `.docx`, `.pdf`, …). |
+| `source` | (required) | A web address (article, X post, thread or Article, interactive blog), pasted text, or a file (`.md`, `.txt`, `.docx`, `.pdf`, …). |
 | `to` | `Match my language` | Target language. Resolve in order: (1) explicit `to` value (other than `Match my language`) or language named in the request; (2) the language the person wrote their request in, when it differs from the source's language; (3) if the request language equals the source's language (e.g. an English URL pasted with no language cue), ask in one line which language to translate into. |
 | `bilingual` | `false` | Keep the original alongside the translation (alternating quotes in a doc, unobtrusive toggle on a faithful web page, side-by-side default in the reader page). |
 | `level` | `normal` | `quick`, `normal` or `refined` (Levels, below). "快翻" / "quick" → `quick`; "精翻" / "refined" / "publication quality" / "proofread" → `refined`. |
@@ -45,6 +46,8 @@ Choose `base` (when creating) and mode from the source and the person's intent:
 
 - If you were given a `docs` artifact for an interactive animated web page (or a `page` artifact for a plain document),
   mention in one line that the other base fits better and carry on with what you have unless they ask to switch.
+- An X post, thread or Article is a Living Doc (or a Reader when asked), never a Faithful Web Page: copying X's own
+  interface would pass the translation off as X.
 - **Critical on `page` base:** Creating a `page` artifact from this template copies `starter/page/index.html` (the
   three-view reader) into `<root>`. When doing **Mode 2 (Faithful Web Page)**, **never stuff the webpage into that
   reader starter**: capture the original page, overwrite `index.html` from `_agent/capture/source.html` and
@@ -53,6 +56,12 @@ Choose `base` (when creating) and mode from the source and the person's intent:
 ## The workflow
 
 1. **Acquire the complete source & its media.**
+   - **Any URL:** follow `reference/fetching-urls.md` before translating. X links go to the FxTwitter API first
+     (`api.fxtwitter.com/2/thread/<id>`), taking the whole thread from its first post and walking past the API's
+     ~30–40-post window; X Articles come from the post's `article` field. Other pages climb a ladder (direct fetch → a
+     browser driven through CDP → the person's own browser through an extension → hosted URL-to-Markdown services such
+     as `defuddle.md`, `r.jina.ai` and Firecrawl, for public URLs only → ask the person), with a completeness check after
+     every rung: a sign-in shell, a teaser or a cut-off ending is a failure, not a source.
    - **Mode 2 (Faithful Web Page):** Read `reference/web-page-fidelity.md` AND the `page` base type's capture guide
      (`Artifact {action: "read", type_url: "open-artifacts://type/page", path: "reference/from-a-page.md"}`) before
      writing a line of HTML. Capture the rendered page via `capture` (or **browser handoff** via `html_file`,
@@ -120,8 +129,10 @@ Choose `base` (when creating) and mode from the source and the person's intent:
      confirm local images load and nothing overflows.
 
 8. **Hand over concisely** in 2–4 lines: source, language pair, format & level, glossary count, what animations/demos
-   or images came over (and any images whose embedded text stayed in the original language), and the artifact link. At
-   `normal` level, offer a refined pass ("reply *refine* to review and polish it").
+   or images came over (and any images whose embedded text stayed in the original language), how the source was
+   fetched when it was not a plain fetch or something is missing (a whole thread from a later post's link, a paywalled
+   preview), and the artifact link. At `normal` level, offer a refined pass ("reply *refine* to review and polish
+   it").
 
 ## Levels
 
@@ -182,6 +193,7 @@ Choose `base` (when creating) and mode from the source and the person's intent:
 
 | Read | When |
 | --- | --- |
+| `reference/fetching-urls.md` | **Any URL source:** X posts, threads and Articles through the FxTwitter API; site shortcuts (GitHub, arXiv, PDF links, WeChat); the fetch ladder (direct → CDP browser → browser extension → `defuddle.md` / `r.jina.ai` / Firecrawl → ask); which URLs must not go to hosted services; the completeness check |
 | `reference/docs-layout.md` | **Mode 1 (Living Doc):** multi-tab skeleton (`译文` + `术语表`), cover & inline image uploads, automatic `toc`, links, bilingual vs monolingual layout, sourcing X Articles & files |
 | `reference/web-page-fidelity.md` | **Mode 2 (Faithful Web Page):** capturing live/anti-bot pages (browser handoff + extension stripping), preserving CSS/JS animations & interactive demos from `scripts.app`, locale font overrides, top attribution bar, optional bilingual toggle & glossary, and `snapshot` motion QA |
 | `reference/page-starter.md` | **Mode 3 (Three-view Reader):** `.seg`, shared `.seg.media` / `.seg.code`, outline, three views, local `media/` and `glossary.json` |
