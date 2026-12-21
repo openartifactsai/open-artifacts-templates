@@ -9,7 +9,9 @@ outside: they read the news and use mainstream products, but have not studied th
 over-explain what they already know, and do not let unexplained insider terms stop them.
 
 If the person names a specific audience (`"for our engineers"`, `"给投资人看"`), adapt which takeaways come first,
-which terms need explaining and how deeply mechanics are unpacked.
+which terms need explaining and how deeply mechanics are unpacked. If the person has active personal writing-style rules
+or style skills (punctuation, sentence rhythm, tone), let those guide prose style while keeping this template's
+attribution, structure and verification intact.
 
 ## Picking the highlights
 
@@ -90,5 +92,6 @@ one line at handover).
 - Is every claim accurately attributed to the right speaker, with zero ungrounded opinions?
 - Is the **entire** tab (title, metadata, prose, charts, SVG labels, captions, source line, footnotes) in the user's
   preferred `language`?
-- Are all quotations short, exact, attributed and timed in footnotes, and is the source line present?
+- Are all quotations short, exact, attributed and timed in footnotes, is the source line present, and does Docs `check`
+  pass with zero errors and zero empty/orphaned footnote warnings?
 - Have all uploaded screenshots and generated images been visually inspected for quality and relevance?

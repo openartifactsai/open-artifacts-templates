@@ -78,6 +78,11 @@ Example (Simplified Chinese output — localize every tab name and label to the 
 > **Tab naming:** Always rename the first tab (`$lid:f`) to its real localized name (`精华摘要` / `精编文稿` or
 > `Highlights` / `Transcript`) — even in single-tab mode — rather than leaving bare `Tab 1`. Turn on
 > `["display", "tabsLocation"] = "left"` whenever the doc has 2+ tabs.
+>
+> **Host-aware skeleton rhythm:** When the host opens the page live right away, create the `pending` skeleton first and
+> fill section by section so the reader watches it grow. When the host only opens after the first write (or in quiet
+> batch runs), you can include Tab 1's opening directly in `create` while keeping later sections as `pending` blocks so
+> the first visible view is already readable without an extra empty round-trip.
 
 ## Anatomy of each tab
 
@@ -107,7 +112,8 @@ Example (Simplified Chinese output — localize every tab name and label to the 
 4. **`## Also in the episode`** (`## 节目里还聊到`, 3–4 sentences, only when worthwhile).
 5. **Rule (`---`) + Source credit** in italics: show, episode, date, host/guests, what is directly quoted vs
    paraphrased, and translation note if cross-language.
-6. **Footnotes (`[^1]`)** for timed quotations.
+6. **Footnotes (`[^1]`)** for timed quotations: keep each `[^n]` mark and its `[^n]: ...` definition inside the same
+   `update` call (or the same op) so they pair cleanly by label, and verify zero footnote warnings via Docs `check`.
 
 ### Tab 2 (or sole tab in `transcript` mode): Structured Transcript (`Transcript` / `精编文稿`)
 
@@ -120,9 +126,9 @@ Example (Simplified Chinese output — localize every tab name and label to the 
      and/or a short italic timestamp line under each `##` chapter heading (`*本节对应原视频 [08:08](...&t=488s) – [25:46](...&t=1546s)*`).
    - Speaker-attributed paragraphs (`**Speaker (Role):** ...` on first appearance, `**Speaker:** ...` thereafter; or
      fluent first-person monologue chapters for solo lectures switching to explicit speaker labels for roundtable/Q&A).
-   - Inline **video screenshots** (`![caption](blob/<id>)` + short italicized caption with timestamp link), **editable
-     SVG diagrams**, **native Docs charts**, and **comparison tables** placed right where the speaker introduces a
-     framework, milestone or data point.
+   - Inline **video screenshots** (written in one step with `<figure>` + `![alt](blob/<id>)` + `<figcaption>` carrying
+     the clickable timestamp link), **editable SVG diagrams**, **native Docs charts**, and **comparison tables** placed
+     right where the speaker introduces a framework, milestone or data point.
 4. **Rule (`---`) + Source & editorial note** in italics at the end.
 
 ### Tab 3 (optional / `deep`): People & terms (`People & terms` / `人物与术语`)

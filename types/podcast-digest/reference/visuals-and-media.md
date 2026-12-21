@@ -35,9 +35,18 @@ links with `&t=<seconds>s` (`[09:40 Why taste still matters](https://www.youtube
 
 ### Which moments to capture (always capture PPT/slides when present!)
 
-Before picking timestamps, **scout 2–3 quick frames across the video** (e.g. ~10%, ~40%, ~75% of duration) to see
-whether the video shows **PPT slides, keynote decks, live UI/code demos, or whiteboards**. Prioritize by information
-value:
+Before picking timestamps, **scan the entire video fast** to detect every **PPT slide, keynote deck, embedded graphic,
+live UI/code demo, or whiteboard**:
+
+- **Storyboard (`sb1`) global scan (recommended for YouTube URLs):** `meta.json` from `yt-dlp --skip-download --dump-json`
+  lists storyboard sprite sheets (`formats` entry `sb1`, covering the whole video at ~10-second intervals in ~1–2 MB).
+  Download the storyboard sheets (~2 seconds total) and inspect them visually to see every visual cut across a 1–3 hour
+  episode — including brief embedded charts or diagrams that blind 3-frame sampling would miss — and locate the exact
+  full-reveal timestamp before extracting 1080p frames.
+- **Fallback 3-frame scout (non-YouTube or when storyboards are absent):** Grab 2–3 quick frames (~10%, ~40%, ~75% of
+  duration) to check for slides/demos vs studio framing.
+
+Prioritize by information value:
 
 1. **PPT slides, decks, live demos, code screens & whiteboards (MANDATORY whenever present):**
    - **Rule:** If a lecture, tech talk, workshop, or podcast shows slides/PPT or screen demos (and `visuals` is not
@@ -58,19 +67,31 @@ value:
 
 ### How to extract crisp 1080p frames in seconds
 
-- **Method A (Fastest — direct stream URL via `yt-dlp -g` + `ffmpeg -ss`, no full download):**
+- **Method A (Most reliable — micro-clip download via `yt-dlp --download-sections`, avoids YouTube 403):**
+  Direct `ffmpeg -i "$STREAM_URL"` frequently fails with HTTP `403 Forbidden` because YouTube checks signed stream
+  headers. Using `yt-dlp --download-sections` downloads only a ~2–4 second 1080p micro-clip (~300–500 KB) through
+  `yt-dlp`'s client, then extracts a crisp frame locally in milliseconds:
+  ```bash
+  # Download a short 1080p micro-clip around target HH:MM:SS (single-quote URL and section in zsh):
+  yt-dlp -f 'bestvideo[height<=1080][ext=mp4]/best[height<=1080][ext=mp4]/bestvideo[height<=1080]/best' \
+    --force-keyframes-at-cuts --download-sections '*00:09:38-00:09:42' \
+    -o 'clip_580.%(ext)s' '<youtube-url>'
+  ffmpeg -y -loglevel error -ss 00:00:02 -i clip_580.mp4 -frames:v 1 -q:v 2 frame_580.jpg
+  ```
+  Run 2–4 timestamps in parallel to extract a full episode's stills in seconds, and delete the tiny temp clips once
+  the chosen `.jpg` frames are uploaded.
+- **Method B (Direct stream URL fallback when not 403-blocked):**
   ```bash
   STREAM_URL=$(yt-dlp -f 'bestvideo[height<=1080][ext=mp4]/best[height<=1080][ext=mp4]/bestvideo[height<=1080]/best' -g '<youtube-url>' | head -n 1)
-  # Grab 2–3 nearby candidates around target timestamp T (e.g. T-2, T, T+2) in ~1–2s each:
   ffmpeg -y -loglevel error -ss 580 -i "$STREAM_URL" -frames:v 1 -q:v 2 frame_580.jpg
   ```
   Putting `-ss` **before** `-i` uses HTTP range requests to jump straight to the keyframe without downloading the video.
-  If a single stream URL expires during a long session, re-run `yt-dlp -g`.
-- **Method B (Headless browser embed fallback):** If `yt-dlp -g` is throttled or fails on a video, open
+  If a stream URL fails with `403` or expires, switch to Method A.
+- **Method C (Headless browser embed fallback):** If `yt-dlp` is throttled or unavailable on a video, open
   `https://www.youtube.com/embed/<ID>?start=<T>&autoplay=1&mute=1&controls=0&cc_load_policy=0&iv_load_policy=3` at
   `1920×1080` with an HTTPS referer, wait for playback, inject CSS hiding everything except `video`, pause, seek
   `video.currentTime = <T>`, wait for `seeked` + `readyState >= 2`, and screenshot the `<video>` element.
-- **Method C (Local video or BaoCut):** Use `ffmpeg -y -loglevel error -ss <T> -i '<local-file>' -frames:v 1 -q:v 2 out.jpg`
+- **Method D (Local video or BaoCut):** Use `ffmpeg -y -loglevel error -ss <T> -i '<local-file>' -frames:v 1 -q:v 2 out.jpg`
   (or `baocut videos frames` when working from a BaoCut project).
 
 ### Mandatory visual QA on every screenshot
@@ -84,9 +105,19 @@ value:
   non-destructive `crop` on the `<media>` char id (e.g., `dims: {w: 1920, h: 1080}, crop: {x: 0, y: 0, w: 1, h: 0.85},
   align: "center"`). Readers get a clean editorial frame and can still adjust the crop inside Docs.
 - For slides/demos, confirm text on the slide is legible and unobstructed.
-- **Upload & caption cleanly (use Docs `figure` blocks!):**
+- **Upload & caption cleanly (use Docs `<figure>` blocks in one step!):**
   - Docs `upload` prints `/_blob/<id>`; in Markdown, always strip the leading `/_` and write **`![Descriptive alt text](blob/<id>)`** (never `/_blob/<id>`!).
-  - Place a plain, concise caption paragraph right below the image (with clickable timestamp link, e.g., `图 1：...（[09:55](https://www.youtube.com/watch?v=ID&t=595s)）`), then wrap the image paragraph and caption paragraph together using Docs' `wrap` op (`{"op": "wrap", "target": {"kind": "blocks", "ids": ["<imgBlockId>", "<captionBlockId>"]}, "in": {"type": "figure"}}`). Wrapping in `figure` gives uploaded screenshots and infographics the same refined, muted caption typography as native Docs charts and keeps image + caption locked together across exports!
+  - Write the image and its concise caption paragraph (with clickable timestamp link) in a single op using `<figure>`:
+    ```markdown
+    <figure>
+    ![Descriptive alt text](blob/<id>)
+    <figcaption>图 1：...（[09:55](https://www.youtube.com/watch?v=ID&t=595s)）</figcaption>
+    </figure>
+    ```
+    This creates a native Docs `figure` block directly (giving uploaded screenshots and infographics the same refined, muted caption typography as native Docs charts and keeping image + caption locked together across exports). To pair an image and caption already in the tab (or on older Docs runtimes), use the `wrap` op with `{"type": "figure"}`.
+- **Tab 1 vs Tab 2 visual division (`both` mode):** Never copy-paste the exact same visuals into both tabs.
+  - **Tab 1 (`Highlights`):** Favor target-language **native Docs charts** and **editable SVG diagrams**, plus at most 1 establishing still or an irreproducible empirical chart/demo from the video.
+  - **Tab 2 (`Transcript`):** Weave the curated full-reveal **video screenshots / slides** evenly across chapters (paired with clean Markdown tables where helpful) so both tabs complement each other.
 - **Spread visuals evenly across the episode (visual pacing rule):** Never cluster all screenshots inside Chapter 1 and leave Chapters 2–4 as a long text desert. Distribute screenshots, tables, charts and diagrams across the full timeline (at most 1 visual per sub-section; aim for 1 visual anchor every 1–2 major chapters).
 
 ## 3. Content-driven native Docs charts, editable SVG diagrams & tables

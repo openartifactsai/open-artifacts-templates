@@ -27,7 +27,13 @@ directly from the source, plus full metadata (`title`, `channel`, `upload_date`,
 
 Preferred sourcing methods (in order):
 
-1. **Existing YouTube transcript script/skill (e.g., `baoyu-youtube-transcript`)**:
+1. **Official transcript link in video `description` / show notes (highest accuracy when present):**
+   First fetch video metadata (`yt-dlp --skip-download --dump-json '<url>' > meta.json`) and check `description` for an
+   official episode transcript link (common on major long-form shows such as Lex Fridman, Dwarkesh Patel, Huberman Lab,
+   Lenny's Podcast, Acquired, etc.). Official transcripts usually have cleaner punctuation, speaker names, and technical
+   terms than auto-captions — pair them with `meta.json`'s chapters/timestamps (and YouTube captions only if you need
+   finer sub-minute quote timestamps).
+2. **Existing YouTube transcript script/skill (e.g., `baoyu-youtube-transcript`)**:
    If the session has `baoyu-youtube-transcript`'s `scripts/main.ts`, run it (Node 22+ or `bun`) to fetch and cache
    `meta.json`, `transcript-raw.json`, `transcript-sentences.json`, and SRT-formatted `transcript.md`:
    ```bash
@@ -45,7 +51,7 @@ Preferred sourcing methods (in order):
      periods (`。`), causing `transcript-sentences.json` to merge hundreds of lines into just a handful of giant chunks
      with coarse timestamps. Whenever `transcript-sentences.json` looks abnormally short/merged, read `transcript-raw.json`
      or the SRT-formatted `transcript.md` produced by `--speakers` instead so every cue keeps its exact timestamp!
-2. **`yt-dlp` direct fallback** (works on YouTube, Bilibili, podcasts, Vimeo, etc.):
+3. **`yt-dlp` direct fallback** (works on YouTube, Bilibili, podcasts, Vimeo, etc.):
    ```bash
    # 1. Fetch full metadata (title, uploader/channel, upload_date, duration, chapters, description)
    yt-dlp --skip-download --dump-json '<url>' > meta.json
@@ -53,7 +59,7 @@ Preferred sourcing methods (in order):
    yt-dlp --skip-download --list-subs '<url>'
    yt-dlp --skip-download --write-sub --write-auto-sub --sub-lang <lang> --sub-format srt/vtt -o '<temp-dir>/episode.%(ext)s' '<url>'
    ```
-3. **No transcript tool / `Transcripts disabled`**:
+4. **No transcript tool / `Transcripts disabled`**:
    Many videos (especially Chinese podcasts that burn hardcoded subtitles into the video pixels) return
    `Transcripts disabled` with no subtitle track in `yt-dlp --list-subs`. If the video has no text track and the
    session cannot transcribe audio locally, explain clearly that no caption track is published on the URL and ask the
@@ -84,8 +90,10 @@ Combine at least **two independent signals** before printing a speaker's name:
 
 ### Attribution discipline
 
-- **Verify turn boundaries end-to-end:** Auto-diarization sometimes swaps `Speaker 1` and `Speaker 2` mid-episode.
-  Double-check pronoun/role consistency across every chapter.
+- **Verify speaker labels even on official transcripts:** Do not blindly trust human-edited official transcripts or
+  auto-diarization. Published show transcripts occasionally misattribute a turn between host and guest or leave ASR
+  spelling mistakes behind. Cross-check speaker labels end-to-end against dialogue cadence (who asks vs answers,
+  first-person product/team ownership) and, when a turn looks suspect on a video URL, check 1 frame at that timestamp.
 - **Unconfirmed names:** If a name was heard only once in ASR and cannot be confirmed by metadata or search, use a
   clear role label (`Host`, `Guest 2`, `Audience member` / `主持人`, `现场提问`) and mention it in your handover line.
 - **Ambiguous lines:** If a line cannot be pinned to one speaker with confidence, attribute only as far as you are sure

@@ -71,8 +71,8 @@ Distribute visuals **evenly across the full episode arc** (`reference/visuals-an
 visual anchor every 1–2 major chapters (never more than one per sub-section):
 
 - **Video screenshots**: insert right where a speaker shows a slide/demo or enters a major new chapter/panel (2–4
-  stills for a studio interview, 4–8 for a slide/demo talk). Wrap each `![alt](blob/<id>)` and its concise caption
-  paragraph (with clickable `[MM:SS]` link) in a Docs `figure` block.
+  stills for a studio interview, 4–8 for a slide/demo talk). Write each `![alt](blob/<id>)` and its concise caption
+  (with clickable `[MM:SS]` link) in one `<figure>` + `<figcaption>` block.
 - **Comparison tables**: when a speaker enumerates 3+ rules, principles, or contrasting modes (e.g., "Four laws of AI
   product innovation"), a compact Markdown table at the start or end of that chapter gives instant visual structure
   without altering a single spoken detail.
