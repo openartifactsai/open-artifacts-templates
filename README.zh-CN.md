@@ -12,6 +12,7 @@
 | [`xhs-book-cards`](types/xhs-book-cards/) | design | 6–10 张小红书精读知识卡（支持拆书、播客、长文与研报）：内置 10 套一键切换配色、10 套经典版式（杂志、报刊、VS 对比、金句、四格、导图、手账）及专属图解 |
 | [`podcast-digest`](types/podcast-digest/) | docs | 按偏好语言生成的多标签页播客精华摘要与分章节精编文稿，内置视频嵌入、关键截图与内容图表 |
 | [`architecture-diagram`](types/architecture-diagram/) | whiteboard、design、page | 根据描述、代码仓库或旧图画出的架构图：六套样式、八种布局，带 AWS、Google Cloud、Azure、Kubernetes 和网络设备图标 |
+| [`explainer-video`](types/explainer-video/) | motion | 30 秒到两分钟、带配音的讲解视频，横版或竖版，讲清一个概念、一篇文章、一篇论文或一条新闻：先录配音，画面落在说到的词上，字幕、配乐、封面和发布文案都配好；七种讲法、八种风格 |
 
 ## 怎么用
 
@@ -107,5 +108,7 @@ examples/<slug>/            模板预览图截自的示例作品
 
 这里的三个模板（翻译、小红书拆书卡片、播客导读）改编自
 [baoyu-skills](https://github.com/JimLiu/baoyu-skills)（MIT，© 2026 Jim Liu）。架构图模板的图标是为它专门画的，不是各厂商的官方图标，
-图标下写的产品名称是其所有者的商标。本仓库的全部内容以 MIT 许可发布
+图标下写的产品名称是其所有者的商标。讲解视频模板是专为 Motion 写的，做法参考了 [BaoCut](https://github.com/JimLiu/baocut) 的讲解视频流程和
+[explainer-video](https://github.com/doorlessai/explainer-video)（MIT），没有使用它们的文字和代码；示例里的配音由
+[Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS)（Apache-2.0）生成。本仓库的全部内容以 MIT 许可发布
 （[LICENSE](LICENSE)）。

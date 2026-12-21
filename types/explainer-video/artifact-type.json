@@ -1,0 +1,227 @@
+{
+  "slug": "explainer-video",
+  "uid": "06204dc1-4f50-4f70-bf8e-6e1ce31202c1",
+  "name": "Explainer video",
+  "title": "Explainer videos with a voice-over: a concept, an article, a paper or the news",
+  "version": "1.0.0",
+  "description": "Makes a narrated explainer video of 30 seconds to two minutes that answers one question about a concept, an article, a paper or a piece of news. It collects the facts with their sources, writes a script for the ear, records the voice-over first with the speech source set up in Settings, then draws scenes whose actions land on the spoken words, with captions, a quiet score and a cover frame. Seven ways to tell it (how it works, a wrong idea, a journey, side by side, news or a paper, a trend, an experiment) and eight looks (cut paper, clay, chalk, blueprint, two-ink print, newsroom charts, night glow, field guide), wide or vertical. The film stays editable: comment on a moment or ask for another line, and only that line is recorded again; then export a video with its sound.",
+  "summary": "Give a topic, an article or a paper; get a narrated animated explainer, wide or vertical, with a recorded voice-over, captions, music, a cover frame and the text to post with it.",
+  "artifactTitle": "Untitled explainer",
+  "icon": {
+    "file": "icon.svg"
+  },
+  "skill": "SKILL.md",
+  "intents": [
+    "explainer video",
+    "animated explainer",
+    "narrated explainer video",
+    "explain a concept in a video",
+    "science explainer video",
+    "educational animation",
+    "explain an article as a video",
+    "explain a paper in a video",
+    "video with voice-over",
+    "how it works video",
+    "vertical explainer short",
+    "讲解视频",
+    "科普视频",
+    "解说视频",
+    "解说动画",
+    "知识短视频",
+    "带配音的讲解视频",
+    "把文章做成视频",
+    "论文解读视频"
+  ],
+  "when": "The person wants a narrated, animated video that explains something: how a thing works, why something happens, a concept, an article, a paper, a news story, a trend or a comparison, wide or vertical, with a generated voice-over and captions. Not for a product promo or a launch film, a walkthrough of an app's screens, a title or logo animation, or editing footage: those are plain motion films.",
+  "base": "motion",
+  "inputs": [
+    {
+      "id": "topic",
+      "label": "What to explain",
+      "type": "source",
+      "required": true,
+      "placeholder": "A question or a concept, or an article, a paper, a web address or a file",
+      "help": "One question makes one film. Facts and figures come from here and from first-hand sources, which are listed at the end."
+    },
+    {
+      "id": "look",
+      "label": "Look",
+      "type": "select",
+      "options": [
+        "auto",
+        "paper",
+        "clay",
+        "chalk",
+        "blueprint",
+        "print",
+        "newsroom",
+        "night",
+        "field"
+      ],
+      "default": "auto",
+      "help": "Auto picks by the subject: cut paper for everyday science, chalk for maths, blueprint for engineering, newsroom for numbers, night for space and networks."
+    },
+    {
+      "id": "format",
+      "label": "Shape and length",
+      "type": "select",
+      "options": [
+        "wide-30",
+        "wide-60",
+        "wide-120",
+        "vertical-30",
+        "vertical-60"
+      ],
+      "default": "wide-60",
+      "help": "Wide is 16:9, vertical is 9:16. The film ends when its words do, so the length is a few seconds more or less."
+    },
+    {
+      "id": "voice",
+      "label": "Voice",
+      "type": "select",
+      "options": [
+        "voiceover",
+        "captions"
+      ],
+      "default": "voiceover",
+      "help": "The voice-over is recorded with the speech source in Settings → Models → Media. With none set up, the film gets captions, and the voice can be added later."
+    }
+  ],
+  "templates": [
+    {
+      "id": "concept",
+      "name": "Explain how something works",
+      "prompt": "Make a narrated explainer video on {{topic}} (look: {{look}}, format: {{format}}, voice: {{voice}}): one question, one subject that acts it out, the voice-over recorded first and every action landing on its word. Give me the sources and the text to post with it."
+    },
+    {
+      "id": "news",
+      "name": "Explain an article, a paper or the news",
+      "prompt": "Make a narrated explainer video from {{topic}} (look: {{look}}, format: {{format}}, voice: {{voice}}): what happened or was found, why, how sure we are and what it changes, in your own words, with the source's name beside its claims. Give me the sources and the text to post with it."
+    },
+    {
+      "id": "short",
+      "name": "A 30-second vertical short for a phone",
+      "prompt": "Make a vertical (9:16) narrated explainer short of about 30 seconds on {{topic}} (look: {{look}}, voice: {{voice}}): the odd result first, one mechanism, one last line worth repeating, laid out for a phone. Give me the sources and the text to post with it."
+    },
+    {
+      "id": "wrong-idea",
+      "name": "Correct a common wrong idea",
+      "prompt": "Make a narrated explainer video on something people get wrong about {{topic}} (look: {{look}}, format: {{format}}, voice: {{voice}}): show the belief fairly, the one fact it can't explain, and what really happens on the same drawing. Give me the sources and the text to post with it."
+    },
+    {
+      "id": "numbers",
+      "name": "Explain a trend or a set of numbers",
+      "prompt": "Make a narrated explainer video on the numbers in {{topic}} (look: {{look}}, format: {{format}}, voice: {{voice}}): one chart that grows with the voice, a pause to guess, why it bends, and where the viewer stands on it. Give me the sources and the text to post with it."
+    }
+  ],
+  "gallery": {
+    "title": "Turn a topic, an article or a paper into a narrated explainer video",
+    "summary": "The voice-over is recorded first and the pictures land on its words: 30 seconds to two minutes, wide or vertical, in one of eight looks from cut paper to newsroom charts, with captions, a quiet score, a cover frame and the text to post. Comment on a moment or ask for another line, and only that line is recorded again; then export the video.",
+    "category": "video",
+    "tags": [
+      "explainer",
+      "voice-over",
+      "video",
+      "animation",
+      "science",
+      "education",
+      "shorts"
+    ],
+    "preview": [
+      "preview/1.webp",
+      "preview/2.webp",
+      "preview/3.webp",
+      "preview/4.webp",
+      "preview/5.webp"
+    ]
+  },
+  "author": {
+    "name": "Open Artifacts",
+    "url": "https://open-artifacts.ai"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/openartifactsai/open-artifacts-templates/tree/main/types/explainer-video",
+  "engines": {
+    "openArtifacts": ">=1"
+  },
+  "i18n": {
+    "zh-CN": {
+      "name": "讲解视频",
+      "title": "带配音的讲解视频：讲清一个概念、一篇文章、一篇论文或一条新闻",
+      "description": "做一支 30 秒到两分钟、带配音的讲解视频，回答关于一个概念、一篇文章、一篇论文或一条新闻的一个问题。先收集事实并记下出处，写一份给耳朵听的稿子，用你在「设置」里配好的语音来源先把配音录完，再画分镜，让每个动作落在说到的那个词上，并配好字幕、轻音乐和封面。有七种讲法（原理、纠正误解、跟着走一趟、对比、新闻或论文、趋势、小实验）和八种风格（剪纸、黏土、黑板、蓝图、双色印刷、新闻图表、夜光、自然图鉴），横版竖版都行。成片仍可修改：在画面上评论，或者说一声要改哪句台词，只会重录那一句；改好后导出带声音的视频。",
+      "summary": "给一个主题、一篇文章或论文，得到一支带配音的动画讲解视频：横版或竖版，配音、字幕、配乐、封面和发布文案都齐。",
+      "artifactTitle": "未命名讲解视频",
+      "gallery": {
+        "title": "把一个主题、一篇文章或论文变成带配音的讲解视频",
+        "summary": "先录配音，画面再落到每个词上：30 秒到两分钟，横版或竖版，从剪纸到新闻图表共八种风格，字幕、轻音乐、封面和发布文案都配好。在画面上评论，或者说一声要改哪句台词，只会重录那一句，然后导出视频。",
+        "tags": [
+          "讲解",
+          "配音",
+          "视频",
+          "动画",
+          "科普",
+          "教育",
+          "短视频"
+        ]
+      },
+      "inputs": {
+        "topic": {
+          "label": "要讲什么",
+          "placeholder": "一个问题或概念，也可以是文章、论文、网址或文件",
+          "help": "一个问题做一支片子。事实和数字取自这里和第一手来源，最后会列出出处。"
+        },
+        "look": {
+          "label": "风格",
+          "help": "自动会按题材选：日常科学用剪纸，数学用黑板，工程用蓝图，数字用新闻图表，太空和网络用夜光。",
+          "options": {
+            "auto": "自动",
+            "paper": "剪纸",
+            "clay": "黏土",
+            "chalk": "黑板",
+            "blueprint": "蓝图",
+            "print": "双色印刷",
+            "newsroom": "新闻图表",
+            "night": "夜光",
+            "field": "自然图鉴"
+          }
+        },
+        "format": {
+          "label": "画幅和时长",
+          "help": "横版是 16:9，竖版是 9:16。片子在话说完时结束，时长会有几秒出入。",
+          "options": {
+            "wide-30": "横版 30 秒",
+            "wide-60": "横版 60 秒",
+            "wide-120": "横版 2 分钟",
+            "vertical-30": "竖版 30 秒",
+            "vertical-60": "竖版 60 秒"
+          }
+        },
+        "voice": {
+          "label": "配音",
+          "help": "配音用「设置 → 模型 → 媒体」里的语音来源录制。还没有配置时，先做成只有字幕的版本，之后可以补录。",
+          "options": {
+            "voiceover": "配音加字幕",
+            "captions": "只要字幕"
+          }
+        }
+      },
+      "templates": {
+        "concept": {
+          "name": "讲清一个东西的原理"
+        },
+        "news": {
+          "name": "解读一篇文章、论文或一条新闻"
+        },
+        "short": {
+          "name": "30 秒手机竖版短片"
+        },
+        "wrong-idea": {
+          "name": "纠正一个常见误解"
+        },
+        "numbers": {
+          "name": "讲清一个趋势或一组数字"
+        }
+      }
+    }
+  }
+}

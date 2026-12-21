@@ -65,6 +65,8 @@ jobs:
           node platform/artifact-types/docs/scripts/cli.mjs check examples/podcast-digest/docs
           node platform/artifact-types/whiteboard/scripts/cli.mjs check examples/architecture-diagram/whiteboard
           node platform/artifact-types/design/scripts/cli.mjs check examples/architecture-diagram/design
+          node platform/artifact-types/motion/scripts/cli.mjs check examples/explainer-video/headphones
+          node platform/artifact-types/motion/scripts/cli.mjs check examples/explainer-video/window
 
       - name: See whether it reads templates
         id: reads

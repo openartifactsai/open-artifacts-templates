@@ -14,6 +14,7 @@ commenting and exporting.
 | [`xhs-book-cards`](types/xhs-book-cards/) | design | 6–10 Xiaohongshu knowledge & reading cards (books, podcasts, essays, reports) with 10 1-click switchable palettes, 10 classic layout templates, bespoke diagrams and a closing self-check |
 | [`podcast-digest`](types/podcast-digest/) | docs | Multi-tab Highlights Digest & chaptered speaker Transcript in your preferred language, with video embed, screenshots, charts & diagrams |
 | [`architecture-diagram`](types/architecture-diagram/) | whiteboard, design, page | An architecture diagram from a description, a repository or an old picture: six styles, eight layouts, icons for AWS, Google Cloud, Azure, Kubernetes and networks |
+| [`explainer-video`](types/explainer-video/) | motion | A narrated explainer video of 30 seconds to two minutes, wide or vertical, about a concept, an article, a paper or the news: the voice-over recorded first, pictures that land on its words, captions, a score, a cover frame and the text to post; seven tellings, eight looks |
 
 ## Using it
 
@@ -128,5 +129,8 @@ offered, and copies already installed stay on people's computers until they remo
 
 Three templates here (translate, Xiaohongshu book cards and podcast digest) are adapted from
 [baoyu-skills](https://github.com/JimLiu/baoyu-skills) (MIT, © 2026 Jim Liu). The architecture diagram's icons are drawn
-for it: they are not the vendors' icons, and the product names written under them are their owners' trademarks.
+for it: they are not the vendors' icons, and the product names written under them are their owners' trademarks. The
+explainer video template is written for Motion; [BaoCut](https://github.com/JimLiu/baocut)'s explainer workflow and
+[explainer-video](https://github.com/doorlessai/explainer-video) (MIT) informed its method, and no text or code of theirs is
+in it. The voices in its examples are generated with [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) (Apache-2.0).
 Everything in this repository is MIT licensed ([LICENSE](LICENSE)).
