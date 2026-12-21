@@ -3,8 +3,8 @@
   "uid": "7009ef5d-8bf6-4e77-ac58-13d011a1b262",
   "name": "Translate",
   "title": "Translate (living doc, animated web page, or bilingual reader)",
-  "version": "2.0.0",
-  "description": "Turn any web page, X Article, blog post, text or document into a commentable translation with a consistent glossary. Works three ways: (1) Living Doc (default) preserving headings, links, cover and inline images, automatic TOC for long articles, and a separate Glossary tab; (2) Faithful Web Page capturing the original layout, stylesheets, images, SVGs, fonts, CSS/JS animations and interactive demos and translating them in place; (3) Three-view Bilingual Reader (Translation / Original / Side by side). Quick, normal or refined.",
+  "version": "2.1.0",
+  "description": "Turn any web page, X post, thread or Article, blog post, text or document into a commentable translation with a consistent glossary. Works three ways: (1) Living Doc (default) preserving headings, links, cover and inline images, automatic TOC for long articles, and a separate Glossary tab; (2) Faithful Web Page capturing the original layout, stylesheets, images, SVGs, fonts, CSS/JS animations and interactive demos and translating them in place; (3) Three-view Bilingual Reader (Translation / Original / Side by side). Quick, normal or refined.",
   "summary": "Translate any article, interactive web page, text or file into a living doc (with images, TOC and glossary tab), a faithful animated web page, or a three-view bilingual reader.",
   "artifactTitle": "Untitled translation",
   "icon": { "file": "icon.svg" },
@@ -39,8 +39,8 @@
       "label": "Original",
       "type": "source",
       "required": true,
-      "placeholder": "A web address (article, X Article, interactive blog), pasted text, or a file",
-      "help": "What to translate. Web pages are captured as rendered; uploaded files stay with the translation."
+      "placeholder": "A web address (article, X post, thread or Article, interactive blog), pasted text, or a file",
+      "help": "What to translate. Web pages are read as rendered (X threads whole, from their first post); uploaded files stay with the translation."
     },
     {
       "id": "to",
@@ -114,7 +114,7 @@
     "zh-CN": {
       "name": "翻译",
       "title": "翻译（文档、原样动画网页或双语对照阅读页）",
-      "description": "把网址、X 长文、交互式技术博客、文字或文档翻成可以逐段评论修改的译文，术语表跟着作品走。支持三种形态：（1）可编辑文档（默认）：完整保留封面与正文配图、原文超链接、长文自动目录，并单设「术语表」标签页，可选逐段双语交替；（2）原样网页译版：抓取原网页并原地翻译，完整保留排版、样式、图片、SVG、字体以及原始 CSS/JS 动画与交互演示，附顶部译文说明条与 glossary.json；（3）三视图双语阅读页：支持译文、原文、左右并排对照一键切换。提供快速、普通、精翻三档。",
+      "description": "把网址、X 推文与 Thread、X 长文、交互式技术博客、文字或文档翻成可以逐段评论修改的译文，术语表跟着作品走。支持三种形态：（1）可编辑文档（默认）：完整保留封面与正文配图、原文超链接、长文自动目录，并单设「术语表」标签页，可选逐段双语交替；（2）原样网页译版：抓取原网页并原地翻译，完整保留排版、样式、图片、SVG、字体以及原始 CSS/JS 动画与交互演示，附顶部译文说明条与 glossary.json；（3）三视图双语阅读页：支持译文、原文、左右并排对照一键切换。提供快速、普通、精翻三档。",
       "summary": "将文章、带动画交互的网页、长帖或文件翻译为图文文档（含目录与术语表）、原样动画网页或三视图双语阅读页。",
       "artifactTitle": "未命名译文",
       "gallery": {
@@ -125,8 +125,8 @@
       "inputs": {
         "source": {
           "label": "原文",
-          "placeholder": "网址（文章、X 长文、交互式博客）、直接粘贴文字或拖入文件",
-          "help": "要翻译的内容。网页会按渲染后的真实内容读取或抓取；上传的文件会和译文放在一起。"
+          "placeholder": "网址（文章、X 推文、Thread 或长文、交互式博客）、直接粘贴文字或拖入文件",
+          "help": "要翻译的内容。网页会按渲染后的真实内容读取或抓取（X 的 Thread 从第一条起完整获取）；上传的文件会和译文放在一起。"
         },
         "to": {
           "label": "译成",
