@@ -2,9 +2,9 @@
   "v": 3,
   "createdOnFiles": {
     "v": 1,
-    "at": "2026-12-20T10:00:00Z"
+    "at": "2026-12-21T06:00:00Z"
   },
-  "title": "精读导图卡",
+  "title": "小红书精读知识卡",
   "launch": {
     "view": "canvas",
     "page": "cards"
@@ -32,76 +32,76 @@
       "title": "01 杂志刊头与开篇",
       "page": "cards"
     },
-    "02-spread.dc.html": {
-      "x": 1160,
-      "y": 0,
-      "w": 1080,
-      "h": 1440,
-      "title": "02 双栏精读导图页",
-      "page": "cards"
-    },
-    "03-focal-spread.dc.html": {
-      "x": 2320,
-      "y": 0,
-      "w": 1080,
-      "h": 1440,
-      "title": "03 通栏全景模型页",
-      "page": "cards"
-    },
-    "04-closing-spread.dc.html": {
-      "x": 3480,
-      "y": 0,
-      "w": 1080,
-      "h": 1440,
-      "title": "04 终页工作法与诊断表",
-      "page": "cards"
-    },
-    "layout-book-cover.dc.html": {
+    "layout-twin-spread.dc.html": {
       "x": 0,
       "y": 0,
       "w": 1080,
       "h": 1440,
-      "title": "版式A 复古报刊封面与档案",
+      "title": "版式02 双栏精读导图页",
       "page": "layouts"
     },
-    "layout-vs-contrast.dc.html": {
+    "layout-focal-spread.dc.html": {
       "x": 1160,
       "y": 0,
       "w": 1080,
       "h": 1440,
-      "title": "版式B 高反差冲突对比卡",
+      "title": "版式03 通栏全景模型页",
       "page": "layouts"
     },
-    "layout-quote-poster.dc.html": {
+    "layout-closing-rubric.dc.html": {
       "x": 2320,
       "y": 0,
       "w": 1080,
       "h": 1440,
-      "title": "版式C 暗夜鎏金大金句卡",
+      "title": "版式04 终页工作法与诊断表",
+      "page": "layouts"
+    },
+    "layout-book-cover.dc.html": {
+      "x": 0,
+      "y": 1560,
+      "w": 1080,
+      "h": 1440,
+      "title": "版式05 复古报刊封面与档案",
+      "page": "layouts"
+    },
+    "layout-vs-contrast.dc.html": {
+      "x": 1160,
+      "y": 1560,
+      "w": 1080,
+      "h": 1440,
+      "title": "版式06 高反差冲突对比卡",
+      "page": "layouts"
+    },
+    "layout-quote-poster.dc.html": {
+      "x": 2320,
+      "y": 1560,
+      "w": 1080,
+      "h": 1440,
+      "title": "版式07 大金句与深读海报卡",
       "page": "layouts"
     },
     "layout-bento-grid.dc.html": {
-      "x": 3480,
-      "y": 0,
+      "x": 0,
+      "y": 3120,
       "w": 1080,
       "h": 1440,
-      "title": "版式D 瑞士网格四格要点卡",
+      "title": "版式08 瑞士网格四格要点卡",
       "page": "layouts"
     },
     "layout-mindmap-canvas.dc.html": {
-      "x": 4640,
-      "y": 0,
+      "x": 1160,
+      "y": 3120,
       "w": 1080,
       "h": 1440,
-      "title": "版式E 单页全书思维导图",
+      "title": "版式09 单页全景思维导图",
       "page": "layouts"
     },
     "layout-journal-notes.dc.html": {
-      "x": 5800,
-      "y": 0,
+      "x": 2320,
+      "y": 3120,
       "w": 1080,
       "h": 1440,
-      "title": "版式F 方格纸手账笔记卡",
+      "title": "版式10 方格纸手账笔记卡",
       "page": "layouts"
     },
     "Styles.dc.html": {
@@ -115,9 +115,9 @@
   },
   "order": [
     "Main.dc.html",
-    "02-spread.dc.html",
-    "03-focal-spread.dc.html",
-    "04-closing-spread.dc.html",
+    "layout-twin-spread.dc.html",
+    "layout-focal-spread.dc.html",
+    "layout-closing-rubric.dc.html",
     "layout-book-cover.dc.html",
     "layout-vs-contrast.dc.html",
     "layout-quote-poster.dc.html",

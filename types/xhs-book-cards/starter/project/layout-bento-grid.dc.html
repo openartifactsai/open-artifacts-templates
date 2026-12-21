@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>版式 D · 瑞士网格模块化要点卡</title>
+<title>版式 08 · 瑞士网格四格要点卡</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -11,89 +11,110 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&amp;family=Noto+Serif+SC:wght@400;600;700;900&amp;display=swap">
 <style>
 body{margin:0}
-a{color:#1D4ED8}a:hover{color:#0F172A}
 </style>
 </helmet>
-<div style="width: 1080px; height: 1440px; box-sizing: border-box; padding: 52px 60px 44px; display: flex; flex-direction: column; background: #F8FAFC; color: #0F172A; font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; overflow: hidden">
-  <!-- Header -->
-  <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1.5px solid #0F172A; font-size: 15.5px; color: #64748B">
-    <span style="font-weight: 700; color: #0F172A; letter-spacing: 0.04em">SWISS BENTO GRID · 结构化四格模型卡</span>
-    <span style="font-weight: 700; color: #1D4ED8; font-variant-numeric: tabular-nums">03 / 06</span>
+<div style="width: 1080px; height: 1440px; box-sizing: border-box; padding: 52px 60px 44px; display: flex; flex-direction: column; background: {{bg}}; color: {{ink}}; font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; overflow: hidden">
+  <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1.5px solid {{ink}}; font-size: 15.5px; color: {{muted}}">
+    <span style="font-weight: 700; color: {{ink}}; letter-spacing: 0.04em">SWISS BENTO GRID · 结构化四格模型卡</span>
+    <span style="font-weight: 700; color: {{accent}}; font-variant-numeric: tabular-nums">03 / 06</span>
   </div>
 
-  <!-- Title Block -->
   <div style="margin-top: 24px">
-    <div style="font-size: 14.5px; font-weight: 700; letter-spacing: 0.08em; color: #1D4ED8">CORE FRAMEWORK · 四大核心支柱全景</div>
-    <h2 style="margin: 8px 0 0; font-size: 38px; line-height: 1.28; font-weight: 900; color: #0F172A">把抽象方法论拆成四个可执行的积木块</h2>
-    <p style="margin: 10px 0 0; font-size: 20px; line-height: 1.62; color: #475569">适合四象限法则、四大原则、四大步骤或四个底层模型：清晰分区、大号序号、配一句真实场景，手机竖屏扫一眼全记住。</p>
+    <div style="font-size: 14.5px; font-weight: 700; letter-spacing: 0.08em; color: {{accent}}">CORE FRAMEWORK · 四大核心支柱全景</div>
+    <h2 style="margin: 8px 0 0; font-size: 38px; line-height: 1.28; font-weight: 900; color: {{ink}}">把抽象方法论拆成四个可执行的积木块</h2>
+    <p style="margin: 10px 0 0; font-size: 20px; line-height: 1.62; color: {{body}}">适合四象限法则、四层防御、四大步骤或四个底层模型：清晰分区、大号序号、配一句真实场景，手机竖屏扫一眼就能记住。</p>
   </div>
 
-  <!-- 2x2 Architectural Bento Grid -->
-  <div style="margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 20px; flex: 1">
-    <!-- Tile 01 (Featured Solid Accent Header) -->
-    <div style="background: #FFFFFF; border: 1.5px solid #1D4ED8; border-radius: 8px; padding: 26px; display: flex; flex-direction: column">
+  <div style="margin-top: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 20px; flex: 1">
+    <div style="background: {{surface}}; border: 1.5px solid {{accent}}; border-radius: 8px; padding: 26px; display: flex; flex-direction: column">
       <div style="display: flex; justify-content: space-between; align-items: center">
-        <span style="font-size: 36px; font-weight: 900; line-height: 1; color: #1D4ED8; font-variant-numeric: tabular-nums">01</span>
-        <span style="padding: 4px 10px; background: #EBF2FE; border-radius: 4px; font-size: 13px; font-weight: 700; color: #1D4ED8">第一步 · 起点</span>
+        <span style="font-size: 36px; font-weight: 900; line-height: 1; color: {{accent}}; font-variant-numeric: tabular-nums">01</span>
+        <span style="padding: 4px 10px; background: {{tint}}; border-radius: 4px; font-size: 13px; font-weight: 700; color: {{accent}}">第一步 · 起点</span>
       </div>
-      <h3 style="margin: 16px 0 0; font-size: 25px; line-height: 1.3; font-weight: 700; color: #0F172A">第一个核心机制名称</h3>
-      <p style="margin: 12px 0 0; font-size: 20px; line-height: 1.68; color: #334155">用两三句大白话讲透这个模块的运转原理：它解决了什么卡点，为什么不能被跳过。</p>
-      <p style="margin: 10px 0 0; font-size: 17.5px; line-height: 1.6; color: #64748B">补充一句最容易被忽略的前置前提，让这一格具备独立参考价值。</p>
-      <div style="margin-top: auto; padding-top: 14px; border-top: 1px dashed #CBD5E1; font-size: 15.5px; line-height: 1.5; color: #475569"><b style="color: #1D4ED8">真实场景：</b>给出一个十几个字的鲜活生活切片。</div>
+      <h3 style="margin: 16px 0 0; font-size: 25px; line-height: 1.3; font-weight: 700; color: {{ink}}">第一个核心机制名称</h3>
+      <p style="margin: 12px 0 0; font-size: 20px; line-height: 1.68; color: {{body}}">用两三句大白话讲透这个模块的运转原理：它解决了什么卡点，为什么不能被跳过。</p>
+      <p style="margin: 10px 0 0; font-size: 17.5px; line-height: 1.6; color: {{muted}}">补充一句最容易被忽略的前置前提，让这一格具备独立参考价值。</p>
+      <div style="margin-top: auto; padding-top: 14px; border-top: 1px dashed {{hairline}}; font-size: 15.5px; line-height: 1.5; color: {{body}}"><b style="color: {{accent}}">真实场景：</b>给出一个十几个字的鲜活生活切片。</div>
     </div>
 
-    <!-- Tile 02 -->
-    <div style="background: #FFFFFF; border: 1.5px solid #CBD5E1; border-radius: 8px; padding: 26px; display: flex; flex-direction: column">
+    <div style="background: {{surface}}; border: 1.5px solid {{hairline}}; border-radius: 8px; padding: 26px; display: flex; flex-direction: column">
       <div style="display: flex; justify-content: space-between; align-items: center">
-        <span style="font-size: 36px; font-weight: 900; line-height: 1; color: #0F172A; font-variant-numeric: tabular-nums">02</span>
-        <span style="padding: 4px 10px; background: #F1F5F9; border-radius: 4px; font-size: 13px; font-weight: 700; color: #475569">第二步 · 放大</span>
+        <span style="font-size: 36px; font-weight: 900; line-height: 1; color: {{ink}}; font-variant-numeric: tabular-nums">02</span>
+        <span style="padding: 4px 10px; background: {{softPanel}}; border-radius: 4px; font-size: 13px; font-weight: 700; color: {{muted}}">第二步 · 放大</span>
       </div>
-      <h3 style="margin: 16px 0 0; font-size: 25px; line-height: 1.3; font-weight: 700; color: #0F172A">第二个核心机制名称</h3>
-      <p style="margin: 12px 0 0; font-size: 20px; line-height: 1.68; color: #334155">说明这一模块如何承接第一步，并指出绝大多数人在这个环节最容易犯的隐蔽错误。</p>
-      <p style="margin: 10px 0 0; font-size: 17.5px; line-height: 1.6; color: #64748B">交代正反对照结果，帮读者瞬间明白多做对这一步的放大收益。</p>
-      <div style="margin-top: auto; padding-top: 14px; border-top: 1px dashed #CBD5E1; font-size: 15.5px; line-height: 1.5; color: #475569"><b style="color: #0F172A">真实场景：</b>用具体动作替代空泛抽象词汇。</div>
+      <h3 style="margin: 16px 0 0; font-size: 25px; line-height: 1.3; font-weight: 700; color: {{ink}}">第二个核心机制名称</h3>
+      <p style="margin: 12px 0 0; font-size: 20px; line-height: 1.68; color: {{body}}">说明这一模块如何承接第一步，并指出绝大多数人在这个环节最容易犯的隐蔽错误。</p>
+      <p style="margin: 10px 0 0; font-size: 17.5px; line-height: 1.6; color: {{muted}}">交代正反对照结果，帮读者瞬间明白多做对这一步的放大收益。</p>
+      <div style="margin-top: auto; padding-top: 14px; border-top: 1px dashed {{hairline}}; font-size: 15.5px; line-height: 1.5; color: {{body}}"><b style="color: {{ink}}">真实场景：</b>用具体动作替代空泛抽象词汇。</div>
     </div>
 
-    <!-- Tile 03 -->
-    <div style="background: #FFFFFF; border: 1.5px solid #CBD5E1; border-radius: 8px; padding: 26px; display: flex; flex-direction: column">
+    <div style="background: {{surface}}; border: 1.5px solid {{hairline}}; border-radius: 8px; padding: 26px; display: flex; flex-direction: column">
       <div style="display: flex; justify-content: space-between; align-items: center">
-        <span style="font-size: 36px; font-weight: 900; line-height: 1; color: #0F172A; font-variant-numeric: tabular-nums">03</span>
-        <span style="padding: 4px 10px; background: #F1F5F9; border-radius: 4px; font-size: 13px; font-weight: 700; color: #475569">第三步 · 约束</span>
+        <span style="font-size: 36px; font-weight: 900; line-height: 1; color: {{ink}}; font-variant-numeric: tabular-nums">03</span>
+        <span style="padding: 4px 10px; background: {{softPanel}}; border-radius: 4px; font-size: 13px; font-weight: 700; color: {{muted}}">第三步 · 约束</span>
       </div>
-      <h3 style="margin: 16px 0 0; font-size: 25px; line-height: 1.3; font-weight: 700; color: #0F172A">第三个核心机制名称</h3>
-      <p style="margin: 12px 0 0; font-size: 20px; line-height: 1.68; color: #334155">点明这套方法的适用边界或约束条件，让读者不仅知道怎么用，更知道什么时候绝不能乱用。</p>
-      <p style="margin: 10px 0 0; font-size: 17.5px; line-height: 1.6; color: #64748B">标注清楚失效临界点，避免把好方法机械照搬到错误场景里。</p>
-      <div style="margin-top: auto; padding-top: 14px; border-top: 1px dashed #CBD5E1; font-size: 15.5px; line-height: 1.5; color: #475569"><b style="color: #0F172A">避坑提醒：</b>点出一条常见误用症状。</div>
+      <h3 style="margin: 16px 0 0; font-size: 25px; line-height: 1.3; font-weight: 700; color: {{ink}}">第三个核心机制名称</h3>
+      <p style="margin: 12px 0 0; font-size: 20px; line-height: 1.68; color: {{body}}">点明这套方法的适用边界与前提，让读者既知道怎么上手，也明白何时不能硬套。</p>
+      <p style="margin: 10px 0 0; font-size: 17.5px; line-height: 1.6; color: {{muted}}">标注清楚失效临界点，避免把好方法机械照搬到错误场景里。</p>
+      <div style="margin-top: auto; padding-top: 14px; border-top: 1px dashed {{hairline}}; font-size: 15.5px; line-height: 1.5; color: {{body}}"><b style="color: {{ink}}">避坑提醒：</b>点出一条常见误用症状。</div>
     </div>
 
-    <!-- Tile 04 (Deep Ink Focal Tile) -->
-    <div style="background: #0F172A; border-radius: 8px; padding: 26px; display: flex; flex-direction: column; color: #F8FAFC">
+    <div style="background: {{invertBg}}; border: 1px solid {{invertBorder}}; border-radius: 8px; padding: 26px; display: flex; flex-direction: column; color: {{invertInk}}">
       <div style="display: flex; justify-content: space-between; align-items: center">
-        <span style="font-size: 36px; font-weight: 900; line-height: 1; color: #93B4F5; font-variant-numeric: tabular-nums">04</span>
-        <span style="padding: 4px 10px; background: #1E293B; border-radius: 4px; font-size: 13px; font-weight: 700; color: #93B4F5">第四步 · 闭环</span>
+        <span style="font-size: 36px; font-weight: 900; line-height: 1; color: {{invertAccent}}; font-variant-numeric: tabular-nums">04</span>
+        <span style="padding: 4px 10px; background: {{invertTagBg}}; border-radius: 4px; font-size: 13px; font-weight: 700; color: {{invertAccent}}">第四步 · 闭环</span>
       </div>
-      <h3 style="margin: 16px 0 0; font-size: 25px; line-height: 1.3; font-weight: 700; color: #FFFFFF">第四个核心机制名称</h3>
-      <p style="margin: 12px 0 0; font-size: 20px; line-height: 1.68; color: #CBD5E1">用深色卡片收束最关键的转折或复利闭环，制造整个版面的视觉焦点，让读者视线自然停驻。</p>
-      <p style="margin: 10px 0 0; font-size: 17.5px; line-height: 1.6; color: #94A3B8">当四个环节首尾咬合，整套模型才真正产生长期复利效应。</p>
-      <div style="margin-top: auto; padding-top: 14px; border-top: 1px dashed #334155; font-size: 15.5px; line-height: 1.5; color: #93B4F5"><b style="color: #FFFFFF">终极产出：</b>四步咬合后释放的系统级收益。</div>
+      <h3 style="margin: 16px 0 0; font-size: 25px; line-height: 1.3; font-weight: 700; color: {{invertInk}}">第四个核心机制名称</h3>
+      <p style="margin: 12px 0 0; font-size: 20px; line-height: 1.68; color: {{invertBody}}">用深色模块收束最关键的转折或闭环，制造整个版面的视觉焦点，让读者自然停顿。</p>
+      <p style="margin: 10px 0 0; font-size: 17.5px; line-height: 1.6; color: {{invertMuted}}">当四个环节首尾咬合运转，整套模型才真正开始释放长期复利。</p>
+      <div style="margin-top: auto; padding-top: 14px; border-top: 1px dashed {{invertBorder}}; font-size: 15.5px; line-height: 1.5; color: {{invertAccent}}"><b style="color: {{invertInk}}">终极产出：</b>四步咬合后释放的系统级收益。</div>
     </div>
   </div>
 
-  <!-- Bottom Synthesis Strip -->
-  <div style="margin-top: 22px; padding: 20px 24px; background: #EBF2FE; border-radius: 6px; display: flex; gap: 18px; align-items: center">
-    <div style="padding: 6px 12px; background: #1D4ED8; color: #FFFFFF; font-size: 14px; font-weight: 700; border-radius: 4px; flex-shrink: 0">一句话串起四格</div>
-    <p style="margin: 0; font-size: 19.5px; line-height: 1.56; font-weight: 600; color: #172B5E">四块积木按顺序扣在一起才构成完整引擎，少任何一块都会退化成零散技巧。</p>
+  <div style="margin-top: 22px; padding: 20px 24px; background: {{tint}}; border: 1px solid {{calloutBorder}}; border-radius: 6px; display: flex; gap: 18px; align-items: center">
+    <div style="padding: 6px 12px; background: {{accent}}; color: {{onAccent}}; font-size: 14px; font-weight: 700; border-radius: 4px; flex-shrink: 0">一句话串起四格</div>
+    <p style="margin: 0; font-size: 19.5px; line-height: 1.56; font-weight: 600; color: {{tintInk}}">四块积木按顺序扣在一起才构成完整引擎，少任何一块都会退化成零散技巧。</p>
   </div>
 
-  <!-- Footer -->
-  <div style="margin-top: 20px; padding-top: 14px; border-top: 1px solid #D4DCE8; display: flex; justify-content: space-between; align-items: center; font-size: 14px; letter-spacing: 0.04em; color: #64748B">
-    <span>LAYOUT TEMPLATE D · 瑞士网格四格要点卡（示范配色：COBALT）</span>
+  <div style="margin-top: 20px; padding-top: 14px; border-top: 1px solid {{hairline}}; display: flex; justify-content: space-between; align-items: center; font-size: 14px; letter-spacing: 0.04em; color: {{muted}}">
+    <span>LAYOUT TEMPLATE 08 · 瑞士网格四格要点卡（示范配色：COBALT）</span>
     <span>1080 × 1440</span>
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1440}}'>
-class Component extends DCLogic {}
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1440},"palette":{"editor":"enum","label":"配色方案","default":"cobalt","options":["navy","terracotta","forest","slate","plum","kraft","swiss","matcha","cobalt","obsidian"]}}'>
+const P = {
+  navy:       ['#FBFBF8','#FFFFFF','#181816','#2B2A27','#6E6B64','#DDDAD2','#1E3A5F','#94A8C2','#ECF0F6','#1F314A','#F4F6F9','#FFFFFF'],
+  terracotta: ['#FAF8F4','#FFFFFF','#1C1917','#2E2A26','#70685F','#DFD8CE','#8F3624','#C78D7E','#F5ECE8','#4E231A','#F8F2EE','#FFFFFF'],
+  forest:     ['#FAFBF8','#FFFFFF','#181C19','#292E2A','#656E67','#D7DDD7','#1E4D3E','#8CB0A2','#EAF1EE','#1A3A2F','#F2F6F4','#FFFFFF'],
+  slate:      ['#FAF9F6','#FFFFFF','#191B1E','#2A2D31','#6A6D73','#DCDAD4','#9A5B13','#C7A06D','#F4EFE6','#4A3316','#F7F4EE','#FFFFFF'],
+  plum:       ['#FBFAF8','#FFFFFF','#1B181C','#2D292F','#6E6771','#DDD7DF','#4D2C5E','#A48DB0','#F1ECF4','#351F40','#F6F3F8','#FFFFFF'],
+  kraft:      ['#F4ECD8','#FAF5E8','#231B12','#3A2F22','#6B5B45','#D5C7A8','#9B2C1E','#B88B68','#E9DEC4','#3E2216','#EFE7D3','#F4ECD8'],
+  swiss:      ['#FFFFFF','#FFFFFF','#111111','#262626','#666666','#D8D8D4','#D62828','#737373','#F3F3F1','#111111','#F8F8F6','#FFFFFF'],
+  matcha:     ['#F7F5EE','#FFFFFF','#242B22','#374235','#5C6B5B','#D7DFD3','#4A6B4E','#9BB49D','#E9EFE6','#263B29','#F1F5EE','#FFFFFF'],
+  cobalt:     ['#F8FAFC','#FFFFFF','#0F172A','#334155','#64748B','#D4DCE8','#1D4ED8','#93B4F5','#EBF2FE','#172B5E','#F1F5F9','#FFFFFF'],
+  obsidian:   ['#141518','#1D1F24','#F2EFE9','#D6D2C9','#8E8A82','#2E3038','#D4A359','#6E5A3A','#221F19','#EBD7B2','#191B20','#141518'],
+};
+class Component extends DCLogic {
+  renderVals() {
+    const id = this.props.palette ?? 'cobalt';
+    const [bg, surface, ink, body, muted, hairline, accent, accentSoft, tint, tintInk, softPanel, onAccent] = P[id] || P.cobalt;
+    const dark = id === 'obsidian';
+    return {
+      bg, surface, ink, body, muted, hairline, accent, accentSoft, tint, tintInk, softPanel, onAccent,
+      calloutBorder: dark ? '#3D3324' : 'transparent',
+      invertBg: dark ? '#24272F' : ink,
+      invertInk: dark ? '#F2EFE9' : '#FFFFFF',
+      invertBody: dark ? '#D6D2C9' : (id === 'kraft' ? '#E9DEC4' : '#CBD5E1'),
+      invertMuted: dark ? '#8E8A82' : '#94A3B8',
+      invertAccent: dark ? accent : (id === 'swiss' ? '#F28482' : accentSoft),
+      invertBorder: dark ? '#3D3324' : '#334155',
+      invertTagBg: dark ? '#181A20' : 'rgba(255,255,255,0.12)',
+      gridLine: dark ? 'rgba(212,163,89,0.08)' : 'rgba(74,107,78,0.07)',
+      markTint: dark ? '#3A3122' : tint,
+    };
+  }
+}
 </script>
 </body>
 </html>

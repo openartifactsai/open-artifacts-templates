@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>版式 F · 方格纸手账读书笔记卡</title>
+<title>版式 10 · 方格纸手账笔记卡</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -11,82 +11,103 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@400;600;700;900&amp;display=swap">
 <style>
 body{margin:0}
-a{color:#4A6B4E}a:hover{color:#242B22}
 </style>
 </helmet>
-<!-- Subtle CSS Stationery Grid Pattern mimicking a real reading notebook -->
-<div style="width: 1080px; height: 1440px; box-sizing: border-box; padding: 52px 60px 44px; display: flex; flex-direction: column; background-color: #F7F5EE; background-image: linear-gradient(to right, rgba(74, 107, 78, 0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(74, 107, 78, 0.07) 1px, transparent 1px); background-size: 32px 32px; color: #242B22; font-family: 'Noto Serif SC', 'Songti SC', serif; overflow: hidden">
-  <!-- Notebook Top Date & Tag Bar -->
-  <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1.5px dashed #9BB49D; font-family: 'Noto Sans SC', sans-serif; font-size: 15px; color: #5C6B5B">
-    <span style="font-weight: 700; color: #4A6B4E">READING JOURNAL · 读书手账卡片</span>
+<div style="width: 1080px; height: 1440px; box-sizing: border-box; padding: 52px 60px 44px; display: flex; flex-direction: column; background-color: {{bg}}; background-image: linear-gradient(to right, {{gridLine}} 1px, transparent 1px), linear-gradient(to bottom, {{gridLine}} 1px, transparent 1px); background-size: 32px 32px; color: {{ink}}; font-family: 'Noto Serif SC', 'Songti SC', serif; overflow: hidden">
+  <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1.5px dashed {{accentSoft}}; font-family: 'Noto Sans SC', sans-serif; font-size: 15px; color: {{muted}}">
+    <span style="font-weight: 700; color: {{accent}}">READING JOURNAL · 精读手账卡片</span>
     <span>NOTE #03 · 治愈与个人成长版式</span>
   </div>
 
-  <!-- Soft Editorial Heading with Accent Index Pill -->
   <div style="margin-top: 28px">
-    <div style="display: inline-block; padding: 5px 14px; background: #E9EFE6; border: 1px solid #9BB49D; border-radius: 20px; font-family: 'Noto Sans SC', sans-serif; font-size: 14.5px; font-weight: 700; color: #4A6B4E">Chapter 03 · 让我停下来反复读的一页</div>
-    <h2 style="margin: 14px 0 0; font-size: 40px; line-height: 1.3; font-weight: 700; color: #242B22">把书里最打动人的启发，写成一张随身便签</h2>
+    <div style="display: inline-block; padding: 5px 14px; background: {{tint}}; border: 1px solid {{accentSoft}}; border-radius: 20px; font-family: 'Noto Sans SC', sans-serif; font-size: 14.5px; font-weight: 700; color: {{accent}}">Chapter 03 · 让我停下来反复读的一页</div>
+    <h2 style="margin: 14px 0 0; font-size: 40px; line-height: 1.3; font-weight: 700; color: {{ink}}">把最打动人的启发，写成一张随身便签</h2>
   </div>
 
-  <!-- Card 01: Highlighted Literary Note Card (Tactile Paper Index Card) -->
-  <div style="margin-top: 28px; padding: 28px 32px; background: #FFFFFF; border: 1.5px solid #D7DFD3; border-radius: 10px; box-shadow: 0 6px 0 #E9EFE6">
+  <div style="margin-top: 28px; padding: 28px 32px; background: {{surface}}; border: 1.5px solid {{hairline}}; border-radius: 10px; box-shadow: 0 6px 0 {{tint}}">
     <div style="display: flex; justify-content: space-between; align-items: center; font-family: 'Noto Sans SC', sans-serif">
-      <span style="font-size: 15px; font-weight: 700; color: #4A6B4E">01 · 核心启发（书里讲了什么）</span>
-      <span style="font-size: 13.5px; color: #7B8A7A">轻密度 · 易完读</span>
+      <span style="font-size: 15px; font-weight: 700; color: {{accent}}">01 · 核心启发（究竟讲透了什么）</span>
+      <span style="font-size: 13.5px; color: {{muted}}">轻密度 · 易完读</span>
     </div>
-    <p style="margin: 14px 0 0; font-size: 24px; line-height: 1.78; color: #242B22">相比高密度双栏杂志，手账便签风专为心理、成长、文学与治愈类书籍设计：每页聚焦 <span style="background: linear-gradient(transparent 62%, #D8E7D2 62%); padding: 0 4px; font-weight: 600">一个最能直击内心的洞察</span>，字号更大、留白更松弛，让人读起来毫无压迫感。</p>
-    <p style="margin: 14px 0 0; font-size: 22px; line-height: 1.78; color: #465245">用克制的淡青瓷底划线标出唯一一句记忆点，保持纸本的洁净与呼吸感，绝不堆砌廉价贴纸或杂乱表情符号。</p>
+    <p style="margin: 14px 0 0; font-size: 24px; line-height: 1.78; color: {{ink}}">相比高密度双栏杂志，手账便签风专为心理、成长、文学与治愈类内容设计：每页聚焦 <span style="background: linear-gradient(transparent 62%, {{markTint}} 62%); padding: 0 4px; font-weight: 600">一个最能直击内心的洞察</span>，字号更大、留白更松弛，读起来毫无压迫感。</p>
+    <p style="margin: 14px 0 0; font-size: 22px; line-height: 1.78; color: {{body}}">用克制的淡色荧光底划线标出唯一一句记忆点，保持纸本的洁净与呼吸感，绝不堆砌廉价贴纸或杂乱表情符号。</p>
   </div>
 
-  <!-- Middle Two-Column Tactile Sticky Cards -->
-  <div style="margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; flex: 1">
-    <!-- Left Card: Life Mirror -->
-    <div style="padding: 26px 28px; background: #FFFFFF; border: 1.5px solid #D7DFD3; border-radius: 10px; display: flex; flex-direction: column">
-      <div style="font-family: 'Noto Sans SC', sans-serif; font-size: 15px; font-weight: 700; color: #4A6B4E">02 · 生活里的真实映照</div>
-      <p style="margin: 14px 0 0; font-size: 22px; line-height: 1.78; color: #242B22">写一个读者在通勤路上、深夜加班后或亲密关系里一眼就会心头一震的生活切片。</p>
-      <p style="margin: 14px 0 0; font-size: 22px; line-height: 1.78; color: #242B22">当抽象心理学名词变成眼前熟悉的日常情绪，读者会自然生出“这说的就是我”的共鸣，顺手点下收藏与转发。</p>
-      <p style="margin: 14px 0 0; font-size: 22px; line-height: 1.78; color: #465245">不必讲大道理，只要把真实心境轻轻说透，读者自己就能找到走出内耗的出口。</p>
-      <div style="margin-top: auto; padding-top: 14px; border-top: 1px dashed #D7DFD3; font-family: 'Kaiti SC', 'STKaiti', serif; font-size: 19px; line-height: 1.6; color: #4A6B4E">读懂别人的故事，其实是在照见自己。</div>
+  <div style="margin-top: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; flex: 1">
+    <div style="padding: 26px 28px; background: {{surface}}; border: 1.5px solid {{hairline}}; border-radius: 10px; display: flex; flex-direction: column">
+      <div style="font-family: 'Noto Sans SC', sans-serif; font-size: 15px; font-weight: 700; color: {{accent}}">02 · 生活里的真实映照</div>
+      <p style="margin: 14px 0 0; font-size: 22px; line-height: 1.78; color: {{ink}}">写一个读者在通勤路上、深夜加班后或亲密关系里一眼就会心头一震的生活切片。</p>
+      <p style="margin: 14px 0 0; font-size: 22px; line-height: 1.78; color: {{ink}}">当抽象心理学名词变成眼前熟悉的日常情绪，读者会自然生出“这说的就是我”的共鸣，顺手点下收藏与转发。</p>
+      <p style="margin: 14px 0 0; font-size: 22px; line-height: 1.78; color: {{body}}">不必讲大道理，只要把真实心境轻轻说透，读者自己就能找到走出内耗的出口。</p>
+      <div style="margin-top: auto; padding-top: 14px; border-top: 1px dashed {{hairline}}; font-family: 'Kaiti SC', 'STKaiti', serif; font-size: 19px; line-height: 1.6; color: {{accent}}">读懂别人的故事，其实是在照见自己。</div>
     </div>
 
-    <!-- Right Card: Gentle Actionable Micro-Step -->
-    <div style="padding: 26px 28px; background: #E9EFE6; border: 1.5px solid #9BB49D; border-radius: 10px; display: flex; flex-direction: column">
-      <div style="font-family: 'Noto Sans SC', sans-serif; font-size: 15px; font-weight: 700; color: #263B29">03 · 本周可以试一件小事</div>
+    <div style="padding: 26px 28px; background: {{tint}}; border: 1.5px solid {{accentSoft}}; border-radius: 10px; display: flex; flex-direction: column">
+      <div style="font-family: 'Noto Sans SC', sans-serif; font-size: 15px; font-weight: 700; color: {{tintInk}}">03 · 本周可以试一件小事</div>
       <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 15px; flex: 1">
-        <div style="padding: 15px 18px; background: #FFFFFF; border-radius: 8px; border-left: 3.5px solid #4A6B4E">
-          <div style="font-family: 'Noto Sans SC', sans-serif; font-size: 14.5px; font-weight: 700; color: #4A6B4E">步骤一 · 觉察暂停</div>
-          <p style="margin: 6px 0 0; font-size: 19px; line-height: 1.56; color: #242B22">下次陷入惯性内耗前，先深呼吸十秒，写下此刻的真实情绪。</p>
+        <div style="padding: 15px 18px; background: {{surface}}; border-radius: 6px; border-left: 3.5px solid {{accent}}">
+          <div style="font-family: 'Noto Sans SC', sans-serif; font-size: 14.5px; font-weight: 700; color: {{accent}}">步骤一 · 觉察暂停</div>
+          <p style="margin: 6px 0 0; font-size: 19px; line-height: 1.56; color: {{body}}">下次陷入惯性内耗前，先深呼吸十秒，写下此刻的真实情绪。</p>
         </div>
-        <div style="padding: 15px 18px; background: #FFFFFF; border-radius: 8px; border-left: 3.5px solid #4A6B4E">
-          <div style="font-family: 'Noto Sans SC', sans-serif; font-size: 14.5px; font-weight: 700; color: #4A6B4E">步骤二 · 微小切换</div>
-          <p style="margin: 6px 0 0; font-size: 19px; line-height: 1.56; color: #242B22">选一件五分钟内就能做成的小事立刻动手，用行动取代空想。</p>
+        <div style="padding: 15px 18px; background: {{surface}}; border-radius: 6px; border-left: 3.5px solid {{accent}}">
+          <div style="font-family: 'Noto Sans SC', sans-serif; font-size: 14.5px; font-weight: 700; color: {{accent}}">步骤二 · 微小切换</div>
+          <p style="margin: 6px 0 0; font-size: 19px; line-height: 1.56; color: {{body}}">选一件五分钟内就能做成的小事立刻动手，用行动取代空想。</p>
         </div>
-        <div style="padding: 15px 18px; background: #FFFFFF; border-radius: 8px; border-left: 3.5px solid #4A6B4E">
-          <div style="font-family: 'Noto Sans SC', sans-serif; font-size: 14.5px; font-weight: 700; color: #4A6B4E">步骤三 · 睡前勾掉</div>
-          <p style="margin: 6px 0 0; font-size: 19px; line-height: 1.56; color: #242B22">晚上花一分钟记下今天做到的小小改变，给大脑留下正向反馈。</p>
+        <div style="padding: 15px 18px; background: {{surface}}; border-radius: 6px; border-left: 3.5px solid {{accent}}">
+          <div style="font-family: 'Noto Sans SC', sans-serif; font-size: 14.5px; font-weight: 700; color: {{accent}}">步骤三 · 睡前勾掉</div>
+          <p style="margin: 6px 0 0; font-size: 19px; line-height: 1.56; color: {{body}}">晚上花一分钟记下今天做到的小小改变，给大脑留下正向反馈。</p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Bottom Gentle Reflection Strip -->
-  <div style="margin-top: 24px; padding: 20px 26px; background: #FFFFFF; border: 1.5px solid #9BB49D; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; gap: 20px">
+  <div style="margin-top: 24px; padding: 20px 26px; background: {{surface}}; border: 1.5px solid {{accentSoft}}; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; gap: 20px">
     <div>
-      <div style="font-family: 'Noto Sans SC', sans-serif; font-size: 14px; font-weight: 700; color: #4A6B4E">今日书摘留白 · MARGIN NOTE</div>
-      <p style="margin: 6px 0 0; font-family: 'Kaiti SC', 'STKaiti', serif; font-size: 20.5px; line-height: 1.6; color: #263B29">慢一点也没关系，重要的是今天比昨天多看清了自己一点点。</p>
+      <div style="font-family: 'Noto Sans SC', sans-serif; font-size: 14px; font-weight: 700; color: {{accent}}">今日书摘留白 · MARGIN NOTE</div>
+      <p style="margin: 6px 0 0; font-family: 'Kaiti SC', 'STKaiti', serif; font-size: 20.5px; line-height: 1.6; color: {{tintInk}}">慢一点也没关系，重要的是今天比昨天多看清了自己一点点。</p>
     </div>
-    <div style="width: 56px; height: 56px; border-radius: 50%; border: 1.5px solid #4A6B4E; display: flex; align-items: center; justify-content: center; font-family: 'Noto Sans SC', sans-serif; font-size: 14px; font-weight: 700; color: #4A6B4E; flex-shrink: 0">03/06</div>
+    <div style="width: 56px; height: 56px; border-radius: 50%; border: 1.5px solid {{accent}}; display: flex; align-items: center; justify-content: center; font-family: 'Noto Sans SC', sans-serif; font-size: 14px; font-weight: 700; color: {{accent}}; flex-shrink: 0">03/06</div>
   </div>
 
-  <!-- Footer -->
-  <div style="margin-top: 20px; padding-top: 14px; border-top: 1px dashed #9BB49D; display: flex; justify-content: space-between; align-items: center; font-family: 'Noto Sans SC', sans-serif; font-size: 14px; letter-spacing: 0.04em; color: #5C6B5B">
-    <span>LAYOUT TEMPLATE F · 方格纸手账读书笔记卡（示范配色：MATCHA）</span>
+  <div style="margin-top: 20px; padding-top: 14px; border-top: 1px dashed {{accentSoft}}; display: flex; justify-content: space-between; align-items: center; font-family: 'Noto Sans SC', sans-serif; font-size: 14px; letter-spacing: 0.04em; color: {{muted}}">
+    <span>LAYOUT TEMPLATE 10 · 方格纸手账读书笔记卡（示范配色：MATCHA）</span>
     <span>1080 × 1440</span>
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1440}}'>
-class Component extends DCLogic {}
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1440},"palette":{"editor":"enum","label":"配色方案","default":"matcha","options":["navy","terracotta","forest","slate","plum","kraft","swiss","matcha","cobalt","obsidian"]}}'>
+const P = {
+  navy:       ['#FBFBF8','#FFFFFF','#181816','#2B2A27','#6E6B64','#DDDAD2','#1E3A5F','#94A8C2','#ECF0F6','#1F314A','#F4F6F9','#FFFFFF'],
+  terracotta: ['#FAF8F4','#FFFFFF','#1C1917','#2E2A26','#70685F','#DFD8CE','#8F3624','#C78D7E','#F5ECE8','#4E231A','#F8F2EE','#FFFFFF'],
+  forest:     ['#FAFBF8','#FFFFFF','#181C19','#292E2A','#656E67','#D7DDD7','#1E4D3E','#8CB0A2','#EAF1EE','#1A3A2F','#F2F6F4','#FFFFFF'],
+  slate:      ['#FAF9F6','#FFFFFF','#191B1E','#2A2D31','#6A6D73','#DCDAD4','#9A5B13','#C7A06D','#F4EFE6','#4A3316','#F7F4EE','#FFFFFF'],
+  plum:       ['#FBFAF8','#FFFFFF','#1B181C','#2D292F','#6E6771','#DDD7DF','#4D2C5E','#A48DB0','#F1ECF4','#351F40','#F6F3F8','#FFFFFF'],
+  kraft:      ['#F4ECD8','#FAF5E8','#231B12','#3A2F22','#6B5B45','#D5C7A8','#9B2C1E','#B88B68','#E9DEC4','#3E2216','#EFE7D3','#F4ECD8'],
+  swiss:      ['#FFFFFF','#FFFFFF','#111111','#262626','#666666','#D8D8D4','#D62828','#737373','#F3F3F1','#111111','#F8F8F6','#FFFFFF'],
+  matcha:     ['#F7F5EE','#FFFFFF','#242B22','#374235','#5C6B5B','#D7DFD3','#4A6B4E','#9BB49D','#E9EFE6','#263B29','#F1F5EE','#FFFFFF'],
+  cobalt:     ['#F8FAFC','#FFFFFF','#0F172A','#334155','#64748B','#D4DCE8','#1D4ED8','#93B4F5','#EBF2FE','#172B5E','#F1F5F9','#FFFFFF'],
+  obsidian:   ['#141518','#1D1F24','#F2EFE9','#D6D2C9','#8E8A82','#2E3038','#D4A359','#6E5A3A','#221F19','#EBD7B2','#191B20','#141518'],
+};
+class Component extends DCLogic {
+  renderVals() {
+    const id = this.props.palette ?? 'matcha';
+    const [bg, surface, ink, body, muted, hairline, accent, accentSoft, tint, tintInk, softPanel, onAccent] = P[id] || P.matcha;
+    const dark = id === 'obsidian';
+    return {
+      bg, surface, ink, body, muted, hairline, accent, accentSoft, tint, tintInk, softPanel, onAccent,
+      calloutBorder: dark ? '#3D3324' : 'transparent',
+      invertBg: dark ? '#24272F' : ink,
+      invertInk: dark ? '#F2EFE9' : '#FFFFFF',
+      invertBody: dark ? '#D6D2C9' : (id === 'kraft' ? '#E9DEC4' : '#CBD5E1'),
+      invertMuted: dark ? '#8E8A82' : '#94A3B8',
+      invertAccent: dark ? accent : (id === 'swiss' ? '#F28482' : accentSoft),
+      invertBorder: dark ? '#3D3324' : '#334155',
+      invertTagBg: dark ? '#181A20' : 'rgba(255,255,255,0.12)',
+      gridLine: dark ? 'rgba(212,163,89,0.08)' : 'rgba(74,107,78,0.07)',
+      markTint: dark ? '#3A3122' : tint,
+    };
+  }
+}
 </script>
 </body>
 </html>

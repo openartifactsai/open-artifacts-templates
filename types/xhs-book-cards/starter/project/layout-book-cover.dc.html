@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>版式 A · 复古报刊封面与图书档案</title>
+<title>版式 05 · 复古报刊封面与内容档案</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -11,80 +11,103 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@400;600;700;900&amp;display=swap">
 <style>
 body{margin:0}
-a{color:#9B2C1E}a:hover{color:#231B12}
 </style>
 </helmet>
-<div style="width: 1080px; height: 1440px; box-sizing: border-box; padding: 52px 60px 44px; display: flex; flex-direction: column; background: #F4ECD8; color: #231B12; font-family: 'Noto Serif SC', 'Songti SC', serif; overflow: hidden">
-  <!-- Broadsheet Masthead Strip -->
-  <div style="border-top: 3px solid #231B12; border-bottom: 1px solid #231B12; padding: 12px 0; display: flex; justify-content: space-between; align-items: center; font-family: 'Noto Sans SC', sans-serif; font-size: 14.5px; letter-spacing: 0.08em; color: #6B5B45">
-    <span style="font-weight: 700; color: #9B2C1E">THE READING BROADSHEET · 深度拆书特刊</span>
-    <span>VOL. 01 / 图书档案与导读封面</span>
+<div style="width: 1080px; height: 1440px; box-sizing: border-box; padding: 52px 60px 44px; display: flex; flex-direction: column; background: {{bg}}; color: {{ink}}; font-family: 'Noto Serif SC', 'Songti SC', serif; overflow: hidden">
+  <div style="border-top: 3px solid {{ink}}; border-bottom: 1px solid {{ink}}; padding: 12px 0; display: flex; justify-content: space-between; align-items: center; font-family: 'Noto Sans SC', sans-serif; font-size: 14.5px; letter-spacing: 0.08em; color: {{muted}}">
+    <span style="font-weight: 700; color: {{accent}}">THE READING BROADSHEET · 深度精读特刊</span>
+    <span>VOL. 01 / 档案与导读封面</span>
   </div>
 
-  <!-- Asymmetric Giant Cover Title -->
   <div style="margin-top: 44px">
-    <div style="display: inline-block; padding: 5px 14px; background: #9B2C1E; color: #F4ECD8; font-family: 'Noto Sans SC', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0.06em">一页看透核心命题</div>
-    <h1 style="margin: 22px 0 0; font-size: 76px; line-height: 1.22; font-weight: 900; letter-spacing: -0.015em; color: #231B12">用一句戳穿常识的<br><span style="font-family: 'Kaiti SC', 'STKaiti', serif; font-size: 82px; font-style: italic; font-weight: 600; color: #9B2C1E">反直觉痛点大标题</span><br>让读者停下手指</h1>
-    <p style="margin: 24px 0 0; font-size: 24px; line-height: 1.66; color: #4A3B2A">副标题交代这本书真正解决什么现实困境：相比泛泛的读后感，直接给出一套可复用的心智框架与判断标尺。</p>
+    <div style="display: inline-block; padding: 5px 14px; background: {{accent}}; color: {{onAccent}}; font-family: 'Noto Sans SC', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0.06em">一页看透核心命题</div>
+    <h1 style="margin: 22px 0 0; font-size: 76px; line-height: 1.22; font-weight: 900; letter-spacing: -0.015em; color: {{ink}}">用一句戳穿常识的<br><span style="font-family: 'Kaiti SC', 'STKaiti', serif; font-size: 82px; font-style: italic; font-weight: 600; color: {{accent}}">反直觉痛点大标题</span><br>让读者停下手指</h1>
+    <p style="margin: 24px 0 0; font-size: 24px; line-height: 1.66; color: {{body}}">副标题交代这本好书、这期播客或这篇长文真正解决什么现实困境：相比泛泛摘抄，直接给出一套可复用的心智框架与判断标尺。</p>
   </div>
 
-  <!-- Middle Book Passport Card (Vector Spine + Metadata Dossier) -->
-  <div style="margin-top: 42px; padding: 28px 30px; background: #FAF5E8; border: 1.5px solid #231B12; display: flex; gap: 30px; align-items: stretch">
-    <!-- Minimal Typographic Book Cover Graphic (No Copyrighted Art!) -->
-    <svg role="img" aria-label="极简矢量书脊与封面示意" viewBox="0 0 180 240" style="width: 180px; height: 240px; flex-shrink: 0; display: block; font-family: 'Noto Serif SC', serif">
-      <rect x="4" y="4" width="172" height="232" rx="3" fill="#231B12" />
-      <rect x="4" y="4" width="22" height="232" fill="#9B2C1E" />
-      <rect x="38" y="22" width="124" height="196" fill="none" stroke="#D5C7A8" stroke-width="1.2" />
-      <text x="100" y="72" text-anchor="middle" font-size="13" font-family="'Noto Sans SC', sans-serif" letter-spacing="2" fill="#D5C7A8">CLASSIC</text>
-      <text x="100" y="114" text-anchor="middle" font-size="22" font-weight="700" fill="#F4ECD8">书名标题</text>
-      <text x="100" y="144" text-anchor="middle" font-size="18" fill="#E9DEC4">核心副题</text>
-      <line x1="68" y1="168" x2="132" y2="168" stroke="#9B2C1E" stroke-width="2" />
-      <text x="100" y="196" text-anchor="middle" font-size="13.5" font-family="'Noto Sans SC', sans-serif" fill="#D5C7A8">作者姓名 著</text>
+  <div style="margin-top: 40px; padding: 28px 30px; background: {{surface}}; border: 1.5px solid {{ink}}; display: flex; gap: 30px; align-items: stretch">
+    <svg role="img" aria-label="极简矢量档案徽标（拆书作书脊，播客或长文可改作期号时长信息卡）" viewBox="0 0 180 240" style="width: 180px; height: 240px; flex-shrink: 0; display: block; font-family: 'Noto Serif SC', serif">
+      <rect x="4" y="4" width="172" height="232" rx="3" fill="{{invertBg}}" />
+      <rect x="4" y="4" width="22" height="232" fill="{{accent}}" />
+      <rect x="38" y="22" width="124" height="196" fill="none" stroke="{{hairline}}" stroke-width="1.2" />
+      <text x="100" y="72" text-anchor="middle" font-size="13" font-family="'Noto Sans SC', sans-serif" letter-spacing="2" fill="{{invertAccent}}">DOSSIER</text>
+      <text x="100" y="114" text-anchor="middle" font-size="22" font-weight="700" fill="{{invertInk}}">原著 / 节目</text>
+      <text x="100" y="144" text-anchor="middle" font-size="17" fill="{{invertBody}}">核心副题</text>
+      <line x1="68" y1="168" x2="132" y2="168" stroke="{{accent}}" stroke-width="2" />
+      <text x="100" y="196" text-anchor="middle" font-size="13.5" font-family="'Noto Sans SC', sans-serif" fill="{{invertBody}}">作者 / 嘉宾</text>
     </svg>
 
-    <!-- Dossier Metadata Grid -->
     <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between">
-      <div style="border-bottom: 1px dashed #B8A789; padding-bottom: 14px">
-        <div style="font-family: 'Noto Sans SC', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; color: #9B2C1E">BOOK DOSSIER · 图书档案</div>
-        <div style="margin-top: 6px; font-size: 28px; font-weight: 700; color: #231B12">《原书完整书名》</div>
-        <div style="margin-top: 4px; font-family: 'Noto Sans SC', sans-serif; font-size: 17px; color: #6B5B45">作者：作者姓名 · 学科领域 · 初版年份</div>
+      <div style="border-bottom: 1px dashed {{hairline}}; padding-bottom: 14px">
+        <div style="font-family: 'Noto Sans SC', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; color: {{accent}}">SOURCE DOSSIER · 图书 / 播客 / 研报档案</div>
+        <div style="margin-top: 6px; font-size: 28px; font-weight: 700; color: {{ink}}">《原书书名》或播客 / 长文完整标题</div>
+        <div style="margin-top: 4px; font-family: 'Noto Sans SC', sans-serif; font-size: 17px; color: {{muted}}">作者 / 嘉宾：姓名 · 学科或出处 · 年份 / 时长</div>
       </div>
-      <div style="display: flex; flex-direction: column; gap: 12px; font-family: 'Noto Sans SC', sans-serif; font-size: 18px; line-height: 1.55; color: #231B12">
-        <div><b style="color: #9B2C1E">核心命题：</b>用一句话凝练全书最锋利的底层判断。</div>
-        <div><b style="color: #9B2C1E">适合读者：</b>点名正在遭遇该痛点的三类具体读者。</div>
-        <div><b style="color: #9B2C1E">阅读收获：</b>说明翻完后面几页卡片能带走的具体工具。</div>
+      <div style="display: flex; flex-direction: column; gap: 12px; font-family: 'Noto Sans SC', sans-serif; font-size: 18px; line-height: 1.55; color: {{body}}">
+        <div><b style="color: {{accent}}">核心命题：</b>用一句话凝练整份素材最锋利的底层判断。</div>
+        <div><b style="color: {{accent}}">适合读者：</b>点名正在遭遇该痛点的三类具体读者。</div>
+        <div><b style="color: {{accent}}">阅读收获：</b>说明翻完后面几页卡片能带走的具体工具。</div>
       </div>
     </div>
   </div>
 
-  <!-- Bottom 3-Column Preview Index Strip -->
   <div style="margin-top: auto; padding-top: 28px">
-    <div style="font-family: 'Noto Sans SC', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #6B5B45; margin-bottom: 14px">INSIDE THIS GUIDE · 本组卡片拆解主线</div>
-    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px">
-      <div style="padding: 18px 20px; background: #E9DEC4; border-top: 2.5px solid #231B12">
-        <div style="font-family: 'Noto Sans SC', sans-serif; font-size: 14px; font-weight: 700; color: #9B2C1E">PART 01 · 破误区</div>
-        <p style="margin: 8px 0 0; font-size: 18.5px; line-height: 1.56; color: #231B12">先拆穿大多数人最容易掉进去的惯性错觉。</p>
+    <div style="font-family: 'Noto Sans SC', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: {{muted}}; margin-bottom: 14px">INSIDE THIS GUIDE · 本组卡片拆解主线</div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px">
+      <div style="padding: 18px 20px; background: {{tint}}; border-top: 2.5px solid {{ink}}">
+        <div style="font-family: 'Noto Sans SC', sans-serif; font-size: 14px; font-weight: 700; color: {{accent}}">PART 01 · 破误区</div>
+        <p style="margin: 8px 0 0; font-size: 18.5px; line-height: 1.56; color: {{tintInk}}">先拆穿大多数人最容易掉进去的惯性错觉。</p>
       </div>
-      <div style="padding: 18px 20px; background: #E9DEC4; border-top: 2.5px solid #231B12">
-        <div style="font-family: 'Noto Sans SC', sans-serif; font-size: 14px; font-weight: 700; color: #9B2C1E">PART 02 · 立模型</div>
-        <p style="margin: 8px 0 0; font-size: 18.5px; line-height: 1.56; color: #231B12">用专属概念图解与真实案例讲透核心机制。</p>
+      <div style="padding: 18px 20px; background: {{tint}}; border-top: 2.5px solid {{ink}}">
+        <div style="font-family: 'Noto Sans SC', sans-serif; font-size: 14px; font-weight: 700; color: {{accent}}">PART 02 · 立模型</div>
+        <p style="margin: 8px 0 0; font-size: 18.5px; line-height: 1.56; color: {{tintInk}}">用专属概念图解与真实案例讲透核心机制。</p>
       </div>
-      <div style="padding: 18px 20px; background: #E9DEC4; border-top: 2.5px solid #9B2C1E">
-        <div style="font-family: 'Noto Sans SC', sans-serif; font-size: 14px; font-weight: 700; color: #9B2C1E">PART 03 · 拿来用</div>
-        <p style="margin: 8px 0 0; font-size: 18.5px; line-height: 1.56; color: #231B12">终页沉淀一套明天就能直接对照自检的清单。</p>
+      <div style="padding: 18px 20px; background: {{tint}}; border-top: 2.5px solid {{accent}}">
+        <div style="font-family: 'Noto Sans SC', sans-serif; font-size: 14px; font-weight: 700; color: {{accent}}">PART 03 · 拿来用</div>
+        <p style="margin: 8px 0 0; font-size: 18.5px; line-height: 1.56; color: {{tintInk}}">终页沉淀一套明天就能直接对照自检的清单。</p>
       </div>
     </div>
   </div>
 
-  <!-- Footer -->
-  <div style="margin-top: 24px; padding-top: 14px; border-top: 1px solid #B8A789; display: flex; justify-content: space-between; align-items: center; font-size: 14.5px; letter-spacing: 0.04em; color: #6B5B45">
-    <span>LAYOUT TEMPLATE A · 复古报刊封面 + 图书档案（示范配色：KRAFT）</span>
+  <div style="margin-top: 24px; padding-top: 14px; border-top: 1px solid {{hairline}}; display: flex; justify-content: space-between; align-items: center; font-size: 14.5px; letter-spacing: 0.04em; color: {{muted}}">
+    <span>LAYOUT TEMPLATE 05 · 复古报刊封面与内容档案（示范配色：KRAFT）</span>
     <span>1080 × 1440</span>
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1440}}'>
-class Component extends DCLogic {}
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1440},"palette":{"editor":"enum","label":"配色方案","default":"kraft","options":["navy","terracotta","forest","slate","plum","kraft","swiss","matcha","cobalt","obsidian"]}}'>
+const P = {
+  navy:       ['#FBFBF8','#FFFFFF','#181816','#2B2A27','#6E6B64','#DDDAD2','#1E3A5F','#94A8C2','#ECF0F6','#1F314A','#F4F6F9','#FFFFFF'],
+  terracotta: ['#FAF8F4','#FFFFFF','#1C1917','#2E2A26','#70685F','#DFD8CE','#8F3624','#C78D7E','#F5ECE8','#4E231A','#F8F2EE','#FFFFFF'],
+  forest:     ['#FAFBF8','#FFFFFF','#181C19','#292E2A','#656E67','#D7DDD7','#1E4D3E','#8CB0A2','#EAF1EE','#1A3A2F','#F2F6F4','#FFFFFF'],
+  slate:      ['#FAF9F6','#FFFFFF','#191B1E','#2A2D31','#6A6D73','#DCDAD4','#9A5B13','#C7A06D','#F4EFE6','#4A3316','#F7F4EE','#FFFFFF'],
+  plum:       ['#FBFAF8','#FFFFFF','#1B181C','#2D292F','#6E6771','#DDD7DF','#4D2C5E','#A48DB0','#F1ECF4','#351F40','#F6F3F8','#FFFFFF'],
+  kraft:      ['#F4ECD8','#FAF5E8','#231B12','#3A2F22','#6B5B45','#D5C7A8','#9B2C1E','#B88B68','#E9DEC4','#3E2216','#EFE7D3','#F4ECD8'],
+  swiss:      ['#FFFFFF','#FFFFFF','#111111','#262626','#666666','#D8D8D4','#D62828','#737373','#F3F3F1','#111111','#F8F8F6','#FFFFFF'],
+  matcha:     ['#F7F5EE','#FFFFFF','#242B22','#374235','#5C6B5B','#D7DFD3','#4A6B4E','#9BB49D','#E9EFE6','#263B29','#F1F5EE','#FFFFFF'],
+  cobalt:     ['#F8FAFC','#FFFFFF','#0F172A','#334155','#64748B','#D4DCE8','#1D4ED8','#93B4F5','#EBF2FE','#172B5E','#F1F5F9','#FFFFFF'],
+  obsidian:   ['#141518','#1D1F24','#F2EFE9','#D6D2C9','#8E8A82','#2E3038','#D4A359','#6E5A3A','#221F19','#EBD7B2','#191B20','#141518'],
+};
+class Component extends DCLogic {
+  renderVals() {
+    const id = this.props.palette ?? 'kraft';
+    const [bg, surface, ink, body, muted, hairline, accent, accentSoft, tint, tintInk, softPanel, onAccent] = P[id] || P.kraft;
+    const dark = id === 'obsidian';
+    return {
+      bg, surface, ink, body, muted, hairline, accent, accentSoft, tint, tintInk, softPanel, onAccent,
+      calloutBorder: dark ? '#3D3324' : 'transparent',
+      invertBg: dark ? '#24272F' : ink,
+      invertInk: dark ? '#F2EFE9' : '#FFFFFF',
+      invertBody: dark ? '#D6D2C9' : (id === 'kraft' ? '#E9DEC4' : '#CBD5E1'),
+      invertMuted: dark ? '#8E8A82' : '#94A3B8',
+      invertAccent: dark ? accent : (id === 'swiss' ? '#F28482' : accentSoft),
+      invertBorder: dark ? '#3D3324' : '#334155',
+      invertTagBg: dark ? '#181A20' : 'rgba(255,255,255,0.12)',
+      gridLine: dark ? 'rgba(212,163,89,0.08)' : 'rgba(74,107,78,0.07)',
+      markTint: dark ? '#3A3122' : tint,
+    };
+  }
+}
 </script>
 </body>
 </html>

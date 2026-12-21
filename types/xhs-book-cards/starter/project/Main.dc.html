@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>01 刊头与开篇</title>
+<title>01 杂志刊头与开篇</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -11,59 +11,89 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@400;600;700;900&amp;display=swap">
 <style>
 body{margin:0}
-a{color:#1E3A5F}a:hover{color:#181816}
 </style>
 </helmet>
-<div style="width: 1080px; height: 1440px; box-sizing: border-box; padding: 52px 60px 44px; display: flex; flex-direction: column; background: #FBFBF8; color: #181816; font-family: 'Noto Serif SC', 'Songti SC', serif; overflow: hidden">
-  <div style="height: 3px; background: #181816"></div>
+<div style="width: 1080px; height: 1440px; box-sizing: border-box; padding: 52px 60px 44px; display: flex; flex-direction: column; background: {{bg}}; color: {{ink}}; font-family: 'Noto Serif SC', 'Songti SC', serif; overflow: hidden">
+  <div style="height: 3px; background: {{ink}}"></div>
   <div style="margin-top: 28px">
-    <h1 style="margin: 0; font-size: 66px; line-height: 1.24; font-weight: 700; letter-spacing: -0.01em">如何用<br><span style="font-family: 'Kaiti SC', 'STKaiti', 'Noto Serif SC', serif; font-size: 72px; font-style: italic; font-weight: 600; color: #1E3A5F">这本书的底层原理</span><br>看透一类真实问题</h1>
-    <p style="margin: 18px 0 0; font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 20px; line-height: 1.5; color: #6E6B64">一句话点明这份精读指南拆解的核心架构，以及读者读完能带走什么。</p>
+    <h1 style="margin: 0; font-size: 66px; line-height: 1.24; font-weight: 700; letter-spacing: -0.01em; color: {{ink}}">如何用<br><span style="font-family: 'Kaiti SC', 'STKaiti', 'Noto Serif SC', serif; font-size: 72px; font-style: italic; font-weight: 600; color: {{accent}}">这份精读的底层原理</span><br>看透一类真实问题</h1>
+    <p style="margin: 18px 0 0; font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 20px; line-height: 1.5; color: {{muted}}">一句话点明这份精读指南拆解的核心架构，以及读者翻完之后能立刻带走什么工具。</p>
   </div>
-  <div style="margin-top: 22px; height: 1px; background: #DDDAD2"></div>
+  <div style="margin-top: 22px; height: 1px; background: {{hairline}}"></div>
   <div style="flex: 1; display: flex; margin-top: 26px; min-height: 0">
-    <div style="flex: 1; padding-right: 28px; display: flex; flex-direction: column; border-right: 1px solid #DDDAD2">
-      <p style="margin: 0; font-size: 22px; line-height: 1.76; color: #2B2A27"><span style="float: left; font-size: 70px; line-height: 0.90; font-weight: 700; color: #181816; margin: 4px 12px 0 0">大</span>多数人对这个领域的直觉往往是反的。开篇用四五行具象文字直接刺破读者习以为常的误区，建立阅读张力，让读者在第一眼就停下来往下翻。</p>
-      <p style="margin: 18px 0 0; font-size: 22px; line-height: 1.76; color: #2B2A27">第二段引出作者与这本书真正提出的核心命题：把零散的经验之谈收束成一套有因果骨架、可以反复校验的底层机制。</p>
-      <div style="margin-top: 28px; font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 16px; line-height: 1.4; color: #6E6B64">第 01 节</div>
-      <h2 style="margin: 6px 0 0; font-size: 29px; line-height: 1.3; font-weight: 700; color: #181816">表象做法 vs. 底层机制</h2>
-      <p style="margin: 16px 0 0; font-size: 22px; line-height: 1.76; color: #2B2A27">拆解第一个最容易踩坑的常见误区，用清晰准确的短句说明为什么看似努力的做法其实原地打转，甚至把问题越推越远。</p>
-      <p style="margin: 16px 0 0; font-size: 22px; line-height: 1.76; color: #2B2A27">点出书中的核心定义与生效条件，引出右侧的专属概念图解和具象案例，让读者在第一页就带走一条能立刻落地的认知升级。</p>
+    <div style="flex: 1; padding-right: 28px; display: flex; flex-direction: column; border-right: 1px solid {{hairline}}">
+      <p style="margin: 0; font-size: 22px; line-height: 1.76; color: {{body}}"><span style="float: left; font-size: 70px; line-height: 0.90; font-weight: 700; color: {{ink}}; margin: 4px 12px 0 0">大</span>多数人对这个领域的直觉往往是反的。开篇用四五行具象文字直接刺破读者习以为常的误区，建立清晰的阅读张力，让读者在信息流里一眼停下来继续往下翻。</p>
+      <p style="margin: 18px 0 0; font-size: 22px; line-height: 1.76; color: {{body}}">第二段引出作者、嘉宾或报告真正提出的核心命题：把零散的经验之谈收束成一套有因果骨架、可以反复对照检验的底层机制，并交代它解决什么具体困境。</p>
+      <div style="margin-top: 28px; font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 16px; line-height: 1.4; color: {{muted}}">第 01 节</div>
+      <h2 style="margin: 6px 0 0; font-size: 29px; line-height: 1.3; font-weight: 700; color: {{ink}}">表象做法 vs. 底层机制</h2>
+      <p style="margin: 16px 0 0; font-size: 22px; line-height: 1.76; color: {{body}}">拆解第一个最容易踩坑的常见误区，用清晰准确的短句说明为什么看似勤奋的习惯动作其实一直在原地打转，甚至把目标越推越远。</p>
+      <p style="margin: 16px 0 0; font-size: 22px; line-height: 1.76; color: {{body}}">点出核心概念的生效条件与触发边界，承接右侧的专属概念图解与真实场景案例，让读者在第一页就带走一条能马上拿来复盘并反复检验的实用标尺。</p>
     </div>
     <div style="flex: 1; padding-left: 28px; display: flex; flex-direction: column">
-      <div style="text-align: center; font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 13.5px; letter-spacing: 0.06em; color: #6E6B64; margin-bottom: 8px">CONCEPT MODEL / 核心状态翻转图解</div>
-      <svg role="img" aria-label="概念状态翻转示意图" viewBox="0 0 440 205" style="width: 100%; height: auto; display: block; font-family: 'Noto Sans SC', 'PingFang SC', sans-serif">
+      <div style="text-align: center; font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 13.5px; letter-spacing: 0.06em; color: {{muted}}; margin-bottom: 8px">CONCEPT MODEL / 核心状态翻转图解</div>
+      <svg role="img" aria-label="概念状态翻转示意图" viewBox="0 0 440 220" style="width: 100%; height: auto; display: block; font-family: 'Noto Sans SC', 'PingFang SC', sans-serif">
         <defs>
-          <marker id="m1-dashed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="#6E6B64" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></marker>
-          <marker id="m1-solid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="#181816" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></marker>
+          <marker id="m1-dashed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="{{muted}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></marker>
+          <marker id="m1-solid" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="{{ink}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></marker>
         </defs>
-        <text x="58" y="28" text-anchor="middle" font-size="14" fill="#2B2A27">起点状态 (+)</text>
-        <text x="220" y="28" text-anchor="middle" font-size="13.5" fill="#6E6B64">惯性路线（无实质变化）</text>
-        <text x="382" y="28" text-anchor="middle" font-size="14" fill="#2B2A27">终点状态 (+/-)</text>
-        <circle cx="58" cy="48" r="6" fill="#FBFBF8" stroke="#181816" stroke-width="2" />
-        <line x1="68" y1="48" x2="366" y2="48" stroke="#6E6B64" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#m1-dashed)" />
-        <circle cx="382" cy="48" r="6" fill="#FBFBF8" stroke="#181816" stroke-width="2" />
-        <path d="M 62 56 C 100 132, 340 132, 378 58" fill="none" stroke="#181816" stroke-width="2.2" marker-end="url(#m1-solid)" />
-        <text x="220" y="102" text-anchor="middle" font-size="14.5" font-weight="600" fill="#181816">关键转折（真正触发改变）</text>
-        <rect x="52" y="142" width="336" height="44" rx="4" fill="#ECF0F6" stroke="#1E3A5F" stroke-width="1.5" />
-        <text x="220" y="169" text-anchor="middle" font-size="15" font-weight="600" fill="#1E3A5F">底层驱动力（改变发生的唯一前提）</text>
+        <text x="58" y="28" text-anchor="middle" font-size="14" fill="{{body}}">起点状态 (+)</text>
+        <text x="220" y="28" text-anchor="middle" font-size="13.5" fill="{{muted}}">惯性路线（无实质变化）</text>
+        <text x="382" y="28" text-anchor="middle" font-size="14" fill="{{body}}">终点状态 (+/-)</text>
+        <circle cx="58" cy="48" r="6" fill="{{bg}}" stroke="{{ink}}" stroke-width="2" />
+        <line x1="68" y1="48" x2="366" y2="48" stroke="{{muted}}" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#m1-dashed)" />
+        <circle cx="382" cy="48" r="6" fill="{{bg}}" stroke="{{ink}}" stroke-width="2" />
+        <path d="M 62 56 C 100 138, 340 138, 378 58" fill="none" stroke="{{ink}}" stroke-width="2.2" marker-end="url(#m1-solid)" />
+        <text x="220" y="96" text-anchor="middle" font-size="14.5" font-weight="600" fill="{{ink}}">关键转折（真正触发改变）</text>
+        <rect x="44" y="152" width="352" height="48" rx="4" fill="{{tint}}" stroke="{{accent}}" stroke-width="1.5" />
+        <text x="220" y="181" text-anchor="middle" font-size="15" font-weight="600" fill="{{accent}}">底层驱动力（改变发生的唯一前提）</text>
       </svg>
-      <p style="margin: 22px 0 0; font-size: 22px; line-height: 1.76; color: #2B2A27">试想一个所有读者都能立刻代入的具象场景：先描述平淡的惯性版本，把读者熟悉的卡点摆在台面上，让问题变得清晰可见。</p>
-      <p style="margin: 16px 0 0; font-size: 22px; line-height: 1.76; color: #2B2A27">再展示引入核心机制后的反转结果，把抽象概念钉进读者的脑海里，让读者一眼看懂底层规律为什么比表面技巧管用得多。</p>
-      <div style="margin-top: auto; padding: 22px 24px; background: #ECF0F6; min-height: 168px; box-sizing: border-box">
-        <div style="font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 15.5px; line-height: 1.4; font-weight: 700; color: #1E3A5F">原则 01</div>
-        <p style="margin: 8px 0 0; font-family: 'Kaiti SC', 'STKaiti', 'Noto Serif SC', serif; font-size: 19.5px; line-height: 1.64; color: #1F314A">一句具体、可立刻执行的检验准则，用 55–80 字收束本节，让读者明天面对真实工作与决策时就能直接拿来用。</p>
+      <p style="margin: 22px 0 0; font-size: 22px; line-height: 1.76; color: {{body}}">试想一个所有读者都能立刻代入的具象场景：先还原平淡的惯性版本，把大家在日常工作里反复遇到的真实卡点摊开在台面上，让问题变得清晰可见。</p>
+      <p style="margin: 16px 0 0; font-size: 22px; line-height: 1.76; color: {{body}}">再展示引入核心机制后的反转结果，用前后落差把抽象概念钉进读者的脑海里，让人一眼看懂为什么底层规律远比表面技巧更耐用、更能跨场景复用。</p>
+      <div style="margin-top: auto; padding: 22px 24px; background: {{tint}}; border: 1px solid {{calloutBorder}}; min-height: 168px; box-sizing: border-box">
+        <div style="font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 15.5px; line-height: 1.4; font-weight: 700; color: {{accent}}">原则 01</div>
+        <p style="margin: 8px 0 0; font-family: 'Kaiti SC', 'STKaiti', 'Noto Serif SC', serif; font-size: 19.5px; line-height: 1.64; color: {{tintInk}}">一句具体、可立刻执行的检验准则，用 55–80 字收束本节，让读者明天面对真实工作与复杂决策时就能直接拿来对照。</p>
       </div>
     </div>
   </div>
-  <div style="margin-top: 22px; padding-top: 14px; border-top: 1px solid #DDDAD2; display: flex; justify-content: space-between; align-items: center; font-size: 14.5px; line-height: 1.4; letter-spacing: 0.04em; color: #6E6B64">
-    <span>AUTHOR NAME · 《书名》精读拆解</span>
-    <span style="font-variant-numeric: tabular-nums">PAGE 01 OF 06 / BOOK FIELD GUIDE</span>
+  <div style="margin-top: 22px; padding-top: 14px; border-top: 1px solid {{hairline}}; display: flex; justify-content: space-between; align-items: center; font-size: 14.5px; line-height: 1.4; letter-spacing: 0.04em; color: {{muted}}">
+    <span>AUTHOR / GUEST · 精读拆解</span>
+    <span style="font-variant-numeric: tabular-nums">PAGE 01 OF 06 / EDITORIAL FIELD GUIDE</span>
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1440}}'>
-class Component extends DCLogic {}
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1440},"palette":{"editor":"enum","label":"配色方案","default":"navy","options":["navy","terracotta","forest","slate","plum","kraft","swiss","matcha","cobalt","obsidian"]}}'>
+const P = {
+  navy:       ['#FBFBF8','#FFFFFF','#181816','#2B2A27','#6E6B64','#DDDAD2','#1E3A5F','#94A8C2','#ECF0F6','#1F314A','#F4F6F9','#FFFFFF'],
+  terracotta: ['#FAF8F4','#FFFFFF','#1C1917','#2E2A26','#70685F','#DFD8CE','#8F3624','#C78D7E','#F5ECE8','#4E231A','#F8F2EE','#FFFFFF'],
+  forest:     ['#FAFBF8','#FFFFFF','#181C19','#292E2A','#656E67','#D7DDD7','#1E4D3E','#8CB0A2','#EAF1EE','#1A3A2F','#F2F6F4','#FFFFFF'],
+  slate:      ['#FAF9F6','#FFFFFF','#191B1E','#2A2D31','#6A6D73','#DCDAD4','#9A5B13','#C7A06D','#F4EFE6','#4A3316','#F7F4EE','#FFFFFF'],
+  plum:       ['#FBFAF8','#FFFFFF','#1B181C','#2D292F','#6E6771','#DDD7DF','#4D2C5E','#A48DB0','#F1ECF4','#351F40','#F6F3F8','#FFFFFF'],
+  kraft:      ['#F4ECD8','#FAF5E8','#231B12','#3A2F22','#6B5B45','#D5C7A8','#9B2C1E','#B88B68','#E9DEC4','#3E2216','#EFE7D3','#F4ECD8'],
+  swiss:      ['#FFFFFF','#FFFFFF','#111111','#262626','#666666','#D8D8D4','#D62828','#737373','#F3F3F1','#111111','#F8F8F6','#FFFFFF'],
+  matcha:     ['#F7F5EE','#FFFFFF','#242B22','#374235','#5C6B5B','#D7DFD3','#4A6B4E','#9BB49D','#E9EFE6','#263B29','#F1F5EE','#FFFFFF'],
+  cobalt:     ['#F8FAFC','#FFFFFF','#0F172A','#334155','#64748B','#D4DCE8','#1D4ED8','#93B4F5','#EBF2FE','#172B5E','#F1F5F9','#FFFFFF'],
+  obsidian:   ['#141518','#1D1F24','#F2EFE9','#D6D2C9','#8E8A82','#2E3038','#D4A359','#6E5A3A','#221F19','#EBD7B2','#191B20','#141518'],
+};
+class Component extends DCLogic {
+  renderVals() {
+    const id = this.props.palette ?? 'navy';
+    const [bg, surface, ink, body, muted, hairline, accent, accentSoft, tint, tintInk, softPanel, onAccent] = P[id] || P.navy;
+    const dark = id === 'obsidian';
+    return {
+      bg, surface, ink, body, muted, hairline, accent, accentSoft, tint, tintInk, softPanel, onAccent,
+      calloutBorder: dark ? '#3D3324' : 'transparent',
+      invertBg: dark ? '#24272F' : ink,
+      invertInk: dark ? '#F2EFE9' : '#FFFFFF',
+      invertBody: dark ? '#D6D2C9' : (id === 'kraft' ? '#E9DEC4' : '#CBD5E1'),
+      invertMuted: dark ? '#8E8A82' : '#94A3B8',
+      invertAccent: dark ? accent : (id === 'swiss' ? '#F28482' : accentSoft),
+      invertBorder: dark ? '#3D3324' : '#334155',
+      invertTagBg: dark ? '#181A20' : 'rgba(255,255,255,0.12)',
+      gridLine: dark ? 'rgba(212,163,89,0.08)' : 'rgba(74,107,78,0.07)',
+      markTint: dark ? '#3A3122' : tint,
+    };
+  }
+}
 </script>
 </body>
 </html>

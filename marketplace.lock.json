@@ -299,39 +299,45 @@
       },
       "slug": "xhs-book-cards",
       "uid": "06b397de-6b33-4aee-a95d-4d1050789029",
-      "name": "Book cards for Xiaohongshu",
-      "version": "2.4.2",
-      "description": "6 to 10 bookmark-worthy Xiaohongshu (RED) reading cards (1080 × 1440) on a design canvas, backed by 10 built-in curated palettes (5 editorial papers + vintage broadsheet, Swiss red-black, matcha journal, modern cobalt, and dark obsidian gold) and 10 classic Xiaohongshu layout templates (editorial masthead, twin-column spreads, full-width focal diagrams, closing diagnostic rubrics, book-dossier cover, high-contrast VS cards, museum quote posters, Swiss bento grids, full-book mind maps, and tacti…",
+      "name": "Knowledge & book cards for Xiaohongshu",
+      "version": "2.5.0",
+      "description": "6 to 10 bookmark-worthy Xiaohongshu (RED) or X editorial cards (1080 × 1440) from a book, podcast, longform essay, paper, or report on a design canvas. Backed by 10 curated switchable palettes (1-click Tweaks panel switching across 5 editorial papers + vintage broadsheet, Swiss red-black, matcha journal, modern cobalt, and dark obsidian gold) and 10 classic Xiaohongshu layout templates arranged cleanly on their own studio pages. Built from first principles with bespoke conceptual diagrams, auto…",
       "base": [
         "design"
       ],
       "intents": [
         "xiaohongshu book cards",
+        "xiaohongshu knowledge cards",
         "RED book notes",
+        "podcast summary cards",
         "book breakdown cards",
         "book field guide",
         "editorial book cards",
         "book summary carousel",
         "reading notes carousel",
         "小红书读书卡片",
+        "小红书知识卡片",
         "小红书拆书",
         "拆书卡片",
+        "播客精读卡片",
+        "长文拆解卡片",
+        "论文精读卡片",
         "读书笔记卡片",
         "精读拆解",
         "书摘卡片",
         "小红书图文"
       ],
-      "when": "The person wants a book (or their notes on one) turned into a series of high-value 3:4 portrait cards for Xiaohongshu (RED) or X, choosing from 10 curated palettes and 10 classic book-card layouts on a design canvas, with custom conceptual diagrams and concrete takeaways ready to export as PNGs.",
+      "when": "The person wants a book, podcast interview, longform essay, paper, industry report, or their own notes turned into a series of high-value 3:4 portrait cards for Xiaohongshu (RED) or X, choosing from 10 1-click switchable palettes and 10 classic editorial card layouts on a design canvas, with custom conceptual diagrams and concrete takeaways ready to export as PNGs.",
       "gallery": {
-        "title": "Turn any book into magazine-grade Xiaohongshu reading cards",
-        "summary": "10 curated palettes (including vintage newsprint, Swiss grid and dark obsidian) + 10 classic Xiaohongshu layout templates (magazine spreads, VS contrast cards, quote posters, bento grids, mind maps and reading journals). Built fresh for each book, never cookie-cutter.",
+        "title": "Turn any book, podcast or essay into magazine-grade Xiaohongshu cards",
+        "summary": "10 1-click switchable palettes (including vintage newsprint, Swiss grid and dark obsidian) + 10 classic Xiaohongshu layout templates (magazine spreads, VS contrast cards, quote posters, bento grids, mind maps and reading journals). Built fresh from first principles, never cookie-cutter.",
         "category": "social",
         "tags": [
           "xiaohongshu",
           "book notes",
+          "podcast",
           "editorial",
-          "diagrams",
-          "reading"
+          "diagrams"
         ],
         "preview": [
           "preview/1.webp",
@@ -356,18 +362,18 @@
       "inputs": [
         {
           "id": "book",
-          "label": "Book",
+          "label": "Book, podcast, article or topic",
           "type": "text",
           "required": true,
-          "placeholder": "Title and author",
-          "help": "The book to break down. Its title and author appear in the folio on every card."
+          "placeholder": "e.g. Thinking, Fast and Slow / Lex Fridman #507 / essay title",
+          "help": "What to break down: book title and author, podcast episode and guest, longform essay, paper, or report. Appears in the folio on every card."
         },
         {
           "id": "material",
-          "label": "Your notes or the text",
+          "label": "Source material or your notes",
           "type": "source",
-          "placeholder": "Highlights, notes, chapters, a web address or a file",
-          "help": "Optional source material. Without it, the guide draws on the book's well-established ideas and uses paraphrase instead of verbatim quotes."
+          "placeholder": "Transcript, highlights, notes, chapters, a web address or a file",
+          "help": "Optional source material (transcript, article, PDF, notes, or URL). Without it, the guide draws on well-established ideas and uses paraphrase instead of verbatim quotes."
         },
         {
           "id": "count",
@@ -379,7 +385,7 @@
             "10"
           ],
           "default": "6",
-          "help": "6 cards is the sweet spot for Xiaohongshu completion and saves; choose 8 or 10 for expansive works."
+          "help": "6 cards (3×2 grid) is the sweet spot for Xiaohongshu completion and saves; choose 8 (4×2) or 10 (5×2) for expansive works."
         },
         {
           "id": "layout",
@@ -393,7 +399,7 @@
             "journal"
           ],
           "default": "auto",
-          "help": "Auto freely mixes the 10 built-in layouts to match the book; or lock into editorial magazine spreads, vintage broadsheet, Swiss high-contrast grid, or airy reading journal."
+          "help": "Auto freely mixes the 10 built-in layouts to match the source; or lock into editorial magazine spreads, vintage broadsheet, Swiss high-contrast grid, or airy reading journal."
         },
         {
           "id": "style",
@@ -413,85 +419,90 @@
             "obsidian"
           ],
           "default": "auto",
-          "help": "10 curated palettes (including vintage newsprint, Swiss red-black, matcha journal, cobalt blue, and dark obsidian gold); auto matches the book's temperament."
+          "help": "10 curated palettes (1-click switchable in each card's Tweaks panel); auto matches the source's temperament."
         }
       ],
       "templates": [
         {
           "id": "book-cards",
           "name": "Break a book down into Xiaohongshu reading cards",
-          "prompt": "Make a {{count}}-card Xiaohongshu reading guide breaking down {{book}}{{#material}}, drawing on {{material}}{{/material}}, layout: {{layout}}, palette: {{style}}. Think from first principles about the book's own architecture, pick and adapt the best layouts from the 10 built-in templates, draw bespoke conceptual diagrams, and focus on real reader value."
+          "prompt": "Make a {{count}}-card Xiaohongshu editorial guide breaking down {{book}}{{#material}}, drawing on {{material}}{{/material}}, layout: {{layout}}, palette: {{style}}. Think from first principles about the source's own architecture, pick and adapt the best layouts from the 10 built-in templates, keep 1-click palette switching enabled on every card, draw bespoke conceptual diagrams, and verify every 1080×1440 card."
+        },
+        {
+          "id": "source-to-cards",
+          "name": "Turn a podcast, essay or report into Xiaohongshu cards",
+          "prompt": "Turn {{book}}{{#material}} ({{material}}){{/material}} into a {{count}}-card Xiaohongshu knowledge carousel (layout: {{layout}}, palette: {{style}}). Extract first-principles mental models, vivid real cases, bespoke diagrams, and a closing self-check—never generic bullet summaries."
         },
         {
           "id": "notes-to-cards",
-          "name": "Turn my reading notes into Xiaohongshu cards",
-          "prompt": "Turn my reading notes on {{book}}{{#material}} ({{material}}){{/material}} into a {{count}}-card Xiaohongshu reading guide (layout: {{layout}}, palette: {{style}}), preserving my insights and quoting only what my notes quote."
+          "name": "Turn my notes into Xiaohongshu cards",
+          "prompt": "Turn my notes on {{book}}{{#material}} ({{material}}){{/material}} into a {{count}}-card Xiaohongshu editorial guide (layout: {{layout}}, palette: {{style}}), preserving my insights and quoting only what my notes quote."
         }
       ],
       "capabilities": [],
       "network": [],
       "i18n": {
         "zh-CN": {
-          "name": "小红书拆书精读卡",
-          "title": "小红书拆书精读卡（多版式 · 十配色）",
-          "summary": "内置 10 套精选配色与 10 套经典小红书读书卡版式，按每本书的骨架定制专属图解、具象案例与实战自检表。",
-          "description": "把一本书拆成 6 到 10 张值得收藏转发的小红书 3:4 读书卡片（1080 × 1440）。内置 10 套精选配色（5 套编辑部纸本 + 复古旧报、瑞士黑白红、抹茶手账、现代钴蓝、暗夜鎏金）与 10 套经典小红书版式模板（杂志刊头开篇、双栏导图、通栏全景、终页双层诊断卡、图书档案封面、高反差 VS 对比卡、大字金句海报、瑞士四格要点卡、单页全书思维导图、方格纸手账笔记卡）。拒绝模板化套词与套图，可在设计画布中直接编辑文字、切换版式并导出高清 PNG。",
+          "name": "小红书精读知识卡",
+          "title": "小红书精读知识卡（拆书 · 播客 · 长文｜十配色十版式）",
+          "summary": "内置 10 套一键切换配色与 10 套经典小红书精读版式，支持拆书、播客、长文与研报，定制专属图解、具象案例与实战自检表。",
+          "description": "把一本书、一期深度播客、一篇长文或行业研报拆成 6 到 10 张值得收藏转发的小红书 3:4 精读卡片（1080 × 1440）。内置 10 套可在 Tweaks 面板一键切换的精选配色（5 套编辑部纸本 + 复古旧报、瑞士黑白红、抹茶手账、现代钴蓝、暗夜鎏金）与 10 套经典版式模板（杂志刊头、双栏导图、通栏全景、终页双层诊断、内容档案封面、VS 对比、大字金句、瑞士四格、单页思维导图、方格手账）。拒绝模板化套词与套图，可在设计画布直接改字换色并导出高清 PNG。",
           "gallery": {
-            "title": "把一本书拆成值得收藏的小红书精读卡",
-            "summary": "内置 10 套配色（含复古报刊、瑞士黑白红与暗夜鎏金）与 10 套小红书经典版式（杂志双栏、VS 对比、大金句、四格网格、思维导图、方格手账），导出 PNG 即可发布。",
+            "title": "把好书、播客与长文做成值得收藏的小红书精读卡",
+            "summary": "内置 10 套一键切换配色（含复古报刊、瑞士黑白红与暗夜鎏金）与 10 套经典版式（杂志双栏、VS 对比、大金句、四格网格、思维导图、方格手账），导出 PNG 即可发布。",
             "tags": [
               "小红书",
               "深度拆书",
-              "多版式模板",
+              "播客精读",
               "概念图解",
-              "读书笔记"
+              "知识卡片"
             ]
           },
           "inputs": {
             "book": {
-              "label": "书名与作者",
-              "placeholder": "例如：《思考，快与慢》丹尼尔·卡尼曼",
-              "help": "要精读拆解的书。书名与作者会呈现在每页底部的刊眉/页脚中。"
+              "label": "书名、播客、长文或主题",
+              "placeholder": "例如：《思考，快与慢》丹尼尔·卡尼曼 / 某期深度播客 / 长文标题",
+              "help": "要精读拆解的书、播客访谈、深度长文、论文或研报。标题与作者/嘉宾会呈现在每页页脚中。"
             },
             "material": {
-              "label": "你的笔记或原文素材",
-              "placeholder": "划线、读书笔记、章节文本、网址或文件",
-              "help": "可选。不提供时依据该书公认的核心思想用自己的话重构，不虚构原话引文。"
+              "label": "原文素材、逐字稿或你的笔记",
+              "placeholder": "播客逐字稿、划线、读书笔记、章节文本、网址或文件",
+              "help": "可选。不提供时依据该书或该主题公认的核心思想用自己的话重构，不虚构原话引文。"
             },
             "count": {
               "label": "页数",
-              "help": "6 页最适合小红书完读与收藏；大部头或深度展开可选 8 或 10 页。",
+              "help": "6 页（3×2 网格）最适合小红书完读与收藏；大部头或深度访谈可选 8 页（4×2）或 10 页（5×2）。",
               "options": {
-                "6": "6 页（精炼深度版）",
-                "8": "8 页（完整展开版）",
-                "10": "10 页（大部头全览）"
+                "6": "6 页（精炼深度版 · 3×2）",
+                "8": "8 页（完整展开版 · 4×2）",
+                "10": "10 页（大部头全览 · 5×2）"
               }
             },
             "layout": {
               "label": "版式流派",
-              "help": "自动模式会按书的特点自由混搭 10 套内置版式；也可指定固定流派。",
+              "help": "自动模式会按内容特点自由混搭 10 套内置版式；也可指定固定流派。",
               "options": {
-                "auto": "自动（按书的气质混搭最优版式）",
+                "auto": "自动（按内容气质混搭最优版式）",
                 "magazine": "深度杂志折页（双栏/通栏高密度导图）",
-                "broadsheet": "复古报刊书摘（档案封面 + 金句海报 + 深度拆解）",
+                "broadsheet": "复古报刊特刊（档案封面 + 金句海报 + 深度拆解）",
                 "swiss-grid": "瑞士网格干货（VS 对比 + 四格模型 + 思维导图）",
                 "journal": "轻柔手账笔记（方格便签 + 轻阅读金句 + 微行动）"
               }
             },
             "style": {
               "label": "刊物配色",
-              "help": "10 套内置精选配色（画布「配色库 Styles」页可全览对比），自动模式按书的气质匹配。",
+              "help": "10 套内置精选配色（画布「配色库 Styles」页可全览，且每张卡支持在 Tweaks 面板一键切换），自动模式按内容气质匹配。",
               "options": {
-                "auto": "自动（按书的气质匹配）",
-                "navy": "典雅墨蓝（写作 / 战略 / 经济 / 非虚构）",
-                "terracotta": "砖红版画（历史 / 商业叙事 / 战略）",
+                "auto": "自动（按内容气质匹配）",
+                "navy": "典雅墨蓝（写作 / 战略 / 经济 / 深度非虚构）",
+                "terracotta": "砖红版画（历史 / 商业叙事 / 深度人物）",
                 "forest": "深松墨绿（心理 / 科学 / 认知系统）",
-                "slate": "炭灰琥珀（设计 / 产品 / 工程决策）",
+                "slate": "炭灰琥珀（设计 / 产品 / 工程与播客拆解）",
                 "plum": "绛紫书卷（文学 / 传记 / 美学）",
                 "kraft": "复古旧报（名著 / 史料 / 怀旧报刊风）",
                 "swiss": "瑞士黑白红（干货方法论 / 强冲突对比）",
                 "matcha": "抹茶手账（个人成长 / 治愈小说 / 轻阅读）",
-                "cobalt": "现代钴蓝（科技 / AI / 思维模型画报）",
+                "cobalt": "现代钴蓝（科技 / AI / 播客与思维模型）",
                 "obsidian": "暗夜鎏金（哲学 / 人性博弈 / 深夜暗黑版）"
               }
             }
@@ -500,8 +511,11 @@
             "book-cards": {
               "name": "把一本书拆成小红书精读卡"
             },
+            "source-to-cards": {
+              "name": "把播客、长文或研报做成精读卡"
+            },
             "notes-to-cards": {
-              "name": "把我的读书笔记做成精读卡"
+              "name": "把我的笔记做成精读卡"
             }
           }
         }
@@ -509,13 +523,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 12906,
-          "sha256": "565a8caf404f1ce658ec6e7a98814e4389f30f8a6ec8971147a9e2f45030aca1"
+          "size": 15037,
+          "sha256": "cbea554339752a0a08d61cc4ed65f519b9a349393eab23391ac0a67a8b45417c"
         },
         {
           "path": "artifact-type.json",
-          "size": 9427,
-          "sha256": "3d56a1410c3b6f53b5f5925e76ddb21cb8882c3b66f6f01e802aaa57ddfcff9b"
+          "size": 10683,
+          "sha256": "afd06453beb50a8d8d8ef8fe1d074d69aef690857f22c45f5d271d95b5658c55"
         },
         {
           "path": "icon.svg",
@@ -554,86 +568,91 @@
         },
         {
           "path": "reference/diagrams-guide.md",
-          "size": 7333,
-          "sha256": "1aeda15a21d3a0fd00af433669c63b289ef0d3a37726967b5c4dac9ffdec4a75"
+          "size": 9138,
+          "sha256": "2a2862244cc0e5e6105030e21c97021172b36426a031a331ff0725a26b044f98"
         },
         {
           "path": "reference/layouts.md",
-          "size": 10910,
-          "sha256": "bb88b725f1886b93e976853411b8b7b119565eba5ada56ab1605b6298744447d"
+          "size": 14703,
+          "sha256": "21d33176428c42391e8570e74a28d4495959a4115ca8823f0a92002114619722"
+        },
+        {
+          "path": "reference/qc-guide.md",
+          "size": 20226,
+          "sha256": "e762414c0510e7a494a054a0d3a800c8d27e6ef6a7d57b3b726fcacc4912dd19"
         },
         {
           "path": "reference/styles.md",
-          "size": 5521,
-          "sha256": "27efc81a1492c4f9b223a4fee0c147af890192b81f2a50e21a86e1f5fc1d0aac"
+          "size": 10423,
+          "sha256": "b01c50ee2405f967494a5625464ead009373b1f9555c703bf1ae61af9e2941c7"
         },
         {
           "path": "reference/writing.md",
-          "size": 5184,
-          "sha256": "c5cd7be0718accd38b1c2984ecd33725353833a29ecb081be390195aa1f9873a"
-        },
-        {
-          "path": "starter/project/02-spread.dc.html",
-          "size": 8963,
-          "sha256": "4463f8e5d2e4b62c52864330148b56faff3201c548ef46ad81ab5ce8bb9d3f4c"
-        },
-        {
-          "path": "starter/project/03-focal-spread.dc.html",
-          "size": 6510,
-          "sha256": "2a4c568875d379d04f4a35eb495a03af66bcb96067513fbd936e7bafe6825b2f"
-        },
-        {
-          "path": "starter/project/04-closing-spread.dc.html",
-          "size": 11605,
-          "sha256": "924db3c04538b480ff1ba842ff116a8a83204b1a88dc4de553d987440a9e2bfb"
+          "size": 6125,
+          "sha256": "36970c9378c038b368e8f8392fa05654655cc0b247fa6f2bba93080b0be7486a"
         },
         {
           "path": "starter/project/Main.dc.html",
-          "size": 6968,
-          "sha256": "fd0a518b4c9232a9cae1e5f366c6f99cc6fdd72f1d424d4b64aa30bd7d644cf6"
+          "size": 9738,
+          "sha256": "fe0805c005cf327c6b5bd7eb42d7c23923a87a9c4683e029b9c90da89b11f739"
         },
         {
           "path": "starter/project/Styles.dc.html",
-          "size": 17776,
-          "sha256": "5d4564573582262128b46f8f61c1df2c29e8e765d04f3aa6cf4e6bbf04aec1a2"
+          "size": 17799,
+          "sha256": "fa47a2fe1a91698df5a6b385781c0a2d0fe49fdcc54ec5ac642ae9e144924779"
         },
         {
           "path": "starter/project/canvas.json",
-          "size": 2744,
-          "sha256": "6987e78fe2e7327500da1029e30c2b767df059aec1ade267ca72525c4a208646"
+          "size": 2833,
+          "sha256": "0292df8473ca7466c31679b2f755f4f8b2dde8fe5f63acb6aa412962ae3427be"
         },
         {
           "path": "starter/project/layout-bento-grid.dc.html",
-          "size": 8322,
-          "sha256": "e92fe0baf75a264cfaf8860ff4bb5ab6db497e8941d16312fce802cfb8bd5340"
+          "size": 10782,
+          "sha256": "4515163251bbbaf3e8b6a5cc07266e626df10bc6de8a80a24e75ed4705bbd103"
         },
         {
           "path": "starter/project/layout-book-cover.dc.html",
-          "size": 6746,
-          "sha256": "186b3c35d3e2f52716585e5c620ece3ed236e6e6e94bcd5928f682458489ddae"
+          "size": 9149,
+          "sha256": "856499c7f8c7ad4be85ed8b53311ec8c0401c93087063fcb5713bd70868d0196"
+        },
+        {
+          "path": "starter/project/layout-closing-rubric.dc.html",
+          "size": 15079,
+          "sha256": "c9bf2ac335a270a2e258131bcbe2b63f90e378dea9424f8150dfe4daa29f1f85"
+        },
+        {
+          "path": "starter/project/layout-focal-spread.dc.html",
+          "size": 10165,
+          "sha256": "f8ddc61136f043ad1a4a6d6c3223068725f339fa7add62110a9823ad51177a12"
         },
         {
           "path": "starter/project/layout-journal-notes.dc.html",
-          "size": 7842,
-          "sha256": "5c3afd90c95800601aa52f5fe352f72f61aad6317465757a1ecf6cd835ca2414"
+          "size": 9970,
+          "sha256": "1462e328212ef380e19990e95bdb84197a97f73f2f6a88754c647b3c0f0cea0f"
         },
         {
           "path": "starter/project/layout-mindmap-canvas.dc.html",
-          "size": 11113,
-          "sha256": "df125957e6ac1488118ab0d3163e5399d403a6e398f7a5e764d244f5cac78751"
+          "size": 13548,
+          "sha256": "cdf606732710eca86d718d628f80968ce9a9beb95ad548d91439ee871c038b71"
         },
         {
           "path": "starter/project/layout-quote-poster.dc.html",
-          "size": 4582,
-          "sha256": "07587b77e830df5c55bb50745906af90ad8f8d39c60b1485c98271901d5f933e"
+          "size": 6808,
+          "sha256": "8d2ddd2554a75c045e5df068c84923c44ea14e17b6aeea99aba2eac6f0eb6ea5"
+        },
+        {
+          "path": "starter/project/layout-twin-spread.dc.html",
+          "size": 12053,
+          "sha256": "e8600d4ee2ce5365eba0cec5b4acb55a2b3023919a4515db0eb5bb98772d46ea"
         },
         {
           "path": "starter/project/layout-vs-contrast.dc.html",
-          "size": 8506,
-          "sha256": "83f0a8c2fa3a01d08898ac9bf673b60995a47fdfea1326118df202418e177797"
+          "size": 10915,
+          "sha256": "5ac10e64a4c6a8594cdd5007673a7ce9df448ae5058bbfc5c2b00a839146793c"
         }
       ],
-      "digest": "0159ddf4b0bf7e7562ab24dce814823a5b256bbeff44552601dd24b832f3f19d"
+      "digest": "5138daae9e2f71f3816ccfdf2bce26a9c32460464f2f6d55b74e241d2d7532f8"
     },
     {
       "ref": {
