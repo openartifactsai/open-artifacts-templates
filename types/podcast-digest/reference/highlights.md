@@ -45,10 +45,10 @@ One `##` section per highlight, most valuable first:
 
 - **Headings state conclusions**, not vague topics (`"Why abandoning a finished AI browser unlocked Cursor's
   breakthrough"` or `"放弃已完工的 AI 浏览器，才是赢得时间窗口的关键"`, never `"On pivoting"` or `"关于转型"`).
-- **Restrained key-point highlighting (`==...==`):** Use Docs' native yellow highlight (`==...==` in Markdown, or the
-  `highlight` format op) on **1–2 sharpest conclusion or takeaway clauses per section** (~5–10% of total prose, never
-  whole paragraphs). A reader skimming only `##` headings and highlighted lines should grasp the entire episode's core
-  arguments in 15 seconds.
+- **Restrained key-point emphasis (`**...**`):** Use **bold** (`**...**` in Markdown, or the `bold` format op — prefer
+  bold over yellow `==highlight==` unless the user explicitly asks for marker-style highlighting) on **1–2 sharpest
+  conclusion or takeaway clauses per section** (~5–10% of total prose, never whole paragraphs). A reader skimming only
+  `##` headings and bolded lines should grasp the entire episode's core arguments in 15 seconds.
 - **Short narrative paragraphs — with structured lists for 3+ parallel items:** State the speaker's conclusion, evidence,
   numbers and practical implication in tight 1–3 sentence paragraphs (never generic bullet dumps). **Exception:** when
   enumerating **3 or more concrete parallel actions, measures, dimensions, or steps**, never cram `"First... Second...
@@ -104,7 +104,7 @@ one line at handover).
 ## Final checklist (before handover)
 
 - Does the opening alone deliver the 2–4 things worth keeping and why they matter?
-- Do the `##` headings + restrained `==highlight==` lines alone let a skimming reader grasp the core conclusions in 15 seconds?
+- Do the `##` headings + restrained `**bold**` emphasis lines alone let a skimming reader grasp the core conclusions in 15 seconds?
 - Are 3+ parallel measures/items formatted as crisp bold-lead lists rather than dense "First... Second... Third..." paragraph walls?
 - Is the prose genuinely idiomatic in the target `language` (free of stiff analyst-report jargon, coined compounds, and literal translationese)?
 - Is every claim accurately attributed to the right speaker, with zero ungrounded opinions?
