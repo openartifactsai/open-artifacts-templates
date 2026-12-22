@@ -29,6 +29,8 @@ Every multilingual template's `SKILL.md` (and writing/translation reference) MUS
 
 ## Repository Workflow & Checks
 
+- **Commit at the end of every turn:** When a turn has changed files in this repository, run the checks below and commit that turn's work before handing back. Stage only the files that belong to it, and mention any other uncommitted changes you find instead of committing them.
+- **Finish on `main`:** When the task is done and its checks pass, merge the branch into `main` if you are not already on it.
 - **Sync installed copies when testing locally:** Local user-installed copies live under `~/.agents/artifact-types/<slug>/` while canonical sources live under `types/<slug>/`. Keep them in sync when iterating locally.
 - **Version bumps:** Increment `"version"` in `types/<slug>/artifact-type.json` (`x.y.z` patch for fixes, minor for new rules/capabilities) whenever changing a template.
 - **Validate & rebuild lockfile after changes:**
