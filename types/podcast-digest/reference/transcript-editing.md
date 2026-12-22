@@ -81,8 +81,9 @@ visual anchor every 1–2 major chapters (never more than one per sub-section):
 - **Comparison tables**: when a speaker enumerates 3+ rules, principles, or contrasting modes (e.g., "Four laws of AI
   product innovation"), a compact Markdown table at the start or end of that chapter gives instant visual structure
   without altering a single spoken detail.
-- **Editable SVG diagrams & native Docs charts**: place 1–3 high-signal visuals inside the transcript where a timeline,
-  architecture, 2×2 matrix or striking numerical comparison crystallizes what the speaker just explained.
+- **Editable SVG diagrams & native Docs charts**: place 1–3 (2–4 when this is the only tab) where a picture makes what the
+  speaker just explained easier to grasp. Choose the form from `reference/diagram-forms.md`, keep the words few, and
+  don't repeat a figure or a form from the Highlights tab.
 
 ## Transcript quality self-check
 

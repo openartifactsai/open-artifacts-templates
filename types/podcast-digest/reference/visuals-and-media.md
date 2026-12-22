@@ -1,14 +1,15 @@
 # Visuals, video screenshots, charts & illustrations
 
 Rich, purposeful visuals make a podcast doc dramatically easier to read, scan and share — without turning it into a
-cluttered slideshow. Every visual must earn its place by showing something words alone convey worse.
+cluttered slideshow. Every visual must earn its place by showing something words alone convey worse. The budgets below
+are what a normal episode supports; one with few passages that have a shape gets fewer, never filler.
 
 ## Visual budget by `visuals` setting
 
 | `visuals` option | What to include |
 | --- | --- |
 | **`Minimal (video embed & tables only)`** | Embedded YouTube player at top (when YouTube URL) + Markdown comparison tables where helpful. No frame capture, no widget charts, no AI images. |
-| **`Screenshots + diagrams & charts`** *(default)* | Embedded YouTube player + **2–6 curated video screenshots** (when video URL/file is available) + **1–4 native Docs widget charts / editable SVG diagrams** + Markdown tables where helpful. |
+| **`Screenshots + diagrams & charts`** *(default)* | Embedded YouTube player + **2–6 curated video screenshots** (when video URL/file is available) + **drawn visuals** (editable SVG drawings and native Docs charts): **4–6 in the Highlights tab at `standard` depth** (`brief` 2–3, `deep` 5–8) and **1–3 in the Transcript tab** (2–4 when it is the only tab) + Markdown tables where helpful. |
 | **`Screenshots + charts + AI illustrations`** | Everything in default + **1–2 AI-generated editorial infographics or conceptual illustrations** (when an image-generation tool is available in the session). |
 
 > **Graceful degradation (SRT / text-only input):** When the user supplies only a transcript or `.srt` file with no
@@ -113,44 +114,41 @@ Prioritize by information value:
     ```
     This creates a native Docs `figure` block directly (giving uploaded screenshots and infographics the same refined, muted caption typography as native Docs charts and keeping image + caption locked together across exports). To pair an image and caption already in the tab (or on older Docs runtimes), use the `wrap` op with `{"type": "figure"}`.
 - **Tab 1 vs Tab 2 visual division (`both` mode):** Never copy-paste the exact same visuals into both tabs.
-  - **Tab 1 (`Highlights`):** Favor target-language **native Docs charts** and **editable SVG diagrams**, plus at most 1 establishing still or an irreproducible empirical chart/demo from the video.
+  - **Tab 1 (`Highlights`):** Favor target-language **SVG drawings** in varied forms (`reference/diagram-forms.md`) and **native Docs charts** for real series, plus at most 1 establishing still or an irreproducible empirical chart/demo from the video.
   - **Tab 2 (`Transcript`):** Weave the curated full-reveal **video screenshots / slides** evenly across chapters (paired with clean Markdown tables where helpful) so both tabs complement each other.
 - **Spread visuals evenly across the episode (visual pacing rule):** Never cluster all screenshots inside Chapter 1 and leave Chapters 2–4 as a long text desert. Distribute screenshots, tables, charts and diagrams across the full timeline (at most 1 visual per sub-section; aim for 1 visual anchor every 1–2 major chapters).
 
 ## 3. Content-driven native Docs charts, editable SVG diagrams & tables
 
-Read the `docs` type's `reference/charts.md`, `reference/chart-definition.md`, and `reference/diagram.md` before placing
-any widget visual. Every label, title, axis and caption MUST be in the user's target `language`.
+**Read `reference/diagram-forms.md` first.** It says which form suits which passage, how little text a drawing may carry,
+and gives tested geometry for seven forms. Then read the `docs` type's `reference/charts.md`,
+`reference/chart-definition.md` and `reference/diagram.md` for the calls. Every label, title, axis and caption MUST be in
+the user's target `language`.
 
 ### When to use which visual
 
 | What the episode contains | Best visual |
 | --- | --- |
-| Concrete numbers, growth milestones, cost/latency comparisons, percentages cited by speakers | **Native Docs `chart` widget** (`kind: "chart"` or `"stat"`). Title states the takeaway (<= 40 chars); exact numbers from the episode only — never invent data. |
-| Timeline / product evolution, architecture, 2×2 matrix, old-vs-new paradigm shift, causal loop | **Editable SVG `diagram` widget** (`{"svg": "..."}`, `viewBox="0 0 760 H"`). Give every box `data-anchor` and every label line `data-text-id` so readers can click to edit text or comment on specific nodes! |
+| A contrast, a route, a share, a position, a structure, a sequence, or an image the speaker uses | **SVG drawing** (`{"svg": "..."}`), its form chosen from `reference/diagram-forms.md`. One to three numbers may sit inside it. Give each part a `data-anchor` and each label line a `data-text-id`, so readers can edit the text or comment on that part. |
+| A real series, or four or more values readers will look up or compare (two before/after pairs count) | **Native Docs `chart` widget** (`kind: "chart"` or `"stat"`). Title states the takeaway (<= 40 chars); exact numbers from the episode only — never invent data. |
 | 3–6 principles, rules, strategies or trade-offs compared across clear dimensions | **Clean Markdown table** (keep to **3–4 concise columns**; avoid 5+ columns packed with long file paths or URLs that wrap mid-word in the reading column). |
 
-### SVG diagram & chart craft rules (diverse visuals, low text density — never "boxed tables"!)
+### Craft rules (rich forms, few words)
 
-- **Hard low-text budget ("Draw diagrams, not PPT text cards"):**
-  - Every SVG node holds **at most 1 short title (<= 8 CJK chars or <= 20 Latin chars) + 1 ultra-short tag/subtitle (<= 10 CJK chars or <= 24 Latin chars)**.
-  - **NEVER** pack 2–3 full sentences, prose explanations, or numbered 1/2/3 paragraphs inside large rectangular boxes! If an idea needs full sentences, put the prose in the doc body or a Markdown table — the SVG's job is to convey **structure, flow, hierarchy, position, or contrast at a glance**.
-- **Visual diversity rule (no duplicate layout archetypes in one doc):**
-  - When placing 2+ visuals in a doc, **every visual MUST use a different geometry/form** — never put two box-and-column diagrams in the same article! Choose from these 6 distinct archetypes:
-    1. **Native Docs `chart` (bar / line / area / tile) or `stat` KPI card:** Always use first whenever speakers cite concrete percentages, shares, headcounts, costs, or milestones (exact episode numbers only — never invent data).
-    2. **Lifecycle / Flow vs. Broken Chain:** Nodes linked by directional arrows, loops, or dashed break-points (ideal for supply chains, feedback loops, old linear vs. new closed-loop models).
-    3. **Topology Contrast (e.g., Pyramid Tree vs. Flat Mesh / Hub-and-Spoke):** Circles/nodes and connection lines showing org hierarchy vs. peer-to-peer networks visually — let the lines and shapes carry the meaning instead of prose.
-    4. **2×2 Quadrant or Spectrum Plot:** X/Y axes with positioned dots/pills (ideal for competitive landscape, open vs. closed, general vs. specialized positioning).
-    5. **Layered Stack / Concentric Rings / Pyramid:** Horizontal stacked tiers or nested layers (ideal for tech stacks like a 5-layer cake, defense-in-depth).
-    6. **Timeline / Evolution Stepper:** Horizontal milestones along an axis with crisp year/phase badges.
+- **A drawing, not a text card.** With all its text deleted, a figure must still show what is compared, where it breaks or
+  which way it goes. No sentences, bullets or numbered points in boxes: they belong in the prose or a table.
+- **Few words in total.** Title, labels and note together stay within about 130 CJK characters or 60 words, and a label
+  within 2–8 CJK characters or 1–3 words (the full budget is in `reference/diagram-forms.md`).
+- **A different form every time.** No two visuals in a tab share a geometry. Never two box-and-column diagrams in one doc.
+- **True to the source.** Counts, shares and the speaker's certainty come from the transcript; anything indicative is
+  labelled so in the caption.
 - **Strict Docs widget chart label budgets (prevent validation errors & ellipsis!):**
   - `definition.title` MUST be **<= 40 characters** (Docs rejects longer chart titles into `staged-with-errors`!).
   - Keep horizontal bar category labels **<= 12 Latin characters** (or **<= 9 CJK characters**) so Docs does not
     chop them with `...` on the axis! Put any longer context in the embed `caption` or surrounding prose.
   - **No title/note/caption triple-redundancy:** Put the crisp finding in `definition.title` and concise scope/source
     context in `caption` (or `note`, not both repeating the title!).
-- **SVG canvas & spacing math:** Size generously for the `760`-unit column (`viewBox="0 0 760 H"`, `24px` outer padding, `14–15px` headings, `11.5–12.5px` short tags, explicit `<tspan>` line breaks, clean whitespace around connectors and arrows). Use a restrained editorial palette (`#faf9f6` / `#f4f6f9` canvas, `#182334` ink, 1–2 muted accents like `#1d4ed8` blue, `#047857` forest green, `#c2410c` terracotta, `#64748b` slate).
-- **Mandatory per-widget visual inspection (not just top-of-page snapshot!):** Check `outcome: "published"` on the batch response, AND whenever headless Chrome is available, call Docs `read` with `{"engine": "widget", "ref": {"object": "node", "id": "<widget_id>"}, "payload": {"kind": "screenshot"}}` for **each** widget to inspect the actual rendered image. Redraw immediately if labels clip, arrows collide, or a diagram looks text-heavy.
+- **Mandatory per-widget visual inspection (not just top-of-page snapshot!):** Check `outcome: "published"` on the batch response, AND whenever headless Chrome is available, call Docs `read` with `{"engine": "widget", "ref": {"object": "node", "id": "<widget_id>"}, "payload": {"kind": "screenshot"}}` for **each** widget to inspect the actual rendered image. Then look at the open page itself, whose fonts may differ. Redraw immediately if labels clip or touch a line, arrows collide, or a diagram looks text-heavy.
 
 ## 4. AI-generated editorial infographics & concept illustrations
 

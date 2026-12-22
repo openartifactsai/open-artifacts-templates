@@ -666,7 +666,7 @@
       "slug": "podcast-digest",
       "uid": "ecf4de6f-d372-43b0-95f8-0b57cb1f3f0f",
       "name": "Podcast digest & transcript",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "description": "Turn a podcast, interview, lecture or panel (YouTube/episode URL, .srt/.vtt subtitle or transcript) into a multi-tab doc in your preferred language. Choose a Highlights Digest, a chaptered Structured Transcript with inferred speaker names, or both in separate Docs tabs (plus People & terms). Opens with an embedded YouTube player (no video clipping), an episode metadata card with clickable chapter jumps, and curated visuals: video screenshots, interactive charts, editable SVG diagrams, and optio…",
       "base": [
         "docs"
@@ -874,13 +874,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 17587,
-          "sha256": "d34d0ec42e76838acedf6df7b86228d21d887dfe51f6dede6d37917764028bf0"
+          "size": 18245,
+          "sha256": "3727bcb98994ee79662628c11f003e9253c732db73a674aecf3c7b802d463dc6"
         },
         {
           "path": "artifact-type.json",
           "size": 9404,
-          "sha256": "34b3e07f75121b256ff965dc1c6bd6d9e3fb88f166d4f257042a870c8e3f9aef"
+          "sha256": "4946b4cc1864fabe62e573742e868c30bae783f12740141e2a021ef67e8ec0f8"
         },
         {
           "path": "icon.svg",
@@ -889,43 +889,48 @@
         },
         {
           "path": "preview/1.webp",
-          "size": 96620,
-          "sha256": "b8cf634c7e01d3cd928645e67529dfa0aa08ea525c5ff54046fac86378a71880"
+          "size": 124520,
+          "sha256": "1e49453ae8a44852be8e417d3b5b6ce84ac9b18166826f1e294c026a5b0c6d3c"
         },
         {
           "path": "preview/2.webp",
-          "size": 139886,
-          "sha256": "64faf87b087f6653c0b143fc240cd2ac3f361dada92694855032eefe58156a60"
+          "size": 157314,
+          "sha256": "9749f69aec23f8ffe48ddfb858fef1a698d1022074a895ba2bcecc370ce3e015"
         },
         {
           "path": "preview/3.webp",
-          "size": 104914,
-          "sha256": "083a73416be1504798801a6fefdcd64f95e8b639a11e533561b27c573836a801"
+          "size": 128696,
+          "sha256": "6ecfa8773d32006fc4b903e0eedd4a00656fe2444bb0f94dff738ec919f40876"
         },
         {
           "path": "preview/4.webp",
-          "size": 100558,
-          "sha256": "451ac982cfe42c7df33c70a7c61590af3f15e4ba1314844743770e54a7e3597f"
+          "size": 119448,
+          "sha256": "0e432a94205f21cddeb89e679962b8b0b458b4c2b6e54cffef2f3a33ebb6ac32"
         },
         {
           "path": "preview/5.webp",
-          "size": 148920,
-          "sha256": "2b4c046e964eac83dc399c4fe1f7ec39ce4005f3b8dd84da8fb8c4e1392f726d"
+          "size": 131684,
+          "sha256": "1cc61dabaca893e9fdf6f9ad5c1659d42640ecc93e32022ddaaec7acc1b39586"
         },
         {
           "path": "preview/6.webp",
-          "size": 69814,
-          "sha256": "b830c545b51b0af4b8736b86095bd9bbfd755dce394acf71be6fe1c66563fb2c"
+          "size": 101342,
+          "sha256": "49852d22eaa8115a53d663e5138bdf3ef191a23c27a780394ea19defff980fcd"
+        },
+        {
+          "path": "reference/diagram-forms.md",
+          "size": 23205,
+          "sha256": "a61fa086ff3f237d2fa199eba83c4513dbc63bec34b0665ecb527f31a10cddb7"
         },
         {
           "path": "reference/doc-shape.md",
-          "size": 12364,
-          "sha256": "563f7e8f64d9df64556dbf7e82e63085ede8b437e22b86ff135cab4386602f7d"
+          "size": 12354,
+          "sha256": "638f741ad714535a01cd480022f20498f9b217842220ce4891c5c026ab8da872"
         },
         {
           "path": "reference/highlights.md",
-          "size": 8619,
-          "sha256": "948bbfc6df0d7f935c64fc2316a3205178247cd28eb7130ab207bc9419ed1b8a"
+          "size": 9036,
+          "sha256": "54b9212ab3d325d870e288e2ad0358408809ca3b06da15eacce8cdae8c279a8d"
         },
         {
           "path": "reference/speakers-and-sources.md",
@@ -934,16 +939,16 @@
         },
         {
           "path": "reference/transcript-editing.md",
-          "size": 7976,
-          "sha256": "e84007c160952d899bdb461cd8d3bb984b286f1f02bb351c9f06e7b6f49492b8"
+          "size": 8050,
+          "sha256": "6b5aa210909c232d840d8dbb7a40a7d1fb8f966444e3d75b0e8fc05cd6489c37"
         },
         {
           "path": "reference/visuals-and-media.md",
-          "size": 16252,
-          "sha256": "2ceb755be75542ef840b7be37fb1c7a3cd9c63f7aae316d7dc3babb867fd68f1"
+          "size": 15192,
+          "sha256": "2ea617e800c6650aba26b97114d7ce95c5b804af34387399da45c692622a7bec"
         }
       ],
-      "digest": "978b00ccade89abb5a106c925a3e61b628dfe9e59e6e44c19a1f7e33270cd513"
+      "digest": "b3068b8c44289770cba6e85dd1ecdbf4a052b74156416023daf27c3efb93b526"
     },
     {
       "ref": {

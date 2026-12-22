@@ -21,8 +21,8 @@ Example (Simplified Chinese output — localize every tab name and label to the 
       "transcriptTab": { "type": "mention", "ref": "file/$lid:transcript" },
       "glossaryTab": { "type": "mention", "ref": "file/$lid:glossary" },
       "opening": { "type": "pending", "intent": "Opening: the core thesis and why it matters to the reader" },
-      "h1": { "type": "pending", "intent": "Highlight 1 with supporting screenshot or diagram" },
-      "h2": { "type": "pending", "intent": "Highlight 2 with evidence and data chart" },
+      "h1": { "type": "pending", "intent": "Highlight 1 with its drawing" },
+      "h2": { "type": "pending", "intent": "Highlight 2 with evidence and a drawing or chart" },
       "h3": { "type": "pending", "intent": "Highlight 3" },
       "closing": { "type": "pending", "intent": "Also in the episode + source credit + timed footnotes" }
     }
@@ -107,7 +107,7 @@ Example (Simplified Chinese output — localize every tab name and label to the 
 1. Header (Title + YouTube embed + Metadata card).
 2. **Opening** (2–3 crisp, idiomatic paragraphs, no heading): lead with what is most worth keeping and how it touches the reader, with restrained `==highlight==` on the core thesis.
 3. **One `##` section per highlight** (2–4 highlights, ordered by reader value, headings stating conclusions).
-   Use restrained yellow `==highlight==` on 1–2 key takeaway clauses per section, switch to a compact bold-lead bullet list for 3+ parallel measures/items, surface 1–2 standout speaker quotes as blockquotes (`>`), and weave in 1–3 diverse, low-text visuals (native Docs `chart`/`stat` + distinct SVG geometries such as flow loops, topology comparisons, quadrants or layered stacks — never repetitive word-box cards — plus at most 1 establishing still).
+   Use restrained yellow `==highlight==` on 1–2 key takeaway clauses per section, switch to a compact bold-lead bullet list for 3+ parallel measures/items, surface 1–2 standout speaker quotes as blockquotes (`>`), and place one or two drawings per section where a point has a shape (4–6 across a `standard` tab, every one in a different form with few words: `reference/diagram-forms.md`), native Docs charts for real series, plus at most 1 establishing still.
 4. **`## Also in the episode`** (`## 节目里还聊到`, 3–4 sentences, only when worthwhile).
 5. **Rule (`---`) + Source credit** in italics: show, episode, date, host/guests, what is directly quoted vs
    paraphrased, and translation note if cross-language.

@@ -69,10 +69,10 @@ One `##` section per highlight, most valuable first:
   say so in one neutral sentence (`"He did not specify how they measure..."`). Never fill in gaps from guesswork.
 - **Plain language for jargon:** Drop unneeded insider terms; paraphrase minor ones; explain essential terms once,
   when they first appear, in words a reader can picture. (In `deep` / multi-tab docs, collect them in `People & terms`.)
-- **Weave diverse, low-text visuals purposefully:** Place 1–3 high-impact visuals across the digest using **distinct
-  visual forms** (native Docs `chart`/`stat` for numbers, low-text structural SVG diagrams — flows, topologies,
-  quadrants, stacks — never repetitive word-box cards, plus at most 1 establishing still). Never decorate every heading
-  mechanically.
+- **Draw the points that have a shape:** Most highlight sections carry one or two drawings, right after the paragraph
+  they show, each in a **different form** (`reference/diagram-forms.md`: tracks, counted grids, arcs, tables and rooms,
+  rivers, the speaker's own object) with only a few words in it, plus at most 1 establishing still. Native Docs charts
+  take real series. A passage without a shape stays prose: never decorate a heading mechanically.
 
 ## The ending
 
@@ -86,9 +86,9 @@ Stop cleanly when the last highlight lands — no `"In summary"`, no moralizing 
 
 | `depth` | English words (Chinese chars ≈ 2×) | Holds |
 | --- | --- | --- |
-| `brief` | 300–600 words (600–1,200 字) | Opening + 2 highlights; concise visuals (0–1); closing sentences only if vital |
-| `standard` | 600–1,500 words (1,200–3,000 字) | Opening + 2–3 highlights + 1–3 purposeful visuals + closing sentences |
-| `deep` | 1,500–3,000 words (3,000–6,000 字) | Opening + 3–4 deep highlights with full cases/numbers + 2–4 purposeful visuals + closing sentences + **`People & terms` tab** |
+| `brief` | 300–600 words (600–1,200 字) | Opening + 2 highlights; 2–3 drawn visuals; closing sentences only if vital |
+| `standard` | 600–1,500 words (1,200–3,000 字) | Opening + 2–3 highlights + 4–6 drawn visuals (SVG drawings and native charts together) + closing sentences |
+| `deep` | 1,500–3,000 words (3,000–6,000 字) | Opening + 3–4 deep highlights with full cases/numbers + 5–8 drawn visuals + closing sentences + **`People & terms` tab** |
 
 Length tracks actual substance, not runtime: a thin episode gets a concise digest regardless of depth (mention this in
 one line at handover).
@@ -112,4 +112,7 @@ one line at handover).
   preferred `language`?
 - Are all quotations short, exact, attributed and timed (inline blockquote or footnote), is the source line present, and does Docs `check`
   pass with zero errors and zero empty/orphaned footnote warnings?
-- Have all uploaded screenshots, generated images, AND individual rendered widgets (`engine: "widget"` screenshot) been visually inspected for quality, low text density and visual diversity?
+- Have all uploaded screenshots, generated images, AND individual rendered widgets (`engine: "widget"` screenshot) been visually inspected, in the widget screenshot and on the open page?
+- Does every drawing pass the test in `reference/diagram-forms.md` (it still makes its point with the text deleted), stay
+  within the text budget and use a form no other figure in the tab uses?
+- Does every number, count and degree of certainty in a figure match the transcript, and the paragraph beside it?

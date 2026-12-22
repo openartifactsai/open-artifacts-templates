@@ -2,13 +2,15 @@
 // The podcast-digest template's example: a 3-tab doc (Highlights + Structured Transcript + People & terms) built from
 // ./transcript.md (a fictional episode), made with the docs type's own command line the way an agent following the
 // template writes it. The episode's video is ./media/trailer.mp4 and the key frames are taken from it
-// (media/render-media.mjs draws and encodes both; all made up for this example). OPEN_ARTIFACTS_REPO is a checkout of
+// (media/render-media.mjs draws and encodes both; all made up for this example). The drawings of the Highlights tab are
+// in ./figures.mjs. OPEN_ARTIFACTS_REPO is a checkout of
 // openartifactsai/open-artifacts built with `npm run build -- --only cli` (default: ./platform, as CI checks it out).
 // It rewrites ./docs.
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
+import { budget, handover, outside, pages, sieves } from './figures.mjs';
 
 const platform = resolve(process.env.OPEN_ARTIFACTS_REPO ?? join(import.meta.dirname, '../../platform'));
 const cli = join(platform, 'artifact-types/docs/scripts/cli.mjs');
@@ -40,15 +42,17 @@ ${video}
 
 Most of the alerts that wake on-call engineers at night need nobody to do anything. Priya Raman’s team found that out the slow way: they exported three months of pages, 412 of them, and labelled each one by hand. Only 83 had needed a person to act within the hour to protect a customer. The rest had fixed themselves, or could have waited until morning.
 
-${frame('frame-audit', '412 pages labelled by hand; 83 needed a human', 'Key frame from the episode video (0:10): the 412-page audit, one dot per page.')}
+<?oa block pagesFigure?>
 
 Raman runs site reliability at a freight-booking software company with about 120 engineers. A year ago her team was paged about 30 times a week, and two engineers had told her on-call was the reason they were thinking of leaving. Two quarters after the changes she describes, it is about 8 pages a week, and about one a week at night. For anyone who carries a pager, or manages people who do, the useful part is how little of it needed new tools: a rule for what may page, alerts on what customers notice, and a 15-minute meeting every Monday.
+
+<?oa block impactChart?>
 
 ## A page must be urgent, actionable and something a customer would notice
 
 The labelling produced a rule with three tests. A page has to be urgent, meaning it cannot wait until morning; actionable, meaning there is something a person can do; and about something a customer would notice. An alert that fails any of the three no longer pages. It opens a ticket that someone looks at during working hours.
 
-${frame('frame-tests', 'A page must pass all three tests: urgent, actionable, customer-visible', 'Key frame (0:14): the three tests every page now has to pass.')}
+<?oa block sievesFigure?>
 
 Most alerts were demoted rather than deleted, which answered the team’s main worry, that a slow problem such as a filling disk would go unnoticed. The disk alert now opens a ticket at 85 percent and pages at 97. Some alerts were deleted outright because nobody could say what they were for; one was watching a server the company had switched off two years earlier.
 
@@ -58,15 +62,17 @@ Raman called this the change she would recommend to any team, even one that does
 
 Before, she said, an alert belonged to whoever wrote it, often someone who was not on the rotation at all. With the handover, in her words, “the cost and the decision sit with the same person.”[^1] In the first two months of handovers the team changed or removed about sixty alerts.
 
-<?oa block ruleDiagram?>
+<?oa block handoverFigure?>
 
 ## Alerts moved from causes to what customers feel
 
 The team’s old alerts mostly watched causes: CPU, memory, queue length, a lagging database copy. Raman’s point was that a cause can look bad while no customer notices, and customers can be hurting while no cause alert fires. The pages now watch three things customers do, checked from outside every minute: searching for a shipment, booking one, and receiving the booking confirmation.
 
+<?oa block outsideFigure?>
+
 Each has a target. For booking, 99.5 percent of attempts should succeed over a rolling 30 days, which leaves a small allowance for failures, what engineers call an error budget. The team is paged only when that allowance is being used up fast enough to run out within a few hours; a short failure in the middle of the night shows up in the morning report instead. The monitoring system already supported this. The slow part, about six weeks of meetings, was agreeing the targets with product managers, who started out asking for 100 percent; Raman said that would have meant a page for every failed request.
 
-<?oa block impactChart?>
+<?oa block budgetFigure?>
 
 ## The change cost them one missed outage
 
@@ -98,7 +104,7 @@ ${video}
 
 *Episode timestamps: 00:00 – 02:01*
 
-${frame('frame-studio', 'Illustration: host and guest at their microphones in the studio', 'Key frame (0:06): host Dana Brooks and guest Priya Raman (illustration; the episode is fictional).')}
+${frame('frame-studio', 'Illustration: host and guest at their microphones in the studio', 'Figure 7. Key frame (0:06): host Dana Brooks and guest Priya Raman (illustration; the episode is fictional).')}
 
 **Dana Brooks (Host):** Welcome to *The On-Call Hour*. I’m Dana Brooks. My guest today is Priya Raman, who runs the site reliability team at a freight-booking software company of about 120 engineers. A year ago her team was getting paged around thirty times a week; now it’s about eight. Priya, welcome.
 
@@ -116,6 +122,8 @@ ${frame('frame-studio', 'Illustration: host and guest at their microphones in th
 
 **Priya Raman:** About one in five: 83 of the 412. The rest were things like a disk at 85 percent that would have been fine for another week, a CPU spike during the nightly batch job, or a health check that flapped. Nobody had to do anything. They were information, and we were delivering information at 3 a.m. by waking people up.
 
+${frame('frame-audit', '412 pages labelled by hand; 83 needed a human', 'Figure 8. Key frame (0:10): the 412-page audit, one dot per page.')}
+
 ## 2. Demoting noisy alerts with the three-test rule
 
 *Episode timestamps: 02:01 – 03:15*
@@ -123,6 +131,8 @@ ${frame('frame-studio', 'Illustration: host and guest at their microphones in th
 **Dana Brooks:** A lot of teams recognise that, yet it’s scary to delete alerts. What if the disk really does fill up?
 
 **Priya Raman:** That was the main argument against. So we made a rule with three parts: a page has to be **urgent** (it can’t wait until morning), **actionable** (there is something a human can do), and **customer-visible** (about something a customer would notice). If an alert fails any of the three, it doesn’t page—it becomes a ticket someone looks at during working hours. The disk alert didn’t disappear; it opens a ticket at 85 percent and pages at 97.
+
+${frame('frame-tests', 'A page must pass all three tests: urgent, actionable, customer-visible', 'Figure 9. Key frame (0:14): the three tests every page now has to pass.')}
 
 **Dana Brooks:** So you didn’t delete them, you demoted them.
 
@@ -153,7 +163,7 @@ So we moved pages to symptoms. The main ones now are: can customers search for a
 
 *Episode timestamps: 05:05 – 06:05*
 
-${frame('frame-handover', 'The Monday handover: 15 minutes, and the person who was woken up decides', 'Key frame (0:18): the 15-minute Monday handover.')}
+${frame('frame-handover', 'The Monday handover: 15 minutes, and the person who was woken up decides', 'Figure 10. Key frame (0:18): the 15-minute Monday handover.')}
 
 **Dana Brooks:** The third change you mentioned before recording was the handover.
 
@@ -173,7 +183,7 @@ ${frame('frame-handover', 'The Monday handover: 15 minutes, and the person who w
 
 **Dana Brooks:** Where are the numbers now, and did on-call pay help?
 
-${frame('frame-result', 'Pages per week: 30 before, 8 now', 'Key frame (0:22): two quarters later, from 30 pages a week to 8.')}
+${frame('frame-result', 'Pages per week: 30 before, 8 now', 'Figure 11. Key frame (0:22): two quarters later, from 30 pages a week to 8.')}
 
 **Priya Raman:** Two quarters later: from around 30 pages a week down to around 8, and night-time pages (10 p.m. to 7 a.m.) dropped from about 6 a week to about 1. Both people who were thinking of leaving are still on the team. We already paid a flat weekly stipend plus comp time after night pages, and that hadn’t fixed anything on its own—and we’re all in one time zone, so follow-the-sun handoffs weren’t an option.
 
@@ -228,7 +238,7 @@ const impactChart = {
   definition: {
     kind: 'chart',
     source: 'pages',
-    title: 'Weekly pages fell 73% in two quarters',
+    title: 'Weekly pages fell about three quarters',
     orient: 'horizontal',
     axes: {
       x: [{ type: 'band', column: 'metric' }],
@@ -243,52 +253,6 @@ const impactChart = {
     ],
   },
 };
-
-const ruleSvg = `<svg viewBox="0 0 760 210" aria-label="Three-test paging rule and Monday handover ownership loop">
-  <defs>
-    <marker id="arr-oc" orient="auto" markerWidth="8" markerHeight="6" viewBox="0 0 16 12" refX="14" refY="6">
-      <path d="M0 0L16 6L0 12L4 6Z" fill="#5c6979"/>
-    </marker>
-  </defs>
-  <rect x="0" y="0" width="760" height="210" rx="10" fill="#faf9f6"/>
-  <text x="24" y="34" font-size="15" font-weight="700" fill="#182334" data-text-id="r-title">The Three-Test Paging Filter &amp; Monday Handover Loop</text>
-
-  <g data-anchor="three-tests">
-    <rect x="24" y="54" width="224" height="132" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
-    <text x="40" y="78" font-size="11.5" font-weight="700" fill="#1d4ed8" data-text-id="t1-tag">01 · THREE-TEST FILTER</text>
-    <text x="40" y="100" font-size="14" font-weight="700" fill="#1e3a8a" data-text-id="t1-name">May It Wake Someone?</text>
-    <text x="40" y="122" font-size="12" fill="#1e40af">
-      <tspan x="40" dy="0" data-text-id="t1-l1">• Urgent (cannot wait till morning)</tspan>
-      <tspan x="40" dy="18" data-text-id="t1-l2">• Actionable (a human can fix it)</tspan>
-      <tspan x="40" dy="18" data-text-id="t1-l3">• Customer-visible symptom</tspan>
-    </text>
-  </g>
-  <path d="M248 120H270" stroke="#5c6979" stroke-width="2" marker-end="url(#arr-oc)"/>
-
-  <g data-anchor="routing">
-    <rect x="272" y="54" width="216" height="132" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1.2"/>
-    <text x="288" y="78" font-size="11.5" font-weight="700" fill="#c2410c" data-text-id="t2-tag">02 · ROUTE BY SEVERITY</text>
-    <text x="288" y="100" font-size="14" font-weight="700" fill="#7c2d12" data-text-id="t2-name">Demote, Don't Blind</text>
-    <text x="288" y="122" font-size="12" fill="#9a3412">
-      <tspan x="288" dy="0" data-text-id="t2-l1">Pass all 3 → Page on-call</tspan>
-      <tspan x="288" dy="18" data-text-id="t2-l2">Fail any → Daytime ticket</tspan>
-      <tspan x="288" dy="18" data-text-id="t2-l3">No owner → Delete alert</tspan>
-    </text>
-  </g>
-  <path d="M488 120H510" stroke="#5c6979" stroke-width="2" marker-end="url(#arr-oc)"/>
-
-  <g data-anchor="handover">
-    <rect x="512" y="54" width="224" height="132" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
-    <text x="528" y="78" font-size="11.5" font-weight="700" fill="#047857" data-text-id="t3-tag">03 · MONDAY HANDOVER</text>
-    <text x="528" y="100" font-size="14" font-weight="700" fill="#064e3b" data-text-id="t3-name">15-Minute Veto Loop</text>
-    <text x="528" y="122" font-size="12" fill="#065f46">
-      <tspan x="528" dy="0" data-text-id="t3-l1">Outgoing engineer reads all pages</tspan>
-      <tspan x="528" dy="18" data-text-id="t3-l2">Person woken has final say</tspan>
-      <tspan x="528" dy="18" data-text-id="t3-l3">~60 noisy alerts fixed in 2 months</tspan>
-    </text>
-  </g>
-</svg>`;
-
 
 // The episode's chapters on one line, each as long as it runs (8:09 in all), for the People & terms tab.
 const CHAPTERS = [
@@ -309,14 +273,14 @@ const mapSvg = (() => {
     <rect x="${(x + 1).toFixed(1)}" y="84" width="${(w - 2).toFixed(1)}" height="34" rx="6" fill="${col}"/>
     <text x="${(x + w / 2).toFixed(1)}" y="106" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle" data-text-id="ch${i + 1}-n">${i + 1}</text>
     <circle cx="${lx + 7}" cy="160" r="7" fill="${col}"/>
-    <text x="${lx + 20}" y="165" font-size="13" font-weight="700" fill="#f4f1ea" data-text-id="ch${i + 1}-at">${at}</text>
-    <text x="${lx}" y="190" font-size="12.5" fill="#c9cde6">
+    <text x="${lx + 20}" y="165" font-size="14" font-weight="700" fill="#f4f1ea" data-text-id="ch${i + 1}-at">${at}</text>
+    <text x="${lx}" y="190" font-size="13.5" fill="#c9cde6">
       <tspan x="${lx}" dy="0" data-text-id="ch${i + 1}-l1">${l1}</tspan>
       <tspan x="${lx}" dy="18" data-text-id="ch${i + 1}-l2">${l2.replace('&', '&amp;')}</tspan>
     </text>
   </g>`;
   });
-  const ticks = [0, 120, 240, 360, 480].map((t) => `  <text x="${(x0 + t * scale).toFixed(1)}" y="138" font-size="11" fill="#8f95b8" text-anchor="${t ? 'middle' : 'start'}" data-text-id="tick-${t}">${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}</text>`);
+  const ticks = [0, 120, 240, 360, 480].map((t) => `  <text x="${(x0 + t * scale).toFixed(1)}" y="138" font-size="13" fill="#a4aace" text-anchor="${t ? 'middle' : 'start'}" data-text-id="tick-${t}">${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}</text>`);
   return `<svg viewBox="0 0 760 236" aria-label="The episode's five chapters on a timeline of 8 minutes 9 seconds">
   <rect x="0" y="0" width="760" height="236" rx="14" fill="#141a3d"/>
   <text x="28" y="44" font-size="16" font-weight="700" fill="#ffffff" data-text-id="map-title">Episode map</text>
@@ -326,6 +290,15 @@ ${parts.join('\n')}
 ${ticks.join('\n')}
 </svg>`;
 })();
+
+// The Highlights tab's drawings: block and widget name, the function that draws it, what it shows, its caption.
+const DRAWINGS = [
+  ['pagesFigure', pages, 'All 412 pages as a counted grid', 'Figure 1. Three months of pages, one square each. Needed means someone had to act within the hour to protect a customer (01:05–02:01).'],
+  ['sievesFigure', sieves, 'The three tests as sieves in a pipe', 'Figure 3. The dots are indicative: the episode does not say how many alerts each test stopped. Some alerts were deleted instead (02:08–02:55).'],
+  ['handoverFigure', handover, 'The one-way alert beside the weekly handover loop', 'Figure 4. Each page from the past week gets one of three decisions at the handover (05:10–06:05).'],
+  ['outsideFigure', outside, 'Cause alerts inside the system, symptom checks outside it', 'Figure 5. What the alerts watched then and now. The gauge readings are indicative (03:15–03:52).'],
+  ['budgetFigure', budget, 'The error budget to scale, and how fast it drains', 'Figure 6. The bar at the top is to scale; the curve below only shows the idea (03:56–04:30).'],
+];
 
 const birth = {
   name: 'How one on-call team cut its pages from 30 a week to 8',
@@ -338,13 +311,11 @@ const birth = {
       impactChart: {
         type: 'embed',
         ref: 'node/$lid:wImpact',
-        caption: 'On-call volume before vs. two quarters after the audit, symptom alerts, and Monday handovers (fictional example).',
+        caption: 'Figure 2. Pages in a week before the changes and two quarters after them. Raman gave all four as approximate (06:40–06:58).',
       },
-      ruleDiagram: {
-        type: 'embed',
-        ref: 'node/$lid:wRule',
-        caption: 'Editable diagram of the team’s three-test paging filter and Monday handover ownership loop.',
-      },
+      ...Object.fromEntries(
+        DRAWINGS.map(([key, , , caption]) => [key, { type: 'embed', ref: `node/$lid:${key}`, caption }]),
+      ),
     },
   },
   batch: [
@@ -359,17 +330,13 @@ const birth = {
         visual: impactChart,
       },
     },
-    {
-      $lid: 'wRule',
+    ...DRAWINGS.map(([key, draw, description]) => ({
+      $lid: key,
       verb: 'create',
       object: 'node',
       engine: 'widget',
-      payload: {
-        parent: { object: 'file', id: '$lid:f' },
-        description: 'Three-test paging rule and Monday handover loop',
-        visual: { svg: ruleSvg },
-      },
-    },
+      payload: { parent: { object: 'file', id: '$lid:f' }, description, visual: { svg: draw() } },
+    })),
     { $lid: 'transcript', verb: 'create', object: 'file', payload: { name: 'Transcript' } },
     {
       verb: 'create',
@@ -406,7 +373,7 @@ const birth = {
           chapterMap: {
             type: 'embed',
             ref: 'node/$lid:wMap',
-            caption: 'Editable diagram: where each of the five chapters starts and how long it runs.',
+            caption: 'Figure 12. Where each of the five chapters starts and how long it runs.',
           },
         },
       },
@@ -432,7 +399,7 @@ function wrapFigures(tab) {
   const ops = [];
   blocks.forEach((block, i) => {
     const next = blocks[i + 1];
-    if (block.tag === 'paragraph' && block.rest.startsWith('<media') && next?.rest.startsWith('Key frame'))
+    if (block.tag === 'paragraph' && block.rest.startsWith('<media') && /^Figure \d+\. Key frame/.test(next?.rest ?? ''))
       ops.push({ op: 'wrap', target: { kind: 'blocks', ids: [block.id, next.id] }, in: { type: 'figure' } });
   });
   if (ops.length) run('update', JSON.stringify({ tab, ops }));
