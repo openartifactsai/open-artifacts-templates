@@ -105,10 +105,9 @@ Example (Simplified Chinese output — localize every tab name and label to the 
 ### Tab 1: Highlights Digest (`Highlights` / `精华摘要`)
 
 1. Header (Title + YouTube embed + Metadata card).
-2. **Opening** (2–3 crisp paragraphs, no heading): lead with what is most worth keeping and how it touches the reader.
+2. **Opening** (2–3 crisp, idiomatic paragraphs, no heading): lead with what is most worth keeping and how it touches the reader, with restrained `==highlight==` on the core thesis.
 3. **One `##` section per highlight** (2–4 highlights, ordered by reader value, headings stating conclusions).
-   Weave in 1–3 high-leverage visuals (a key video screenshot, a native Docs data chart, an editable SVG diagram, a
-   comparison table, or an overview AI infographic when enabled).
+   Use restrained yellow `==highlight==` on 1–2 key takeaway clauses per section, switch to a compact bold-lead bullet list for 3+ parallel measures/items, surface 1–2 standout speaker quotes as blockquotes (`>`), and weave in 1–3 diverse, low-text visuals (native Docs `chart`/`stat` + distinct SVG geometries such as flow loops, topology comparisons, quadrants or layered stacks — never repetitive word-box cards — plus at most 1 establishing still).
 4. **`## Also in the episode`** (`## 节目里还聊到`, 3–4 sentences, only when worthwhile).
 5. **Rule (`---`) + Source credit** in italics: show, episode, date, host/guests, what is directly quoted vs
    paraphrased, and translation note if cross-language.

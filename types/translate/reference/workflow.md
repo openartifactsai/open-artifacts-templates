@@ -75,10 +75,11 @@ Hard parts and how to handle them:
 - <passage or term>: <gap / figure of speech / wordplay / structure> → <chosen approach>
 
 Principles:
-- Write as a native writer would; accuracy first (facts, numbers, names, dates, links and logic unchanged; nothing added
-  or dropped).
-- Follow target-language word order, break sprawling sentences, translate idioms by meaning, and preserve the author's
-  voice and asides.
+- Translation is native rewriting by meaning, not literal word-for-word translation: grasp the intended meaning first,
+  then reorganize and express it natively in the target language's own syntax and idioms — while keeping accuracy first
+  (facts, numbers, names, dates, links and logic unchanged; nothing added or dropped).
+- Break sprawling source sentences, render idioms and occupational/business terms by meaning, and preserve the author's
+  voice, humour and asides.
 - Preserve headings, lists, bold lead-ins, emphasis, hyperlinks, blockquotes, tables, image markers and code blocks.
 - Leave real code, CLI commands and identifiers untranslated; keep established brand/person/product names as used in the
   target language.
@@ -101,9 +102,13 @@ Read the draft side by side against the original, paragraph by paragraph. Log is
 - Every glossary term matches the glossary consistently (including inside UI buttons, SVG/canvas text and `app.js` on
   web pages).
 
-### Reads as written, not translated
+### Reads as natively rewritten, not literally translated
 
-- Catch English-shaped word order, calques and stiff phrasing.
+- Audit whether each paragraph was rebuilt from meaning in target-language thinking rather than calqued along source
+  word order.
+- Catch source-shaped syntax, coined compounds and literal occupational/idiom translations (e.g., non-military
+  `veteran` → `老兵`; `the business logic was straightforward` → `生意逻辑很直接` where the author means `做法很简单`).
+  Established terms are not calques: `business logic` in software stays `业务逻辑`.
 - Into Chinese: trim unnecessary logical connectives (`因此`, `然而`, `此外`, `值得注意的是`), turn stiff passives
   (`被……所……`, `由……进行……`) into natural active phrasing, and break long nominalized noun chains back into crisp
   verbs.
@@ -124,6 +129,9 @@ Read the draft side by side against the original, paragraph by paragraph. Log is
 
 ## Final QA checklist (by mode)
 
+- **Every mode and level:**
+  - [ ] Read on its own, every paragraph, heading, caption and UI label sounds first written in the target language, and
+        nothing in the original was added to, dropped, softened or made more certain.
 - **Mode 1 — Living Doc (`docs`):**
   - [ ] Tab 1 renamed in target language (never `Tab 1`); `术语表` / `Glossary` tab present (`normal`/`refined`) with
         `display.tabsLocation: "left"`.

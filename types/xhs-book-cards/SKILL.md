@@ -75,7 +75,11 @@ Ask only for what is missing, in one round, and use the defaults for the rest:
 | `style` | auto | Palette: `auto`, `navy`, `terracotta`, `forest`, `slate`, `plum`, `kraft`, `swiss`, `matcha`, `cobalt`, or `obsidian`. |
 
 Write in the language the person writes to you in (Simplified Chinese when the request is in Chinese or unspecified).
-Set `lang` on every `<html lang="...">` to match.
+Set `lang` on every `<html lang="...">` to match. When adapting a foreign-language book, podcast, essay, or paper into
+another target language, **treat it as native rewriting by meaning, never literal translation**: absorb the real idea
+first, drop the source sentence shell, and rebuild the thought natively in the target language's own phrasing and cadence,
+with every fact, number, name and hedge intact (`reference/writing.md` §3). This covers titles, diagram labels, callouts
+and the post caption as much as body prose.
 
 ## The starter (clean 3-page studio: Cards + 9 Layout Templates + 10 Palettes)
 
@@ -141,7 +145,8 @@ A new canvas starts cleanly with three pages in `project/canvas.json` (and every
      strokes/lines cutting through SVG text** (use an opaque `{{bg}}`/`{{surface}}` halo `<rect>` when crossing a dashed
      line), arrows terminating cleanly on targets, high contrast (especially in `obsidian`), CJK optical left-edge
      alignment (avoid leading `《` or `“` on `<h1>` lines, or add `margin-left: -0.45em`), and exact consistency between
-     prose and adjacent diagrams. No emoji, no `——` dashes, no AI clichés.
+     prose and adjacent diagrams. For a foreign-language source, reread every card without the original beside it and
+     rewrite any line that still sounds translated. No emoji, no `——` dashes, no AI clichés.
 5. **Hand it over** with:
    - the canvas link, card count, chosen layout style & palette (mentioning that every card supports **1-click palette
      switching** in the **Tweaks** panel, and all 10 palettes/layouts live on the `配色库 Styles` and `版式库 Layouts`

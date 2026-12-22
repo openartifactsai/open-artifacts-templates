@@ -50,6 +50,12 @@ like a crisp mini-essay, not a sparse bullet slide:
 
 ## 3. Prose Discipline (Zero AI Clichés & Zero Widows)
 
+- **Cross-language adaptation = native rewriting by meaning (zero translationese)**: when breaking down an English (or
+  other foreign-language) book, podcast, essay or paper into Chinese (or another target language), never translate along
+  the original word order. Digest what the author or guest actually means, discard the source sentence shell, and
+  rewrite from scratch the way a sharp native magazine editor explains it to a peer, keeping facts, numbers, names and
+  the source's degree of certainty (no literal calques like non-military `veteran` → `老兵`, or `the business logic was
+  straightforward` → `生意逻辑很直接` where a native writer says `做法很简单`; no coined AI compounds like `硬改革`).
 - **Plain, vivid Chinese**: write like a sharp, generous magazine editor talking to a curious, educated reader.
 - **Cut empty adverbs and filler**: drop `非常`、`极其`、`彻底`、`毫无疑问`、`众所周知`、`值得注意的是`.
 - **Avoid pseudo-profound clichés**: do not repeat `本质上不是……而是……` or `并非……而是……` across cards. State the real

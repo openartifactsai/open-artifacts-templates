@@ -12,7 +12,9 @@ Write a table in your notes, a row a scene, and finish it before you record:
 | flip | So play the exact opposite. Where one squeezes, the other stretches. | opposite | the copy turns over |
 | still | Put them together, and the air barely moves. | together | the two strips meet and lie flat |
 
-- **Say it to one person.** Short sentences of unequal length. A verb that does something. "You" where it is true.
+- **Say it to one person — natively rewritten, never translated.** Short sentences of unequal length. A verb that does
+  something. "You" where it is true. When adapting a foreign-language article, paper or talk, grasp the meaning first
+  and write every spoken line fresh in the target language's natural spoken cadence, never calqued from source syntax.
 - **One new thing a line.** If a line has "which" and "because" in it, it is two lines.
 - **Plain word first, term second,** and the term only if the viewer will meet it again.
 - **Numbers the ear can hold:** one a line, rounded as the source allows, with what it is compared to. "About a third"

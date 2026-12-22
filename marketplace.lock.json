@@ -9,7 +9,7 @@
       "slug": "translate",
       "uid": "7009ef5d-8bf6-4e77-ac58-13d011a1b262",
       "name": "Translate",
-      "version": "2.1.0",
+      "version": "2.1.1",
       "description": "Turn any web page, X post, thread or Article, blog post, text or document into a commentable translation with a consistent glossary. Works three ways: (1) Living Doc (default) preserving headings, links, cover and inline images, automatic TOC for long articles, and a separate Glossary tab; (2) Faithful Web Page capturing the original layout, stylesheets, images, SVGs, fonts, CSS/JS animations and interactive demos and translating them in place; (3) Three-view Bilingual Reader (Translation / Ori…",
       "base": [
         "docs",
@@ -212,13 +212,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 17742,
-          "sha256": "e82d6aa80e6dd7050de37dad1200cb1a9c77df02f6883e942db71a1c0d4b9922"
+          "size": 18863,
+          "sha256": "61d974e6ef61436509a2e3db4554124a9eab46a209037b32b8aa0b5736bea72b"
         },
         {
           "path": "artifact-type.json",
           "size": 8904,
-          "sha256": "c7704dac7837a9f213e62d4e08aa5c04ec7096177088308c72fcb83cbe30b74d"
+          "sha256": "bf1562f673837f66b4ab9709cfcd9d61ce7cc68d0d3df615ae1cb90b12e999bf"
         },
         {
           "path": "icon.svg",
@@ -282,8 +282,8 @@
         },
         {
           "path": "reference/workflow.md",
-          "size": 8471,
-          "sha256": "14497f80d18b273a5adaddd2f9c8f7c67d47c6943ff8d3dae1d53490e358e34d"
+          "size": 9333,
+          "sha256": "0553cabfce1dae59d20f94a95bf9318f2c8518876777582603b747c150eecf1d"
         },
         {
           "path": "starter/page/glossary.json",
@@ -296,7 +296,7 @@
           "sha256": "433d66a52f5ec9259468676628f309010a9394cd56aa5f8428d506697702e43f"
         }
       ],
-      "digest": "665e438da24ac8ab92e851a00181c9dc366561ca3a680c0c8e6d698875a12982"
+      "digest": "6b6ba4a870192c36a92fbd3e5e672138754566a7bbfa3b4512b9be80745b655d"
     },
     {
       "ref": {
@@ -305,7 +305,7 @@
       "slug": "xhs-book-cards",
       "uid": "06b397de-6b33-4aee-a95d-4d1050789029",
       "name": "Knowledge & book cards for Xiaohongshu",
-      "version": "2.5.0",
+      "version": "2.5.1",
       "description": "6 to 10 bookmark-worthy Xiaohongshu (RED) or X editorial cards (1080 × 1440) from a book, podcast, longform essay, paper, or report on a design canvas. Backed by 10 curated switchable palettes (1-click Tweaks panel switching across 5 editorial papers + vintage broadsheet, Swiss red-black, matcha journal, modern cobalt, and dark obsidian gold) and 10 classic Xiaohongshu layout templates arranged cleanly on their own studio pages. Built from first principles with bespoke conceptual diagrams, auto…",
       "base": [
         "design"
@@ -528,13 +528,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 15037,
-          "sha256": "cbea554339752a0a08d61cc4ed65f519b9a349393eab23391ac0a67a8b45417c"
+          "size": 15649,
+          "sha256": "a6c12477e223cc3d0fbe650a8fbb1c676d7a5dfe39d2ed2cccaf9c5228a6a8c5"
         },
         {
           "path": "artifact-type.json",
           "size": 10683,
-          "sha256": "afd06453beb50a8d8d8ef8fe1d074d69aef690857f22c45f5d271d95b5658c55"
+          "sha256": "7dd706b0a68a1e75674960b2e963a052b2670ee041ee43d5cf8f9f6375e8a42c"
         },
         {
           "path": "icon.svg",
@@ -593,8 +593,8 @@
         },
         {
           "path": "reference/writing.md",
-          "size": 6125,
-          "sha256": "36970c9378c038b368e8f8392fa05654655cc0b247fa6f2bba93080b0be7486a"
+          "size": 6857,
+          "sha256": "1c3f53ae3b145695687f75edd9afb3e639b23659eb2ccfc89990f4473b443251"
         },
         {
           "path": "starter/project/Main.dc.html",
@@ -657,7 +657,7 @@
           "sha256": "5ac10e64a4c6a8594cdd5007673a7ce9df448ae5058bbfc5c2b00a839146793c"
         }
       ],
-      "digest": "5138daae9e2f71f3816ccfdf2bce26a9c32460464f2f6d55b74e241d2d7532f8"
+      "digest": "fd63b7621dd8d46514837a64eea1498ccbc6dd18692c858d6f33419da09504dd"
     },
     {
       "ref": {
@@ -666,7 +666,7 @@
       "slug": "podcast-digest",
       "uid": "ecf4de6f-d372-43b0-95f8-0b57cb1f3f0f",
       "name": "Podcast digest & transcript",
-      "version": "2.2.1",
+      "version": "2.3.0",
       "description": "Turn a podcast, interview, lecture or panel (YouTube/episode URL, .srt/.vtt subtitle or transcript) into a multi-tab doc in your preferred language. Choose a Highlights Digest, a chaptered Structured Transcript with inferred speaker names, or both in separate Docs tabs (plus People & terms). Opens with an embedded YouTube player (no video clipping), an episode metadata card with clickable chapter jumps, and curated visuals: video screenshots, interactive charts, editable SVG diagrams, and optio…",
       "base": [
         "docs"
@@ -874,13 +874,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 16557,
-          "sha256": "4dd90eac86451119a175eb7682a5377ea2f40f1518dc0d7ff70e1b7256a1eef8"
+          "size": 17587,
+          "sha256": "d34d0ec42e76838acedf6df7b86228d21d887dfe51f6dede6d37917764028bf0"
         },
         {
           "path": "artifact-type.json",
           "size": 9404,
-          "sha256": "30e60079e633462179a2b00aa32a7615b4af10dea3bdcc2c73af7ec4ae11892b"
+          "sha256": "34b3e07f75121b256ff965dc1c6bd6d9e3fb88f166d4f257042a870c8e3f9aef"
         },
         {
           "path": "icon.svg",
@@ -919,13 +919,13 @@
         },
         {
           "path": "reference/doc-shape.md",
-          "size": 12022,
-          "sha256": "3dcd0aa44beb08222a992ab22d719316d998618bb524c4ff216c8cb787f63e90"
+          "size": 12364,
+          "sha256": "563f7e8f64d9df64556dbf7e82e63085ede8b437e22b86ff135cab4386602f7d"
         },
         {
           "path": "reference/highlights.md",
-          "size": 6509,
-          "sha256": "fdd6ce33cc39f2f4343dabf8da68dab4e9b61de72be48a7df0ad313c09dee52e"
+          "size": 8619,
+          "sha256": "948bbfc6df0d7f935c64fc2316a3205178247cd28eb7130ab207bc9419ed1b8a"
         },
         {
           "path": "reference/speakers-and-sources.md",
@@ -934,16 +934,16 @@
         },
         {
           "path": "reference/transcript-editing.md",
-          "size": 7200,
-          "sha256": "068d872cb765e102fb97bfcd9ae9bf5574269607413d723ebf269250a1f7c0e7"
+          "size": 7976,
+          "sha256": "e84007c160952d899bdb461cd8d3bb984b286f1f02bb351c9f06e7b6f49492b8"
         },
         {
           "path": "reference/visuals-and-media.md",
-          "size": 14255,
-          "sha256": "e3411ab2fe1de2c998c814f1a7bac034d54c2c7811028b5083218c326f557fbf"
+          "size": 16252,
+          "sha256": "2ceb755be75542ef840b7be37fb1c7a3cd9c63f7aae316d7dc3babb867fd68f1"
         }
       ],
-      "digest": "36b6d66766239ad74bedcc37b7c25ad1723a07c46fb5889a58c726993fe00d93"
+      "digest": "978b00ccade89abb5a106c925a3e61b628dfe9e59e6e44c19a1f7e33270cd513"
     },
     {
       "ref": {
@@ -952,7 +952,7 @@
       "slug": "architecture-diagram",
       "uid": "9274fbd3-11a9-46b3-824e-05a16f52c276",
       "name": "Architecture diagram",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Draws a software or infrastructure architecture diagram from a description, a code repository, a design document or a picture of an old diagram. It models the system first (components, connections, where each runs, the question the diagram answers), then picks one of eight layouts (layered, pipeline, hub, nested cloud boundaries, event-driven, network topology, sequence, before and after) and one of six styles (clean, dark, cloud, C4, sketch, mono), and draws it with 212 original icons for gene…",
       "base": [
         "whiteboard",
@@ -1182,13 +1182,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 12374,
-          "sha256": "89c430ed40586e4989a3ff2e108bd8905c0d4e5873895e677bec4ead1d57a341"
+          "size": 13170,
+          "sha256": "244831efc7069267886af74e7b9dd879d52bf9a074d2f4ddd6f1464cbdc57424"
         },
         {
           "path": "artifact-type.json",
           "size": 10760,
-          "sha256": "8b16b4db75f50a878d131664b4c7554aa6bac7002485026a8d6dbe4d51ea90f2"
+          "sha256": "1b7d5de51b0d3067f99d041168149704fe26f5ac98a4f15f247244a487af1f74"
         },
         {
           "path": "icon.svg",
@@ -1371,7 +1371,7 @@
           "sha256": "5d2d1bc1a1119e8d294c8e4eb32d529348991c1f543e17af8fea31e610c4facb"
         }
       ],
-      "digest": "71c1a3e56fca49c4e1c77a68759528bddf9ff5ab532cf536e5dc553723bd690a"
+      "digest": "9a63cc0127efb71f057b09248d2803e2ac45df31e14b6a372508cd56294f7579"
     },
     {
       "ref": {
@@ -1380,7 +1380,7 @@
       "slug": "explainer-video",
       "uid": "06204dc1-4f50-4f70-bf8e-6e1ce31202c1",
       "name": "Explainer video",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Makes a narrated explainer video of 30 seconds to two minutes that answers one question about a concept, an article, a paper or a piece of news. It collects the facts with their sources, writes a script for the ear, records the voice-over first with the speech source set up in Settings, then draws scenes whose actions land on the spoken words, with captions, a quiet score and a cover frame. Seven ways to tell it (how it works, a wrong idea, a journey, side by side, news or a paper, a trend, an …",
       "base": [
         "motion"
@@ -1601,13 +1601,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 12298,
-          "sha256": "fa21663c74985fa9fcc8ab3b16c88420ab680d8e37f6a0ec67e364bfba8157db"
+          "size": 12943,
+          "sha256": "8bbe89899fe5339c163d5c131f4d015ec067e77881ddd06930ba992090f40216"
         },
         {
           "path": "artifact-type.json",
           "size": 10662,
-          "sha256": "286b2a8430f3cec3571be1e998ffbf3102dbb7a87090a2f0ac358a59aa3b685b"
+          "sha256": "90ecd8c0c2ac954230fad5616b6761b76efcf9baa3da6bbb22ce2a6a532e8522"
         },
         {
           "path": "icon.svg",
@@ -1651,8 +1651,8 @@
         },
         {
           "path": "reference/spoken-script.md",
-          "size": 6798,
-          "sha256": "e2acb474d3a633aef4f7e6ab4e73e0c426a746ca85c63abb0882c4ac159d0a52"
+          "size": 7041,
+          "sha256": "391b453472ad3a61ce8d9111fa0ecd80eea1f441b8536967af832c78f8de5830"
         },
         {
           "path": "reference/tellings.md",
@@ -1665,7 +1665,7 @@
           "sha256": "909ccf41b7e496d00be8f2ec3105096f452104cd96f78ad412a5f2f29667387b"
         }
       ],
-      "digest": "e5f9b0fdb64829de583ae9ab1b4b81f3c3367ec5ff4e151c4e8921b0190ae5db"
+      "digest": "5ae93dd01ae5920a5d87893e62705d5a494978bee82ec30855ab85e328b56b69"
     }
   ]
 }

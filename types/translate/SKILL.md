@@ -89,7 +89,8 @@ Choose `base` (when creating) and mode from the source and the person's intent:
    helpful, ordered by first appearance. Keep it in the artifact (`术语表` / `Glossary` tab in Docs; `glossary.json`
    beside `index.html` on Page) so future edits and comments stay consistent.
 
-4. **Translate** (Translation craft, below).
+4. **Translate** (Translation craft, below). Native rewriting by meaning holds at every level, `quick` included: a level
+   sets how much analysis and review surround the draft, never how literal the draft may be.
    For long sources (over ~4,000 words), translate section by section with your analysis and glossary in front of you.
    If you parallelize sections across helpers, pass each the identical brief (`reference/workflow.md`, A brief for
    helpers) and read the stitched draft once end-to-end for consistent terminology, tone and transitions.
@@ -119,6 +120,8 @@ Choose `base` (when creating) and mode from the source and the person's intent:
    in the target language. Summarize what the review changed in one line at handover.
 
 7. **Verify before handing over.**
+   - **Every mode and level:** reread the translation on its own, without the original beside it, and rewrite any
+     sentence, heading or UI label that still follows the source's word order or sounds translated.
    - **Docs:** Run Docs `check` and fix every error/warning; verify cover & inline images uploaded cleanly, Tab 1 is
      renamed, TOC is present on long docs, and zero `pending` blocks remain.
    - **Faithful Web Page:** Run `snapshot` with `compare_capture: true` (or `screens: true`), exercise interactive
@@ -144,9 +147,15 @@ Choose `base` (when creating) and mode from the source and the person's intent:
 
 ## Translation craft
 
-- **Write as a native writer would.** Break sprawling source sentences, use natural target-language word order, and
-  translate idioms/metaphors by meaning rather than word-for-word calques. Preserve the author's voice, humour,
+- **Translation is native rewriting by meaning, not literal translation.** Never translate mechanically along the source
+  language's word order or sentence shell. First grasp the exact meaning, logic, nuance and intent of the passage, then
+  let go of source syntax and rebuild the thought natively the way a strong target-language writer expresses it: split
+  sprawling clauses, reorder naturally, render idioms, metaphors and occupational/business terms by meaning rather than
+  word-for-word calques (e.g., into Chinese, non-military `veteran` → `资深专家` rather than `老兵`; `business logic was
+  straightforward` → `做法很简单` rather than `生意逻辑很直接`), and preserve the author's genuine voice, humour,
   parenthetical asides and pacing.
+- **Rebuild inside the paragraph.** Reorder, split and join sentences freely within a paragraph, heading or list item,
+  but keep those blocks one to one with the original: the bilingual views, comments and review all pair them.
 - **Accuracy first.** Facts, numbers, names, dates, links and argument logic stay exact. Nothing added, nothing
   silently dropped; mark genuinely untranslatable or uncertain passages honestly rather than glossing over them.
 - **Terms.** Apply glossary translations consistently throughout. On a term's first appearance, add the original in

@@ -3,7 +3,7 @@
   "uid": "06204dc1-4f50-4f70-bf8e-6e1ce31202c1",
   "name": "Explainer video",
   "title": "Explainer videos with a voice-over: a concept, an article, a paper or the news",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Makes a narrated explainer video of 30 seconds to two minutes that answers one question about a concept, an article, a paper or a piece of news. It collects the facts with their sources, writes a script for the ear, records the voice-over first with the speech source set up in Settings, then draws scenes whose actions land on the spoken words, with captions, a quiet score and a cover frame. Seven ways to tell it (how it works, a wrong idea, a journey, side by side, news or a paper, a trend, an experiment) and eight looks (cut paper, clay, chalk, blueprint, two-ink print, newsroom charts, night glow, field guide), wide or vertical. The film stays editable: comment on a moment or ask for another line, and only that line is recorded again; then export a video with its sound.",
   "summary": "Give a topic, an article or a paper; get a narrated animated explainer, wide or vertical, with a recorded voice-over, captions, music, a cover frame and the text to post with it.",
   "artifactTitle": "Untitled explainer",

@@ -55,8 +55,13 @@ time and being able to click any chapter timestamp to watch the original moment.
 
 When the target `language` differs from the episode's spoken language:
 
-- **Translate directly into idiomatic, publishable prose** in the target language — it should read like a top magazine
-  interview originally edited in that language, not a subtitle machine translation.
+- **Rewrite natively by meaning — never translate word-for-word:** Cross-language transcript editing is native
+  rewriting based on the speaker's intended meaning, not literal sentence-by-sentence calquing. First grasp what the
+  speaker is truly saying, then reorganize the phrasing naturally in the target language's own word order and idioms so
+  it reads like a top magazine interview originally edited in that language (while keeping every argument, detail,
+  number and level of certainty faithful). Avoid literal occupational or business-idiom translations (e.g., translating
+  non-military `veteran` as `老兵` instead of `资深专家`, or `business logic was straightforward` as `生意逻辑很直接`
+  instead of `做法很简单`).
 - **Keep the speaker's cadence and voice** (casual vs analytical, witty vs candid) while adapting sentence structure
   and idioms naturally to the target language.
 - **Bold sparingly for scannability** — bold at most 1 key punchline or core sentence per major section when it helps
@@ -89,4 +94,6 @@ Before finishing the Structured Transcript tab, verify:
   jumps**, and **`toc` block**?
 - Is **every single word** (headings, prose, speaker roles, tables, diagrams, captions) in the user's preferred
   `language`?
+- For a cross-language episode: read on its own, does every turn sound like something the speaker would say in the
+  target language (no sentence still following the source's word order), with every argument, number and hedge kept?
 - Do long monologues break cleanly into readable 2–4 sentence paragraphs with natural pacing and visual anchors?

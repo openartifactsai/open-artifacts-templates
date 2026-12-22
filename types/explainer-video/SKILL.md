@@ -31,7 +31,10 @@ A request in the person's own words counts the same, and wins where it says more
 `format` holds): fill in what it says, take the defaults for the rest. These four answers are the film's questions:
 **ask nothing else before you start**, except for a missing topic, or what "The voice" below says to ask. The film's
 language is the one the person writes in, unless they name another; the start form's own English sentence is not theirs,
-what they typed into it is.
+what they typed into it is. When the source material is in a different language from the film's target language,
+**rewrite natively from meaning rather than translating line by line**: absorb the facts and logic first, then craft
+spoken narration, on-screen labels, the title and the post text from scratch in the target language's natural oral
+rhythm. Facts, numbers, names and how sure the source is do not change.
 
 ## The voice
 
@@ -124,8 +127,8 @@ a picture they gave; the rest, only when a scene needs it.
   side; everything that must be read between 250 and 1500 px and left of 960, clear of the captions and of what Reels,
   TikTok and Shorts draw over a film (`W.film.box` is that area). It is its own layout, not a crop.
 - **Both shapes wanted:** one film with the second shape added (motion's `reference/ratios.md`), the voice shared.
-- **Another language later:** a new script written for that language, not translated line by line, then new clips and
-  new times. The facts, the subject and the drawings stay.
+- **Another language later:** rewrite a fresh script from meaning in that language, never translated line by line, then
+  record new clips and set new times. The facts, the subject and the drawings stay.
 - **A look the person describes, or their brand:** theirs is the look. Take from `reference/looks.md` only how its
   entries are built.
 - **Health, money, law, safety, grave events:** keep the source's own caution in the line itself, prefer the calm looks
@@ -149,6 +152,8 @@ Go through this once with the stills in front of you:
 - [ ] By the fifth second the viewer has seen the subject do something.
 - [ ] Every scene has its line and one action, and the action starts on its word.
 - [ ] Every number spoken, written and drawn is the same number, and is in your list of facts with its source.
+- [ ] The source was in another language: every line, label and title sounds first written in the film's language when
+  read aloud, with no sentence that follows the source's word order, and claims no more than the source does.
 - [ ] "Illustrative", "simplified" and the sources' names stand where they are due.
 - [ ] Nothing that must be read is under the captions, cut by the frame or crossed by a line.
 - [ ] The look holds in every scene: the same colors for the same things, the same light, the same hand.

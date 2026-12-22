@@ -45,18 +45,34 @@ One `##` section per highlight, most valuable first:
 
 - **Headings state conclusions**, not vague topics (`"Why abandoning a finished AI browser unlocked Cursor's
   breakthrough"` or `"放弃已完工的 AI 浏览器，才是赢得时间窗口的关键"`, never `"On pivoting"` or `"关于转型"`).
-- **Rich narrative paragraphs** (not bullet dumps): state the speaker's conclusion, the evidence/story/numbers behind
-  it, and its practical implication. Use a Markdown table or native visual only when structured comparison or data
-  genuinely clarifies.
+- **Restrained key-point highlighting (`==...==`):** Use Docs' native yellow highlight (`==...==` in Markdown, or the
+  `highlight` format op) on **1–2 sharpest conclusion or takeaway clauses per section** (~5–10% of total prose, never
+  whole paragraphs). A reader skimming only `##` headings and highlighted lines should grasp the entire episode's core
+  arguments in 15 seconds.
+- **Short narrative paragraphs — with structured lists for 3+ parallel items:** State the speaker's conclusion, evidence,
+  numbers and practical implication in tight 1–3 sentence paragraphs (never generic bullet dumps). **Exception:** when
+  enumerating **3 or more concrete parallel actions, measures, dimensions, or steps**, never cram `"First... Second...
+  Third... Fourth..."` into one dense paragraph wall — break them into a compact bold-lead bullet list
+  (`- **Action:** one-sentence detail`).
+- **Surface 1–2 standout pull-quotes (`>`):** When the speaker delivers a sharp, defining sentence, consider setting
+  1–2 of the best quotes across the digest as standalone blockquotes (`>`) with speaker & timestamp attribution rather
+  than hiding every memorable quote inside end-of-tab footnotes.
+- **Rewrite natively by meaning (zero literal translationese):** Cross-language digesting is native rewriting in the
+  target language, not mechanical translation. First absorb what the speaker actually means, then let go of the source
+  sentence structure and reorganize the thought the way a sharp native practitioner naturally explains it to a peer
+  (preserving exact facts, numbers, attribution and certainty). Avoid stiff analyst-report noun piles, coined
+  single-char + noun compounds (e.g., `硬改革`, `生意逻辑很直接` in Chinese), and literal occupational translations
+  (e.g., non-military `veteran` → `资深专家` / `前资深官员`, not `老兵`).
 - **Neutral attribution:** Keep speakers distinct (`said`, `argues`, `in her view` / `认为`, `回忆`, `指出`); avoid
   editorializing verbs (`admitted`, `confessed`, `brilliantly argued`).
 - **Note gaps neutrally:** When a reader will immediately ask `"how exactly?"` and the conversation did not answer it,
   say so in one neutral sentence (`"He did not specify how they measure..."`). Never fill in gaps from guesswork.
 - **Plain language for jargon:** Drop unneeded insider terms; paraphrase minor ones; explain essential terms once,
   when they first appear, in words a reader can picture. (In `deep` / multi-tab docs, collect them in `People & terms`.)
-- **Weave visuals purposefully:** Place 1–3 high-impact visuals across the digest (e.g., an establishing video
-  screenshot, a native Docs data chart for concrete numbers, an editable SVG diagram for a mental model, or an
-  overview AI infographic when enabled) — never decorate every heading mechanically.
+- **Weave diverse, low-text visuals purposefully:** Place 1–3 high-impact visuals across the digest using **distinct
+  visual forms** (native Docs `chart`/`stat` for numbers, low-text structural SVG diagrams — flows, topologies,
+  quadrants, stacks — never repetitive word-box cards, plus at most 1 establishing still). Never decorate every heading
+  mechanically.
 
 ## The ending
 
@@ -88,10 +104,12 @@ one line at handover).
 ## Final checklist (before handover)
 
 - Does the opening alone deliver the 2–4 things worth keeping and why they matter?
-- Do the `##` headings alone tell the episode's conclusions, most valuable first?
+- Do the `##` headings + restrained `==highlight==` lines alone let a skimming reader grasp the core conclusions in 15 seconds?
+- Are 3+ parallel measures/items formatted as crisp bold-lead lists rather than dense "First... Second... Third..." paragraph walls?
+- Is the prose genuinely idiomatic in the target `language` (free of stiff analyst-report jargon, coined compounds, and literal translationese)?
 - Is every claim accurately attributed to the right speaker, with zero ungrounded opinions?
 - Is the **entire** tab (title, metadata, prose, charts, SVG labels, captions, source line, footnotes) in the user's
   preferred `language`?
-- Are all quotations short, exact, attributed and timed in footnotes, is the source line present, and does Docs `check`
+- Are all quotations short, exact, attributed and timed (inline blockquote or footnote), is the source line present, and does Docs `check`
   pass with zero errors and zero empty/orphaned footnote warnings?
-- Have all uploaded screenshots and generated images been visually inspected for quality and relevance?
+- Have all uploaded screenshots, generated images, AND individual rendered widgets (`engine: "widget"` screenshot) been visually inspected for quality, low text density and visual diversity?

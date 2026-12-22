@@ -31,8 +31,11 @@ and use the defaults for the rest:
 | `detail` | overview | `overview`: the system on one screen, about 6–15 components, internals merged; a card is its name, plus a short grey line (a few words) only where the name alone does not say what the part is. `detailed`: every component, with its technology, protocols and ports. |
 
 Write the diagram in the language the person writes to you in (Simplified Chinese when the request is in Chinese).
-Product and service names stay as their makers write them (Amazon S3, Kafka, PostgreSQL); roles and explanations
-are translated ("订单服务", "每晚批量").
+Product and service names stay as their makers write them (Amazon S3, Kafka, PostgreSQL); titles, subtitles, component
+roles, edge labels and step descriptions are **rewritten natively by meaning** in the target language ("订单服务",
+"每晚批量") rather than literally word-for-word translated from foreign-language docs or source diagrams. Grasp what the
+part does or what travels on the arrow, then name it the way an engineer who works in that language would; the
+components, connections, numbers and certainty stay exactly the source's.
 
 ## Whiteboard, canvas or page
 
@@ -60,8 +63,10 @@ switch.
    - A **picture of a diagram**: transcribe every box, line, label and boundary before redrawing, and count them.
      A redraw keeps the original's arrangement, squared onto a grid (no layout from `reference/layouts.md`), unless
      the arrangement is the problem; keeps every label, even at `overview`; and keeps each name as its author wrote
-     it (a product's full name may go on the card's second line). Line kinds and outlines whose meaning the picture
-     does not say (a dashed box, a dotted line) are drawn in this template's kinds and listed as questions. An
+     it (a product's full name may go on the card's second line). Redrawn into another language, product, service and
+     code names still stay as written, and every descriptive label is kept but rewritten by meaning. Line kinds and
+     outlines whose meaning the picture does not say (a dashed box, a dotted line) are drawn in this template's kinds
+     and listed as questions. An
      unreadable label is written `?` in its place and becomes a question, never a guess. Step numbers the original
      did not have may be added, and the step list says they were.
 2. **Model the system before drawing.** Write down, in your own notes:
@@ -125,6 +130,8 @@ end, with the base's `snapshot` action (`Artifact {action: "call", url, name: "s
   The category colours are one key: on a whiteboard they count as one of its marks, not one each.
 - The step numbers run without gaps and match the step list.
 - Each component is inside the boundary the model says, and the counts match the material.
+- When the material was in another language: every title, role, edge label and step reads as if first written in the
+  diagram's language, with no word-for-word label left, and still says what the source says.
 
 ## Handing over
 
@@ -138,7 +145,7 @@ style, and share the link.
 ## Other people's material
 
 - Redrawing someone else's diagram: keep what it says, credit it in a small note ("Redrawn from …, with its
-  author's labels"), and do not copy its artwork.
+  author's labels", or "…, labels rewritten in <language>"), and do not copy its artwork.
 - The icons here are this template's own drawings. Do not paste in vendor icon artwork or logos (AWS, Google Cloud,
   Azure, Kubernetes and others publish theirs under their own terms); writing a product's name under a tile is fine.
 - An architecture the person did not write (a company's published reference architecture, a blog post): paraphrase

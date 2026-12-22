@@ -62,8 +62,8 @@ Prioritize by information value:
      entries into the doc prose/tables right beside the screenshot so readers can copy-paste and verify them directly.
 2. **Establishing & speaker-grounding stills (for studio/stage podcasts without slides):**
    - 1 crisp wide/two-shot showing the host and guest(s) in the studio or on stage (great near the opening or first major chapter).
-   - 1–3 well-framed speaker close-ups or stage shots at major topic turns or emotional inflection points.
-   - Keep slide-free studio podcasts to **2–4 total screenshots**; never spam repetitive talking-head stills.
+   - 1–2 well-framed speaker close-ups or host reaction shots at major topic turns or emotional inflection points.
+   - Keep slide-free studio podcasts to **1–3 total screenshots** (at most 4 in long multi-guest episodes); never spam repetitive talking-head stills — spend visual budget on richer native charts and low-text structural diagrams instead.
 
 ### How to extract crisp 1080p frames in seconds
 
@@ -100,10 +100,7 @@ Prioritize by information value:
 
 - Reject closed eyes, mid-blink, harsh motion blur, black transition frames, mid-fade slides, mid-animation lower-third
   graphics, or awkward mid-syllable expressions — grab `T-2s` or `T+2s` and pick the clearest frame.
-- **Trim mismatched burned-in subtitles non-destructively:** If a video burns hardcoded subtitles at the bottom edge in
-  a *different* language than the user's preferred `language` (and cropping does not cut off slide content), apply Docs'
-  non-destructive `crop` on the `<media>` char id (e.g., `dims: {w: 1920, h: 1080}, crop: {x: 0, y: 0, w: 1, h: 0.85},
-  align: "center"`). Readers get a clean editorial frame and can still adjust the crop inside Docs.
+- **Trim mismatched burned-in subtitles or thick channel borders non-destructively:** If a video burns hardcoded subtitles at the bottom edge in a *different* language than the user's preferred `language`, or wraps the studio frame in a thick branded border/letterbox (e.g. a bright colored frame with channel URL), apply Docs' non-destructive `crop` on the `<media>` char id (e.g., `dims: {w: 1920, h: 1080}, crop: {x: 0.035, y: 0.06, w: 0.93, h: 0.875}, align: "center"`) as long as cropping does not cut off slide content or speakers. Readers get a clean editorial frame and can still adjust the crop inside Docs.
 - For slides/demos, confirm text on the slide is legible and unobstructed.
 - **Upload & caption cleanly (use Docs `<figure>` blocks in one step!):**
   - Docs `upload` prints `/_blob/<id>`; in Markdown, always strip the leading `/_` and write **`![Descriptive alt text](blob/<id>)`** (never `/_blob/<id>`!).
@@ -133,19 +130,27 @@ any widget visual. Every label, title, axis and caption MUST be in the user's ta
 | Timeline / product evolution, architecture, 2×2 matrix, old-vs-new paradigm shift, causal loop | **Editable SVG `diagram` widget** (`{"svg": "..."}`, `viewBox="0 0 760 H"`). Give every box `data-anchor` and every label line `data-text-id` so readers can click to edit text or comment on specific nodes! |
 | 3–6 principles, rules, strategies or trade-offs compared across clear dimensions | **Clean Markdown table** (keep to **3–4 concise columns**; avoid 5+ columns packed with long file paths or URLs that wrap mid-word in the reading column). |
 
-### SVG diagram craft rules (avoid ugly or clipped diagrams!)
+### SVG diagram & chart craft rules (diverse visuals, low text density — never "boxed tables"!)
 
-- Match the diagram's geometry to the actual idea (horizontal evolution timeline, side-by-side before/after comparison,
-  2×2 matrix, layered stack, converging funnel) — never stamp every concept into the same generic 3-box chain.
+- **Hard low-text budget ("Draw diagrams, not PPT text cards"):**
+  - Every SVG node holds **at most 1 short title (<= 8 CJK chars or <= 20 Latin chars) + 1 ultra-short tag/subtitle (<= 10 CJK chars or <= 24 Latin chars)**.
+  - **NEVER** pack 2–3 full sentences, prose explanations, or numbered 1/2/3 paragraphs inside large rectangular boxes! If an idea needs full sentences, put the prose in the doc body or a Markdown table — the SVG's job is to convey **structure, flow, hierarchy, position, or contrast at a glance**.
+- **Visual diversity rule (no duplicate layout archetypes in one doc):**
+  - When placing 2+ visuals in a doc, **every visual MUST use a different geometry/form** — never put two box-and-column diagrams in the same article! Choose from these 6 distinct archetypes:
+    1. **Native Docs `chart` (bar / line / area / tile) or `stat` KPI card:** Always use first whenever speakers cite concrete percentages, shares, headcounts, costs, or milestones (exact episode numbers only — never invent data).
+    2. **Lifecycle / Flow vs. Broken Chain:** Nodes linked by directional arrows, loops, or dashed break-points (ideal for supply chains, feedback loops, old linear vs. new closed-loop models).
+    3. **Topology Contrast (e.g., Pyramid Tree vs. Flat Mesh / Hub-and-Spoke):** Circles/nodes and connection lines showing org hierarchy vs. peer-to-peer networks visually — let the lines and shapes carry the meaning instead of prose.
+    4. **2×2 Quadrant or Spectrum Plot:** X/Y axes with positioned dots/pills (ideal for competitive landscape, open vs. closed, general vs. specialized positioning).
+    5. **Layered Stack / Concentric Rings / Pyramid:** Horizontal stacked tiers or nested layers (ideal for tech stacks like a 5-layer cake, defense-in-depth).
+    6. **Timeline / Evolution Stepper:** Horizontal milestones along an axis with crisp year/phase badges.
 - **Strict Docs widget chart label budgets (prevent validation errors & ellipsis!):**
   - `definition.title` MUST be **<= 40 characters** (Docs rejects longer chart titles into `staged-with-errors`!).
   - Keep horizontal bar category labels **<= 12 Latin characters** (or **<= 9 CJK characters**) so Docs does not
     chop them with `...` on the axis! Put any longer context in the embed `caption` or surrounding prose.
   - **No title/note/caption triple-redundancy:** Put the crisp finding in `definition.title` and concise scope/source
     context in `caption` (or `note`, not both repeating the title!).
-- **SVG text width math (especially for CJK!):** Size the canvas generously for the `760`-unit text column width (`24px` outer padding, `14–16px` headings, `12px` body labels, `20px` line height, explicit `<tspan>` line breaks). Prefer **2–3 columns** (`width="224"`–`"340"`) or **2×2 grids** so labels breathe cleanly. If using a 4-column row (`width="160"`), keep each line to **<= 10–11 CJK characters** (or `<= 20` Latin characters) at `font-size="11.5"` so text never crowds or clips box borders!
-- Use a restrained, editorial color palette (e.g., warm neutral `#faf9f6` / `#edf1f6` surface, deep slate `#182334` text, 1–2 muted accents like `#1d4ed8` blue + `#c2410c` terracotta or `#047857` forest green — never garish neon).
-- Check `outcome: "published"` on the batch response and inspect the rendered diagram screenshot whenever Chrome is available.
+- **SVG canvas & spacing math:** Size generously for the `760`-unit column (`viewBox="0 0 760 H"`, `24px` outer padding, `14–15px` headings, `11.5–12.5px` short tags, explicit `<tspan>` line breaks, clean whitespace around connectors and arrows). Use a restrained editorial palette (`#faf9f6` / `#f4f6f9` canvas, `#182334` ink, 1–2 muted accents like `#1d4ed8` blue, `#047857` forest green, `#c2410c` terracotta, `#64748b` slate).
+- **Mandatory per-widget visual inspection (not just top-of-page snapshot!):** Check `outcome: "published"` on the batch response, AND whenever headless Chrome is available, call Docs `read` with `{"engine": "widget", "ref": {"object": "node", "id": "<widget_id>"}, "payload": {"kind": "screenshot"}}` for **each** widget to inspect the actual rendered image. Redraw immediately if labels clip, arrows collide, or a diagram looks text-heavy.
 
 ## 4. AI-generated editorial infographics & concept illustrations
 

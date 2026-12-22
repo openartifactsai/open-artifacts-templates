@@ -3,7 +3,7 @@
   "uid": "9274fbd3-11a9-46b3-824e-05a16f52c276",
   "name": "Architecture diagram",
   "title": "Architecture diagrams: cloud, microservices, data, AI and networks",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Draws a software or infrastructure architecture diagram from a description, a code repository, a design document or a picture of an old diagram. It models the system first (components, connections, where each runs, the question the diagram answers), then picks one of eight layouts (layered, pipeline, hub, nested cloud boundaries, event-driven, network topology, sequence, before and after) and one of six styles (clean, dark, cloud, C4, sketch, mono), and draws it with 212 original icons for generic components, network devices, AWS, Google Cloud, Azure and Kubernetes, labelled arrows, numbered steps and a legend. Made on a whiteboard to edit and comment on together (the default), on a design canvas for a polished picture to export as PNG, SVG or PDF, or as an interactive page where readers trace connections and step through the flow.",
   "summary": "Describe a system, point at a repository or upload an old diagram; get a clean architecture diagram with icons, labelled arrows, numbered steps and a legend, on a whiteboard, a canvas or a page.",
   "artifactTitle": "Untitled architecture",
