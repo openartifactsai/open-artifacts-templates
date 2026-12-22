@@ -72,12 +72,16 @@ When the target `language` differs from the episode's spoken language:
 ## Weaving visuals into a long transcript
 
 A long text-only transcript fatigues readers — and clustering every image in Chapter 1 leaves the rest of the doc dry.
-Distribute visuals **evenly across the full episode arc** (`reference/visuals-and-media.md`), aiming for roughly one
-visual anchor every 1–2 major chapters (never more than one per sub-section):
+Distribute visuals **evenly across the full episode arc** (`reference/visuals-and-media.md`). For slide-free studio
+interviews, aim for roughly one visual anchor every 1–2 major chapters (at most one per sub-section). For slide-heavy
+lectures, keynotes and demos, follow the deck's actual cadence without dropping slides:
 
-- **Video screenshots**: insert right where a speaker shows a slide/demo or enters a major new chapter/panel (2–4
-  stills for a studio interview, 4–8 for a slide/demo talk). Write each `![alt](blob/<id>)` and its concise caption
-  (with clickable `[MM:SS]` link) in one `<figure>` + `<figcaption>` block.
+- **Video screenshots**: insert right where a speaker shows a slide/demo or enters a major new chapter/panel.
+  - **Slide-heavy talks & screen demos:** capture and place **every substantive content slide** at full reveal right
+    beside the paragraph that discusses it (no arbitrary 4–8 cap and no "1 per sub-section" limit when a sub-section
+    covers multiple slides; skip only decorative section-title dividers and mid-animation transitions).
+  - **Slide-free studio interviews:** 1–3 (at most 4) crisp establishing or inflection stills across the full arc.
+  - Write each `![alt](blob/<id>)` and its concise caption (with clickable `[MM:SS]` link) in one `<figure>` + `<figcaption>` block, numbered sequentially across the tab.
 - **Comparison tables**: when a speaker enumerates 3+ rules, principles, or contrasting modes (e.g., "Four laws of AI
   product innovation"), a compact Markdown table at the start or end of that chapter gives instant visual structure
   without altering a single spoken detail.
@@ -98,3 +102,6 @@ Before finishing the Structured Transcript tab, verify:
 - For a cross-language episode: read on its own, does every turn sound like something the speaker would say in the
   target language (no sentence still following the source's word order), with every argument, number and hedge kept?
 - Do long monologues break cleanly into readable 2–4 sentence paragraphs with natural pacing and visual anchors?
+- For slide/demo videos: were **all** substantive content slides across the entire talk captured at full reveal, visually
+  inspected, sequentially numbered, and placed right beside their corresponding spoken passages (skipping only decorative
+  dividers and blank transitions)?

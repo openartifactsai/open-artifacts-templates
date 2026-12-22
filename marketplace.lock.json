@@ -666,7 +666,7 @@
       "slug": "podcast-digest",
       "uid": "ecf4de6f-d372-43b0-95f8-0b57cb1f3f0f",
       "name": "Podcast digest & transcript",
-      "version": "2.4.0",
+      "version": "2.5.0",
       "description": "Turn a podcast, interview, lecture or panel (YouTube/episode URL, .srt/.vtt subtitle or transcript) into a multi-tab doc in your preferred language. Choose a Highlights Digest, a chaptered Structured Transcript with inferred speaker names, or both in separate Docs tabs (plus People & terms). Opens with an embedded YouTube player (no video clipping), an episode metadata card with clickable chapter jumps, and curated visuals: video screenshots, interactive charts, editable SVG diagrams, and optio…",
       "base": [
         "docs"
@@ -874,13 +874,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 18245,
-          "sha256": "3727bcb98994ee79662628c11f003e9253c732db73a674aecf3c7b802d463dc6"
+          "size": 18968,
+          "sha256": "a74542f473d48eeec541061b721b69e11cfd1f00f207ec6f968d6099f23f7778"
         },
         {
           "path": "artifact-type.json",
           "size": 9404,
-          "sha256": "4946b4cc1864fabe62e573742e868c30bae783f12740141e2a021ef67e8ec0f8"
+          "sha256": "9d667201302186097064c0006aa8180d1bd012ebd8c434fbbc5fd3824edfa383"
         },
         {
           "path": "icon.svg",
@@ -924,13 +924,13 @@
         },
         {
           "path": "reference/doc-shape.md",
-          "size": 12354,
-          "sha256": "638f741ad714535a01cd480022f20498f9b217842220ce4891c5c026ab8da872"
+          "size": 12403,
+          "sha256": "4c8b668aaca41713b3c62e3a2512d2bdb6d301173d813fe4a5f14bacb049a975"
         },
         {
           "path": "reference/highlights.md",
-          "size": 9036,
-          "sha256": "54b9212ab3d325d870e288e2ad0358408809ca3b06da15eacce8cdae8c279a8d"
+          "size": 9111,
+          "sha256": "16c26d33e5b9e15a97dc7cf4d486f9c1da07d7e35923eb9207a1391621b9e840"
         },
         {
           "path": "reference/speakers-and-sources.md",
@@ -939,16 +939,16 @@
         },
         {
           "path": "reference/transcript-editing.md",
-          "size": 8050,
-          "sha256": "6b5aa210909c232d840d8dbb7a40a7d1fb8f966444e3d75b0e8fc05cd6489c37"
+          "size": 8884,
+          "sha256": "91055205db6f8c07ea03cc6ffdfd5a270809252b1c1e7e02b84e8881ae2914dc"
         },
         {
           "path": "reference/visuals-and-media.md",
-          "size": 15192,
-          "sha256": "2ea617e800c6650aba26b97114d7ce95c5b804af34387399da45c692622a7bec"
+          "size": 16325,
+          "sha256": "44e3595cf34a9a8829d36b5d1ef537a1413d9948d558cb833220f9f2e14d6b80"
         }
       ],
-      "digest": "b3068b8c44289770cba6e85dd1ecdbf4a052b74156416023daf27c3efb93b526"
+      "digest": "6c98cd0b82ba37622402f4e7219dd5ac2fa3de0aa4bd4d773cf2c3d260eb28c5"
     },
     {
       "ref": {

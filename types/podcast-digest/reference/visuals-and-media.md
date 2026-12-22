@@ -9,7 +9,7 @@ are what a normal episode supports; one with few passages that have a shape gets
 | `visuals` option | What to include |
 | --- | --- |
 | **`Minimal (video embed & tables only)`** | Embedded YouTube player at top (when YouTube URL) + Markdown comparison tables where helpful. No frame capture, no widget charts, no AI images. |
-| **`Screenshots + diagrams & charts`** *(default)* | Embedded YouTube player + **2–6 curated video screenshots** (when video URL/file is available) + **drawn visuals** (editable SVG drawings and native Docs charts): **4–6 in the Highlights tab at `standard` depth** (`brief` 2–3, `deep` 5–8) and **1–3 in the Transcript tab** (2–4 when it is the only tab) + Markdown tables where helpful. |
+| **`Screenshots + diagrams & charts`** *(default)* | Embedded YouTube player + **video screenshots** (**1–3** establishing/inflection stills for slide-free studio interviews; **all substantive content slides with no arbitrary cap** for slide-heavy lectures, keynotes & screen demos) + **drawn visuals** (editable SVG drawings and native Docs charts): **4–6 in the Highlights tab at `standard` depth** (`brief` 2–3, `deep` 5–8) and **1–3 in the Transcript tab** (2–4 when it is the only tab) + Markdown tables where helpful. |
 | **`Screenshots + charts + AI illustrations`** | Everything in default + **1–2 AI-generated editorial infographics or conceptual illustrations** (when an image-generation tool is available in the session). |
 
 > **Graceful degradation (SRT / text-only input):** When the user supplies only a transcript or `.srt` file with no
@@ -49,14 +49,20 @@ live UI/code demo, or whiteboard**:
 
 Prioritize by information value:
 
-1. **PPT slides, decks, live demos, code screens & whiteboards (MANDATORY whenever present):**
+1. **PPT slides, decks, live demos, code screens & whiteboards (MANDATORY — capture completely without omissions):**
    - **Rule:** If a lecture, tech talk, workshop, or podcast shows slides/PPT or screen demos (and `visuals` is not
-     `Minimal`), you **MUST** capture the key slides — never replace slides with talking-head shots or skip them.
-   - **What to capture (4–10 slides for slide-heavy talks):** Every information-dense slide that anchors a chapter or
-     framework — architecture diagrams, 2×2 / 4×4 matrices, workflow steps, benchmark charts, command/config cheat
-     sheets, and summary checklists (skip blank section dividers or purely decorative title transitions).
+     `Minimal`), you **MUST** capture **every substantive content slide** — never replace slides with talking-head shots
+     and never cherry-pick only a handful while skipping the rest.
+   - **What to capture (COMPLETE deck coverage — NO arbitrary cap):** First inventory every slide across the full
+     timeline from the storyboard or contact sheet. Capture **all** substantive content slides: every architecture
+     diagram, framework, comparison matrix, workflow, live UI/code demo, benchmark chart, command/config cheat sheet,
+     rule list, and takeaway checklist. For a 30–60 minute slide-heavy lecture, expect **15–35+ slides** in the
+     Structured Transcript tab. Skip **only** decorative section-title dividers (e.g., a bare `"Part 3"` card), blank
+     transitions, and intermediate build states.
    - **Wait for full slide reveal:** When slides animate bullet-by-bullet, grab the timestamp near the *end* of that
      slide's discussion (just before the next slide appears) so all points are visible on screen, with no fade-in blur.
+   - **Slide-completeness audit:** Before finishing a slide-heavy video, cross-check your uploaded slide list against the
+     full storyboard/contact-sheet inventory to verify zero substantive slides were missed.
    - **Mandatory slide-to-text cross-check (画面反查):** Every time a speaker points to the screen (`"type this"`,
      `"look at this"`, `"here on the slide"`, `"these two on the right"`, `"看右边"`, `"let me demo"`), read the
      captured slide frame with your image tool and recover the exact commands, file paths, prompts, labels, or table
@@ -113,10 +119,10 @@ Prioritize by information value:
     </figure>
     ```
     This creates a native Docs `figure` block directly (giving uploaded screenshots and infographics the same refined, muted caption typography as native Docs charts and keeping image + caption locked together across exports). To pair an image and caption already in the tab (or on older Docs runtimes), use the `wrap` op with `{"type": "figure"}`.
-- **Tab 1 vs Tab 2 visual division (`both` mode):** Never copy-paste the exact same visuals into both tabs.
-  - **Tab 1 (`Highlights`):** Favor target-language **SVG drawings** in varied forms (`reference/diagram-forms.md`) and **native Docs charts** for real series, plus at most 1 establishing still or an irreproducible empirical chart/demo from the video.
-  - **Tab 2 (`Transcript`):** Weave the curated full-reveal **video screenshots / slides** evenly across chapters (paired with clean Markdown tables where helpful) so both tabs complement each other.
-- **Spread visuals evenly across the episode (visual pacing rule):** Never cluster all screenshots inside Chapter 1 and leave Chapters 2–4 as a long text desert. Distribute screenshots, tables, charts and diagrams across the full timeline (at most 1 visual per sub-section; aim for 1 visual anchor every 1–2 major chapters).
+- **Tab 1 vs Tab 2 visual division (`both` mode):** Avoid redundant duplication of drawn diagrams across tabs, while keeping Tab 2 complete for slide decks:
+  - **Tab 1 (`Highlights`):** Favor target-language **SVG drawings** in varied forms (`reference/diagram-forms.md`) and **native Docs charts** for real series, plus at most 1 establishing still or an irreproducible UI/empirical chart from the video.
+  - **Tab 2 (`Transcript`):** For slide-heavy talks, carry the **complete set of full-reveal original slides / screen demos** right beside the paragraphs where each slide is discussed — **do not omit a substantive slide from Tab 2** merely because Tab 1 has an SVG drawing of a related takeaway or featured 1 UI still. For slide-free studio interviews, weave 1–3 well-framed stills evenly across chapters.
+- **Visual pacing rule:** Never cluster all screenshots inside Chapter 1 and leave Chapters 2–4 as a text desert. For **slide-free studio talks**, keep screenshots restrained (at most 1 visual per sub-section; aim for 1 visual anchor every 1–2 major chapters). For **slide-heavy lectures**, follow the deck's real rhythm: place every substantive slide right beside the spoken passage that explains it, even if a dense sub-section walks through 2–3 distinct slides.
 
 ## 3. Content-driven native Docs charts, editable SVG diagrams & tables
 
