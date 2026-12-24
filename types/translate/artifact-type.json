@@ -3,7 +3,7 @@
   "uid": "7009ef5d-8bf6-4e77-ac58-13d011a1b262",
   "name": "Translate",
   "title": "Translate (living doc, animated web page, or bilingual reader)",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Turn any web page, X post, thread or Article, blog post, text or document into a commentable translation with a consistent glossary. Auto looks at the source and picks the form: a doc for articles, posts, files and videos, a web page when animation or interaction carries the content. Or choose one of three: (1) Living Doc preserving headings, links, cover and inline images, automatic TOC for long articles, and a separate Glossary tab; (2) Faithful Web Page capturing the original layout, stylesheets, images, SVGs, fonts, CSS/JS animations and interactive demos and translating them in place; (3) Three-view Bilingual Reader (Translation / Original / Side by side). Quick, normal or refined.",
   "summary": "Translate any article, interactive web page, text or file into a living doc (with images, TOC and glossary tab), a faithful animated web page, or a three-view bilingual reader. Auto picks the one that fits.",
   "artifactTitle": "Untitled translation",
@@ -82,25 +82,25 @@
     {
       "id": "auto",
       "name": "Auto (doc; web page if interactive)",
-      "prompt": "Translate {{source}} into {{to}} in the form that fits it. Look at the source as rendered before choosing. A living doc (base docs) for articles, posts, files and anything whose media are pictures and videos: headings, links, images and videos kept, a table of contents when long, a Glossary tab. A faithful web page (base page) when animation, interactive demos or a designed layout carry content a doc cannot express: the original's layout, styles, animations and interactions kept working as they do there, with a source line and glossary.json.{{#bilingual}} Keep the original alongside the translation.{{/bilingual}} Level: {{level}}."
+      "prompt": "Translate {{source}} in the form that fits it. Target language: {{to}}. Look at the source as rendered before choosing. A living doc (base docs) for articles, posts, files and anything whose media are pictures and videos: headings, links, images and videos kept, a table of contents when long, a Glossary tab. A faithful web page (base page) when animation, interactive demos or a designed layout carry content a doc cannot express: the original's layout, styles, animations and interactions kept working as they do there, with a source line and glossary.json.{{#bilingual}} Keep the original alongside the translation.{{/bilingual}} Level: {{level}}."
     },
     {
       "id": "translate",
       "name": "Translate as a doc (articles, posts, files)",
       "base": "docs",
-      "prompt": "Translate {{source}} into {{to}} as a living doc preserving headings, inline links, cover and inline images, with an automatic table of contents for long articles and a Glossary tab{{#bilingual}}, pairing each original paragraph with its translation{{/bilingual}}. Level: {{level}}."
+      "prompt": "Translate {{source}} (target language: {{to}}) as a living doc preserving headings, inline links, cover and inline images, with an automatic table of contents for long articles and a Glossary tab{{#bilingual}}, pairing each original paragraph with its translation{{/bilingual}}. Level: {{level}}."
     },
     {
       "id": "translate-web-page",
       "name": "Translate a web page (keep layout, animations & demos)",
       "base": "page",
-      "prompt": "Translate the web page {{source}} into {{to}} as a page that preserves the original's layout, stylesheets, images, SVGs, fonts, CSS/JS animations and interactive demos in place{{#bilingual}}, with an unobtrusive toggle to inspect the original text{{/bilingual}}, plus a top attribution bar and glossary.json. Level: {{level}}."
+      "prompt": "Translate the web page {{source}} (target language: {{to}}) as a page that preserves the original's layout, stylesheets, images, SVGs, fonts, CSS/JS animations and interactive demos in place{{#bilingual}}, with an unobtrusive toggle to inspect the original text{{/bilingual}}, plus a top attribution bar and glossary.json. Level: {{level}}."
     },
     {
       "id": "translate-reader",
       "name": "Bilingual reader page (Translation / Original / Side by side)",
       "base": "page",
-      "prompt": "Translate {{source}} into {{to}} using the three-view reader page (Translation, Original, and paragraph-aligned Side-by-side views, with local media, collapsible outline and glossary.json){{#bilingual}}, opening in side-by-side view{{/bilingual}}. Level: {{level}}."
+      "prompt": "Translate {{source}} (target language: {{to}}) using the three-view reader page (Translation, Original, and paragraph-aligned Side-by-side views, with local media, collapsible outline and glossary.json){{#bilingual}}, opening in side-by-side view{{/bilingual}}. Level: {{level}}."
     }
   ],
   "gallery": {

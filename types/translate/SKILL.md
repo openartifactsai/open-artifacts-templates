@@ -28,7 +28,7 @@ the rest:
 | Input | Default | Means |
 | --- | --- | --- |
 | `source` | (required) | A web address (article, X post, thread or Article, interactive blog), pasted text, or a file (`.md`, `.txt`, `.docx`, `.pdf`, …). |
-| `to` | `Match my language` | Target language. Resolve in order: (1) explicit `to` value (other than `Match my language`) or language named in the request; (2) the language the person wrote their request in, when it differs from the source's language; (3) if the request language equals the source's language (e.g. an English URL pasted with no language cue), ask in one line which language to translate into. |
+| `to` | `Match my language` | Target language. Resolve in order: (1) explicit `to` value (other than `Match my language`) or language named in the request; (2) the language the person uses with you: a preference you know of, else their own words in this conversation (a prompt copied from the start form is not their words, whatever its language); (3) when that is unknown, or is the source's own language, ask in one line which language to translate into. |
 | `bilingual` | `false` | Keep the original alongside the translation (alternating quotes in a doc, unobtrusive toggle on a faithful web page, side-by-side default in the reader page). |
 | `level` | `normal` | `quick`, `normal` or `refined` (Levels, below). "快翻" / "quick" → `quick`; "精翻" / "refined" / "publication quality" / "proofread" → `refined`. |
 
@@ -48,10 +48,13 @@ Choose from what the source is once rendered, never from its URL, title or site.
 
 1. **Pasted text, a file, or an X post, thread or Article** is a Living Doc. Nothing more to look at.
 2. **Any other web page: see it rendered before you create anything.** Open it in a browser, scroll to the end, and try
-   what looks alive: hover it, click it, drag it, wait on it. The collector in the `page` type's
-   `reference/from-a-page.md` lists the cues in one run (`motion`: `keyframes`, `hoverSelectors`, `activeAnimations`,
-   and each figure's `canvases`, `svgs` and `buttons`). With no browser, read the HTML and its scripts for the same
-   things. Cues only say where to look; what the part does for the reader decides.
+   what looks alive: hover it, click it, drag it, wait on it. Without a browser tool, start headless Chrome from a
+   short script of your own; the page type's `capture` is for after the choice, since it needs a page artifact. The
+   collector in the `page` type's `reference/from-a-page.md` lists the cues in one run (`motion`: `keyframes`,
+   `hoverSelectors`, `activeAnimations`, and each figure's `canvases`, `svgs` and `buttons`). With no Chrome either, read
+   the HTML and its scripts for the same things. Cues only say where to look, and most of them on a news or company site
+   come from its menus and its cards of related stories: count only what is inside the content, and let what the part
+   does for the reader decide. This look comes first, also where the docs instructions say to make the skeleton first.
 3. **Ask of each part inside the content:** does the reader lose something the author made for them to watch happen, or
    to try, if it becomes text, a picture or a video?
 
@@ -79,7 +82,7 @@ Choose from what the source is once rendered, never from its URL, title or site.
      Doc. For a Faithful Web Page, before you write anything into it, create a new artifact with this template and
      `base: "page"`, copy the doc's `sources/` folder over when it has one, delete the empty doc
      (`Artifact {action: "delete", url}`; leave it if that is refused) and give the person the new link. This is the
-     one case for making another artifact, even if the note beside the request says not to.
+     one case for making another artifact, also where an older version's note beside the request says not to.
    - A `Make it as` line that names one base beside `[auto]`: `base: page` is the person's pick, so follow it.
      `base: docs` may be only the form's default (older versions of Open Artifacts always write it), so a source that
      clearly needs a page still gets one.
@@ -159,8 +162,9 @@ Choose from what the source is once rendered, never from its URL, title or site.
      `_agent/capture/source.html` and `assets/css/` — never write a fresh stylesheet or redraw original photos, SVGs,
      charts or widgets. Add a small locale override stylesheet (`locale-overrides.css`) for target-language font
      fallbacks (appended *after* original families) and the slim top attribution bar. Restore every CSS `@keyframes`,
-     hover reveal, scroll animation, `<canvas>`/`<svg>` motion, `<video>` clip and interactive widget into a clean
-     modular `app.js` using exact constants, timing and data extracted from the original `scripts.app` / RSC payloads —
+     hover reveal, scroll animation, `<canvas>`/`<svg>` motion, `<video>` clip and interactive widget: with the
+     original's own scripts where they run without its server, else in a clean modular `app.js` using exact constants,
+     timing and data extracted from the original `scripts.app` / RSC payloads —
      with **all** UI labels, button text, tooltips, `aria-label`s, SVG/canvas text and dynamic JS strings translated.
      Keep `glossary.json` beside it (with an optional glossary button and, if `bilingual`, an unobtrusive original-text
      toggle in the top bar).

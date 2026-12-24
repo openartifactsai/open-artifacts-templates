@@ -76,8 +76,8 @@ that are essential to the argument:
 4. **Embed in exact original reading order** using `![<descriptive alt in target language>](blob/<id>)`:
    - Put the **cover image** right under the title & credit line (and above the `toc` block when a TOC is present).
    - Keep every **inline chart, screenshot or diagram** at the exact paragraph boundary where it appeared in the
-     original. Translate its caption (if the original has one) right underneath as an italic line or caption, and keep
-     any source attribution link (e.g. `[图表来源](https://...)`).
+     original. Translate its caption (if the original has one) as the `<figcaption>` of a `<figure>` holding the picture
+     (docs `SKILL.md`), and keep any source attribution link (e.g. `[图表来源](https://...)`).
    - **Never silently drop original images** or leave broken external hotlinks.
    - **Never forge or redraw an author's original chart** with invented numbers; keep the uploaded original image intact
      and list images whose embedded text remains in the source language at handover (only localize/recreate a diagram

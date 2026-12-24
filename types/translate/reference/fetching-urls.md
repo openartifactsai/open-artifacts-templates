@@ -114,7 +114,7 @@ browser or url-to-markdown skill, or a headless Chrome you start; on a `page` ar
 1. Open the URL at desktop width (1440 × 900); decline cookie banners (the most privacy-preserving choice).
 2. Wait until the network is quiet, then scroll to the bottom in steps and back up, so lazy sections and pictures load;
    open "Read more" / "Show more" expanders that are part of the article.
-3. Take the rendered article: its HTML (or `innerText`) **plus** image URLs (largest `srcset` candidate, `data-src`
+3. Take the rendered article: its HTML (or `innerText`) **plus** image URLs (the `srcset` candidate of section 4, `data-src`
    resolved) and links in reading order. Save `document.documentElement.outerHTML` to your scratch folder when you may
    need to come back to it, and run 2.1's local Markdown conversion on it.
 
@@ -166,7 +166,9 @@ An HTTP 200, exit code 0 or a non-empty answer is not success. Check:
 ## 4. Pictures and metadata
 
 - Keep every substantive picture in reading order with its alt text and caption; skip avatars, icons, tracking pixels
-  and share buttons. Take the largest version (`srcset`'s widest candidate, `?name=orig` on X).
+  and share buttons. Take a sharp file, not the heaviest one: the `srcset` candidate (or `?w=` size, `?name=large` on X)
+  nearest 2,000 px wide, or the original when it is smaller than that. Go larger only for a picture people zoom into,
+  such as a map or a dense chart.
 - Download each into your scratch folder and check it is an image (`file` says PNG, JPEG, WebP, GIF), not an HTML error
   page. A host that refuses hotlinks usually wants the page's own URL as `Referer` (WeChat wants none).
 - Credit-line metadata: title; author's name with handle or profile link; publication date (`article:published_time`,

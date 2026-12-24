@@ -72,8 +72,9 @@ request (`https://...`) for images, fonts, stylesheets, scripts and media.
 1. **Keep every captured stylesheet** (`<link rel="stylesheet" href="assets/css/...">`) in its original order, plus any
    in-body `<style>` blocks that define component or chart CSS variables (common in Next.js/RSC pages).
 2. **Trim only site-wide chrome**: remove the original site's top navigation bar, mega-footer, cookie banner, login
-   prompt, newsletter sign-up form, social share buttons and tracking scripts. Keep the article's hero, interactive
-   figures, TOC, body content and author section intact.
+   prompt, newsletter sign-up form, social share buttons and tracking scripts (`capture` mirrors these too: delete the
+   analytics files from `assets/js/` with their tags). Keep the article's hero, interactive figures, TOC, body content
+   and author section intact.
 3. **Load one small override stylesheet last** (e.g. `<link rel="stylesheet" href="locale-overrides.css">`):
    - **Append target-language font fallbacks *after* the original font families** — never replace the original family:
      ```css
@@ -94,7 +95,8 @@ request (`https://...`) for images, fonts, stylesheets, scripts and media.
 ## 3. Preserve original animations and interactive demos
 
 The motion and the demos are why this source became a page and not a doc. The copy is done when a reader who knows the
-original finds nothing changed but the language.
+original finds nothing changed but the language, apart from what this guide adds: the source line, the glossary, the
+motion hygiene below.
 
 ### The inventory: list every part before porting any
 
@@ -113,6 +115,11 @@ in your notes for each part that moves or answers:
 Start from `capture.json`'s `motion`, but do not stop there: it lists at most 25 figures and 20 hover rules, and it
 cannot see what appears only after a click. Operate every control to each end of its range, and take a picture of each
 state of the original: you compare against them in section 5.
+
+`snapshot` works on the copy only. For the original, use your browser tool, or one short headless Chrome script that
+goes through the inventory (click, key, slider end, scroll, wait) and writes down what each step gave: numbers shown,
+classes, slider ranges, whether the drawing changed. Give it the address as an argument and keep it: run on the finished
+copy, the same script shows at once what differs.
 
 **Bring each part over by the first of these that works:**
 
@@ -144,6 +151,14 @@ animated or interactive part according to how the original actually drives it:
 
 - Plain scripts or self-contained bundles that make no calls to the site's backend can be kept beside `index.html` and
   re-enabled (changing `type="text/plain"` back to their `data-captured-type`), with user-facing strings translated.
+- **Empty what they fill before they run again.** `source.html` is the page after its scripts ran, so the menus,
+  thumbnails and sliders they built are in it already; run on top of those, they build everything twice or attach their
+  handlers to nothing. Compare with the HTML the server sends (`curl`), and put each container back as it is there.
+- **Paths a script builds itself** (`"assets/figure_" + id + ".png"`) are not rewritten by `capture`, which puts pictures
+  in `assets/img/`. Search the scripts for file names and point them at the new place.
+- **State in the address:** `#key=value`, query strings and `pushState` do not reach the artifact's address (page
+  `SKILL.md`, Views a link can open). Where the original offers a link to a view, write it with letters, digits, `.`,
+  `_`, `~` and `-` only (`#perplexity.10_demo.3`), and read the original's form too.
 
 ### Pattern 3: Framework-hydrated interactive demos & procedural animations (Next.js / React / RSC / Vue / Svelte)
 
@@ -222,19 +237,21 @@ Never leave half-translated demos. Audit and translate all of these:
 Never hand over a translated web page without verifying both layout and motion:
 
 1. **Screen-by-screen diff:** Call `snapshot` with `{"compare_capture": true}` (or `{"screens": true}` when no
-   reference screenshots exist) and inspect original vs. translated screens from top to bottom.
+   reference screenshots exist) and inspect original vs. translated screens from top to bottom. It pairs them by scroll
+   offset, and a translation is often shorter or longer than its source: once the pairs drift apart, compare section by
+   section instead (`{"scroll": "<heading>"}`).
 2. **Test interactions:** Exercise key buttons, tabs, diff toggles, sliders and hover cards using `snapshot` with
    `{"clicks": [...]}` and `{"hovers": [...]}`.
-3. **Close the inventory:** Take the list from section 3 and check each line on the copy against the original's pictures:
-   it starts on the same trigger, passes through every state in the same order and time, gives the same numbers for the
-   same input, and goes back, repeats or replays as the original does. Check controls with the keyboard, and at a narrow
-   width, where the original supports them. A line that differs is a defect to fix, not a note for the handover.
+3. **Close the inventory:** Run your script from section 3 on the copy, then take the list and check each line against the
+   original's pictures: it starts on the same trigger, passes through every state in the same order and time, gives the
+   same numbers for the same input, and goes back, repeats or replays as the original does. Check controls with the
+   keyboard, and at a narrow width, where the original supports them. A line that differs is a defect to fix, not a note for the handover.
 4. **Verify animations move:** On animated heroes and procedural figures, call `snapshot` with
    `{"scroll": "<selector>", "after_ms": 1200}` (plus `wait_ms` if needed) and confirm `motion.changed === true`.
 5. **Fix every `problems` finding:** Missing local assets, unreferenced captured stylesheets, JS console errors,
    horizontal scrolling, clipped translated buttons/SVG labels, or any request still going to the original domain.
 6. **Handover transparency:** Note in 1–2 lines which interactive demos & animations were preserved, name each one that
    is a still or was rebuilt from observation, list any raster
-   images with untranslated embedded text, and mention any external-link restriction note (while a template-created page
-   runs restricted, clicking outbound `https://` links shows "This link can't be opened here" until the person lifts the
-   restriction).
+   images with untranslated embedded text. Click one outbound link in the copy: while a template-created page runs
+   restricted it answers "This link can’t be opened here" until the person lifts the restriction, so say that then, and
+   only then.

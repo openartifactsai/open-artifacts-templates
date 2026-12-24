@@ -141,14 +141,14 @@ Read the draft side by side against the original, paragraph by paragraph. Log is
   - [ ] All meaningful inline links preserved; Docs `check` passes with zero errors and no leftover `pending` blocks.
 - **Auto:**
   - [ ] The format was chosen after seeing the source rendered, no working demo was flattened to stay in a doc, no empty
-        artifact is left behind, and the handover says which format and why.
+        artifact is left in the library, and the handover says which format and why.
 - **Mode 2 — Faithful Web Page (`page`):**
   - [ ] Starter reader replaced completely; built from `_agent/capture/source.html` and `assets/css/` with
         `locale-overrides.css` (target font fallbacks appended *after* original families + slim attribution bar) and
         `glossary.json`.
   - [ ] Every original CSS animation, hover state, scroll trigger, `<canvas>`/`<svg>` motion, `<video>` and interactive
-        widget works in `app.js` using exact constants/data from `scripts.app`, with all UI/dynamic strings translated
-        and `prefers-reduced-motion` + off-screen pause handled.
+        widget works, on the original's own scripts or in `app.js` with their exact constants/data, with all UI/dynamic
+        strings translated and `prefers-reduced-motion` + off-screen pause handled.
   - [ ] Every line of the inventory (`reference/web-page-fidelity.md`, section 3) checked against the original: same
         trigger, states, timing and numbers; each part that is a still or was rebuilt from observation named at handover.
   - [ ] `snapshot` checked with `compare_capture: true` (or `screens: true`), `hovers` / `clicks`, and `after_ms`
