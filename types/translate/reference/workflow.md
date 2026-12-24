@@ -9,9 +9,11 @@ Before translating, verify you have **100% of the source** and its media:
 
 - **Any URL:** get it as `reference/fetching-urls.md` says (X through the FxTwitter API, whole thread; other pages up
   the fetch ladder) and run its completeness check after every attempt.
-- **Interactive web pages (Mode 2):** Capture with `capture` (or browser handoff with `html_file`, `collected_file`,
-  `screens_dir` after scrolling to the bottom and stripping browser-extension DOM injections). Check `capture.json`'s
-  `scripts.app`, `motion` and `left_out`.
+- **Interactive web pages (Mode 2):** Capture with `capture` (or **lightweight browser handoff** with `html_file` and
+  `collected_file` — skipping per-screen `screens_dir` screenshots by default, scrolling in 8–12 coarse steps, stripping
+  extension DOM injections, and closing the browser immediately). Check `capture.json`'s `scripts.app`, `motion`, and
+  `left_out`, resolve any Next.js RSC `$<hex>` text/gzip pointers, and mirror any unrendered widget media listed in RSC
+  payloads.
 - **Web articles & X Articles (Mode 1 & Mode 3):** Many modern publishing platforms (X Articles, Substack, Notion,
   Medium) lazy-load sections and images on scroll or return a truncated preview to plain HTTP fetchers. Confirm you
   reached the author's true closing paragraph and collected every cover and inline image URL.
@@ -91,6 +93,11 @@ Your part is <n> of <total>: <what it covers and where it sits in the argument>.
 After stitching parts in order, read the full text once end-to-end for consistent terminology, smooth transitions and a
 unified voice before writing into the artifact. The `refined` review and polish belong to you, not the helpers.
 
+For **long Mode 2 HTML web pages (~4,000+ words)**, extract translatable text blocks from `<main>` into indexed JSON
+batches (`{"id", "text"}`) with compact inline-tag placeholders (`<a0>...</a0>`, `<sup0>...</sup0>`, `<br0/>`) so
+helpers never edit raw Tailwind classes or risk breaking DOM nesting. Require every helper to validate 100% ID coverage
+and exact placeholder tag balance before returning, then reassemble losslessly into the captured DOM.
+
 ## Review (`refined`)
 
 Read the draft side by side against the original, paragraph by paragraph. Log issues first, then rewrite in place:
@@ -144,15 +151,19 @@ Read the draft side by side against the original, paragraph by paragraph. Log is
         artifact is left in the library, and the handover says which format and why.
 - **Mode 2 — Faithful Web Page (`page`):**
   - [ ] Starter reader replaced completely; built from `_agent/capture/source.html` and `assets/css/` with
-        `locale-overrides.css` (target font fallbacks appended *after* original families + slim attribution bar) and
-        `glossary.json`.
-  - [ ] Every original CSS animation, hover state, scroll trigger, `<canvas>`/`<svg>` motion, `<video>` and interactive
-        widget works, on the original's own scripts or in `app.js` with their exact constants/data, with all UI/dynamic
-        strings translated and `prefers-reduced-motion` + off-screen pause handled.
+        `locale-overrides.css` (target font fallbacks appended *after* original families, slim attribution bar, and
+        sticky TOC / wide-element collision avoidance) and `glossary.json`.
+  - [ ] All RSC `$<hex>` references resolved and all unrendered interactive widget media mirrored locally; zero
+        requests to the original host.
+  - [ ] Every original CSS animation, hover state, scroll trigger, `<canvas>`/`<svg>` motion, `<audio>`/`<video>` and
+        interactive widget's **full state machine** (players, scrubbers, tabs, filters, decoders) works, on the
+        original's own scripts or in `app.js` with their exact constants/data, with all UI/dynamic strings translated
+        and `prefers-reduced-motion` + off-screen pause handled.
   - [ ] Every line of the inventory (`reference/web-page-fidelity.md`, section 3) checked against the original: same
         trigger, states, timing and numbers; each part that is a still or was rebuilt from observation named at handover.
-  - [ ] `snapshot` checked with `compare_capture: true` (or `screens: true`), `hovers` / `clicks`, and `after_ms`
-        confirming `motion.changed === true`, zero `problems` and zero requests to the original host.
+  - [ ] Static checks pass (100% block/attribute coverage, balanced placeholders, valid JSON) and **targeted `snapshot`**
+        on the top view + each major interactive widget confirms real state changes (`clicks` / `hovers`), live motion
+        (`after_ms` → `motion.changed === true`), zero `problems`, and zero sidebar occlusion.
 - **Mode 3 — Three-view Reader (`page`):**
   - [ ] All article images stored locally (`media/`) and loaded cleanly; wide figures/code use `.seg.media` / `.seg.code`.
   - [ ] All three views (`translation`, `original`, `side-by-side`), outline (`#toc`), dark scheme and `glossary.json`

@@ -9,7 +9,7 @@
       "slug": "translate",
       "uid": "7009ef5d-8bf6-4e77-ac58-13d011a1b262",
       "name": "Translate",
-      "version": "2.2.1",
+      "version": "2.3.0",
       "description": "Turn any web page, X post, thread or Article, blog post, text or document into a commentable translation with a consistent glossary. Auto looks at the source and picks the form: a doc for articles, posts, files and videos, a web page when animation or interaction carries the content. Or choose one of three: (1) Living Doc preserving headings, links, cover and inline images, automatic TOC for long articles, and a separate Glossary tab; (2) Faithful Web Page capturing the original layout, stylesh…",
       "base": [
         "docs",
@@ -220,13 +220,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 24098,
-          "sha256": "e22a64bae37a33d1ff65befdafeaf8f131ee54a3e7617ae65fb862959e9fbe58"
+          "size": 24722,
+          "sha256": "48ed0083e35c0b38df3f28de7ffe13ca92f035d0b8a0ec1922d5ae5362841a45"
         },
         {
           "path": "artifact-type.json",
           "size": 10131,
-          "sha256": "8bf849280fa10c9703d688366180e471236f82e63517d26f4a835efc22a7ec75"
+          "sha256": "36914a510632888176ac4c6ab055bd38bdbba2a9580b705436861984a8df1404"
         },
         {
           "path": "icon.svg",
@@ -285,13 +285,13 @@
         },
         {
           "path": "reference/web-page-fidelity.md",
-          "size": 18567,
-          "sha256": "a30462bf5786b95cec0bf373dfdb05e641f518ecda191ece93f45c94ba7d9dec"
+          "size": 21992,
+          "sha256": "981b0bc4558d6479bdd5db3ad3ed7e6a9c11022f41c5a0b0f0372a4b80269e20"
         },
         {
           "path": "reference/workflow.md",
-          "size": 9878,
-          "sha256": "3b59bd5560f58b9faff88d40962aa538c09ab6ea4f0cb1a6a81d2045d13454d6"
+          "size": 10960,
+          "sha256": "5b4cb5f355a6e1809be8fc1ed5aaff3b1fde0114906e35a002eca539133b5b3a"
         },
         {
           "path": "starter/page/glossary.json",
@@ -304,7 +304,7 @@
           "sha256": "433d66a52f5ec9259468676628f309010a9394cd56aa5f8428d506697702e43f"
         }
       ],
-      "digest": "0319114d49a07a8c9b1d624b29b76d7ea3487cc0b065aad28b2db2ea2032f639"
+      "digest": "6de6598200a2eae5deee1917961700d65df6c0141cf0fe062570779a9bd1648d"
     },
     {
       "ref": {

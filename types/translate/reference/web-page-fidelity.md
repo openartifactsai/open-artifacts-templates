@@ -36,26 +36,31 @@ visible asset into `assets/` (`css/`, `js/`, `fonts/`, `img/`, `media/`, `files/
 `_agent/capture/screens/`, and writes `_agent/capture/capture.json` with `scripts` (`app` vs `third_party`) and
 `motion` (`keyframes`, `hoverSelectors`, `activeAnimations`, `figures`).
 
-### Option B: Browser handoff (Cloudflare / HTTP 403 / login wall / JS-heavy sites)
+### Option B: Lightweight browser handoff (Cloudflare / HTTP 403 / login wall / JS-heavy sites)
 
 When direct `capture` hits HTTP 403, anti-bot verification, a login wall, or incomplete JS rendering, capture from your
 browser tool (e.g. `ego-browser`, Chrome DevTools, the person's own browser through an extension when the page needs
 their sign-in, or a user-saved complete page; `reference/fetching-urls.md` section 2 says which to reach for and how to
-check you got all of it):
+check you got all of it) while keeping browser CPU/memory usage low:
 
 1. Open the URL at desktop width (`1440 × 900`), dismiss cookie banners, and wait for network idle.
-2. Scroll step-by-step from top to bottom (so lazy `<img>`, responsive `<picture>`, web fonts and scroll-triggered
-   figures initialize), capturing per-screen PNGs into a scratch `screens_dir` (with `screens.json` recording
-   `{"width": 1440, "height": 900, "offsets": [0, 900, ...]}`).
+2. Scroll through the page in **8–12 coarse steps** (~200 ms pauses) so lazy `<img>`, responsive `<picture>`, web fonts
+   and scroll-triggered figures initialize, then return to top. **Skip per-screen PNG screenshots (`screens_dir`) by
+   default** — capturing dozens of full-screen PNGs on long pages consumes heavy memory and time and is not required
+   for `capture` (only capture a small 6–8 screen sample if the person explicitly asks for visual diffing against the
+   original).
 3. Run the collector script from `open-artifacts://type/page`'s `reference/from-a-page.md` inside the page and save its
    JSON as `collected.json` in your scratch folder.
 4. Save `document.documentElement.outerHTML` as `source.html` in your scratch folder — **first removing any browser
    extension DOM or injected `<style>` nodes** (e.g. `#screenity-ui`, `.screenity-shadow-dom`, `<plasmo-csui>`,
    Grammarly, translator overlays or extension `<style>` blocks) so third-party extension chrome never leaks into the
    captured page.
-5. Pass `html_file`, `collected_file` and `screens_dir` to `capture` (`index: true` optional): Chrome parses the saved
-   HTML offline, mirrors assets into `assets/`, rewrites stylesheet and HTML URLs, and imports the reference screenshots
-   so `snapshot { "compare_capture": true }` works identically.
+5. **Close the browser tab/session immediately** to free resources, then pass `html_file` and `collected_file` (omitting
+   `screens_dir` by default) to `capture` (`index: true` optional): Chrome parses the saved HTML offline, mirrors assets
+   into `assets/`, and rewrites stylesheet and HTML URLs.
+6. If any `left_out` or hidden widget assets live on public CDNs (e.g. `images.ctfassets.net`, `assets.ctfassets.net`),
+   fetch them directly via lightweight HTTP instead of re-opening a browser; use browser `fetch` only when an asset
+   returns HTTP 403 or requires cookies.
 
 ### Check `left_out` and restricted-mode offline completeness
 
@@ -89,8 +94,11 @@ request (`https://...`) for images, fonts, stylesheets, scripts and media.
        and demos, and link to the original URL (`target="_blank" rel="noopener noreferrer"`).
      - Example (Chinese): `中文编译版 · 原文发表于 OpenAI 工程博客（2026 年 12 月 18 日）· 完整保留交互演示与实时动效` + `查看英文原文 ↗`.
      - Match the page's light/dark theme tokens and offset sticky headers/TOCs cleanly if needed so nothing overlaps.
-   - **Fix only real text-fit breaks**: if a translated button, badge, sticky TOC entry or SVG label clips or wraps
-     awkwardly, add the smallest targeted rule — never restyle working sections.
+   - **Fix only real text-fit breaks & sticky collision**: if a translated button, badge, sticky TOC entry or SVG label
+     clips or wraps awkwardly, add the smallest targeted rule — never restyle working sections. Whenever you unlock
+     captured `inert` / `invisible` / `clip-path` states on a sticky sidebar or desktop TOC rail, **also check wide
+     interactive blocks** (`.toc-collision-target`, full-width players, wide charts) and add `z-index` + scroll
+     collision-collapse logic so the sidebar never covers Play buttons, scrubbers or tabs.
 
 ## 3. Preserve original animations and interactive demos
 
@@ -113,8 +121,11 @@ in your notes for each part that moves or answers:
 | What drives it | CSS keyframes, or the script and the function in it |
 
 Start from `capture.json`'s `motion`, but do not stop there: it lists at most 25 figures and 20 hover rules, and it
-cannot see what appears only after a click. Operate every control to each end of its range, and take a picture of each
-state of the original: you compare against them in section 5.
+cannot see what appears only after a click. Also scan the captured HTML & `scripts.app` for every interactive region
+(`role="tablist"`, `role="radiogroup"`, `input[type="range"]`, Play/Pause controls, `<canvas>`, `<audio>`, custom
+decoders/viewers) so you wire each widget's **full state machine**, never just outer chapter or tab highlights. Record
+the states, values and timings in your notes (avoid taking unnecessary screenshots of every state when DOM inspection
+or the original bundle already gives exact constants and behavior).
 
 `snapshot` works on the copy only. For the original, use your browser tool, or one short headless Chrome script that
 goes through the inventory (click, key, slider end, scroll, wait) and writes down what each step gave: numbers shown,
@@ -165,10 +176,19 @@ animated or interactive part according to how the original actually drives it:
 Modern engineering blogs (e.g. Next.js App Router) cannot hydrate cleanly from a static folder. Do **not** try to boot
 the framework runtime, and do **not** guess widget behavior from screenshots:
 
-1. **Extract exact data before stripping framework payloads:** Inspect `self.__next_f.push(...)` / `__NEXT_DATA__` in
-   `_agent/capture/source.html` and download/read the relevant `scripts.app` bundles listed in `capture.json`. Search
-   them for each figure's class names, `aria-label`s or labels to extract the **exact** constants, state transitions,
-   stage timings, easing curves, data tables, formulas and `<canvas>`/`<svg>` drawing logic.
+1. **Extract exact data before stripping framework payloads:**
+   - Inspect `self.__next_f.push(...)` / `__NEXT_DATA__` in `_agent/capture/source.html` and read the relevant
+     `scripts.app` bundles listed in `capture.json` (matching CSS module prefixes like `BwNvvG_`, `-bUVLq_`, `wMF8wq_`)
+     to extract the **exact** constants, state transitions, stage timings, easing curves, data tables, formulas and
+     `<canvas>`/`<svg>` drawing logic.
+   - **Resolve RSC Flight `$<hex>` indirect references:** In Next.js App Router, long strings, poems, and gzipped JSON
+     blobs (`editionGzip`) frequently appear as `"$163"` or `"$3c6"` pointers referencing `163:T<hex_byte_len>,...`
+     lines elsewhere in `self.__next_f`. Always resolve every `$<hex>` pointer (slicing by exact UTF-8 byte length) and
+     decompress base64+gzip payloads so raw `"$163"` tokens never render in the UI.
+   - **Mirror unrendered interactive media:** Timeline players, carousels, and galleries often list image/audio assets
+     in RSC `media: [...]` arrays that are not present in the initial rendered DOM (so `collector` and `capture` miss
+     them). Scan extracted RSC payloads for `mediaItemId` / `assetUrl` / `file.url` and mirror all missing items locally
+     into `assets/img/` or `assets/media/` before building `app.js`.
 2. **Strip dead framework hydration blobs, analytics and trackers** from `index.html`.
 3. **Wire each interactive figure cleanly in a readable ES module (`app.js`**, plus separate data modules such as
    `demo-data.js` when datasets exceed a few KB):
@@ -216,6 +236,15 @@ Never leave half-translated demos. Audit and translate all of these:
 - Leave real programming code, CLI commands, identifiers and brand/product names untranslated; translate mock
   human-readable prompts or UI text inside interactive demos so readers experience the demo naturally in their own
   language.
+- **Reverse-localize source `Translate` toggles:** When the original page includes inline `Translate` buttons for
+  quotes originally written in the target language (or mixed-language primary sources), extract the authentic
+  `originalText` from RSC payloads, show the fluent target-language rendering by default, and flip the toggle label to
+  inspect the unmodified original (e.g. `查看原文` / `查看译文`).
+- **Lossless DOM pipeline for long web pages (~4,000+ words):** Never hand-edit megabytes of Tailwind-heavy HTML. Parse
+  `<main>` into an exact node tree, extract every translatable text block using compact inline-tag placeholders
+  (`<a0>...</a0>`, `<sup0>...</sup0>`, `<b0>...</b0>`, `<br0/>`) alongside `alt` / `aria-label` / `title` /
+  `data-summary` attributes, translate batches in parallel against `glossary.json`, validate 100% ID coverage and exact
+  placeholder balance, and reassemble into the untouched DOM wrapper.
 
 ## 4. Glossary and optional bilingual mode on a faithful web page
 
@@ -232,26 +261,30 @@ Never leave half-translated demos. Audit and translate all of these:
      `body.dataset.showOriginal = "true"` (and lets a click on a paragraph toggle its own original) so readers can
      check the source wording one click away while animations and widgets stay untouched.
 
-## 5. Verify visually and verify motion (`snapshot`)
+## 5. Verify cleanly without wasted screenshot sweeps (`snapshot`)
 
-Never hand over a translated web page without verifying both layout and motion:
+Keep verification lightweight and targeted — use zero-cost static checks first and focus `snapshot` only where visual
+rendering, motion or layout collision actually needs eyes:
 
-1. **Screen-by-screen diff:** Call `snapshot` with `{"compare_capture": true}` (or `{"screens": true}` when no
-   reference screenshots exist) and inspect original vs. translated screens from top to bottom. It pairs them by scroll
-   offset, and a translation is often shorter or longer than its source: once the pairs drift apart, compare section by
-   section instead (`{"scroll": "<heading>"}`).
-2. **Test interactions:** Exercise key buttons, tabs, diff toggles, sliders and hover cards using `snapshot` with
-   `{"clicks": [...]}` and `{"hovers": [...]}`.
-3. **Close the inventory:** Run your script from section 3 on the copy, then take the list and check each line against the
-   original's pictures: it starts on the same trigger, passes through every state in the same order and time, gives the
-   same numbers for the same input, and goes back, repeats or replays as the original does. Check controls with the
-   keyboard, and at a narrow width, where the original supports them. A line that differs is a defect to fix, not a note for the handover.
-4. **Verify animations move:** On animated heroes and procedural figures, call `snapshot` with
-   `{"scroll": "<selector>", "after_ms": 1200}` (plus `wait_ms` if needed) and confirm `motion.changed === true`.
-5. **Fix every `problems` finding:** Missing local assets, unreferenced captured stylesheets, JS console errors,
-   horizontal scrolling, clipped translated buttons/SVG labels, or any request still going to the original domain.
-6. **Handover transparency:** Note in 1–2 lines which interactive demos & animations were preserved, name each one that
-   is a still or was rebuilt from observation, list any raster
-   images with untranslated embedded text. Click one outbound link in the copy: while a template-created page runs
-   restricted it answers "This link can’t be opened here" until the person lifts the restriction, so say that then, and
-   only then.
+1. **Zero-cost static checks first:** Confirm 100% block & attribute translation coverage, exact inline placeholder
+   balance, zero unresolved RSC `$<hex>` refs, valid JSON data files, and zero asset URLs or fetches pointing at the
+   original host.
+2. **Targeted `snapshot` checks (no full-page sweeps by default):**
+   - For pages with `<canvas>`, animations, or interactive widgets: run focused `snapshot` calls on the top view and
+     **each major inventoried interactive widget** (`scroll: "<selector>"`, exercising real state transitions with
+     `clicks` / `hovers`, and verifying live motion with `after_ms: 1200` → `motion.changed === true`).
+   - Only run `compare_capture: true` or `screens: true` when reference screenshots were explicitly captured or the
+     person asks for a full visual diff (when pairs drift in length, compare section by section via `scroll`).
+   - For plain text-and-image pages without canvas or custom JS demos, static checks alone (or a single top-screen
+     `snapshot`) are sufficient.
+3. **Close the inventory:** Verify every line of the inventory starts on the same trigger, passes through every state
+   in the same order and timing, gives the same numbers for the same input, and goes back, repeats or replays as the
+   original does. Check controls with the keyboard, and at a narrow width, where the original supports them. A line
+   that differs is a defect to fix, not a note for the handover.
+4. **Fix every `problems` finding:** Missing local assets, unreferenced captured stylesheets, JS console errors,
+   horizontal scrolling, clipped translated buttons/SVG labels, interactive controls occluded (`covered by`) by sticky
+   headers/TOCs, or any request still going to the original domain.
+5. **Handover transparency:** Note in 1–2 lines which interactive demos & animations were preserved, name each one that
+   is a still or was rebuilt from observation, and list any raster images with untranslated embedded text. Click one
+   outbound link in the copy: while a template-created page runs restricted it answers "This link can’t be opened here"
+   until the person lifts the restriction, so say that then, and only then.

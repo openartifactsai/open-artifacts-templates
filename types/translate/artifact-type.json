@@ -3,7 +3,7 @@
   "uid": "7009ef5d-8bf6-4e77-ac58-13d011a1b262",
   "name": "Translate",
   "title": "Translate (living doc, animated web page, or bilingual reader)",
-  "version": "2.2.1",
+  "version": "2.3.0",
   "description": "Turn any web page, X post, thread or Article, blog post, text or document into a commentable translation with a consistent glossary. Auto looks at the source and picks the form: a doc for articles, posts, files and videos, a web page when animation or interaction carries the content. Or choose one of three: (1) Living Doc preserving headings, links, cover and inline images, automatic TOC for long articles, and a separate Glossary tab; (2) Faithful Web Page capturing the original layout, stylesheets, images, SVGs, fonts, CSS/JS animations and interactive demos and translating them in place; (3) Three-view Bilingual Reader (Translation / Original / Side by side). Quick, normal or refined.",
   "summary": "Translate any article, interactive web page, text or file into a living doc (with images, TOC and glossary tab), a faithful animated web page, or a three-view bilingual reader. Auto picks the one that fits.",
   "artifactTitle": "Untitled translation",

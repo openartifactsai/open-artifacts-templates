@@ -118,11 +118,12 @@ Choose from what the source is once rendered, never from its URL, title or site.
      every rung: a sign-in shell, a teaser or a cut-off ending is a failure, not a source.
    - **Mode 2 (Faithful Web Page):** Read `reference/web-page-fidelity.md` AND the `page` base type's capture guide
      (`Artifact {action: "read", type_url: "open-artifacts://type/page", path: "reference/from-a-page.md"}`) before
-     writing a line of HTML. Capture the rendered page via `capture` (or **browser handoff** via `html_file`,
-     `collected_file` and `screens_dir` when the site uses Cloudflare/403, login walls or JS/scroll-triggered widgets),
-     mirroring all stylesheets, images, fonts, SVGs, media and app scripts locally. Then list every animated and
-     interactive part of the original before building (section 3 there, The inventory): that list is what you port and
-     what you check at the end.
+     writing a line of HTML. Capture the rendered page via `capture` (or **lightweight browser handoff** via `html_file`
+     and `collected_file` — skipping per-screen `screens_dir` screenshots by default and closing the browser tab right
+     after saving — when the site uses Cloudflare/403, login walls or JS/scroll-triggered widgets), mirroring all
+     stylesheets, images, fonts, SVGs, media (including unrendered widget media referenced in RSC payloads) and app
+     scripts locally. Then list every animated and interactive part of the original before building (section 3 there,
+     The inventory): that list is what you port and what you check at the end.
    - **Mode 1 (Living Doc) from a URL (including X Articles, Substack, blogs):** Read the full rendered article to the
      very end (scroll through lazy sections in a browser when a site is JS-rendered or behind a wall) — never translate
      only an excerpt. **Download the cover image and every substantive inline image/chart** and upload them into the doc
@@ -150,7 +151,9 @@ Choose from what the source is once rendered, never from its URL, title or site.
    sets how much analysis and review surround the draft, never how literal the draft may be.
    For long sources (over ~4,000 words), translate section by section with your analysis and glossary in front of you.
    If you parallelize sections across helpers, pass each the identical brief (`reference/workflow.md`, A brief for
-   helpers) and read the stitched draft once end-to-end for consistent terminology, tone and transitions.
+   helpers) and read the stitched draft once end-to-end for consistent terminology, tone and transitions. For long
+   Mode 2 HTML web pages, use lossless DOM block extraction with compact inline-tag placeholders (`<a0>`, `<sup0>`) and
+   100% ID/tag-balance validation before reassembling (`reference/web-page-fidelity.md`).
 
 5. **Build the artifact cleanly.**
    - **Mode 1 (Living Doc — `reference/docs-layout.md`):** Create the skeleton first with `pending` blocks and open it
@@ -182,12 +185,13 @@ Choose from what the source is once rendered, never from its URL, title or site.
      sentence, heading or UI label that still follows the source's word order or sounds translated.
    - **Docs:** Run Docs `check` and fix every error/warning; verify cover & inline images uploaded cleanly, Tab 1 is
      renamed, TOC is present on long docs, and zero `pending` blocks remain.
-   - **Faithful Web Page:** Run `snapshot` with `compare_capture: true` (or `screens: true`), exercise interactive
-     controls with `hovers` and `clicks`, and **verify animations actually move** with `after_ms` (`motion.changed`).
-     Go through the inventory one entry at a time, the copy beside the original, until each one starts, moves and answers
-     as it does there;
-     fix every reported problem (broken assets, missing CSS, console errors, horizontal overflow, clipped labels, or
-     lingering requests to the original site).
+   - **Faithful Web Page:** Run zero-cost static checks first (zero broken/external asset URLs, zero unresolved RSC
+     `$ref`s, 100% translated block & attribute coverage), then run **targeted `snapshot` checks** on the top view and
+     each major inventoried interactive widget (`clicks` / `hovers` + `after_ms` verifying `motion.changed` on
+     `<canvas>` and player/timeline animations) — no exhaustive full-page multi-screen screenshot sweep unless
+     requested. Go through the inventory one entry at a time until each one starts, moves and answers as the original
+     does, and fix every reported problem (broken assets, missing CSS, console errors, horizontal overflow, clipped
+     labels, sidebar occlusion, or lingering requests to the original site).
    - **Three-view Reader:** Run `snapshot` in both default and side-by-side views (and check dark scheme / glossary) to
      confirm local images load and nothing overflows.
 
