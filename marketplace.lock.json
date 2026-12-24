@@ -9,8 +9,8 @@
       "slug": "translate",
       "uid": "7009ef5d-8bf6-4e77-ac58-13d011a1b262",
       "name": "Translate",
-      "version": "2.1.1",
-      "description": "Turn any web page, X post, thread or Article, blog post, text or document into a commentable translation with a consistent glossary. Works three ways: (1) Living Doc (default) preserving headings, links, cover and inline images, automatic TOC for long articles, and a separate Glossary tab; (2) Faithful Web Page capturing the original layout, stylesheets, images, SVGs, fonts, CSS/JS animations and interactive demos and translating them in place; (3) Three-view Bilingual Reader (Translation / Ori…",
+      "version": "2.2.0",
+      "description": "Turn any web page, X post, thread or Article, blog post, text or document into a commentable translation with a consistent glossary. Auto looks at the source and picks the form: a doc for articles, posts, files and videos, a web page when animation or interaction carries the content. Or choose one of three: (1) Living Doc preserving headings, links, cover and inline images, automatic TOC for long articles, and a separate Glossary tab; (2) Faithful Web Page capturing the original layout, stylesh…",
       "base": [
         "docs",
         "page"
@@ -121,6 +121,11 @@
       ],
       "templates": [
         {
+          "id": "auto",
+          "name": "Auto (doc; web page if interactive)",
+          "prompt": "Translate {{source}} into {{to}} in the form that fits it. Look at the source as rendered before choosing. A living doc (base docs) for articles, posts, files and anything whose media are pictures and videos: headings, links, images and videos kept, a table of contents when long, a Glossary tab. A faithful web page (base page) when animation, interactive demos or a designed layout carry content a doc cannot express: the original's layout, styles, animations and interactions kept working as they do there, with a source line and glossary.json.{{#bilingual}} Keep the original alongside the translation.{{/bilingual}} Level: {{level}}."
+        },
+        {
           "id": "translate",
           "name": "Translate as a doc (articles, posts, files)",
           "prompt": "Translate {{source}} into {{to}} as a living doc preserving headings, inline links, cover and inline images, with an automatic table of contents for long articles and a Glossary tab{{#bilingual}}, pairing each original paragraph with its translation{{/bilingual}}. Level: {{level}}.",
@@ -145,8 +150,8 @@
         "zh-CN": {
           "name": "翻译",
           "title": "翻译（文档、原样动画网页或双语对照阅读页）",
-          "summary": "将文章、带动画交互的网页、长帖或文件翻译为图文文档（含目录与术语表）、原样动画网页或三视图双语阅读页。",
-          "description": "把网址、X 推文与 Thread、X 长文、交互式技术博客、文字或文档翻成可以逐段评论修改的译文，术语表跟着作品走。支持三种形态：（1）可编辑文档（默认）：完整保留封面与正文配图、原文超链接、长文自动目录，并单设「术语表」标签页，可选逐段双语交替；（2）原样网页译版：抓取原网页并原地翻译，完整保留排版、样式、图片、SVG、字体以及原始 CSS/JS 动画与交互演示，附顶部译文说明条与 glossary.json；（3）三视图双语阅读页：支持译文、原文、左右并排对照一键切换。提供快速、普通、精翻三档。",
+          "summary": "将文章、带动画交互的网页、长帖或文件翻译为图文文档（含目录与术语表）、原样动画网页或三视图双语阅读页，也可以按原文自动选择。",
+          "description": "把网址、X 推文与 Thread、X 长文、交互式技术博客、文字或文档翻成可以逐段评论修改的译文，术语表跟着作品走。选「自动」时先看原文再决定形态：文章、长帖、文件和视频做成文档，靠动画或交互来表达的做成网页。也可以自己选定一种：（1）可编辑文档：完整保留封面与正文配图、原文超链接、长文自动目录，并单设「术语表」标签页，可选逐段双语交替；（2）原样网页译版：抓取原网页并原地翻译，完整保留排版、样式、图片、SVG、字体以及原始 CSS/JS 动画与交互演示，附顶部译文说明条与 glossary.json；（3）三视图双语阅读页：支持译文、原文、左右并排对照一键切换。提供快速、普通、精翻三档。",
           "gallery": {
             "title": "把文章或带动画交互的网页变成可批注的精良译文",
             "summary": "支持做成保留配图与自动目录的多标签页文档、保留原始排版与动画交互的原样网页译版，或可切换译文/原文/并排的双语阅读页。术语表保证前后一致，快翻、普通、精翻三档可选。",
@@ -197,6 +202,9 @@
             }
           },
           "templates": {
+            "auto": {
+              "name": "自动（文档优先，动画交互用网页）"
+            },
             "translate": {
               "name": "翻译为文档（文章、长帖、文件）"
             },
@@ -212,13 +220,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 18863,
-          "sha256": "61d974e6ef61436509a2e3db4554124a9eab46a209037b32b8aa0b5736bea72b"
+          "size": 23549,
+          "sha256": "fc67d1b9851337e0ab7209e114255855749d17636789af69990d0e816a5e6225"
         },
         {
           "path": "artifact-type.json",
-          "size": 8904,
-          "sha256": "bf1562f673837f66b4ab9709cfcd9d61ce7cc68d0d3df615ae1cb90b12e999bf"
+          "size": 10076,
+          "sha256": "885857cf4ac172d772e6b582f981c05440f229f1c131684789eb500ec2993629"
         },
         {
           "path": "icon.svg",
@@ -257,8 +265,8 @@
         },
         {
           "path": "reference/docs-layout.md",
-          "size": 9413,
-          "sha256": "9faba89882120cca1819e4e1756bd80073eb4ec1972799fb586659bda4cc39fc"
+          "size": 10114,
+          "sha256": "7dd2f837104425813296b0ffe537ed3ea840ac0fdf5e072666d056a82da200fe"
         },
         {
           "path": "reference/fetching-urls.md",
@@ -277,13 +285,13 @@
         },
         {
           "path": "reference/web-page-fidelity.md",
-          "size": 14303,
-          "sha256": "eff3b066732e3ff9f78b3faec17ade670e9298c6237dd77720467d535fbbc583"
+          "size": 16894,
+          "sha256": "bcdd577cf7a13f79f4ae740148be7b7f22ce2093a533f446bb6e82ec35db1737"
         },
         {
           "path": "reference/workflow.md",
-          "size": 9333,
-          "sha256": "0553cabfce1dae59d20f94a95bf9318f2c8518876777582603b747c150eecf1d"
+          "size": 9850,
+          "sha256": "2a500656ae023eb2d6d5e975a2be86f150980d308cfc0c233caf1ddbd7570c66"
         },
         {
           "path": "starter/page/glossary.json",
@@ -296,7 +304,7 @@
           "sha256": "433d66a52f5ec9259468676628f309010a9394cd56aa5f8428d506697702e43f"
         }
       ],
-      "digest": "6b6ba4a870192c36a92fbd3e5e672138754566a7bbfa3b4512b9be80745b655d"
+      "digest": "3f8ff2866fd7bd67c841e60ea4a06f67c17fef1f721ea560a8f39986a6b126a2"
     },
     {
       "ref": {

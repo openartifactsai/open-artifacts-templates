@@ -82,9 +82,16 @@ that are essential to the argument:
    - **Never forge or redraw an author's original chart** with invented numbers; keep the uploaded original image intact
      and list images whose embedded text remains in the source language at handover (only localize/recreate a diagram
      when the person asks).
-5. **Embedded videos:** If the original article embeds a YouTube video, place
-   `![<Translated or original video title>](https://www.youtube.com/watch?v=<ID>)` directly on its own line — Docs
-   renders a playable inline player automatically.
+5. **Videos stay playable**, each at the place it has in the original, with its caption translated under it:
+   - **YouTube:** `![<Translated or original video title>](https://www.youtube.com/watch?v=<ID>)` directly on its own
+     line — Docs renders a playable inline player automatically.
+   - **A video file** (`<video>` with an MP4 or WebM, an X post's `media.videos[]`): download it, upload it with the Docs
+     `upload` action like an image, and embed it as `![<description>](blob/<id>)`. Up to 25 MiB a file: take a smaller
+     rendition when the page offers one.
+   - **Anything else** (a larger file, another player such as Vimeo or Bilibili): the video's still as an image, and a
+     link to the video right under it. Say so at handover.
+   - **A page that is mostly a video:** the player first, then the translation of all the text the page carries with it:
+     description, chapters, and the transcript when the page gives one.
 
 ## 3. Preserving links, hierarchy and formatting
 

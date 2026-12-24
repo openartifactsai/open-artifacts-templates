@@ -10,7 +10,7 @@ commenting and exporting.
 
 | Template | Built on | Makes |
 | --- | --- | --- |
-| [`translate`](types/translate/) | docs, page | A living doc (with original images, TOC & Glossary tab), a faithful animated/interactive web page translation, or a three-view bilingual reader; quick, normal or refined |
+| [`translate`](types/translate/) | docs, page | Auto picks the form from the source: a living doc (with original images, videos, TOC & Glossary tab), or a faithful web page that keeps animations and interactive demos. Or choose one yourself, a three-view bilingual reader included; quick, normal or refined |
 | [`xhs-book-cards`](types/xhs-book-cards/) | design | 6–10 Xiaohongshu knowledge & reading cards (books, podcasts, essays, reports) with 10 1-click switchable palettes, 10 classic layout templates, bespoke diagrams and a closing self-check |
 | [`podcast-digest`](types/podcast-digest/) | docs | Multi-tab Highlights Digest & chaptered speaker Transcript in your preferred language, with video embed, screenshots, charts & diagrams |
 | [`architecture-diagram`](types/architecture-diagram/) | whiteboard, design, page | An architecture diagram from a description, a repository or an old picture: six styles, eight layouts, icons for AWS, Google Cloud, Azure, Kubernetes and networks |

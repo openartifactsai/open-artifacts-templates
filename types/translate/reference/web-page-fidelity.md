@@ -91,7 +91,43 @@ request (`https://...`) for images, fonts, stylesheets, scripts and media.
    - **Fix only real text-fit breaks**: if a translated button, badge, sticky TOC entry or SVG label clips or wraps
      awkwardly, add the smallest targeted rule — never restyle working sections.
 
-## 3. Preserve original animations and interactive demos (5 patterns)
+## 3. Preserve original animations and interactive demos
+
+The motion and the demos are why this source became a page and not a doc. The copy is done when a reader who knows the
+original finds nothing changed but the language.
+
+### The inventory: list every part before porting any
+
+Go through the original from top to bottom in a browser, at desktop width and once at a narrow one, and write one line
+in your notes for each part that moves or answers:
+
+| Note | For example |
+| --- | --- |
+| Where, and what it is | Section 3, attention heat map |
+| What starts it | Page load, scrolling into view, scroll position, hover, click, drag, key press, a timer |
+| Every state, and what changes between them | 5 steps; step 3 dims the other rows and shows the formula |
+| Timing | 600 ms, ease-out, 80 ms between rows, loops every 4 s |
+| Its data and formula | The 12 × 12 matrix in the bundle, softmax with temperature 0.2–2 |
+| What drives it | CSS keyframes, or the script and the function in it |
+
+Start from `capture.json`'s `motion`, but do not stop there: it lists at most 25 figures and 20 hover rules, and it
+cannot see what appears only after a click. Operate every control to each end of its range, and take a picture of each
+state of the original: you compare against them in section 5.
+
+**Bring each part over by the first of these that works:**
+
+1. Its own code, running as it is (Patterns 1, 2 and 4).
+2. Its own code ported to a small module, with the original's constants, data, easing and formulas (Pattern 3).
+3. The same behaviour written from what you measured on the original (states, durations, ranges), only when its code
+   cannot be read. Say so at handover.
+4. A still, with a link to the part on the original, only when it cannot run without the site's server (a live model, an
+   account). Say so at handover.
+
+Never drop a part, merge its steps, shorten its range, swap its data for made-up numbers, or put a fade-in, a screenshot
+or a recording in its place because porting it is long. When there are many, port them in the page's order and go on
+until the list is done.
+
+### Five patterns
 
 Before writing any script, inspect `_agent/capture/capture.json` — specifically `scripts.app` (skip
 `scripts.third_party`) and `motion` (`keyframes`, `hoverSelectors`, `activeAnimations`, `figures`). Handle every
@@ -189,11 +225,16 @@ Never hand over a translated web page without verifying both layout and motion:
    reference screenshots exist) and inspect original vs. translated screens from top to bottom.
 2. **Test interactions:** Exercise key buttons, tabs, diff toggles, sliders and hover cards using `snapshot` with
    `{"clicks": [...]}` and `{"hovers": [...]}`.
-3. **Verify animations move:** On animated heroes and procedural figures, call `snapshot` with
+3. **Close the inventory:** Take the list from section 3 and check each line on the copy against the original's pictures:
+   it starts on the same trigger, passes through every state in the same order and time, gives the same numbers for the
+   same input, and goes back, repeats or replays as the original does. Check controls with the keyboard, and at a narrow
+   width, where the original supports them. A line that differs is a defect to fix, not a note for the handover.
+4. **Verify animations move:** On animated heroes and procedural figures, call `snapshot` with
    `{"scroll": "<selector>", "after_ms": 1200}` (plus `wait_ms` if needed) and confirm `motion.changed === true`.
-4. **Fix every `problems` finding:** Missing local assets, unreferenced captured stylesheets, JS console errors,
+5. **Fix every `problems` finding:** Missing local assets, unreferenced captured stylesheets, JS console errors,
    horizontal scrolling, clipped translated buttons/SVG labels, or any request still going to the original domain.
-5. **Handover transparency:** Note in 1–2 lines which interactive demos & animations were preserved, list any raster
+6. **Handover transparency:** Note in 1–2 lines which interactive demos & animations were preserved, name each one that
+   is a still or was rebuilt from observation, list any raster
    images with untranslated embedded text, and mention any external-link restriction note (while a template-created page
    runs restricted, clicking outbound `https://` links shows "This link can't be opened here" until the person lifts the
    restriction).

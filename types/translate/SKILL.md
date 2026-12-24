@@ -2,7 +2,8 @@
 name: translate
 description: >-
   Translate any web page, X post, thread or Article, blog post, text or document into a commentable translation with a
-  consistent glossary. Supports three formats across docs and page bases: (1) a living Doc (default) preserving
+  consistent glossary. Auto (the default) looks at the source and picks the format; there are three across the docs and
+  page bases: (1) a living Doc, for articles, posts, files and anything whose media are pictures and videos, preserving
   original cover and inline images, links, an automatic TOC for long articles, and a Glossary tab; (2) a faithful Web
   Page copy that preserves the original layout, stylesheets, images, SVGs, fonts, CSS/JS animations and interactive
   demos in place; and (3) a three-view Bilingual Reader page (Translation / Original / Side by side). Three levels:
@@ -34,18 +35,68 @@ the rest:
 When the person specifies an audience ("for engineers", "给普通读者"), write for them; otherwise write for a curious,
 educated reader who does not know the field's insider jargon.
 
-## Choose the right format (3 modes)
+## Choose the right format
 
-Choose `base` (when creating) and mode from the source and the person's intent:
+The start form's **What to make** names the format by its id: `[auto]` (the default), `[translate]` (Mode 1),
+`[translate-web-page]` (Mode 2) or `[translate-reader]` (Mode 3). The last three are the person's choice: follow it. A
+request that names no format is Auto, unless the person's own words settle it ("as a doc", "keep the animations", "side
+by side").
+
+### Auto: look at the source, then choose
+
+Choose from what the source is once rendered, never from its URL, title or site.
+
+1. **Pasted text, a file, or an X post, thread or Article** is a Living Doc. Nothing more to look at.
+2. **Any other web page: see it rendered before you create anything.** Open it in a browser, scroll to the end, and try
+   what looks alive: hover it, click it, drag it, wait on it. The collector in the `page` type's
+   `reference/from-a-page.md` lists the cues in one run (`motion`: `keyframes`, `hoverSelectors`, `activeAnimations`,
+   and each figure's `canvases`, `svgs` and `buttons`). With no browser, read the HTML and its scripts for the same
+   things. Cues only say where to look; what the part does for the reader decides.
+3. **Ask of each part inside the content:** does the reader lose something the author made for them to watch happen, or
+   to try, if it becomes text, a picture or a video?
+
+   | What carries the content | Make |
+   | --- | --- |
+   | Headings, prose, lists, tables, code, pictures, charts that stand still, GIFs, embedded or self-hosted videos, however many | **Living Doc** |
+   | Something the reader operates and that answers: a slider, a simulator, a calculator, a step-through, a playground, a chart to filter or explore | **Faithful Web Page** |
+   | Motion the page itself draws to explain something: an animated diagram, a `<canvas>` or WebGL scene, a figure driven by scrolling | **Faithful Web Page** |
+   | A designed page whose composition is the point: a data story, a visual essay, an interactive launch page | **Faithful Web Page** |
+
+   - One part of the last three kinds is enough: a long article with a single working demo is a Faithful Web Page.
+   - **These do not count**, since a doc loses nothing the author wrote: the site's header, menus and footer; fade-ins
+     on scroll; hover colours on links and cards; a decorative background; a highlighted table of contents; copy
+     buttons, share bars and comment boxes; collapsed sections, tabs of code in several languages and plain picture
+     carousels (a doc shows all of it in order).
+   - **Unsure after looking: a Living Doc.** Do not turn a working demo into a screenshot or a recording to stay in a
+     doc, though: that is the case for a page.
+   - `bilingual` and `level` do not change the choice. Auto never picks the Three-view Reader: that one is for people
+     who ask for it.
+   - The page needs Mode 2 but cannot be captured, not even through a browser handoff: make a Living Doc with a still
+     of each demo and a link to it on the original, and say so.
+4. **Make the one you chose.**
+   - Nothing made yet: create with that base (`base: "docs"` or `base: "page"`).
+   - The start form made the artifact already: it is a doc, made before anyone read the source. Keep it for a Living
+     Doc. For a Faithful Web Page, before you write anything into it, create a new artifact with this template and
+     `base: "page"`, copy the doc's `sources/` folder over when it has one, delete the empty doc
+     (`Artifact {action: "delete", url}`; leave it if that is refused) and give the person the new link. This is the
+     one case for making another artifact, even if the note beside the request says not to.
+   - A `Make it as` line that names one base beside `[auto]`: `base: page` is the person's pick, so follow it.
+     `base: docs` may be only the form's default (older versions of Open Artifacts always write it), so a source that
+     clearly needs a page still gets one.
+5. **Say what you chose and why** in one line at handover, with the way to change it ("Made as a web page, because its
+   four demos are part of the argument; tell me if you would rather have a doc").
+
+### The three modes
 
 | Mode | Base | Use when | Guide |
 | --- | --- | --- | --- |
-| **1. Living Doc** (default) | `docs` | An article, X Article, Substack/blog post, paper, report or file made of headings, prose, lists, links, tables, code and images — especially when the person will read cleanly, collaborate, comment or export (Word, PDF, Markdown). | `reference/docs-layout.md` |
+| **1. Living Doc** | `docs` | An article, X Article, Substack/blog post, paper, report or file made of headings, prose, lists, links, tables, code, images and videos — especially when the person will read cleanly, collaborate, comment or export (Word, PDF, Markdown). | `reference/docs-layout.md` |
 | **2. Faithful Web Page** | `page` | A web page whose **visual layout, CSS/JS animations, interactive demos, widgets, charts or custom design** are part of the reading experience (e.g. an engineering blog with live demos, scroll animations, hover cards or interactive diagrams). **Replace the starter reader completely** with a captured-and-translated copy of the original page. | `reference/web-page-fidelity.md` + `page`'s `reference/from-a-page.md` |
 | **3. Three-view Bilingual Reader** | `page` | The person wants a clean serif reading page with one-click switching between **Translation**, **Original** and **Side-by-side** paragraph-aligned columns (built from the copied `starter/page/` files). | `reference/page-starter.md` |
 
-- If you were given a `docs` artifact for an interactive animated web page (or a `page` artifact for a plain document),
-  mention in one line that the other base fits better and carry on with what you have unless they ask to switch.
+- When the person chose the format and the source fits the other base better (a doc for an interactive animated page, a
+  page for a plain document), mention it in one line and carry on with their choice unless they ask to switch. The same
+  holds under Auto once you have started writing.
 - An X post, thread or Article is a Living Doc (or a Reader when asked), never a Faithful Web Page: copying X's own
   interface would pass the translation off as X.
 - **Critical on `page` base:** Creating a `page` artifact from this template copies `starter/page/index.html` (the
@@ -66,11 +117,14 @@ Choose `base` (when creating) and mode from the source and the person's intent:
      (`Artifact {action: "read", type_url: "open-artifacts://type/page", path: "reference/from-a-page.md"}`) before
      writing a line of HTML. Capture the rendered page via `capture` (or **browser handoff** via `html_file`,
      `collected_file` and `screens_dir` when the site uses Cloudflare/403, login walls or JS/scroll-triggered widgets),
-     mirroring all stylesheets, images, fonts, SVGs, media and app scripts locally.
+     mirroring all stylesheets, images, fonts, SVGs, media and app scripts locally. Then list every animated and
+     interactive part of the original before building (section 3 there, The inventory): that list is what you port and
+     what you check at the end.
    - **Mode 1 (Living Doc) from a URL (including X Articles, Substack, blogs):** Read the full rendered article to the
      very end (scroll through lazy sections in a browser when a site is JS-rendered or behind a wall) — never translate
      only an excerpt. **Download the cover image and every substantive inline image/chart** and upload them into the doc
-     via Docs `upload` (`blob/<id>`), keeping every meaningful hyperlink intact (`reference/docs-layout.md`).
+     via Docs `upload` (`blob/<id>`), keeping every video playable and every meaningful hyperlink intact
+     (`reference/docs-layout.md`).
    - **Mode 3 (Three-view Reader) from a URL:** Read the full article and download every external image into a local
      folder inside the artifact (e.g. `media/fig-01.png`) referenced by relative path — installed page templates run
      restricted (`network: []`) and cannot load external image hosts (`reference/page-starter.md`).
@@ -125,14 +179,17 @@ Choose `base` (when creating) and mode from the source and the person's intent:
    - **Docs:** Run Docs `check` and fix every error/warning; verify cover & inline images uploaded cleanly, Tab 1 is
      renamed, TOC is present on long docs, and zero `pending` blocks remain.
    - **Faithful Web Page:** Run `snapshot` with `compare_capture: true` (or `screens: true`), exercise interactive
-     controls with `hovers` and `clicks`, and **verify animations actually move** with `after_ms` (`motion.changed`);
+     controls with `hovers` and `clicks`, and **verify animations actually move** with `after_ms` (`motion.changed`).
+     Go through the inventory one entry at a time, the copy beside the original, until each one starts, moves and answers
+     as it does there;
      fix every reported problem (broken assets, missing CSS, console errors, horizontal overflow, clipped labels, or
      lingering requests to the original site).
    - **Three-view Reader:** Run `snapshot` in both default and side-by-side views (and check dark scheme / glossary) to
      confirm local images load and nothing overflows.
 
-8. **Hand over concisely** in 2–4 lines: source, language pair, format & level, glossary count, what animations/demos
-   or images came over (and any images whose embedded text stayed in the original language), how the source was
+8. **Hand over concisely** in 2–4 lines: source, language pair, format (under Auto, why this one) & level, glossary
+   count, what animations/demos or images came over, any that did not or that behave differently from the original (and
+   any images whose embedded text stayed in the original language), how the source was
    fetched when it was not a plain fetch or something is missing (a whole thread from a later post's link, a paywalled
    preview), and the artifact link. At `normal` level, offer a refined pass ("reply *refine* to review and polish
    it").
@@ -203,8 +260,8 @@ Choose `base` (when creating) and mode from the source and the person's intent:
 | Read | When |
 | --- | --- |
 | `reference/fetching-urls.md` | **Any URL source:** X posts, threads and Articles through the FxTwitter API; site shortcuts (GitHub, arXiv, PDF links, WeChat); the fetch ladder (direct → CDP browser → browser extension → `defuddle.md` / `r.jina.ai` / Firecrawl → ask); which URLs must not go to hosted services; the completeness check |
-| `reference/docs-layout.md` | **Mode 1 (Living Doc):** multi-tab skeleton (`译文` + `术语表`), cover & inline image uploads, automatic `toc`, links, bilingual vs monolingual layout, sourcing X Articles & files |
-| `reference/web-page-fidelity.md` | **Mode 2 (Faithful Web Page):** capturing live/anti-bot pages (browser handoff + extension stripping), preserving CSS/JS animations & interactive demos from `scripts.app`, locale font overrides, top attribution bar, optional bilingual toggle & glossary, and `snapshot` motion QA |
+| `reference/docs-layout.md` | **Mode 1 (Living Doc):** multi-tab skeleton (`译文` + `术语表`), cover & inline image uploads, playable videos, automatic `toc`, links, bilingual vs monolingual layout, sourcing X Articles & files |
+| `reference/web-page-fidelity.md` | **Mode 2 (Faithful Web Page):** capturing live/anti-bot pages (browser handoff + extension stripping), the inventory of animated & interactive parts, preserving them from `scripts.app`, locale font overrides, top attribution bar, optional bilingual toggle & glossary, and `snapshot` motion QA |
 | `reference/page-starter.md` | **Mode 3 (Three-view Reader):** `.seg`, shared `.seg.media` / `.seg.code`, outline, three views, local `media/` and `glossary.json` |
 | `reference/workflow.md` | Source completeness check, analysis brief, helper brief for long sources, refined review/polish and final QA checklist |
 | `reference/glossary-en-zh.md` | Translating English → Chinese: high-frequency AI, software and business terms that are easy to mistranslate |

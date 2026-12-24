@@ -135,9 +135,13 @@ Read the draft side by side against the original, paragraph by paragraph. Log is
 - **Mode 1 — Living Doc (`docs`):**
   - [ ] Tab 1 renamed in target language (never `Tab 1`); `术语表` / `Glossary` tab present (`normal`/`refined`) with
         `display.tabsLocation: "left"`.
-  - [ ] Cover image and all substantive inline figures downloaded and uploaded as `blob/<id>` in exact reading order.
+  - [ ] Cover image and all substantive inline figures downloaded and uploaded as `blob/<id>` in exact reading order;
+        every video plays in place, or shows its still with a link.
   - [ ] Automatic `toc` block included for long articles (4+ `##` sections).
   - [ ] All meaningful inline links preserved; Docs `check` passes with zero errors and no leftover `pending` blocks.
+- **Auto:**
+  - [ ] The format was chosen after seeing the source rendered, no working demo was flattened to stay in a doc, no empty
+        artifact is left behind, and the handover says which format and why.
 - **Mode 2 — Faithful Web Page (`page`):**
   - [ ] Starter reader replaced completely; built from `_agent/capture/source.html` and `assets/css/` with
         `locale-overrides.css` (target font fallbacks appended *after* original families + slim attribution bar) and
@@ -145,6 +149,8 @@ Read the draft side by side against the original, paragraph by paragraph. Log is
   - [ ] Every original CSS animation, hover state, scroll trigger, `<canvas>`/`<svg>` motion, `<video>` and interactive
         widget works in `app.js` using exact constants/data from `scripts.app`, with all UI/dynamic strings translated
         and `prefers-reduced-motion` + off-screen pause handled.
+  - [ ] Every line of the inventory (`reference/web-page-fidelity.md`, section 3) checked against the original: same
+        trigger, states, timing and numbers; each part that is a still or was rebuilt from observation named at handover.
   - [ ] `snapshot` checked with `compare_capture: true` (or `screens: true`), `hovers` / `clicks`, and `after_ms`
         confirming `motion.changed === true`, zero `problems` and zero requests to the original host.
 - **Mode 3 — Three-view Reader (`page`):**

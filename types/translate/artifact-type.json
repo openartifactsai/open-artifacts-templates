@@ -3,9 +3,9 @@
   "uid": "7009ef5d-8bf6-4e77-ac58-13d011a1b262",
   "name": "Translate",
   "title": "Translate (living doc, animated web page, or bilingual reader)",
-  "version": "2.1.1",
-  "description": "Turn any web page, X post, thread or Article, blog post, text or document into a commentable translation with a consistent glossary. Works three ways: (1) Living Doc (default) preserving headings, links, cover and inline images, automatic TOC for long articles, and a separate Glossary tab; (2) Faithful Web Page capturing the original layout, stylesheets, images, SVGs, fonts, CSS/JS animations and interactive demos and translating them in place; (3) Three-view Bilingual Reader (Translation / Original / Side by side). Quick, normal or refined.",
-  "summary": "Translate any article, interactive web page, text or file into a living doc (with images, TOC and glossary tab), a faithful animated web page, or a three-view bilingual reader.",
+  "version": "2.2.0",
+  "description": "Turn any web page, X post, thread or Article, blog post, text or document into a commentable translation with a consistent glossary. Auto looks at the source and picks the form: a doc for articles, posts, files and videos, a web page when animation or interaction carries the content. Or choose one of three: (1) Living Doc preserving headings, links, cover and inline images, automatic TOC for long articles, and a separate Glossary tab; (2) Faithful Web Page capturing the original layout, stylesheets, images, SVGs, fonts, CSS/JS animations and interactive demos and translating them in place; (3) Three-view Bilingual Reader (Translation / Original / Side by side). Quick, normal or refined.",
+  "summary": "Translate any article, interactive web page, text or file into a living doc (with images, TOC and glossary tab), a faithful animated web page, or a three-view bilingual reader. Auto picks the one that fits.",
   "artifactTitle": "Untitled translation",
   "icon": { "file": "icon.svg" },
   "skill": "SKILL.md",
@@ -80,6 +80,11 @@
   ],
   "templates": [
     {
+      "id": "auto",
+      "name": "Auto (doc; web page if interactive)",
+      "prompt": "Translate {{source}} into {{to}} in the form that fits it. Look at the source as rendered before choosing. A living doc (base docs) for articles, posts, files and anything whose media are pictures and videos: headings, links, images and videos kept, a table of contents when long, a Glossary tab. A faithful web page (base page) when animation, interactive demos or a designed layout carry content a doc cannot express: the original's layout, styles, animations and interactions kept working as they do there, with a source line and glossary.json.{{#bilingual}} Keep the original alongside the translation.{{/bilingual}} Level: {{level}}."
+    },
+    {
       "id": "translate",
       "name": "Translate as a doc (articles, posts, files)",
       "base": "docs",
@@ -114,8 +119,8 @@
     "zh-CN": {
       "name": "翻译",
       "title": "翻译（文档、原样动画网页或双语对照阅读页）",
-      "description": "把网址、X 推文与 Thread、X 长文、交互式技术博客、文字或文档翻成可以逐段评论修改的译文，术语表跟着作品走。支持三种形态：（1）可编辑文档（默认）：完整保留封面与正文配图、原文超链接、长文自动目录，并单设「术语表」标签页，可选逐段双语交替；（2）原样网页译版：抓取原网页并原地翻译，完整保留排版、样式、图片、SVG、字体以及原始 CSS/JS 动画与交互演示，附顶部译文说明条与 glossary.json；（3）三视图双语阅读页：支持译文、原文、左右并排对照一键切换。提供快速、普通、精翻三档。",
-      "summary": "将文章、带动画交互的网页、长帖或文件翻译为图文文档（含目录与术语表）、原样动画网页或三视图双语阅读页。",
+      "description": "把网址、X 推文与 Thread、X 长文、交互式技术博客、文字或文档翻成可以逐段评论修改的译文，术语表跟着作品走。选「自动」时先看原文再决定形态：文章、长帖、文件和视频做成文档，靠动画或交互来表达的做成网页。也可以自己选定一种：（1）可编辑文档：完整保留封面与正文配图、原文超链接、长文自动目录，并单设「术语表」标签页，可选逐段双语交替；（2）原样网页译版：抓取原网页并原地翻译，完整保留排版、样式、图片、SVG、字体以及原始 CSS/JS 动画与交互演示，附顶部译文说明条与 glossary.json；（3）三视图双语阅读页：支持译文、原文、左右并排对照一键切换。提供快速、普通、精翻三档。",
+      "summary": "将文章、带动画交互的网页、长帖或文件翻译为图文文档（含目录与术语表）、原样动画网页或三视图双语阅读页，也可以按原文自动选择。",
       "artifactTitle": "未命名译文",
       "gallery": {
         "title": "把文章或带动画交互的网页变成可批注的精良译文",
@@ -156,6 +161,7 @@
         }
       },
       "templates": {
+        "auto": { "name": "自动（文档优先，动画交互用网页）" },
         "translate": { "name": "翻译为文档（文章、长帖、文件）" },
         "translate-web-page": { "name": "翻译网页（保留原样、动画与交互演示）" },
         "translate-reader": { "name": "双语对照阅读页（译文 / 原文 / 并排对照）" }

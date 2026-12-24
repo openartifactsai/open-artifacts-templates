@@ -8,7 +8,7 @@
 
 | 模板 | 基于 | 做出来的是 |
 | --- | --- | --- |
-| [`translate`](types/translate/) | docs、page | 支持图文多标签页文档（保留配图、自动目录与术语表）、保留原始动效与交互的原样网页译版，或三视图双语阅读页；快翻、普通、精翻三档 |
+| [`translate`](types/translate/) | docs、page | 默认按原文自动选形态：图文多标签页文档（保留配图、视频、自动目录与术语表），或保留原始动效与交互的原样网页译版；也可以自己选定，包括三视图双语阅读页；快翻、普通、精翻三档 |
 | [`xhs-book-cards`](types/xhs-book-cards/) | design | 6–10 张小红书精读知识卡（支持拆书、播客、长文与研报）：内置 10 套一键切换配色、10 套经典版式（杂志、报刊、VS 对比、金句、四格、导图、手账）及专属图解 |
 | [`podcast-digest`](types/podcast-digest/) | docs | 按偏好语言生成的多标签页播客精华摘要与分章节精编文稿，内置视频嵌入、关键截图与内容图表 |
 | [`architecture-diagram`](types/architecture-diagram/) | whiteboard、design、page | 根据描述、代码仓库或旧图画出的架构图：六套样式、八种布局，带 AWS、Google Cloud、Azure、Kubernetes 和网络设备图标 |
