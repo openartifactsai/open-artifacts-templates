@@ -1,11 +1,11 @@
 ---
 name: xhs-book-cards
 description: >-
-  Turn a book, podcast interview, longform essay, paper, industry report, or personal notes into 6 to 10 high-value 3:4
-  portrait cards (1080 × 1440) for Xiaohongshu (RED) or X on a design canvas, backed by 10 1-click switchable palettes
-  (Tweaks panel enum switcher across 5 editorial papers + vintage newsprint, Swiss red-black, matcha journal, modern
-  cobalt, and dark obsidian gold) and 10 classic Xiaohongshu layout templates. Built from first principles with bespoke
-  conceptual diagrams and automated 1080×1440 visual/layout QC.
+  Turn a book, podcast interview, longform essay, paper, industry report, or personal notes into a tailored series of
+  high-value 3:4 portrait cards (1080 × 1440) for Xiaohongshu (RED) or X on a design canvas, backed by 10 1-click
+  switchable palettes (Tweaks panel enum switcher across 5 editorial papers + vintage newsprint, Swiss red-black, matcha
+  journal, modern cobalt, and dark obsidian gold) and 10 classic Xiaohongshu layout templates. Built from first
+  principles with bespoke conceptual diagrams and automated 1080×1440 visual/layout QC.
 ---
 
 # Knowledge & Book Cards for Xiaohongshu (Multi-Layout Editorial Studio)
@@ -51,7 +51,7 @@ either.
 When base `design` guidelines focus on interactive app UI screens, follow these three explicit rules for this editorial
 card template:
 
-- **Batch authoring before centralized QC**: Design the entire 6–10 card blueprint upfront, write the cards cleanly in
+- **Batch authoring before centralized QC**: Design the full card blueprint upfront, write the cards cleanly in
   batches, then run `design check` + the single-card `1080 × 1440` render & DOM audit (`reference/qc-guide.md`) across
   all cards before visually inspecting every PNG. Do not stop after each individual card for chat round-trips.
 - **Square-cornered editorial rule bars**: Base `design/reference/craft.md` bans rounded SaaS cards with thick colored
@@ -70,9 +70,13 @@ Ask only for what is missing, in one round, and use the defaults for the rest:
 | --- | --- | --- |
 | `book` | (required) | Book + author, podcast episode + guest, longform essay, paper, or report title. |
 | `material` | none | Transcript, notes, highlights, chapters, web address, file, or screenshots. |
-| `count` | 6 | Number of cards: 6 (3×2 grid, ideal for Xiaohongshu saves), 8 (4×2), or 10 (5×2). |
+| `count` | auto | Number of cards. When omitted or `auto`, judge how many cards the material truly merits (typically 4–10 cards: e.g. 4–5 for a short essay or focused note, 6 for a standard breakdown, 8–10 for an expansive book, multi-hour podcast, or dense report — never pad thin material or cram dense material). Honor an explicit number whenever the person picks or asks for one. |
 | `layout` | auto | Pacing archetype: `auto` (free mix of the 10 layouts), `magazine`, `broadsheet`, `swiss-grid`, or `journal`. |
 | `style` | auto | Palette: `auto`, `navy`, `terracotta`, `forest`, `slate`, `plum`, `kraft`, `swiss`, `matcha`, `cobalt`, or `obsidian`. |
+
+When no start prompt (`What to make`) is specified, infer from `book` and `material` whether you are breaking down a
+book, distilling a podcast/essay/report, or turning the person's own notes into cards (preserving their insights and
+quoting only what their notes quote).
 
 Write in the language the person writes to you in (Simplified Chinese when the request is in Chinese or unspecified).
 Set `lang` on every `<html lang="...">` to match. When adapting a foreign-language book, podcast, essay, or paper into
@@ -113,13 +117,14 @@ A new canvas starts cleanly with three pages in `project/canvas.json` (and every
    - **Palette & layout mode**: pick 1 of the 10 palettes (`reference/styles.md`) and choose the deck pacing (`magazine`,
      `broadsheet`, `swiss-grid`, `journal`, or `auto` custom mix) that honors the material. For `auto`, decide Page 01
      cover style (`Main` editorial masthead for hardcore bookmark depth vs `layout-book-cover` dossier for broad CTR).
-   - **Card-by-card blueprint**: for each card (`01` to `06`/`08`/`10`), choose which of the 10 built-in layout
+   - **Card-by-card blueprint**: decide the card count from the material's real depth when `count` is not specified (or
+     honor the exact count the person chose), then for each card (`01` to `N`), choose which of the 10 built-in layout
      templates to adapt (mixing dense spreads with at least 1–2 visual breathers), assign sections, specify a **distinct
      bespoke conceptual diagram** for every visual slot (zero repeated geometry across the deck!), and decide the
      concrete closing tool.
 3. **Write the finished cards onto the `cards` page under `project/`.**
    - Keep `Main.dc.html` as Card 01 (whether adapted from the editorial masthead or the dossier cover), and name
-     subsequent cards `02-<slug>.dc.html`, `03-<slug>.dc.html`, …, up to `06-closing.dc.html` (or `08-…` / `10-…`).
+     subsequent cards `02-<slug>.dc.html`, `03-<slug>.dc.html`, …, up to `N-closing.dc.html`.
    - **Keep the `layouts` gallery (`layout-*.dc.html`) and `styles` board (`Styles.dc.html`) intact on their own pages**
      (unless the user asks for a minimal single-page canvas) so the user can browse alternative layouts and palettes
      right inside the canvas and ask to restyle or swap any card.

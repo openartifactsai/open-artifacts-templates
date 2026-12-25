@@ -3,9 +3,9 @@
   "uid": "06b397de-6b33-4aee-a95d-4d1050789029",
   "name": "Knowledge & book cards for Xiaohongshu",
   "title": "Knowledge & book cards for Xiaohongshu (Editorial Studio)",
-  "version": "2.5.1",
-  "description": "6 to 10 bookmark-worthy Xiaohongshu (RED) or X editorial cards (1080 × 1440) from a book, podcast, longform essay, paper, or report on a design canvas. Backed by 10 curated switchable palettes (1-click Tweaks panel switching across 5 editorial papers + vintage broadsheet, Swiss red-black, matcha journal, modern cobalt, and dark obsidian gold) and 10 classic Xiaohongshu layout templates arranged cleanly on their own studio pages. Built from first principles with bespoke conceptual diagrams, automated 1080×1440 layout QC, and ready-to-export PNGs.",
-  "summary": "Give a book, podcast, article, paper, or your notes; get 6–10 Xiaohongshu cards with 10 1-click switchable palettes, 10 layout templates, bespoke diagrams and a closing self-check.",
+  "version": "2.6.0",
+  "description": "Bookmark-worthy Xiaohongshu (RED) or X editorial cards (1080 × 1440) from a book, podcast, longform essay, paper, or report on a design canvas—card count, layout pacing, and palette matched automatically to the material or pinned by hand. Backed by 10 curated switchable palettes (1-click Tweaks panel switching across 5 editorial papers + vintage broadsheet, Swiss red-black, matcha journal, modern cobalt, and dark obsidian gold) and 10 classic Xiaohongshu layout templates arranged cleanly on their own studio pages. Built from first principles with bespoke conceptual diagrams, automated 1080×1440 layout QC, and ready-to-export PNGs.",
+  "summary": "Give a book, podcast, article, paper, or your notes; get tailored Xiaohongshu cards with 10 1-click switchable palettes, 10 layout templates, bespoke diagrams and a closing self-check.",
   "artifactTitle": "Untitled editorial field guide",
   "icon": { "file": "icon.svg" },
   "skill": "SKILL.md",
@@ -53,42 +53,39 @@
       "id": "count",
       "label": "Cards",
       "type": "select",
-      "options": ["6", "8", "10"],
-      "default": "6",
-      "help": "6 cards (3×2 grid) is the sweet spot for Xiaohongshu completion and saves; choose 8 (4×2) or 10 (5×2) for expansive works."
+      "options": ["4", "6", "8", "10"],
+      "help": "Auto picks the card count to fit the material's depth; or choose a fixed count (4, 6, 8, or 10)."
     },
     {
       "id": "layout",
       "label": "Layout style",
       "type": "select",
-      "options": ["auto", "magazine", "broadsheet", "swiss-grid", "journal"],
-      "default": "auto",
+      "options": ["magazine", "broadsheet", "swiss-grid", "journal"],
       "help": "Auto freely mixes the 10 built-in layouts to match the source; or lock into editorial magazine spreads, vintage broadsheet, Swiss high-contrast grid, or airy reading journal."
     },
     {
       "id": "style",
       "label": "Palette",
       "type": "select",
-      "options": ["auto", "navy", "terracotta", "forest", "slate", "plum", "kraft", "swiss", "matcha", "cobalt", "obsidian"],
-      "default": "auto",
-      "help": "10 curated palettes (1-click switchable in each card's Tweaks panel); auto matches the source's temperament."
+      "options": ["navy", "terracotta", "forest", "slate", "plum", "kraft", "swiss", "matcha", "cobalt", "obsidian"],
+      "help": "10 curated palettes (1-click switchable in each card's Tweaks panel); Auto matches the source's temperament."
     }
   ],
   "templates": [
     {
       "id": "book-cards",
       "name": "Break a book down into Xiaohongshu reading cards",
-      "prompt": "Make a {{count}}-card Xiaohongshu editorial guide breaking down {{book}}{{#material}}, drawing on {{material}}{{/material}}, layout: {{layout}}, palette: {{style}}. Think from first principles about the source's own architecture, pick and adapt the best layouts from the 10 built-in templates, keep 1-click palette switching enabled on every card, draw bespoke conceptual diagrams, and verify every 1080×1440 card."
+      "prompt": "Make a Xiaohongshu editorial guide breaking down {{book}}{{#count}} ({{count}} cards){{/count}}{{#material}}, drawing on {{material}}{{/material}}{{#layout}}, layout: {{layout}}{{/layout}}{{#style}}, palette: {{style}}{{/style}}. Think from first principles about the source's own architecture, pick and adapt the best layouts from the 10 built-in templates, keep 1-click palette switching enabled on every card, draw bespoke conceptual diagrams, and verify every 1080×1440 card."
     },
     {
       "id": "source-to-cards",
       "name": "Turn a podcast, essay or report into Xiaohongshu cards",
-      "prompt": "Turn {{book}}{{#material}} ({{material}}){{/material}} into a {{count}}-card Xiaohongshu knowledge carousel (layout: {{layout}}, palette: {{style}}). Extract first-principles mental models, vivid real cases, bespoke diagrams, and a closing self-check—never generic bullet summaries."
+      "prompt": "Turn {{book}}{{#material}} ({{material}}){{/material}} into a Xiaohongshu knowledge carousel{{#count}} ({{count}} cards){{/count}}{{#layout}}, layout: {{layout}}{{/layout}}{{#style}}, palette: {{style}}{{/style}}. Extract first-principles mental models, vivid real cases, bespoke diagrams, and a closing self-check—never generic bullet summaries."
     },
     {
       "id": "notes-to-cards",
       "name": "Turn my notes into Xiaohongshu cards",
-      "prompt": "Turn my notes on {{book}}{{#material}} ({{material}}){{/material}} into a {{count}}-card Xiaohongshu editorial guide (layout: {{layout}}, palette: {{style}}), preserving my insights and quoting only what my notes quote."
+      "prompt": "Turn my notes on {{book}}{{#material}} ({{material}}){{/material}} into a Xiaohongshu editorial guide{{#count}} ({{count}} cards){{/count}}{{#layout}}, layout: {{layout}}{{/layout}}{{#style}}, palette: {{style}}{{/style}}, preserving my insights and quoting only what my notes quote."
     }
   ],
   "gallery": {
@@ -107,7 +104,7 @@
     "zh-CN": {
       "name": "小红书精读知识卡",
       "title": "小红书精读知识卡（拆书 · 播客 · 长文｜十配色十版式）",
-      "description": "把一本书、一期深度播客、一篇长文或行业研报拆成 6 到 10 张值得收藏转发的小红书 3:4 精读卡片（1080 × 1440）。内置 10 套可在 Tweaks 面板一键切换的精选配色（5 套编辑部纸本 + 复古旧报、瑞士黑白红、抹茶手账、现代钴蓝、暗夜鎏金）与 10 套经典版式模板（杂志刊头、双栏导图、通栏全景、终页双层诊断、内容档案封面、VS 对比、大字金句、瑞士四格、单页思维导图、方格手账）。拒绝模板化套词与套图，可在设计画布直接改字换色并导出高清 PNG。",
+      "description": "把一本书、一期深度播客、一篇长文或行业研报拆成值得收藏转发的小红书 3:4 精读卡片（1080 × 1440），页数、版式与配色默认按内容体量与气质自动匹配，也可手动指定。内置 10 套可在 Tweaks 面板一键切换的精选配色（5 套编辑部纸本 + 复古旧报、瑞士黑白红、抹茶手账、现代钴蓝、暗夜鎏金）与 10 套经典版式模板（杂志刊头、双栏导图、通栏全景、终页双层诊断、内容档案封面、VS 对比、大字金句、瑞士四格、单页思维导图、方格手账）。拒绝模板化套词与套图，可在设计画布直接改字换色并导出高清 PNG。",
       "summary": "内置 10 套一键切换配色与 10 套经典小红书精读版式，支持拆书、播客、长文与研报，定制专属图解、具象案例与实战自检表。",
       "artifactTitle": "未命名精读拆解",
       "gallery": {
@@ -128,14 +125,13 @@
         },
         "count": {
           "label": "页数",
-          "help": "6 页（3×2 网格）最适合小红书完读与收藏；大部头或深度访谈可选 8 页（4×2）或 10 页（5×2）。",
-          "options": { "6": "6 页（精炼深度版 · 3×2）", "8": "8 页（完整展开版 · 4×2）", "10": "10 页（大部头全览 · 5×2）" }
+          "help": "自动模式会按内容体量自行决定页数；也可手动指定固定页数。",
+          "options": { "4": "4 页（轻量速读 · 2×2）", "6": "6 页（精炼深度 · 3×2）", "8": "8 页（完整展开 · 4×2）", "10": "10 页（大部头全览 · 5×2）" }
         },
         "layout": {
           "label": "版式流派",
           "help": "自动模式会按内容特点自由混搭 10 套内置版式；也可指定固定流派。",
           "options": {
-            "auto": "自动（按内容气质混搭最优版式）",
             "magazine": "深度杂志折页（双栏/通栏高密度导图）",
             "broadsheet": "复古报刊特刊（档案封面 + 金句海报 + 深度拆解）",
             "swiss-grid": "瑞士网格干货（VS 对比 + 四格模型 + 思维导图）",
@@ -144,9 +140,8 @@
         },
         "style": {
           "label": "刊物配色",
-          "help": "10 套内置精选配色（画布「配色库 Styles」页可全览，且每张卡支持在 Tweaks 面板一键切换），自动模式按内容气质匹配。",
+          "help": "10 套内置精选配色（画布「配色库 Styles」页可全览，且每张卡支持在 Tweaks 面板一键切换）；自动模式按内容气质匹配。",
           "options": {
-            "auto": "自动（按内容气质匹配）",
             "navy": "典雅墨蓝（写作 / 战略 / 经济 / 深度非虚构）",
             "terracotta": "砖红版画（历史 / 商业叙事 / 深度人物）",
             "forest": "深松墨绿（心理 / 科学 / 认知系统）",

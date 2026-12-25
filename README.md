@@ -11,7 +11,7 @@ commenting and exporting.
 | Template | Built on | Makes |
 | --- | --- | --- |
 | [`translate`](types/translate/) | docs, page | Auto picks the form from the source: a living doc (with original images, videos, TOC & Glossary tab), or a faithful web page that keeps animations and interactive demos. Or choose one yourself, a three-view bilingual reader included; quick, normal or refined |
-| [`xhs-book-cards`](types/xhs-book-cards/) | design | 6–10 Xiaohongshu knowledge & reading cards (books, podcasts, essays, reports) with 10 1-click switchable palettes, 10 classic layout templates, bespoke diagrams and a closing self-check |
+| [`xhs-book-cards`](types/xhs-book-cards/) | design | Tailored Xiaohongshu knowledge & reading cards (books, podcasts, essays, reports) with 10 1-click switchable palettes, 10 classic layout templates, bespoke diagrams and a closing self-check |
 | [`podcast-digest`](types/podcast-digest/) | docs | Multi-tab Highlights Digest & chaptered speaker Transcript in your preferred language, with video embed, screenshots, charts & diagrams |
 | [`architecture-diagram`](types/architecture-diagram/) | whiteboard, design, page | An architecture diagram from a description, a repository or an old picture: six styles, eight layouts, icons for AWS, Google Cloud, Azure, Kubernetes and networks |
 | [`explainer-video`](types/explainer-video/) | motion | A narrated explainer video of 30 seconds to two minutes, wide or vertical, about a concept, an article, a paper or the news: the voice-over recorded first, pictures that land on its words, captions, a score, a cover frame and the text to post; seven tellings, eight looks |

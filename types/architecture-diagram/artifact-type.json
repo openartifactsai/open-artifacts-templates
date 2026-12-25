@@ -3,7 +3,7 @@
   "uid": "9274fbd3-11a9-46b3-824e-05a16f52c276",
   "name": "Architecture diagram",
   "title": "Architecture diagrams: cloud, microservices, data, AI and networks",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Draws a software or infrastructure architecture diagram from a description, a code repository, a design document or a picture of an old diagram. It models the system first (components, connections, where each runs, the question the diagram answers), then picks one of eight layouts (layered, pipeline, hub, nested cloud boundaries, event-driven, network topology, sequence, before and after) and one of six styles (clean, dark, cloud, C4, sketch, mono), and draws it with 212 original icons for generic components, network devices, AWS, Google Cloud, Azure and Kubernetes, labelled arrows, numbered steps and a legend. Made on a whiteboard to edit and comment on together (the default), on a design canvas for a polished picture to export as PNG, SVG or PDF, or as an interactive page where readers trace connections and step through the flow.",
   "summary": "Describe a system, point at a repository or upload an old diagram; get a clean architecture diagram with icons, labelled arrows, numbered steps and a legend, on a whiteboard, a canvas or a page.",
   "artifactTitle": "Untitled architecture",
@@ -44,25 +44,22 @@
       "id": "kind",
       "label": "Kind of diagram",
       "type": "select",
-      "options": ["auto", "cloud", "microservices", "data", "ai", "network", "kubernetes", "flow"],
-      "default": "auto",
-      "help": "Picks the first layout to try: nested boundaries for cloud and Kubernetes, a pipeline for data, a tree for networks, a sequence for a request flow."
+      "options": ["cloud", "microservices", "data", "ai", "network", "kubernetes", "flow"],
+      "help": "Auto picks the layout from the system's shape; or choose a specific architecture domain."
     },
     {
       "id": "style",
       "label": "Style",
       "type": "select",
-      "options": ["auto", "clean", "dark", "cloud", "c4", "sketch", "mono"],
-      "default": "auto",
-      "help": "Clean for explaining, dark for engineering decks, cloud for AWS/GCP/Azure, C4 for the C4 model, sketch for early ideas, mono for print."
+      "options": ["clean", "dark", "cloud", "c4", "sketch", "mono"],
+      "help": "Auto picks by context and design system; or choose clean, dark, cloud, C4, sketch, or mono."
     },
     {
       "id": "detail",
       "label": "Detail",
       "type": "select",
       "options": ["overview", "detailed"],
-      "default": "overview",
-      "help": "Overview fits the system on one screen; detailed shows every component with its technology, protocols and ports."
+      "help": "Auto judges detail level from the material (overview for large systems, detailed when specs/ports are given); or choose overview or detailed."
     }
   ],
   "templates": [
@@ -70,31 +67,31 @@
       "id": "editable",
       "name": "Draw it on a whiteboard to edit together",
       "base": "whiteboard",
-      "prompt": "Draw an architecture diagram of {{system}} on a whiteboard (kind: {{kind}}, style: {{style}}, detail: {{detail}}): one card per component with its icon, boundaries for where each runs, every arrow labelled with what travels along it, the main flow numbered, and a legend. Tell me what you assumed and what is still open."
+      "prompt": "Draw an architecture diagram of {{system}} on a whiteboard{{#kind}} (kind: {{kind}}){{/kind}}{{#style}} (style: {{style}}){{/style}}{{#detail}} (detail: {{detail}}){{/detail}}: one card per component with its icon, boundaries for where each runs, every arrow labelled with what travels along it, the main flow numbered, and a legend. Tell me what you assumed and what is still open."
     },
     {
       "id": "polished",
       "name": "A polished diagram for docs and slides",
       "base": "design",
-      "prompt": "Draw a polished architecture diagram of {{system}} on a design canvas (kind: {{kind}}, style: {{style}}, detail: {{detail}}), ready to export as PNG, SVG or PDF for a document or a slide: icons, labelled arrows, numbered steps with a short step list, and a legend."
+      "prompt": "Draw a polished architecture diagram of {{system}} on a design canvas{{#kind}} (kind: {{kind}}){{/kind}}{{#style}} (style: {{style}}){{/style}}{{#detail}} (detail: {{detail}}){{/detail}}, ready to export as PNG, SVG or PDF for a document or a slide: icons, labelled arrows, numbered steps with a short step list, and a legend."
     },
     {
       "id": "explainer",
       "name": "An interactive explainer page",
       "base": "page",
-      "prompt": "Make an interactive page that explains the architecture of {{system}} (kind: {{kind}}, style: {{style}}, detail: {{detail}}): the diagram with icons and labelled arrows, hover a component to trace its connections, step through the main flow, and short cards on the key parts and decisions."
+      "prompt": "Make an interactive page that explains the architecture of {{system}}{{#kind}} (kind: {{kind}}){{/kind}}{{#style}} (style: {{style}}){{/style}}{{#detail}} (detail: {{detail}}){{/detail}}: the diagram with icons and labelled arrows, hover a component to trace its connections, step through the main flow, and short cards on the key parts and decisions."
     },
     {
       "id": "redraw",
       "name": "Redraw a diagram from a picture or a sketch",
       "base": "whiteboard",
-      "prompt": "Redraw the diagram in {{system}} as an editable architecture diagram on a whiteboard (style: {{style}}), keeping every component, connection and label it shows; mark anything unreadable as a question instead of guessing."
+      "prompt": "Redraw the diagram in {{system}} as an editable architecture diagram on a whiteboard{{#style}} (style: {{style}}){{/style}}, keeping every component, connection and label it shows; mark anything unreadable as a question instead of guessing."
     },
     {
       "id": "compare",
       "name": "Compare the current and the proposed architecture",
       "base": "whiteboard",
-      "prompt": "Draw {{system}} as two architectures side by side on the same skeleton, the current one and the proposed one (style: {{style}}, detail: {{detail}}): highlight what the proposal adds, fade what it removes, and say under each what changes and why."
+      "prompt": "Draw {{system}} as two architectures side by side on the same skeleton, the current one and the proposed one{{#style}} (style: {{style}}){{/style}}{{#detail}} (detail: {{detail}}){{/detail}}: highlight what the proposal adds, fade what it removes, and say under each what changes and why."
     }
   ],
   "gallery": {
@@ -128,9 +125,8 @@
         },
         "kind": {
           "label": "图的类型",
-          "help": "决定先试哪种布局：云和 Kubernetes 用嵌套边界，数据用流水线，网络用拓扑树，请求流程用时序图。",
+          "help": "自动会按系统结构挑选合适布局；也可指定架构类型。",
           "options": {
-            "auto": "自动",
             "cloud": "云部署（AWS / GCP / Azure）",
             "microservices": "微服务",
             "data": "数据管道",
@@ -142,9 +138,8 @@
         },
         "style": {
           "label": "样式",
-          "help": "清爽适合讲解，暗色适合技术分享，云厂商适合 AWS/GCP/Azure，C4 按 C4 模型，手绘适合早期方案，黑白适合打印。",
+          "help": "自动会按使用场景和设计系统挑选样式；也可指定清爽、暗色、云厂商、C4、手绘或黑白。",
           "options": {
-            "auto": "自动",
             "clean": "清爽（讲解风）",
             "dark": "暗色蓝图",
             "cloud": "云厂商",
@@ -155,7 +150,7 @@
         },
         "detail": {
           "label": "详略",
-          "help": "概览一屏讲清整个系统；详细画出每个组件和它的技术、协议、端口。",
+          "help": "自动会按素材详略决定信息密度（大系统优先概览，给了具体协议与端口则展开细节）；也可指定概览或详细。",
           "options": { "overview": "概览", "detailed": "详细" }
         }
       },

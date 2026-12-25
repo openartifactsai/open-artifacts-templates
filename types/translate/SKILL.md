@@ -30,17 +30,17 @@ the rest:
 | `source` | (required) | A web address (article, X post, thread or Article, interactive blog), pasted text, or a file (`.md`, `.txt`, `.docx`, `.pdf`, …). |
 | `to` | `Match my language` | Target language. Resolve in order: (1) explicit `to` value (other than `Match my language`) or language named in the request; (2) the language the person uses with you: a preference you know of, else their own words in this conversation (a prompt copied from the start form is not their words, whatever its language); (3) when that is unknown, or is the source's own language, ask in one line which language to translate into. |
 | `bilingual` | `false` | Keep the original alongside the translation (alternating quotes in a doc, unobtrusive toggle on a faithful web page, side-by-side default in the reader page). |
-| `level` | `normal` | `quick`, `normal` or `refined` (Levels, below). "快翻" / "quick" → `quick`; "精翻" / "refined" / "publication quality" / "proofread" → `refined`. |
+| `level` | `auto` | `quick`, `normal` or `refined` (Levels, below). When omitted or `auto`, judge from the source (`normal` for articles, essays, posts and web pages; `quick` for short informal notes; `refined` when publication polish is asked for). "快翻" / "quick" → `quick`; "精翻" / "refined" / "publication quality" / "proofread" → `refined`. |
 
 When the person specifies an audience ("for engineers", "给普通读者"), write for them; otherwise write for a curious,
 educated reader who does not know the field's insider jargon.
 
 ## Choose the right format
 
-The start form's **What to make** names the format by its id: `[auto]` (the default), `[translate]` (Mode 1),
-`[translate-web-page]` (Mode 2) or `[translate-reader]` (Mode 3). The last three are the person's choice: follow it. A
-request that names no format is Auto, unless the person's own words settle it ("as a doc", "keep the animations", "side
-by side").
+When the start form leaves **What to make** on Auto (omitted from the prompt, or `[auto]`), follow **Auto** below.
+`[translate]` (Mode 1), `[translate-web-page]` (Mode 2) and `[translate-reader]` (Mode 3) are the person's explicit
+choice: follow it. A request that names no format is Auto, unless the person's own words settle it ("as a doc", "keep
+the animations", "side by side").
 
 ### Auto: look at the source, then choose
 

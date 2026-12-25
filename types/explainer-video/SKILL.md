@@ -24,12 +24,14 @@ the look, the tools that land a picture on a word, and what goes out with the fi
 | --- | --- | --- |
 | `topic` | (required) | A question, a concept, an article, a paper, a web address or a file. |
 | `look` | auto | One of the eight looks in `reference/looks.md`, or `auto`: you pick by the subject. |
-| `format` | wide-60 | Shape and length: `wide-30`, `wide-60`, `wide-120` (16:9), `vertical-30`, `vertical-60` (9:16). |
-| `voice` | voiceover | `voiceover`: a generated voice, with captions. `captions`: no voice; the same script as captions. |
+| `format` | auto | Shape and length (`wide-30`, `wide-60`, `wide-120`, `vertical-30`, `vertical-60`). When omitted or `auto`, judge from the subject and material (wide 16:9 by default unless vertical/phone/shorts is requested; ~30s for one sharp surprise or single mechanism, ~60s for a standard concept or story, up to ~2 min for a richer paper or multi-part topic). Honor an explicit choice when given. |
+| `voice` | auto | When omitted or `auto`, follow "The voice" below (record voice-over with the configured speech source, or follow the no-voice rule when none is set up). `voiceover`: generated voice with captions. `captions`: no voice; the same script as captions. |
 
-A request in the person's own words counts the same, and wins where it says more ("a vertical short" is 9:16 whatever
-`format` holds): fill in what it says, take the defaults for the rest. These four answers are the film's questions:
-**ask nothing else before you start**, except for a missing topic, or what "The voice" below says to ask. The film's
+When no start prompt (`What to make`) is specified, pick whichever of the seven tellings in `reference/tellings.md`
+fits the topic and material best (how it works, a wrong idea, a journey, side by side, news or a paper, a trend, or an
+experiment). A request in the person's own words counts the same, and wins where it says more ("a vertical short" is
+9:16 whatever `format` holds): fill in what it says, judge the rest yourself. These four answers are the film's
+questions: **ask nothing else before you start**, except for a missing topic, or what "The voice" below says to ask. The film's
 language is the one the person writes in, unless they name another; the start form's own English sentence is not theirs,
 what they typed into it is. When the source material is in a different language from the film's target language,
 **rewrite natively from meaning rather than translating line by line**: absorb the facts and logic first, then craft

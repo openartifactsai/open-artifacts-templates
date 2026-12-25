@@ -9,7 +9,7 @@ are what a normal episode supports; one with few passages that have a shape gets
 | `visuals` option | What to include |
 | --- | --- |
 | **`Minimal (video embed & tables only)`** | Embedded YouTube player at top (when YouTube URL) + Markdown comparison tables where helpful. No frame capture, no widget charts, no AI images. |
-| **`Screenshots + diagrams & charts`** *(default)* | Embedded YouTube player + **video screenshots** (**1–3** establishing/inflection stills for slide-free studio interviews; **all substantive content slides with no arbitrary cap** for slide-heavy lectures, keynotes & screen demos) + **drawn visuals** (editable SVG drawings and native Docs charts): **4–6 in the Highlights tab at `standard` depth** (`brief` 2–3, `deep` 5–8) and **1–3 in the Transcript tab** (2–4 when it is the only tab) + Markdown tables where helpful. |
+| **`Screenshots + diagrams & charts`** *(auto / default)* | Embedded YouTube player + **video screenshots** (**1–3** establishing/inflection stills for slide-free studio interviews; **all substantive content slides with no arbitrary cap** for slide-heavy lectures, keynotes & screen demos) + **drawn visuals** (editable SVG drawings and native Docs charts): **4–6 in the Highlights tab at `standard` depth** (`brief` 2–3, `deep` 5–8) and **1–3 in the Transcript tab** (2–4 when it is the only tab) + Markdown tables where helpful. |
 | **`Screenshots + charts + AI illustrations`** | Everything in default + **1–2 AI-generated editorial infographics or conceptual illustrations** (when an image-generation tool is available in the session). |
 
 > **Graceful degradation (SRT / text-only input):** When the user supplies only a transcript or `.srt` file with no

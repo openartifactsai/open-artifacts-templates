@@ -9,7 +9,7 @@
       "slug": "translate",
       "uid": "7009ef5d-8bf6-4e77-ac58-13d011a1b262",
       "name": "Translate",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "description": "Turn any web page, X post, thread or Article, blog post, text or document into a commentable translation with a consistent glossary. Auto looks at the source and picks the form: a doc for articles, posts, files and videos, a web page when animation or interaction carries the content. Or choose one of three: (1) Living Doc preserving headings, links, cover and inline images, automatic TOC for long articles, and a separate Glossary tab; (2) Faithful Web Page capturing the original layout, stylesh…",
       "base": [
         "docs",
@@ -115,32 +115,31 @@
             "normal",
             "refined"
           ],
-          "default": "normal",
-          "help": "Quick translates straight away; normal analyses the text and builds a glossary first; refined then reviews, revises and polishes."
+          "help": "Auto picks the pass depth to fit the source (normal for articles and pages, quick for short informal notes); or choose quick, normal, or refined."
         }
       ],
       "templates": [
         {
           "id": "auto",
           "name": "Auto (doc; web page if interactive)",
-          "prompt": "Translate {{source}} in the form that fits it. Target language: {{to}}. Look at the source as rendered before choosing. A living doc (base docs) for articles, posts, files and anything whose media are pictures and videos: headings, links, images and videos kept, a table of contents when long, a Glossary tab. A faithful web page (base page) when animation, interactive demos or a designed layout carry content a doc cannot express: the original's layout, styles, animations and interactions kept working as they do there, with a source line and glossary.json.{{#bilingual}} Keep the original alongside the translation.{{/bilingual}} Level: {{level}}."
+          "prompt": "Translate {{source}} in the form that fits it. Target language: {{to}}. Look at the source as rendered before choosing. A living doc (base docs) for articles, posts, files and anything whose media are pictures and videos: headings, links, images and videos kept, a table of contents when long, a Glossary tab. A faithful web page (base page) when animation, interactive demos or a designed layout carry content a doc cannot express: the original's layout, styles, animations and interactions kept working as they do there, with a source line and glossary.json.{{#bilingual}} Keep the original alongside the translation.{{/bilingual}}{{#level}} Level: {{level}}.{{/level}}"
         },
         {
           "id": "translate",
           "name": "Translate as a doc (articles, posts, files)",
-          "prompt": "Translate {{source}} (target language: {{to}}) as a living doc preserving headings, inline links, cover and inline images, with an automatic table of contents for long articles and a Glossary tab{{#bilingual}}, pairing each original paragraph with its translation{{/bilingual}}. Level: {{level}}.",
+          "prompt": "Translate {{source}} (target language: {{to}}) as a living doc preserving headings, inline links, cover and inline images, with an automatic table of contents for long articles and a Glossary tab{{#bilingual}}, pairing each original paragraph with its translation{{/bilingual}}.{{#level}} Level: {{level}}.{{/level}}",
           "base": "docs"
         },
         {
           "id": "translate-web-page",
           "name": "Translate a web page (keep layout, animations & demos)",
-          "prompt": "Translate the web page {{source}} (target language: {{to}}) as a page that preserves the original's layout, stylesheets, images, SVGs, fonts, CSS/JS animations and interactive demos in place{{#bilingual}}, with an unobtrusive toggle to inspect the original text{{/bilingual}}, plus a top attribution bar and glossary.json. Level: {{level}}.",
+          "prompt": "Translate the web page {{source}} (target language: {{to}}) as a page that preserves the original's layout, stylesheets, images, SVGs, fonts, CSS/JS animations and interactive demos in place{{#bilingual}}, with an unobtrusive toggle to inspect the original text{{/bilingual}}, plus a top attribution bar and glossary.json.{{#level}} Level: {{level}}.{{/level}}",
           "base": "page"
         },
         {
           "id": "translate-reader",
           "name": "Bilingual reader page (Translation / Original / Side by side)",
-          "prompt": "Translate {{source}} (target language: {{to}}) using the three-view reader page (Translation, Original, and paragraph-aligned Side-by-side views, with local media, collapsible outline and glossary.json){{#bilingual}}, opening in side-by-side view{{/bilingual}}. Level: {{level}}.",
+          "prompt": "Translate {{source}} (target language: {{to}}) using the three-view reader page (Translation, Original, and paragraph-aligned Side-by-side views, with local media, collapsible outline and glossary.json){{#bilingual}}, opening in side-by-side view{{/bilingual}}.{{#level}} Level: {{level}}.{{/level}}",
           "base": "page"
         }
       ],
@@ -193,7 +192,7 @@
             },
             "level": {
               "label": "精细程度",
-              "help": "快速：直接翻；普通：先分析原文、建术语表再翻；精翻：再审校、修改、润色。",
+              "help": "自动会按原文体量与场景决定精细程度（文章和网页默认普通，简短随笔可快速）；也可指定快速、普通或精翻。",
               "options": {
                 "quick": "快速",
                 "normal": "普通",
@@ -220,13 +219,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 24722,
-          "sha256": "48ed0083e35c0b38df3f28de7ffe13ca92f035d0b8a0ec1922d5ae5362841a45"
+          "size": 24925,
+          "sha256": "06c724886451a0bc15c7eb5d821cca65993a9167dc6ed7dc15eaa78f9c11a84d"
         },
         {
           "path": "artifact-type.json",
-          "size": 10131,
-          "sha256": "36914a510632888176ac4c6ab055bd38bdbba2a9580b705436861984a8df1404"
+          "size": 10242,
+          "sha256": "db1771f35e1c6b5bfa6f8bdb7f16e8d00ab2a73cafd6c398f270e41420ce3a9c"
         },
         {
           "path": "icon.svg",
@@ -304,7 +303,7 @@
           "sha256": "433d66a52f5ec9259468676628f309010a9394cd56aa5f8428d506697702e43f"
         }
       ],
-      "digest": "6de6598200a2eae5deee1917961700d65df6c0141cf0fe062570779a9bd1648d"
+      "digest": "8cc198382d392663cfe308e6fe6606a911a0765e9a19fadd550d8c11d696d44e"
     },
     {
       "ref": {
@@ -313,8 +312,8 @@
       "slug": "xhs-book-cards",
       "uid": "06b397de-6b33-4aee-a95d-4d1050789029",
       "name": "Knowledge & book cards for Xiaohongshu",
-      "version": "2.5.1",
-      "description": "6 to 10 bookmark-worthy Xiaohongshu (RED) or X editorial cards (1080 × 1440) from a book, podcast, longform essay, paper, or report on a design canvas. Backed by 10 curated switchable palettes (1-click Tweaks panel switching across 5 editorial papers + vintage broadsheet, Swiss red-black, matcha journal, modern cobalt, and dark obsidian gold) and 10 classic Xiaohongshu layout templates arranged cleanly on their own studio pages. Built from first principles with bespoke conceptual diagrams, auto…",
+      "version": "2.6.0",
+      "description": "Bookmark-worthy Xiaohongshu (RED) or X editorial cards (1080 × 1440) from a book, podcast, longform essay, paper, or report on a design canvas—card count, layout pacing, and palette matched automatically to the material or pinned by hand. Backed by 10 curated switchable palettes (1-click Tweaks panel switching across 5 editorial papers + vintage broadsheet, Swiss red-black, matcha journal, modern cobalt, and dark obsidian gold) and 10 classic Xiaohongshu layout templates arranged cleanly on the…",
       "base": [
         "design"
       ],
@@ -393,25 +392,23 @@
           "label": "Cards",
           "type": "select",
           "options": [
+            "4",
             "6",
             "8",
             "10"
           ],
-          "default": "6",
-          "help": "6 cards (3×2 grid) is the sweet spot for Xiaohongshu completion and saves; choose 8 (4×2) or 10 (5×2) for expansive works."
+          "help": "Auto picks the card count to fit the material's depth; or choose a fixed count (4, 6, 8, or 10)."
         },
         {
           "id": "layout",
           "label": "Layout style",
           "type": "select",
           "options": [
-            "auto",
             "magazine",
             "broadsheet",
             "swiss-grid",
             "journal"
           ],
-          "default": "auto",
           "help": "Auto freely mixes the 10 built-in layouts to match the source; or lock into editorial magazine spreads, vintage broadsheet, Swiss high-contrast grid, or airy reading journal."
         },
         {
@@ -419,7 +416,6 @@
           "label": "Palette",
           "type": "select",
           "options": [
-            "auto",
             "navy",
             "terracotta",
             "forest",
@@ -431,25 +427,24 @@
             "cobalt",
             "obsidian"
           ],
-          "default": "auto",
-          "help": "10 curated palettes (1-click switchable in each card's Tweaks panel); auto matches the source's temperament."
+          "help": "10 curated palettes (1-click switchable in each card's Tweaks panel); Auto matches the source's temperament."
         }
       ],
       "templates": [
         {
           "id": "book-cards",
           "name": "Break a book down into Xiaohongshu reading cards",
-          "prompt": "Make a {{count}}-card Xiaohongshu editorial guide breaking down {{book}}{{#material}}, drawing on {{material}}{{/material}}, layout: {{layout}}, palette: {{style}}. Think from first principles about the source's own architecture, pick and adapt the best layouts from the 10 built-in templates, keep 1-click palette switching enabled on every card, draw bespoke conceptual diagrams, and verify every 1080×1440 card."
+          "prompt": "Make a Xiaohongshu editorial guide breaking down {{book}}{{#count}} ({{count}} cards){{/count}}{{#material}}, drawing on {{material}}{{/material}}{{#layout}}, layout: {{layout}}{{/layout}}{{#style}}, palette: {{style}}{{/style}}. Think from first principles about the source's own architecture, pick and adapt the best layouts from the 10 built-in templates, keep 1-click palette switching enabled on every card, draw bespoke conceptual diagrams, and verify every 1080×1440 card."
         },
         {
           "id": "source-to-cards",
           "name": "Turn a podcast, essay or report into Xiaohongshu cards",
-          "prompt": "Turn {{book}}{{#material}} ({{material}}){{/material}} into a {{count}}-card Xiaohongshu knowledge carousel (layout: {{layout}}, palette: {{style}}). Extract first-principles mental models, vivid real cases, bespoke diagrams, and a closing self-check—never generic bullet summaries."
+          "prompt": "Turn {{book}}{{#material}} ({{material}}){{/material}} into a Xiaohongshu knowledge carousel{{#count}} ({{count}} cards){{/count}}{{#layout}}, layout: {{layout}}{{/layout}}{{#style}}, palette: {{style}}{{/style}}. Extract first-principles mental models, vivid real cases, bespoke diagrams, and a closing self-check—never generic bullet summaries."
         },
         {
           "id": "notes-to-cards",
           "name": "Turn my notes into Xiaohongshu cards",
-          "prompt": "Turn my notes on {{book}}{{#material}} ({{material}}){{/material}} into a {{count}}-card Xiaohongshu editorial guide (layout: {{layout}}, palette: {{style}}), preserving my insights and quoting only what my notes quote."
+          "prompt": "Turn my notes on {{book}}{{#material}} ({{material}}){{/material}} into a Xiaohongshu editorial guide{{#count}} ({{count}} cards){{/count}}{{#layout}}, layout: {{layout}}{{/layout}}{{#style}}, palette: {{style}}{{/style}}, preserving my insights and quoting only what my notes quote."
         }
       ],
       "capabilities": [],
@@ -459,7 +454,7 @@
           "name": "小红书精读知识卡",
           "title": "小红书精读知识卡（拆书 · 播客 · 长文｜十配色十版式）",
           "summary": "内置 10 套一键切换配色与 10 套经典小红书精读版式，支持拆书、播客、长文与研报，定制专属图解、具象案例与实战自检表。",
-          "description": "把一本书、一期深度播客、一篇长文或行业研报拆成 6 到 10 张值得收藏转发的小红书 3:4 精读卡片（1080 × 1440）。内置 10 套可在 Tweaks 面板一键切换的精选配色（5 套编辑部纸本 + 复古旧报、瑞士黑白红、抹茶手账、现代钴蓝、暗夜鎏金）与 10 套经典版式模板（杂志刊头、双栏导图、通栏全景、终页双层诊断、内容档案封面、VS 对比、大字金句、瑞士四格、单页思维导图、方格手账）。拒绝模板化套词与套图，可在设计画布直接改字换色并导出高清 PNG。",
+          "description": "把一本书、一期深度播客、一篇长文或行业研报拆成值得收藏转发的小红书 3:4 精读卡片（1080 × 1440），页数、版式与配色默认按内容体量与气质自动匹配，也可手动指定。内置 10 套可在 Tweaks 面板一键切换的精选配色（5 套编辑部纸本 + 复古旧报、瑞士黑白红、抹茶手账、现代钴蓝、暗夜鎏金）与 10 套经典版式模板（杂志刊头、双栏导图、通栏全景、终页双层诊断、内容档案封面、VS 对比、大字金句、瑞士四格、单页思维导图、方格手账）。拒绝模板化套词与套图，可在设计画布直接改字换色并导出高清 PNG。",
           "gallery": {
             "title": "把好书、播客与长文做成值得收藏的小红书精读卡",
             "summary": "内置 10 套一键切换配色（含复古报刊、瑞士黑白红与暗夜鎏金）与 10 套经典版式（杂志双栏、VS 对比、大金句、四格网格、思维导图、方格手账），导出 PNG 即可发布。",
@@ -484,10 +479,11 @@
             },
             "count": {
               "label": "页数",
-              "help": "6 页（3×2 网格）最适合小红书完读与收藏；大部头或深度访谈可选 8 页（4×2）或 10 页（5×2）。",
+              "help": "自动模式会按内容体量自行决定页数；也可手动指定固定页数。",
               "options": {
-                "6": "6 页（精炼深度版 · 3×2）",
-                "8": "8 页（完整展开版 · 4×2）",
+                "4": "4 页（轻量速读 · 2×2）",
+                "6": "6 页（精炼深度 · 3×2）",
+                "8": "8 页（完整展开 · 4×2）",
                 "10": "10 页（大部头全览 · 5×2）"
               }
             },
@@ -495,7 +491,6 @@
               "label": "版式流派",
               "help": "自动模式会按内容特点自由混搭 10 套内置版式；也可指定固定流派。",
               "options": {
-                "auto": "自动（按内容气质混搭最优版式）",
                 "magazine": "深度杂志折页（双栏/通栏高密度导图）",
                 "broadsheet": "复古报刊特刊（档案封面 + 金句海报 + 深度拆解）",
                 "swiss-grid": "瑞士网格干货（VS 对比 + 四格模型 + 思维导图）",
@@ -504,9 +499,8 @@
             },
             "style": {
               "label": "刊物配色",
-              "help": "10 套内置精选配色（画布「配色库 Styles」页可全览，且每张卡支持在 Tweaks 面板一键切换），自动模式按内容气质匹配。",
+              "help": "10 套内置精选配色（画布「配色库 Styles」页可全览，且每张卡支持在 Tweaks 面板一键切换）；自动模式按内容气质匹配。",
               "options": {
-                "auto": "自动（按内容气质匹配）",
                 "navy": "典雅墨蓝（写作 / 战略 / 经济 / 深度非虚构）",
                 "terracotta": "砖红版画（历史 / 商业叙事 / 深度人物）",
                 "forest": "深松墨绿（心理 / 科学 / 认知系统）",
@@ -536,13 +530,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 15649,
-          "sha256": "a6c12477e223cc3d0fbe650a8fbb1c676d7a5dfe39d2ed2cccaf9c5228a6a8c5"
+          "size": 16319,
+          "sha256": "3f604f1816d9069d62e2d496ac3dd5acf69d4f0b2decec3f77cac96c8dbb1c82"
         },
         {
           "path": "artifact-type.json",
-          "size": 10683,
-          "sha256": "7dd706b0a68a1e75674960b2e963a052b2670ee041ee43d5cf8f9f6375e8a42c"
+          "size": 10797,
+          "sha256": "1242bcecadce4232a65a3c5765396f0280df3f57b246fd4a84c134d79b6bb595"
         },
         {
           "path": "icon.svg",
@@ -665,7 +659,7 @@
           "sha256": "5ac10e64a4c6a8594cdd5007673a7ce9df448ae5058bbfc5c2b00a839146793c"
         }
       ],
-      "digest": "fd63b7621dd8d46514837a64eea1498ccbc6dd18692c858d6f33419da09504dd"
+      "digest": "b84ca4d4c0725d96256f5a6ec95d390ce74a8c0f2f5ea3d2f7ab69e8c4edbd71"
     },
     {
       "ref": {
@@ -674,7 +668,7 @@
       "slug": "podcast-digest",
       "uid": "ecf4de6f-d372-43b0-95f8-0b57cb1f3f0f",
       "name": "Podcast digest & transcript",
-      "version": "2.5.0",
+      "version": "2.6.0",
       "description": "Turn a podcast, interview, lecture or panel (YouTube/episode URL, .srt/.vtt subtitle or transcript) into a multi-tab doc in your preferred language. Choose a Highlights Digest, a chaptered Structured Transcript with inferred speaker names, or both in separate Docs tabs (plus People & terms). Opens with an embedded YouTube player (no video clipping), an episode metadata card with clickable chapter jumps, and curated visuals: video screenshots, interactive charts, editable SVG diagrams, and optio…",
       "base": [
         "docs"
@@ -772,8 +766,7 @@
             "Screenshots + charts + AI illustrations",
             "Minimal (video embed & tables only)"
           ],
-          "default": "Screenshots + diagrams & charts",
-          "help": "Adds curated video screenshots and content-driven charts/SVG diagrams; optionally also generates editorial infographics or concept illustrations."
+          "help": "Auto matches visuals to the source (slides/screenshots for video talks plus content-driven charts and SVG diagrams); or choose a specific visual style."
         },
         {
           "id": "depth",
@@ -784,25 +777,24 @@
             "standard",
             "deep"
           ],
-          "default": "standard",
-          "help": "Applies to the Highlights Digest tab: brief (300–600 words), standard (600–1,500 words), or deep (1,500–3,000 words + People & terms tab)."
+          "help": "Auto judges digest length from the episode's substance and density; or choose brief, standard, or deep."
         }
       ],
       "templates": [
         {
           "id": "both",
           "name": "Highlights digest + structured transcript (multi-tab)",
-          "prompt": "Create a multi-tab podcast doc from {{source}} in {{language}} (visuals: {{visuals}}, digest depth: {{depth}}): Tab 1 is a Highlights Digest leading with what matters most; Tab 2 is a full chaptered, speaker-attributed Structured Transcript (with YouTube video embed, opening metadata card, clickable chapter jumps, and curated visuals); add a People & terms tab when deep or when helpful."
+          "prompt": "Create a multi-tab podcast doc from {{source}} in {{language}}{{#visuals}} (visuals: {{visuals}}){{/visuals}}{{#depth}} (digest depth: {{depth}}){{/depth}}: Tab 1 is a Highlights Digest leading with what matters most; Tab 2 is a full chaptered, speaker-attributed Structured Transcript (with YouTube video embed, opening metadata card, clickable chapter jumps, and curated visuals); add a People & terms tab when deep or when helpful."
         },
         {
           "id": "transcript",
           "name": "Structured transcript (speakers & chapters)",
-          "prompt": "Turn {{source}} into a chaptered, speaker-attributed Structured Transcript in {{language}} (visuals: {{visuals}}): embed the YouTube video at the top when available, open with a video metadata block and clickable chapter timestamps, infer and verify speaker names, preserve narrative voice and concrete details while cleaning filler/ASR errors, and place curated screenshots and explanatory diagrams inline."
+          "prompt": "Turn {{source}} into a chaptered, speaker-attributed Structured Transcript in {{language}}{{#visuals}} (visuals: {{visuals}}){{/visuals}}: embed the YouTube video at the top when available, open with a video metadata block and clickable chapter timestamps, infer and verify speaker names, preserve narrative voice and concrete details while cleaning filler/ASR errors, and place curated screenshots and explanatory diagrams inline."
         },
         {
           "id": "digest",
           "name": "Highlights digest only",
-          "prompt": "Write a {{depth}} Highlights Digest of {{source}} in {{language}} (visuals: {{visuals}}): embed the YouTube video when available, open with video metadata and the 2–4 takeaways most worth keeping, attribute every claim to its speaker, add supporting screenshots or charts/diagrams where helpful, and credit the show."
+          "prompt": "Write a{{#depth}} {{depth}}{{/depth}} Highlights Digest of {{source}} in {{language}}{{#visuals}} (visuals: {{visuals}}){{/visuals}}: embed the YouTube video when available, open with video metadata and the takeaways most worth keeping, attribute every claim to its speaker, add supporting screenshots or charts/diagrams where helpful, and credit the show."
         }
       ],
       "capabilities": [],
@@ -849,7 +841,7 @@
             },
             "visuals": {
               "label": "配图与图表",
-              "help": "自动插入视频关键帧截图与内容图表/可编辑架构图；也可开启生图模型绘制概念插图或核心信息图。",
+              "help": "自动会按素材形态匹配配图（视频含演示则截取关键画面，并按需配数据图表与可编辑示意图）；也可手动指定。",
               "options": {
                 "Screenshots + diagrams & charts": "视频截图 + 内容图表",
                 "Screenshots + charts + AI illustrations": "视频截图 + 图表 + AI 插图/信息图",
@@ -858,7 +850,7 @@
             },
             "depth": {
               "label": "摘要篇幅",
-              "help": "控制「精华摘要」标签页的详略：简版（600–1,200 字）、标准（1,200–3,000 字）、深度（3,000–6,000 字，含「人物与术语」标签页）。",
+              "help": "自动会按节目信息密度与时长自行决定摘要详略；也可指定简版、标准或深度。",
               "options": {
                 "brief": "简版",
                 "standard": "标准",
@@ -882,13 +874,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 18968,
-          "sha256": "a74542f473d48eeec541061b721b69e11cfd1f00f207ec6f968d6099f23f7778"
+          "size": 19495,
+          "sha256": "e0287c1fdb91fd8fc2ca02d91067fc26921667b2b08b03faa16af8370cbf1cdd"
         },
         {
           "path": "artifact-type.json",
-          "size": 9404,
-          "sha256": "9d667201302186097064c0006aa8180d1bd012ebd8c434fbbc5fd3824edfa383"
+          "size": 9342,
+          "sha256": "6a95c5558e3254721a482aef715b646e605b1bb1e5409783fca546a75ff09fce"
         },
         {
           "path": "icon.svg",
@@ -952,11 +944,11 @@
         },
         {
           "path": "reference/visuals-and-media.md",
-          "size": 16325,
-          "sha256": "44e3595cf34a9a8829d36b5d1ef537a1413d9948d558cb833220f9f2e14d6b80"
+          "size": 16332,
+          "sha256": "d84afb621672cc4d8d89702e446ad98138b34b44b0503f78e566f8ab1399b33f"
         }
       ],
-      "digest": "6c98cd0b82ba37622402f4e7219dd5ac2fa3de0aa4bd4d773cf2c3d260eb28c5"
+      "digest": "07f824b897b1e7054d1805e0857396a4c3de4697c40f86ff96e9770eaa034ef0"
     },
     {
       "ref": {
@@ -965,7 +957,7 @@
       "slug": "architecture-diagram",
       "uid": "9274fbd3-11a9-46b3-824e-05a16f52c276",
       "name": "Architecture diagram",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "description": "Draws a software or infrastructure architecture diagram from a description, a code repository, a design document or a picture of an old diagram. It models the system first (components, connections, where each runs, the question the diagram answers), then picks one of eight layouts (layered, pipeline, hub, nested cloud boundaries, event-driven, network topology, sequence, before and after) and one of six styles (clean, dark, cloud, C4, sketch, mono), and draws it with 212 original icons for gene…",
       "base": [
         "whiteboard",
@@ -1038,7 +1030,6 @@
           "label": "Kind of diagram",
           "type": "select",
           "options": [
-            "auto",
             "cloud",
             "microservices",
             "data",
@@ -1047,15 +1038,13 @@
             "kubernetes",
             "flow"
           ],
-          "default": "auto",
-          "help": "Picks the first layout to try: nested boundaries for cloud and Kubernetes, a pipeline for data, a tree for networks, a sequence for a request flow."
+          "help": "Auto picks the layout from the system's shape; or choose a specific architecture domain."
         },
         {
           "id": "style",
           "label": "Style",
           "type": "select",
           "options": [
-            "auto",
             "clean",
             "dark",
             "cloud",
@@ -1063,8 +1052,7 @@
             "sketch",
             "mono"
           ],
-          "default": "auto",
-          "help": "Clean for explaining, dark for engineering decks, cloud for AWS/GCP/Azure, C4 for the C4 model, sketch for early ideas, mono for print."
+          "help": "Auto picks by context and design system; or choose clean, dark, cloud, C4, sketch, or mono."
         },
         {
           "id": "detail",
@@ -1074,39 +1062,38 @@
             "overview",
             "detailed"
           ],
-          "default": "overview",
-          "help": "Overview fits the system on one screen; detailed shows every component with its technology, protocols and ports."
+          "help": "Auto judges detail level from the material (overview for large systems, detailed when specs/ports are given); or choose overview or detailed."
         }
       ],
       "templates": [
         {
           "id": "editable",
           "name": "Draw it on a whiteboard to edit together",
-          "prompt": "Draw an architecture diagram of {{system}} on a whiteboard (kind: {{kind}}, style: {{style}}, detail: {{detail}}): one card per component with its icon, boundaries for where each runs, every arrow labelled with what travels along it, the main flow numbered, and a legend. Tell me what you assumed and what is still open.",
+          "prompt": "Draw an architecture diagram of {{system}} on a whiteboard{{#kind}} (kind: {{kind}}){{/kind}}{{#style}} (style: {{style}}){{/style}}{{#detail}} (detail: {{detail}}){{/detail}}: one card per component with its icon, boundaries for where each runs, every arrow labelled with what travels along it, the main flow numbered, and a legend. Tell me what you assumed and what is still open.",
           "base": "whiteboard"
         },
         {
           "id": "polished",
           "name": "A polished diagram for docs and slides",
-          "prompt": "Draw a polished architecture diagram of {{system}} on a design canvas (kind: {{kind}}, style: {{style}}, detail: {{detail}}), ready to export as PNG, SVG or PDF for a document or a slide: icons, labelled arrows, numbered steps with a short step list, and a legend.",
+          "prompt": "Draw a polished architecture diagram of {{system}} on a design canvas{{#kind}} (kind: {{kind}}){{/kind}}{{#style}} (style: {{style}}){{/style}}{{#detail}} (detail: {{detail}}){{/detail}}, ready to export as PNG, SVG or PDF for a document or a slide: icons, labelled arrows, numbered steps with a short step list, and a legend.",
           "base": "design"
         },
         {
           "id": "explainer",
           "name": "An interactive explainer page",
-          "prompt": "Make an interactive page that explains the architecture of {{system}} (kind: {{kind}}, style: {{style}}, detail: {{detail}}): the diagram with icons and labelled arrows, hover a component to trace its connections, step through the main flow, and short cards on the key parts and decisions.",
+          "prompt": "Make an interactive page that explains the architecture of {{system}}{{#kind}} (kind: {{kind}}){{/kind}}{{#style}} (style: {{style}}){{/style}}{{#detail}} (detail: {{detail}}){{/detail}}: the diagram with icons and labelled arrows, hover a component to trace its connections, step through the main flow, and short cards on the key parts and decisions.",
           "base": "page"
         },
         {
           "id": "redraw",
           "name": "Redraw a diagram from a picture or a sketch",
-          "prompt": "Redraw the diagram in {{system}} as an editable architecture diagram on a whiteboard (style: {{style}}), keeping every component, connection and label it shows; mark anything unreadable as a question instead of guessing.",
+          "prompt": "Redraw the diagram in {{system}} as an editable architecture diagram on a whiteboard{{#style}} (style: {{style}}){{/style}}, keeping every component, connection and label it shows; mark anything unreadable as a question instead of guessing.",
           "base": "whiteboard"
         },
         {
           "id": "compare",
           "name": "Compare the current and the proposed architecture",
-          "prompt": "Draw {{system}} as two architectures side by side on the same skeleton, the current one and the proposed one (style: {{style}}, detail: {{detail}}): highlight what the proposal adds, fade what it removes, and say under each what changes and why.",
+          "prompt": "Draw {{system}} as two architectures side by side on the same skeleton, the current one and the proposed one{{#style}} (style: {{style}}){{/style}}{{#detail}} (detail: {{detail}}){{/detail}}: highlight what the proposal adds, fade what it removes, and say under each what changes and why.",
           "base": "whiteboard"
         }
       ],
@@ -1139,9 +1126,8 @@
             },
             "kind": {
               "label": "图的类型",
-              "help": "决定先试哪种布局：云和 Kubernetes 用嵌套边界，数据用流水线，网络用拓扑树，请求流程用时序图。",
+              "help": "自动会按系统结构挑选合适布局；也可指定架构类型。",
               "options": {
-                "auto": "自动",
                 "cloud": "云部署（AWS / GCP / Azure）",
                 "microservices": "微服务",
                 "data": "数据管道",
@@ -1153,9 +1139,8 @@
             },
             "style": {
               "label": "样式",
-              "help": "清爽适合讲解，暗色适合技术分享，云厂商适合 AWS/GCP/Azure，C4 按 C4 模型，手绘适合早期方案，黑白适合打印。",
+              "help": "自动会按使用场景和设计系统挑选样式；也可指定清爽、暗色、云厂商、C4、手绘或黑白。",
               "options": {
-                "auto": "自动",
                 "clean": "清爽（讲解风）",
                 "dark": "暗色蓝图",
                 "cloud": "云厂商",
@@ -1166,7 +1151,7 @@
             },
             "detail": {
               "label": "详略",
-              "help": "概览一屏讲清整个系统；详细画出每个组件和它的技术、协议、端口。",
+              "help": "自动会按素材详略决定信息密度（大系统优先概览，给了具体协议与端口则展开细节）；也可指定概览或详细。",
               "options": {
                 "overview": "概览",
                 "detailed": "详细"
@@ -1195,13 +1180,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 13170,
-          "sha256": "244831efc7069267886af74e7b9dd879d52bf9a074d2f4ddd6f1464cbdc57424"
+          "size": 14114,
+          "sha256": "15c9b4b07943a87c5a8ea8ce49679c72b3055d88d851ebb1795cd6b6ded1073b"
         },
         {
           "path": "artifact-type.json",
-          "size": 10760,
-          "sha256": "1b7d5de51b0d3067f99d041168149704fe26f5ac98a4f15f247244a487af1f74"
+          "size": 10746,
+          "sha256": "59d102298e1874d5020597d9b71109bdd6ad7995b3b88f885203961c23d32374"
         },
         {
           "path": "icon.svg",
@@ -1384,7 +1369,7 @@
           "sha256": "5d2d1bc1a1119e8d294c8e4eb32d529348991c1f543e17af8fea31e610c4facb"
         }
       ],
-      "digest": "9a63cc0127efb71f057b09248d2803e2ac45df31e14b6a372508cd56294f7579"
+      "digest": "561af3d50bf6452232e6dece038dd85d63b57c031b1f8e349a8a1e348b625fb3"
     },
     {
       "ref": {
@@ -1393,7 +1378,7 @@
       "slug": "explainer-video",
       "uid": "06204dc1-4f50-4f70-bf8e-6e1ce31202c1",
       "name": "Explainer video",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "description": "Makes a narrated explainer video of 30 seconds to two minutes that answers one question about a concept, an article, a paper or a piece of news. It collects the facts with their sources, writes a script for the ear, records the voice-over first with the speech source set up in Settings, then draws scenes whose actions land on the spoken words, with captions, a quiet score and a cover frame. Seven ways to tell it (how it works, a wrong idea, a journey, side by side, news or a paper, a trend, an …",
       "base": [
         "motion"
@@ -1464,7 +1449,6 @@
           "label": "Look",
           "type": "select",
           "options": [
-            "auto",
             "paper",
             "clay",
             "chalk",
@@ -1474,7 +1458,6 @@
             "night",
             "field"
           ],
-          "default": "auto",
           "help": "Auto picks by the subject: cut paper for everyday science, chalk for maths, blueprint for engineering, newsroom for numbers, night for space and networks."
         },
         {
@@ -1488,8 +1471,7 @@
             "vertical-30",
             "vertical-60"
           ],
-          "default": "wide-60",
-          "help": "Wide is 16:9, vertical is 9:16. The film ends when its words do, so the length is a few seconds more or less."
+          "help": "Auto picks shape and length to fit the topic (usually 16:9, 30s to 2 min); or choose wide (16:9) or vertical (9:16) and a target length."
         },
         {
           "id": "voice",
@@ -1499,35 +1481,34 @@
             "voiceover",
             "captions"
           ],
-          "default": "voiceover",
-          "help": "The voice-over is recorded with the speech source in Settings → Models → Media. With none set up, the film gets captions, and the voice can be added later."
+          "help": "Auto records a voice-over with the speech source in Settings → Models → Media (or uses captions when none is set up); or choose voice-over or captions only."
         }
       ],
       "templates": [
         {
           "id": "concept",
           "name": "Explain how something works",
-          "prompt": "Make a narrated explainer video on {{topic}} (look: {{look}}, format: {{format}}, voice: {{voice}}): one question, one subject that acts it out, the voice-over recorded first and every action landing on its word. Give me the sources and the text to post with it."
+          "prompt": "Make a narrated explainer video on {{topic}}{{#look}}, look: {{look}}{{/look}}{{#format}}, format: {{format}}{{/format}}{{#voice}}, voice: {{voice}}{{/voice}}: one question, one subject that acts it out, the voice-over recorded first and every action landing on its word. Give me the sources and the text to post with it."
         },
         {
           "id": "news",
           "name": "Explain an article, a paper or the news",
-          "prompt": "Make a narrated explainer video from {{topic}} (look: {{look}}, format: {{format}}, voice: {{voice}}): what happened or was found, why, how sure we are and what it changes, in your own words, with the source's name beside its claims. Give me the sources and the text to post with it."
+          "prompt": "Make a narrated explainer video from {{topic}}{{#look}}, look: {{look}}{{/look}}{{#format}}, format: {{format}}{{/format}}{{#voice}}, voice: {{voice}}{{/voice}}: what happened or was found, why, how sure we are and what it changes, in your own words, with the source's name beside its claims. Give me the sources and the text to post with it."
         },
         {
           "id": "short",
           "name": "A 30-second vertical short for a phone",
-          "prompt": "Make a vertical (9:16) narrated explainer short of about 30 seconds on {{topic}} (look: {{look}}, voice: {{voice}}): the odd result first, one mechanism, one last line worth repeating, laid out for a phone. Give me the sources and the text to post with it."
+          "prompt": "Make a vertical (9:16) narrated explainer short of about 30 seconds on {{topic}}{{#look}}, look: {{look}}{{/look}}{{#voice}}, voice: {{voice}}{{/voice}}: the odd result first, one mechanism, one last line worth repeating, laid out for a phone. Give me the sources and the text to post with it."
         },
         {
           "id": "wrong-idea",
           "name": "Correct a common wrong idea",
-          "prompt": "Make a narrated explainer video on something people get wrong about {{topic}} (look: {{look}}, format: {{format}}, voice: {{voice}}): show the belief fairly, the one fact it can't explain, and what really happens on the same drawing. Give me the sources and the text to post with it."
+          "prompt": "Make a narrated explainer video on something people get wrong about {{topic}}{{#look}}, look: {{look}}{{/look}}{{#format}}, format: {{format}}{{/format}}{{#voice}}, voice: {{voice}}{{/voice}}: show the belief fairly, the one fact it can't explain, and what really happens on the same drawing. Give me the sources and the text to post with it."
         },
         {
           "id": "numbers",
           "name": "Explain a trend or a set of numbers",
-          "prompt": "Make a narrated explainer video on the numbers in {{topic}} (look: {{look}}, format: {{format}}, voice: {{voice}}): one chart that grows with the voice, a pause to guess, why it bends, and where the viewer stands on it. Give me the sources and the text to post with it."
+          "prompt": "Make a narrated explainer video on the numbers in {{topic}}{{#look}}, look: {{look}}{{/look}}{{#format}}, format: {{format}}{{/format}}{{#voice}}, voice: {{voice}}{{/voice}}: one chart that grows with the voice, a pause to guess, why it bends, and where the viewer stands on it. Give me the sources and the text to post with it."
         }
       ],
       "capabilities": [],
@@ -1561,7 +1542,6 @@
               "label": "风格",
               "help": "自动会按题材选：日常科学用剪纸，数学用黑板，工程用蓝图，数字用新闻图表，太空和网络用夜光。",
               "options": {
-                "auto": "自动",
                 "paper": "剪纸",
                 "clay": "黏土",
                 "chalk": "黑板",
@@ -1574,7 +1554,7 @@
             },
             "format": {
               "label": "画幅和时长",
-              "help": "横版是 16:9，竖版是 9:16。片子在话说完时结束，时长会有几秒出入。",
+              "help": "自动会按题材体量决定画幅和时长（通常 16:9、30 秒到 2 分钟）；也可指定横版（16:9）或竖版（9:16）及目标时长。",
               "options": {
                 "wide-30": "横版 30 秒",
                 "wide-60": "横版 60 秒",
@@ -1585,7 +1565,7 @@
             },
             "voice": {
               "label": "配音",
-              "help": "配音用「设置 → 模型 → 媒体」里的语音来源录制。还没有配置时，先做成只有字幕的版本，之后可以补录。",
+              "help": "自动会用「设置 → 模型 → 媒体」里的语音来源录配音（尚未配置时按流程处理）；也可指定配音加字幕或只要字幕。",
               "options": {
                 "voiceover": "配音加字幕",
                 "captions": "只要字幕"
@@ -1614,13 +1594,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 12943,
-          "sha256": "8bbe89899fe5339c163d5c131f4d015ec067e77881ddd06930ba992090f40216"
+          "size": 13616,
+          "sha256": "fba6bc52aee84b64c6c544de9a2b98fd7c74ee0b055eba37b87550fd766a8237"
         },
         {
           "path": "artifact-type.json",
-          "size": 10662,
-          "sha256": "90ecd8c0c2ac954230fad5616b6761b76efcf9baa3da6bbb22ce2a6a532e8522"
+          "size": 10906,
+          "sha256": "737d14b19f9ffce568eb23c230d2ad1e3183329b24643fa8784d836b9d77d242"
         },
         {
           "path": "icon.svg",
@@ -1678,7 +1658,7 @@
           "sha256": "909ccf41b7e496d00be8f2ec3105096f452104cd96f78ad412a5f2f29667387b"
         }
       ],
-      "digest": "5ae93dd01ae5920a5d87893e62705d5a494978bee82ec30855ab85e328b56b69"
+      "digest": "33435a40fc8266b8a9455e383ff20ea30eb87612e068ffb7c5d59052b33c6adf"
     }
   ]
 }

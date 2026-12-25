@@ -3,7 +3,7 @@
   "uid": "ecf4de6f-d372-43b0-95f8-0b57cb1f3f0f",
   "name": "Podcast digest & transcript",
   "title": "Podcast digest & structured transcript",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "description": "Turn a podcast, interview, lecture or panel (YouTube/episode URL, .srt/.vtt subtitle or transcript) into a multi-tab doc in your preferred language. Choose a Highlights Digest, a chaptered Structured Transcript with inferred speaker names, or both in separate Docs tabs (plus People & terms). Opens with an embedded YouTube player (no video clipping), an episode metadata card with clickable chapter jumps, and curated visuals: video screenshots, interactive charts, editable SVG diagrams, and optional AI infographics.",
   "summary": "Give a video link, SRT or transcript; get a multi-tab highlights digest and/or chaptered speaker transcript in your preferred language, with video embed, screenshots and charts.",
   "artifactTitle": "Untitled podcast doc",
@@ -71,33 +71,31 @@
         "Screenshots + charts + AI illustrations",
         "Minimal (video embed & tables only)"
       ],
-      "default": "Screenshots + diagrams & charts",
-      "help": "Adds curated video screenshots and content-driven charts/SVG diagrams; optionally also generates editorial infographics or concept illustrations."
+      "help": "Auto matches visuals to the source (slides/screenshots for video talks plus content-driven charts and SVG diagrams); or choose a specific visual style."
     },
     {
       "id": "depth",
       "label": "Digest depth",
       "type": "select",
       "options": ["brief", "standard", "deep"],
-      "default": "standard",
-      "help": "Applies to the Highlights Digest tab: brief (300–600 words), standard (600–1,500 words), or deep (1,500–3,000 words + People & terms tab)."
+      "help": "Auto judges digest length from the episode's substance and density; or choose brief, standard, or deep."
     }
   ],
   "templates": [
     {
       "id": "both",
       "name": "Highlights digest + structured transcript (multi-tab)",
-      "prompt": "Create a multi-tab podcast doc from {{source}} in {{language}} (visuals: {{visuals}}, digest depth: {{depth}}): Tab 1 is a Highlights Digest leading with what matters most; Tab 2 is a full chaptered, speaker-attributed Structured Transcript (with YouTube video embed, opening metadata card, clickable chapter jumps, and curated visuals); add a People & terms tab when deep or when helpful."
+      "prompt": "Create a multi-tab podcast doc from {{source}} in {{language}}{{#visuals}} (visuals: {{visuals}}){{/visuals}}{{#depth}} (digest depth: {{depth}}){{/depth}}: Tab 1 is a Highlights Digest leading with what matters most; Tab 2 is a full chaptered, speaker-attributed Structured Transcript (with YouTube video embed, opening metadata card, clickable chapter jumps, and curated visuals); add a People & terms tab when deep or when helpful."
     },
     {
       "id": "transcript",
       "name": "Structured transcript (speakers & chapters)",
-      "prompt": "Turn {{source}} into a chaptered, speaker-attributed Structured Transcript in {{language}} (visuals: {{visuals}}): embed the YouTube video at the top when available, open with a video metadata block and clickable chapter timestamps, infer and verify speaker names, preserve narrative voice and concrete details while cleaning filler/ASR errors, and place curated screenshots and explanatory diagrams inline."
+      "prompt": "Turn {{source}} into a chaptered, speaker-attributed Structured Transcript in {{language}}{{#visuals}} (visuals: {{visuals}}){{/visuals}}: embed the YouTube video at the top when available, open with a video metadata block and clickable chapter timestamps, infer and verify speaker names, preserve narrative voice and concrete details while cleaning filler/ASR errors, and place curated screenshots and explanatory diagrams inline."
     },
     {
       "id": "digest",
       "name": "Highlights digest only",
-      "prompt": "Write a {{depth}} Highlights Digest of {{source}} in {{language}} (visuals: {{visuals}}): embed the YouTube video when available, open with video metadata and the 2–4 takeaways most worth keeping, attribute every claim to its speaker, add supporting screenshots or charts/diagrams where helpful, and credit the show."
+      "prompt": "Write a{{#depth}} {{depth}}{{/depth}} Highlights Digest of {{source}} in {{language}}{{#visuals}} (visuals: {{visuals}}){{/visuals}}: embed the YouTube video when available, open with video metadata and the takeaways most worth keeping, attribute every claim to its speaker, add supporting screenshots or charts/diagrams where helpful, and credit the show."
     }
   ],
   "gallery": {
@@ -148,7 +146,7 @@
         },
         "visuals": {
           "label": "配图与图表",
-          "help": "自动插入视频关键帧截图与内容图表/可编辑架构图；也可开启生图模型绘制概念插图或核心信息图。",
+          "help": "自动会按素材形态匹配配图（视频含演示则截取关键画面，并按需配数据图表与可编辑示意图）；也可手动指定。",
           "options": {
             "Screenshots + diagrams & charts": "视频截图 + 内容图表",
             "Screenshots + charts + AI illustrations": "视频截图 + 图表 + AI 插图/信息图",
@@ -157,7 +155,7 @@
         },
         "depth": {
           "label": "摘要篇幅",
-          "help": "控制「精华摘要」标签页的详略：简版（600–1,200 字）、标准（1,200–3,000 字）、深度（3,000–6,000 字，含「人物与术语」标签页）。",
+          "help": "自动会按节目信息密度与时长自行决定摘要详略；也可指定简版、标准或深度。",
           "options": {
             "brief": "简版",
             "standard": "标准",

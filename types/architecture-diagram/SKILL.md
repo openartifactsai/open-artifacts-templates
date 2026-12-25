@@ -28,7 +28,7 @@ and use the defaults for the rest:
 | `system` | (required) | What to draw: a description, a repository or folder, a design document, a web address, or a picture of a diagram (a screenshot, a photo of a whiteboard). |
 | `kind` | auto | `cloud`, `microservices`, `data` (pipelines), `ai` (LLM, RAG, agents), `network`, `kubernetes`, `flow` (how one request travels). Picks the first layout to try (`reference/layouts.md`). |
 | `style` | auto | `clean`, `dark`, `cloud`, `c4`, `sketch` or `mono` (`reference/styles.md`). |
-| `detail` | overview | `overview`: the system on one screen, about 6–15 components, internals merged; a card is its name, plus a short grey line (a few words) only where the name alone does not say what the part is. `detailed`: every component, with its technology, protocols and ports. |
+| `detail` | auto | When omitted or `auto`, judge from the material: use `overview` (about 6–15 components on one screen, internals merged; card name plus short grey role line only when vague) for broad or high-level systems, and `detailed` (every component with technology, protocols and ports) when the material gives component-level specs or the person asks for detail. Honor an explicit `overview` or `detailed` when chosen. |
 
 Write the diagram in the language the person writes to you in (Simplified Chinese when the request is in Chinese).
 Product and service names stay as their makers write them (Amazon S3, Kafka, PostgreSQL); titles, subtitles, component
@@ -39,16 +39,22 @@ components, connections, numbers and certainty stay exactly the source's.
 
 ## Whiteboard, canvas or page
 
-The artifact you were given is one of the three. When you choose (`base` on create), choose by what happens next:
+When **What to make** / **Make it as** is left on Auto, read the material first and pick the mode and base that fit
+what the person gave and what happens next (e.g. a picture or sketch to redraw → redraw on `whiteboard`; current vs
+proposed architectures → compare on `whiteboard`; a polished picture for docs/slides → `design`; an interactive
+walkthrough → `page`; otherwise `whiteboard` as the default):
 
 | Base | Use it when |
 | --- | --- |
-| **whiteboard** (default) | The team will move boxes, add to it, vote and comment: design reviews, brainstorming a new system, onboarding, incidents. |
+| **whiteboard** (default) | The team will move boxes, add to it, vote and comment: design reviews, brainstorming a new system, onboarding, incidents, redrawing a sketch, or comparing two versions. |
 | **design** | The picture goes into a document, a slide or a post and must look finished: exact spacing, the style's fonts, export as PNG, SVG or PDF. |
 | **page** | Readers should explore it: hover a component to see what it talks to, step through the main flow, switch the style; one link to share. |
 
-Given one when another fits better, say so in one line and carry on with the one you have unless the person asks to
-switch.
+When the start form left the base to you and pre-created an empty `whiteboard` artifact before anyone read the material,
+keep it if `whiteboard` fits; if `design` or `page` clearly fits better, create a new artifact with this template and
+that `base` before writing anything, copy `sources/` over if present, delete the empty whiteboard (`Artifact {action:
+"delete", url}`; leave it if refused), and give the person the new link. When the person explicitly chose one base and
+another fits better, say so in one line and carry on with the one they chose unless they ask to switch.
 
 ## The steps
 
