@@ -12,6 +12,23 @@ numbers and back-and-forth exchanges.
 A great structured transcript makes someone feel like they sat in the front row, while reading in a fraction of the
 time and being able to click any chapter timestamp to watch the original moment.
 
+## Opening overview (lead-in, on by default)
+
+Unless `transcript_intro` is explicitly turned off (`false` / `no`), open the Structured Transcript tab directly beneath
+the metadata card and **above** the ` ```toc ``` ` block with **3–5 crisp, idiomatic paragraphs** (no heading):
+
+1. **Background & context (1 paragraph):** Briefly set up who is speaking, the occasion or show, and the core tension or
+   question driving the conversation.
+2. **Condensed key takeaways (1–3 paragraphs):** Distill the main conclusions from the Highlights Digest (or synthesize
+   the episode's 2–4 core takeaways in `transcript`-only mode) with restrained `**bold**` emphasis on the sharpest
+   claims. Keep it tight prose — no tables, bullet dumps, or duplicated figures.
+3. **Transition into the full transcript (1 paragraph):** Briefly explain how the chaptered transcript below is organized
+   (chapter count, runtime, preserved demos/slides/Q&A) and invite the reader into the full record.
+
+This makes the Structured Transcript tab immediately self-contained when shared, published, or exported on its own. When
+the user turns `transcript_intro` off, omit these paragraphs and go straight from the metadata card to ` ```toc ``` `
+and Chapter 1.
+
 ## Fidelity vs. readability
 
 - **Preserve everything of substance:** Every argument, concrete story, anecdote, number, caveat, disagreement, humor
@@ -96,7 +113,7 @@ Before finishing the Structured Transcript tab, verify:
 - Does it cover the **entire episode from opening to closing** (no silent truncation of later chapters or Q&A)?
 - Are **all speakers accurately identified and consistently labeled**, with ASR-garbled names fixed?
 - Does the top have the **embedded YouTube player** (if YouTube URL), **metadata card with clickable `&t=Xs` chapter
-  jumps**, and **`toc` block**?
+  jumps**, the **3–5 paragraph opening overview** (unless `transcript_intro` was turned off), and **`toc` block**?
 - Is **every single word** (headings, prose, speaker roles, tables, diagrams, captions) in the user's preferred
   `language`?
 - For a cross-language episode: read on its own, does every turn sound like something the speaker would say in the

@@ -34,10 +34,11 @@ Example (Simplified Chinese output — localize every tab name and label to the 
       "object": "node",
       "payload": {
         "parent": { "object": "file", "id": "$lid:transcript" },
-        "markdown": "# Cursor CEO 深度访谈实录：从放弃 CAD 到重塑软件工程\n\n![Cursor CEO: Going Beyond Code](https://www.youtube.com/watch?v=oOylEw3tPQ8)\n\n> **原视频**：[Cursor CEO: Going Beyond Code（YouTube · 37:29）](https://www.youtube.com/watch?v=oOylEw3tPQ8) · 发布于 <?oa block tdate?>\\\n> **对话嘉宾**：Garry Tan（Y Combinator 总裁兼 CEO，主持）× Michael Truell（Anysphere / Cursor 联合创始人兼 CEO）\\\n> **阅读说明**：按主题章节与发言人精编的完整实录（译自英文原声），保留一手细节与表达张力，剔除口语冗余与转写错漏；要点提炼见 <?oa block digestTab?>。\n\n```toc\n```\n\n<?oa block c1?>\n\n<?oa block c2?>\n\n<?oa block c3?>\n\n<?oa block c4?>",
+        "markdown": "# Cursor CEO 深度访谈实录：从放弃 CAD 到重塑软件工程\n\n![Cursor CEO: Going Beyond Code](https://www.youtube.com/watch?v=oOylEw3tPQ8)\n\n> **原视频**：[Cursor CEO: Going Beyond Code（YouTube · 37:29）](https://www.youtube.com/watch?v=oOylEw3tPQ8) · 发布于 <?oa block tdate?>\\\n> **对话嘉宾**：Garry Tan（Y Combinator 总裁兼 CEO，主持）× Michael Truell（Anysphere / Cursor 联合创始人兼 CEO）\\\n> **阅读说明**：按主题章节与发言人精编的完整实录（译自英文原声），保留一手细节与表达张力，剔除口语冗余与转写错漏；要点提炼见 <?oa block digestTab?>。\n\n<?oa block tintro?>\n\n```toc\n```\n\n<?oa block c1?>\n\n<?oa block c2?>\n\n<?oa block c3?>\n\n<?oa block c4?>",
         "blocks": {
           "tdate": { "type": "date", "value": "2025-05-14" },
           "digestTab": { "type": "mention", "ref": "file/$lid:f" },
+          "tintro": { "type": "pending", "intent": "Opening overview (3–5 paragraphs): background, condensed takeaways, and lead-in to the full transcript (omit when transcript_intro is off)" },
           "c1": { "type": "pending", "intent": "Chapter 1: Going beyond code & the limits of vibe coding" },
           "c2": { "type": "pending", "intent": "Chapter 2: Superhuman agent bottlenecks & why taste matters" },
           "c3": { "type": "pending", "intent": "Chapter 3: Origin story — abandoning CAD & pivoting to Cursor" },
@@ -117,8 +118,9 @@ Example (Simplified Chinese output — localize every tab name and label to the 
 ### Tab 2 (or sole tab in `transcript` mode): Structured Transcript (`Transcript` / `精编文稿`)
 
 1. Header (Title + YouTube embed + Metadata card with clickable `&t=Xs` chapter jumps).
-2. Automatic ` ```toc ``` ` block.
-3. **Hierarchical chapters (`##` major chapters, `###` sub-sections for long episodes > 25 min)**:
+2. **Opening overview (`transcript_intro`, on by default — omit when explicitly turned off):** 3–5 tight, idiomatic paragraphs directly beneath the metadata card and above ` ```toc ``` ` (no heading). Briefly introduce the episode's context and speakers, distill the core takeaways from the Highlights Digest (or from the full episode in `transcript`-only mode), and end with one clean transition paragraph introducing the chaptered transcript below so this tab also reads cleanly on its own when shared or exported.
+3. Automatic ` ```toc ``` ` block.
+4. **Hierarchical chapters (`##` major chapters, `###` sub-sections for long episodes > 25 min)**:
    - Major chapters (`## 第一章 · ...` / `## Chapter 1: ...` or crisp themed `##` headings with start timestamp link,
      e.g. `## 1. Beyond the chat box ([01:00](https://www.youtube.com/watch?v=ID&t=60s))` or timestamp right under
      the heading). Note: keep heading text clean so `toc` stays crisp — put clickable jump links in the metadata card
@@ -128,7 +130,7 @@ Example (Simplified Chinese output — localize every tab name and label to the 
    - Inline **video screenshots** (written in one step with `<figure>` + `![alt](blob/<id>)` + `<figcaption>` carrying
      the clickable timestamp link), **editable SVG diagrams**, **native Docs charts**, and **comparison tables** placed
      right where the speaker introduces a framework, milestone or data point.
-4. **Rule (`---`) + Source & editorial note** in italics at the end.
+5. **Rule (`---`) + Source & editorial note** in italics at the end.
 
 ### Tab 3 (optional / `deep`): People & terms (`People & terms` / `人物与术语`)
 

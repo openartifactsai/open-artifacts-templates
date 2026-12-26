@@ -3,7 +3,7 @@
   "uid": "ecf4de6f-d372-43b0-95f8-0b57cb1f3f0f",
   "name": "Podcast digest & transcript",
   "title": "Podcast digest & structured transcript",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "description": "Turn a podcast, interview, lecture or panel (YouTube/episode URL, .srt/.vtt subtitle or transcript) into a multi-tab doc in your preferred language. Choose a Highlights Digest, a chaptered Structured Transcript with inferred speaker names, or both in separate Docs tabs (plus People & terms). Opens with an embedded YouTube player (no video clipping), an episode metadata card with clickable chapter jumps, and curated visuals: video screenshots, interactive charts, editable SVG diagrams, and optional AI infographics.",
   "summary": "Give a video link, SRT or transcript; get a multi-tab highlights digest and/or chaptered speaker transcript in your preferred language, with video embed, screenshots and charts.",
   "artifactTitle": "Untitled podcast doc",
@@ -79,18 +79,25 @@
       "type": "select",
       "options": ["brief", "standard", "deep"],
       "help": "Auto judges digest length from the episode's substance and density; or choose brief, standard, or deep."
+    },
+    {
+      "id": "transcript_intro",
+      "label": "Transcript opening overview",
+      "type": "boolean",
+      "default": true,
+      "help": "Opens the Structured Transcript tab with 3–5 concise paragraphs covering background, key takeaways and a lead-in to the full transcript. On by default; uncheck to jump straight into chapters."
     }
   ],
   "templates": [
     {
       "id": "both",
       "name": "Highlights digest + structured transcript (multi-tab)",
-      "prompt": "Create a multi-tab podcast doc from {{source}} in {{language}}{{#visuals}} (visuals: {{visuals}}){{/visuals}}{{#depth}} (digest depth: {{depth}}){{/depth}}: Tab 1 is a Highlights Digest leading with what matters most; Tab 2 is a full chaptered, speaker-attributed Structured Transcript (with YouTube video embed, opening metadata card, clickable chapter jumps, and curated visuals); add a People & terms tab when deep or when helpful."
+      "prompt": "Create a multi-tab podcast doc from {{source}} in {{language}}{{#visuals}} (visuals: {{visuals}}){{/visuals}}{{#depth}} (digest depth: {{depth}}){{/depth}}: Tab 1 is a Highlights Digest leading with what matters most; Tab 2 is a full chaptered, speaker-attributed Structured Transcript (with YouTube video embed, opening metadata card, {{#transcript_intro}}a 3–5 paragraph opening overview leading into the full transcript, {{/transcript_intro}}clickable chapter jumps, and curated visuals); add a People & terms tab when deep or when helpful."
     },
     {
       "id": "transcript",
       "name": "Structured transcript (speakers & chapters)",
-      "prompt": "Turn {{source}} into a chaptered, speaker-attributed Structured Transcript in {{language}}{{#visuals}} (visuals: {{visuals}}){{/visuals}}: embed the YouTube video at the top when available, open with a video metadata block and clickable chapter timestamps, infer and verify speaker names, preserve narrative voice and concrete details while cleaning filler/ASR errors, and place curated screenshots and explanatory diagrams inline."
+      "prompt": "Turn {{source}} into a chaptered, speaker-attributed Structured Transcript in {{language}}{{#visuals}} (visuals: {{visuals}}){{/visuals}}: embed the YouTube video at the top when available, open with a video metadata block and clickable chapter timestamps, {{#transcript_intro}}add a 3–5 paragraph opening overview summarizing background and key takeaways before the chapters, {{/transcript_intro}}infer and verify speaker names, preserve narrative voice and concrete details while cleaning filler/ASR errors, and place curated screenshots and explanatory diagrams inline."
     },
     {
       "id": "digest",
@@ -161,6 +168,10 @@
             "standard": "标准",
             "deep": "深度"
           }
+        },
+        "transcript_intro": {
+          "label": "精编文稿开头导读",
+          "help": "在「精编文稿」开头用 3–5 段浓缩背景与核心要点，自然引入完整实录。默认开启，取消勾选则直接进入章节正文。"
         }
       },
       "templates": {

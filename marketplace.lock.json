@@ -668,7 +668,7 @@
       "slug": "podcast-digest",
       "uid": "ecf4de6f-d372-43b0-95f8-0b57cb1f3f0f",
       "name": "Podcast digest & transcript",
-      "version": "2.6.0",
+      "version": "2.7.0",
       "description": "Turn a podcast, interview, lecture or panel (YouTube/episode URL, .srt/.vtt subtitle or transcript) into a multi-tab doc in your preferred language. Choose a Highlights Digest, a chaptered Structured Transcript with inferred speaker names, or both in separate Docs tabs (plus People & terms). Opens with an embedded YouTube player (no video clipping), an episode metadata card with clickable chapter jumps, and curated visuals: video screenshots, interactive charts, editable SVG diagrams, and optio…",
       "base": [
         "docs"
@@ -778,18 +778,25 @@
             "deep"
           ],
           "help": "Auto judges digest length from the episode's substance and density; or choose brief, standard, or deep."
+        },
+        {
+          "id": "transcript_intro",
+          "label": "Transcript opening overview",
+          "type": "boolean",
+          "default": true,
+          "help": "Opens the Structured Transcript tab with 3–5 concise paragraphs covering background, key takeaways and a lead-in to the full transcript. On by default; uncheck to jump straight into chapters."
         }
       ],
       "templates": [
         {
           "id": "both",
           "name": "Highlights digest + structured transcript (multi-tab)",
-          "prompt": "Create a multi-tab podcast doc from {{source}} in {{language}}{{#visuals}} (visuals: {{visuals}}){{/visuals}}{{#depth}} (digest depth: {{depth}}){{/depth}}: Tab 1 is a Highlights Digest leading with what matters most; Tab 2 is a full chaptered, speaker-attributed Structured Transcript (with YouTube video embed, opening metadata card, clickable chapter jumps, and curated visuals); add a People & terms tab when deep or when helpful."
+          "prompt": "Create a multi-tab podcast doc from {{source}} in {{language}}{{#visuals}} (visuals: {{visuals}}){{/visuals}}{{#depth}} (digest depth: {{depth}}){{/depth}}: Tab 1 is a Highlights Digest leading with what matters most; Tab 2 is a full chaptered, speaker-attributed Structured Transcript (with YouTube video embed, opening metadata card, {{#transcript_intro}}a 3–5 paragraph opening overview leading into the full transcript, {{/transcript_intro}}clickable chapter jumps, and curated visuals); add a People & terms tab when deep or when helpful."
         },
         {
           "id": "transcript",
           "name": "Structured transcript (speakers & chapters)",
-          "prompt": "Turn {{source}} into a chaptered, speaker-attributed Structured Transcript in {{language}}{{#visuals}} (visuals: {{visuals}}){{/visuals}}: embed the YouTube video at the top when available, open with a video metadata block and clickable chapter timestamps, infer and verify speaker names, preserve narrative voice and concrete details while cleaning filler/ASR errors, and place curated screenshots and explanatory diagrams inline."
+          "prompt": "Turn {{source}} into a chaptered, speaker-attributed Structured Transcript in {{language}}{{#visuals}} (visuals: {{visuals}}){{/visuals}}: embed the YouTube video at the top when available, open with a video metadata block and clickable chapter timestamps, {{#transcript_intro}}add a 3–5 paragraph opening overview summarizing background and key takeaways before the chapters, {{/transcript_intro}}infer and verify speaker names, preserve narrative voice and concrete details while cleaning filler/ASR errors, and place curated screenshots and explanatory diagrams inline."
         },
         {
           "id": "digest",
@@ -856,6 +863,10 @@
                 "standard": "标准",
                 "deep": "深度"
               }
+            },
+            "transcript_intro": {
+              "label": "精编文稿开头导读",
+              "help": "在「精编文稿」开头用 3–5 段浓缩背景与核心要点，自然引入完整实录。默认开启，取消勾选则直接进入章节正文。"
             }
           },
           "templates": {
@@ -874,13 +885,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 19495,
-          "sha256": "e0287c1fdb91fd8fc2ca02d91067fc26921667b2b08b03faa16af8370cbf1cdd"
+          "size": 20594,
+          "sha256": "86ef6db3a15b7282a5efecd8f4a118a344a2ac928f0b518c57fb8369cccd1121"
         },
         {
           "path": "artifact-type.json",
-          "size": 9342,
-          "sha256": "6a95c5558e3254721a482aef715b646e605b1bb1e5409783fca546a75ff09fce"
+          "size": 10208,
+          "sha256": "a62e56f15820666f9ef67aea555d689bbcf9b06c6614613117c91f7c73a488d1"
         },
         {
           "path": "icon.svg",
@@ -924,8 +935,8 @@
         },
         {
           "path": "reference/doc-shape.md",
-          "size": 12403,
-          "sha256": "4c8b668aaca41713b3c62e3a2512d2bdb6d301173d813fe4a5f14bacb049a975"
+          "size": 13144,
+          "sha256": "7949a7abea45786bcc22adc81f11b35db4fa87ca778429966a0440af67549c4f"
         },
         {
           "path": "reference/highlights.md",
@@ -939,8 +950,8 @@
         },
         {
           "path": "reference/transcript-editing.md",
-          "size": 8884,
-          "sha256": "91055205db6f8c07ea03cc6ffdfd5a270809252b1c1e7e02b84e8881ae2914dc"
+          "size": 10210,
+          "sha256": "c159a37b58372d44ad932c1eeb679e594620f6f485ce9c9a341bddc4fdcd22bf"
         },
         {
           "path": "reference/visuals-and-media.md",
@@ -948,7 +959,7 @@
           "sha256": "d84afb621672cc4d8d89702e446ad98138b34b44b0503f78e566f8ab1399b33f"
         }
       ],
-      "digest": "07f824b897b1e7054d1805e0857396a4c3de4697c40f86ff96e9770eaa034ef0"
+      "digest": "0209b00f9de9a708e39c2e267d0b866b78c00476061d77e33cbd38f4026dda8e"
     },
     {
       "ref": {
