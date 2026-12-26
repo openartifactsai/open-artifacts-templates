@@ -1,0 +1,98 @@
+/* Mono grid: eight columns and eight rows, one grotesk, black, white and three greys.
+   Design adapted from "The Grid Deck Template" by Katya Kovalenko
+   (https://www.figma.com/community/file/1523971691815381354), CC BY 4.0: rebuilt as HTML, with new layouts, words and pictures. */
+:root {
+  --paper: #ffffff;
+  --ink: #141414;
+  --label: #757575; /* small grey text */
+  --fade: #949494;  /* grey words of 32px and more */
+  --line: #dcdcdc;
+  --card: #f1f1f1;
+}
+section { background: var(--paper); color: var(--ink); font-family: 'Inter Tight', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; font-size: 24px; line-height: 1.34; letter-spacing: -0.005em; counter-increment: page; }
+section.dark { background: var(--ink); color: #ffffff; }
+h1, h2, h3 { font-weight: 500; }
+p { font-size: 24px; }
+
+/* The grid: 48px edges, eight columns of 200 and eight rows of 77 between 152 and 992, 32 apart. */
+.x1 { position: absolute; left: 48px; }
+.x2 { position: absolute; left: 280px; }
+.x3 { position: absolute; left: 512px; }
+.x4 { position: absolute; left: 744px; }
+.x5 { position: absolute; left: 976px; }
+.x6 { position: absolute; left: 1208px; }
+.x7 { position: absolute; left: 1440px; }
+.x8 { position: absolute; left: 1672px; }
+.w1 { width: 200px; } .w2 { width: 432px; } .w3 { width: 664px; } .w4 { width: 896px; } .w6 { width: 1360px; } .w8 { width: 1824px; }
+.y1 { top: 152px; } .y2 { top: 261px; } .y3 { top: 370px; } .y4 { top: 479px; } .y5 { top: 588px; } .y6 { top: 697px; } .y7 { top: 806px; } .y8 { top: 915px; }
+.h3 { height: 295px; } .h4 { height: 404px; } .h5 { height: 513px; } .h8 { height: 840px; }
+
+/* On every slide: section and subsection at the top, deck name and page at the foot. */
+.sec, .sub, .name, .page { position: absolute; font-size: 24px; line-height: 32px; letter-spacing: -0.005em; font-weight: 400; color: var(--label); }
+.sec { left: 48px; top: 46px; width: 432px; }
+.sub { left: 512px; top: 46px; width: 896px; }
+.name { left: 48px; bottom: 32px; width: 1360px; }
+.page { right: 48px; bottom: 32px; width: 200px; text-align: right; }
+.page::after { content: counter(page); }
+.dark .name, .dark .page, .dark .name a { color: #9a9a9a; }
+
+/* Type */
+.title { top: 34px; font-size: 212px; line-height: 0.94; letter-spacing: -0.028em; }
+.soft { color: #8c8c8c; }
+.lead { font-size: 48px; line-height: 1.12; letter-spacing: -0.02em; font-weight: 500; }
+.numeral { position: absolute; right: 44px; top: 18px; width: 640px; text-align: right; font-size: 300px; font-weight: 300; line-height: 1; letter-spacing: -0.05em; }
+.head { font-size: 64px; line-height: 1.06; letter-spacing: -0.018em; margin-top: -10px; }
+.head.big { font-size: 96px; line-height: 1.04; letter-spacing: -0.022em; }
+.say { font-size: 108px; line-height: 1.08; letter-spacing: -0.024em; color: var(--fade); }
+.key { color: var(--ink); }
+.aside-text { font-size: 44px; line-height: 1.18; letter-spacing: -0.014em; font-weight: 500; color: var(--fade); }
+.aside-text.small { font-size: 34px; line-height: 1.2; color: var(--label); }
+.cap { color: var(--label); }
+h3 { font-size: 32px; line-height: 1.12; letter-spacing: -0.015em; }
+
+/* Pictures fill whole modules, square corners. */
+.pic { position: absolute; object-fit: cover; }
+.wall { position: absolute; left: 900px; top: 0; width: 1020px; height: 1080px; object-fit: cover; }
+
+/* Lists with hairlines */
+.index { display: flex; flex-direction: column; }
+.row { flex: 1; display: flex; align-items: center; border-bottom: 2px solid var(--line); }
+.row h3 { flex: 1; font-size: 60px; line-height: 1; letter-spacing: -0.018em; }
+.row .no { width: 132px; font-size: 60px; line-height: 1; letter-spacing: -0.018em; font-weight: 500; color: var(--fade); }
+.row .pg { width: 80px; font-size: 32px; line-height: 1; text-align: right; color: var(--label); font-variant-numeric: tabular-nums; }
+.lines { display: flex; flex-direction: column; border-top: 2px solid var(--line); }
+.dark .lines { border-top: 2px solid #3a3a3a; }
+.line { display: flex; justify-content: space-between; gap: 24px; padding: 20px 0; border-bottom: 2px solid var(--line); font-weight: 500; }
+.dark .line { border-bottom: 2px solid #3a3a3a; }
+.tight .line { padding: 20px 0; }
+
+/* Eight steps */
+.stop { top: 384px; }
+.brief { top: 484px; }
+.km { position: absolute; top: 712px; font-size: 60px; line-height: 1; letter-spacing: -0.015em; font-weight: 500; }
+.under { top: 214px; }
+
+/* Table */
+.sheet { font-size: 26px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.sheet th, .sheet td { padding: 13px 0; border: none; border-bottom: 2px solid var(--line); text-align: left; font-weight: 500; }
+.sheet th { color: var(--label); font-weight: 400; }
+.sheet .q { color: var(--label); }
+.sum td { border-bottom: none; }
+
+/* Figures */
+.fig { font-size: 104px; line-height: 1; letter-spacing: -0.03em; font-weight: 500; white-space: nowrap; }
+.card { box-sizing: border-box; padding: 28px 28px 24px; background: var(--card); display: flex; flex-direction: column; justify-content: space-between; }
+.black { background: var(--ink); color: #ffffff; }
+.stack { display: flex; flex-direction: column; }
+.stat { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; border-bottom: 2px solid var(--line); }
+.stat:last-child { border-bottom: none; }
+
+.who, .role { position: absolute; width: 316px; }
+.role { color: var(--label); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pic, .sign, .wall { animation: appear 600ms ease-out both; }
+  .title, .say, .head, .numeral { animation: rise 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+}
+@keyframes appear { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }

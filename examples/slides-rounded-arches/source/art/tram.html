@@ -1,0 +1,60 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>A tram coming down a street between tall old houses and trees, in grey tones</title>
+<body data-w="1080" data-h="1440" style="margin:0;background:#ccc">
+<script src="gl.js"></script>
+<script type="x-shader" id="art">
+const vec3 SUN = normalize(vec3(0.62, 0.62, -0.42)), EYE = vec3(-1.1, 1.75, -4.0);
+float bx(vec3 p, vec3 c, vec3 h) { vec3 d = abs(p - c) - h; return length(max(d, 0.0)) + min(max(d.x, max(d.y, d.z)), 0.0); }
+float cyl(vec3 p, vec3 a, vec3 b, float r) { vec3 q = p - a, d = b - a; return length(q - d * clamp(dot(q, d) / dot(d, d), 0.0, 1.0)) - r; }
+const vec3 T = vec3(0.35, 0.0, 15.5);       // where the tram's nose stands
+float houseW = 11.5;
+vec2 houses(vec3 p) {
+  float side = p.x > 0.0 ? 1.0 : 0.0, x = abs(p.x), z = p.z + (side > 0.5 ? 0.0 : 5.3), i = floor(z / houseW); float r = cell(vec2(i, side), 3.0), h = 14.5 + 5.0 * r, zz = z - (i + 0.5) * houseW, fr = 8.6 + 0.30 * cell(vec2(i, side), 5.0);
+  float wall = fr - x; float open = p.y - h;                                     // the front, up to the eaves
+  float d = max(wall, open); d = max(d, abs(zz) - houseW * 0.5);
+  // Windows are cut in, sills and cornices stand out.
+  float bay = houseW / 4.0, fl = 3.3; vec2 w = vec2(abs(fract(zz / bay) - 0.5) * bay, p.y - 4.6 - fl * floor((p.y - 4.6) / fl)); float win = max(abs(w.x) - 0.55, abs(w.y - 1.45) - 0.98);
+  if (p.y > 4.6 && p.y < h - 0.9) d = max(d, -max(win, -(wall + 0.26))); float sill = max(max(abs(w.x) - 0.72, abs(w.y - 0.40) - 0.06), abs(wall - 0.05) - 0.16); if (p.y > 4.6 && p.y < h - 1.2) d = min(d, sill);
+  float corn = max(max(abs(p.y - h) - 0.20, abs(wall - 0.10) - 0.36), abs(zz) - houseW * 0.5); corn = min(corn, max(max(abs(p.y - 4.25) - 0.12, abs(wall - 0.05) - 0.17), abs(zz) - houseW * 0.5)); d = min(d, corn);
+  vec2 s = vec2(abs(fract(zz / (houseW / 3.0)) - 0.5) * houseW / 3.0, p.y); float shop = max(abs(s.x) - 1.35, abs(s.y - 1.9) - 1.45); if (p.y < 4.0) d = max(d, -max(shop, -(wall + 0.45)));
+  d *= 0.92; if (fr - x < 1.6) d = min(d, max(houseW * 0.5 - abs(zz), 0.0) + 0.14); return vec2(d, 1.0);
+}
+float tramBody(vec3 p, float grow) {
+  vec3 q = p - T; float nose = 1.15 * pow(sat(1.0 - q.z / 1.6), 2.0); float w = 1.30 + grow - 0.42 * nose * 0.55; float lean = 0.42 * sat((q.y - 1.3) / 2.0);
+  return length(max(vec3(abs(q.x) - w + 0.30, abs(q.y - 1.98) - 1.62 + 0.30 - grow, abs(q.z - 15.0 - lean) - 15.0 + 0.30), 0.0)) - 0.30 + min(max(abs(q.x) - w, max(abs(q.y - 1.98) - 1.62, abs(q.z - 15.0 - lean) - 15.0)) + 0.30, 0.0);
+}
+float crown(vec3 p, vec3 c, float s, float k) { vec3 v = p - c; float d = length(v * vec3(1.0, 0.82, 1.0)) - s; if (d < 1.8) { vec3 w = v * 1.25 + k; d += 0.85 * (noise(w.xz, 17.0) + noise(w.xy, 18.0) + noise(w.zy, 19.0) - 1.5) + 0.42 * (noise(w.xz * 2.7, 21.0) + noise(w.xy * 2.7, 22.0) + noise(w.zy * 2.7, 23.0) - 1.5) + 0.34 * (noise(w.xz * 6.3, 24.0) + noise(w.xy * 6.3, 25.0) + noise(w.zy * 6.3, 26.0) - 1.5) + 0.16 * (noise(w.xy * 13.0, 27.0) + noise(w.zy * 13.0, 28.0) - 1.0); } return d * 0.5; }
+vec2 map(vec3 p) {
+  float kerb = abs(p.x) > 4.7 ? 0.14 : 0.0; vec2 r = vec2(p.y - kerb, 0.0); vec2 h = houses(p); if (h.x < r.x) r = h;
+  float t = tramBody(p, 0.0); if (t < r.x) r = vec2(t * 0.9, 2.0);
+  vec3 q = p - T; float pant = min(cyl(q, vec3(0.0, 3.6, 7.0), vec3(0.0, 4.5, 8.0), 0.05), min(cyl(q, vec3(0.0, 4.5, 8.0), vec3(0.0, 5.55, 7.2), 0.05), cyl(q, vec3(-0.7, 5.6, 7.2), vec3(0.7, 5.6, 7.2), 0.05))); pant = min(pant, bx(q, vec3(0.0, 3.72, 9.0), vec3(0.8, 0.18, 2.6)) - 0.05); if (pant < r.x) r = vec2(pant, 3.0);
+  // Trees on the left pavement, lamp posts on the right.
+  float i = clamp(floor(p.z / 9.0 + 0.5), 1.0, 9.0); vec3 c = vec3(-6.4, 0.0, i * 9.0 + 0.6); float tr = cyl(p, c, c + vec3(0.15, 5.4, 0.1), 0.17); if (tr < r.x) r = vec2(tr, 4.0); float cr = crown(p, c + vec3(0.2, 7.4 + 0.8 * cell(vec2(i, 1.0), 9.0), 0.0), 2.6 + 0.5 * cell(vec2(i, 2.0), 9.0), i * 3.7); if (cr < r.x) r = vec2(cr, 5.0);
+  float j = clamp(floor(p.z / 16.0 + 0.5), 1.0, 5.0); vec3 l = vec3(5.4, 0.0, j * 16.0 - 4.0); float lp = min(cyl(p, l, l + vec3(0.0, 6.6, 0.0), 0.07), cyl(p, l + vec3(0.0, 6.6, 0.0), l + vec3(-1.6, 6.9, 0.0), 0.05)); lp = min(lp, bx(p, l + vec3(-1.8, 6.86, 0.0), vec3(0.35, 0.05, 0.12))); if (lp < r.x) r = vec2(lp, 3.0);
+  return r;
+}
+vec3 normal(vec3 p) { vec2 e = vec2(0.006, 0.0); return normalize(vec3(map(p + e.xyy).x - map(p - e.xyy).x, map(p + e.yxy).x - map(p - e.yxy).x, map(p + e.yyx).x - map(p - e.yyx).x)); }
+float march(vec3 o, vec3 d, float t, float far, int n, out float id) { id = 0.0; for (int i = 0; i < n; i++) { vec2 m = map(o + d * t); if (m.x < 0.0006 * t + 0.0012) { id = m.y; return t; } t += m.x * 0.95; if (t > far) return -1.0; } return -1.0; }
+float sky(vec3 d) { vec2 q = d.xz / (d.y + 0.25); return mix(0.96, 0.62, ramp(0.05, 0.95, d.y)) + 0.20 * ramp(0.42, 0.72, fbm(q * 1.1, 61.0)); }
+vec3 scene(vec2 p) {
+  vec2 q = (p - vec2(500.0, 1010.0)) / 1180.0; vec3 d = normalize(vec3(q.x, -q.y, 1.0)); float id, t = march(EYE, d, 0.1, 150.0, 230, id), c = sky(d);
+  if (t > 0.0) {
+    vec3 x = EYE + d * t, n = normal(x); float base = 0.6, l = max(dot(n, SUN), 0.0), k, gloss = 0.0;
+    if (id < 0.5) { base = abs(x.x) > 4.7 ? 0.66 - 0.10 * smoothstep(0.05, 0.02, min(abs(fract(x.x / 0.8) - 0.5), abs(fract(x.z / 0.8) - 0.5))) : 0.40 + 0.12 * cell(floor(vec2(x.x / 0.16 + 0.5 * mod(floor(x.z / 0.22), 2.0), x.z / 0.22)), 31.0); float a = abs(abs(x.x - T.x) - 0.72); if (a < 0.045) { base = 0.95; gloss = 0.5; } else if (a < 0.11) base = 0.16; base *= 0.86 + 0.28 * fbm(x.xz * 0.6, 33.0); }
+    else if (id < 1.5) { float side = x.x > 0.0 ? 1.0 : 0.0, z = x.z + (side > 0.5 ? 0.0 : 5.3), i = floor(z / houseW), fr = 8.6 + 0.30 * cell(vec2(i, side), 5.0), dep = abs(x.x) - fr; base = 0.60 + 0.32 * cell(vec2(i, side), 35.0); base *= 0.92 + 0.12 * fbm(x.zy * 1.2, 37.0); if (dep > 0.20 && x.y < 14.0 && abs(n.x) > 0.5) { float zz = z - (i + 0.5) * houseW, bay = houseW / 4.0; vec2 w = vec2(abs(fract(zz / bay) - 0.5) * bay, x.y - 4.6 - 3.3 * floor((x.y - 4.6) / 3.3)); base = x.y < 4.0 ? 0.12 : (min(w.x, abs(w.y - 1.85)) < 0.045 ? 0.86 : 0.13); gloss = base < 0.2 ? 0.5 : 0.0; } if (n.y > 0.35 && x.y > 14.0) base = 0.30; }
+    else if (id < 2.5) { vec3 v = x - T; base = 0.90; float front = step(v.z, 1.2); float glass = max(max(abs(v.x) - 1.08, abs(v.y - 2.42) - 0.70), -9.0); if (front > 0.5 && n.z < -0.3) { if (glass < 0.0) { base = 0.07; gloss = 0.8; } if (v.y > 3.18 && v.y < 3.44 && abs(v.x) < 0.80) base = 0.05; if (abs(v.y - 1.52) < 0.05) base = 0.25; if (v.y < 0.75) base = 0.22; if (length((vec2(abs(v.x) - 0.86, v.y - 1.12)) * vec2(1.0, 1.4)) < 0.15) return vec3(1.0); if (abs(v.x) < 0.018 && glass < 0.0) base = 0.3; } else { if (abs(v.y - 2.35) < 0.62 && fract(v.z / 1.9) > 0.07) { base = 0.09; gloss = 0.5; } if (v.y < 0.75) base = 0.22; if (n.y > 0.7) base = 0.55; } }
+    else if (id < 3.5) base = 0.16; else if (id < 4.5) base = 0.24; else base = 0.14 + 0.40 * fbm(x.xy * 5.2 + x.z * 3.0, 39.0);
+    if (l > 0.0 && march(x + n * 0.03, SUN, 0.02, 30.0, 70, k) > 0.0) l = 0.0;
+    float occ = 1.0, w = 1.0; for (int i = 1; i <= 4; i++) { float h = 0.10 * float(i * i); occ -= w * sat((h - map(x + n * h).x) / h) * 0.24; w *= 0.7; } occ = sat(occ);
+    c = base * ((0.40 + 0.16 * n.y) * occ + 0.95 * l); if (gloss > 0.0) { vec3 r = reflect(d, n); c += gloss * (0.10 + 0.90 * pow(1.0 - abs(dot(n, d)), 3.0)) * sky(vec3(r.x, abs(r.y), r.z)) * 0.7; }
+    c = mix(c, 0.92, 1.0 - exp(-pow(t / 78.0, 1.5)));
+  }
+  // Wires above the track.
+  for (float k = 0.0; k < 9.0; k++) { vec3 a = vec3(-8.4, 7.4, 6.0 + k * 9.0) - EYE, b = vec3(8.4, 7.4, 6.0 + k * 9.0) - EYE, m = vec3(T.x, 6.1, 6.0 + k * 9.0) - EYE; vec2 o = vec2(500.0, 1010.0), A = o + vec2(a.x, -a.y) / a.z * 1180.0, B = o + vec2(b.x, -b.y) / b.z * 1180.0, M = o + vec2(m.x, -m.y) / m.z * 1180.0; if (t > 0.0 && t < length(m) - 1.0) continue; float s = min(seg(p, A, M), seg(p, M, B)); c = mix(c, 0.22, 0.72 * smoothstep(1.0, 0.0, s - max(9.0 / a.z, 0.2)) * exp(-a.z * 0.014)); }
+  { vec3 a = vec3(T.x, 5.75, -3.3) - EYE, b = vec3(T.x, 5.75, 90.0) - EYE; vec2 o = vec2(500.0, 1010.0), A = o + vec2(a.x, -a.y) / a.z * 1180.0, B = o + vec2(b.x, -b.y) / b.z * 1180.0; if (t < 0.0 || t > 24.0 || id == 5.0) c = mix(c, 0.15, 0.85 * smoothstep(1.0, 0.0, seg(p, A, B) - mix(3.0, 0.4, sat((p.y - A.y) / (B.y - A.y))))); }
+  float v = length(p / R - 0.5); return vec3(pow(clamp(c * (1.06 - 0.5 * v * v), 0.0, 1.0), 1.55));
+}
+</script>
+<script>draw({ samples: 2, grain: 0.12, tile: 96 });</script>
+</body>

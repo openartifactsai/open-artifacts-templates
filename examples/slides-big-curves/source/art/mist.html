@@ -1,0 +1,74 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sunrise over the river: mist between dark woods, and the light on the water</title>
+<body data-w="900" data-h="900" style="margin:0;background:#1d3d3a">
+<script src="gl.js"></script>
+<script type="x-shader" id="art">
+const float WATER = 590.0;
+const vec2 SUN = vec2(590.0, 196.0);
+// The top edge of a wood `n` layers back: hills, then crowns, then single trees.
+float edge(float x, float n) {
+  float s = 100.0 + n * 7.0, k = 1.0 - n * 0.12;
+  float base = 268.0 + 0.0 * n + (4.0 - n) * 42.0;
+  base += 110.0 * (fbmN(vec2(x / 420.0 + n * 3.7, n), s, 3) - 0.5) * k;
+  float crowns = fbmN(vec2(x / (26.0 * k), n * 5.0), s + 3.0, 4);
+  base -= (46.0 * k) * crowns + 13.0 * k * noise(vec2(x / 5.5, n), s + 5.0);
+  if (n < 1.5) base += 330.0 * smoothstep(120.0, 640.0, x) - 60.0 * smoothstep(0.5, -0.5, n);
+  if (n > 1.5 && n < 2.5) base += 150.0 * smoothstep(900.0, 300.0, x) - 40.0;
+  return base;
+}
+vec3 air(vec2 p) {
+  float d = length((p - SUN) * vec2(1.0, 1.15));
+  vec3 c = mix(hex(0x6aa0dc), hex(0xffd9a8), smoothstep(-120.0, 330.0, p.y));
+  c = mix(c, hex(0xffe0ab), exp(-d / 210.0));
+  c += hex(0xffd59a) * 0.9 * exp(-d / 60.0);
+  float bands = fbm(vec2(p.x / 330.0, p.y / 46.0), 201.0);
+  c = mix(c, hex(0xf6b58c), 0.45 * smoothstep(0.48, 0.74, bands) * smoothstep(380.0, 60.0, p.y));
+  c = mix(c, vec3(1.0, 0.98, 0.9) * 1.4, smoothstep(47.0, 45.0, length(p - SUN)));
+  return c;
+}
+vec3 view(vec2 p) {
+  vec3 c = air(p);
+  for (int i = 4; i >= 0; i--) {
+    float n = float(i), e = edge(p.x, n);
+    vec3 k = mix(hex(0x16302f), hex(0xb7c6cf), pow(n / 4.3, 0.72));
+    k = mix(k, hex(0xffc98c), 0.55 * exp(-length(p - SUN) / 260.0) * (0.3 + n / 4.0));
+    // Mist lies at the foot of each wood.
+    float lie = smoothstep(WATER - 190.0, WATER - 4.0, p.y + 60.0 * (fbm(vec2(p.x / 180.0 + n, p.y / 60.0), 211.0 + n) - 0.5));
+    k = mix(k, hex(0xffe9cf), (n < 0.5 ? 0.30 : 0.86) * lie);
+    c = mix(c, k, smoothstep(-0.8, 0.8, p.y - e));
+  }
+  return c;
+}
+vec3 scene(vec2 p) {
+  vec3 c;
+  if (p.y < WATER) c = view(p);
+  else {
+    float d = p.y - WATER, near = d / (R.y - WATER);
+    vec2 q = vec2((p.x - 450.0) / (0.25 + near * 1.6), 5200.0 / (d + 26.0));
+    float r = fbmN(vec2(q.x / 70.0, q.y * 0.9), 221.0, 4) - 0.5, r2 = fbmN(vec2(q.x / 24.0, q.y * 2.6), 227.0, 4) - 0.5;
+    vec2 m = vec2(p.x + (r * 60.0 + r2 * 26.0) * near, WATER - d * 0.92 + (r * 150.0 + r2 * 70.0) * near);
+    c = view(vec2(m.x, min(m.y, WATER - 1.0)));
+    c = mix(c, hex(0x2f7687), 0.14 + 0.36 * near);
+    float path = exp(-pow((p.x - SUN.x) / (26.0 + 110.0 * near), 2.0));
+    c += hex(0xffcf90) * 1.1 * path * smoothstep(0.02, 0.20, r + r2 * 0.6);
+    c += hex(0xffe6c4) * 0.10 * smoothstep(0.10, 0.24, r2);
+    // Steam on the water.
+    c = mix(c, hex(0xffead2), 0.72 * smoothstep(150.0, 0.0, d + 70.0 * (fbm(vec2(p.x / 120.0, p.y / 26.0), 231.0) - 0.5)));
+  }
+  // Two swimmers on their way out, small and dark.
+  for (int i = 0; i < 2; i++) {
+    vec2 at = i == 0 ? vec2(598.0, 712.0) : vec2(520.0, 742.0); float k = i == 0 ? 0.85 : 1.0;
+    float d = length((p - at) / vec2(1.0, 1.05)) - 9.5 * k;
+    float sh = length((p - at - vec2(0.0, 13.0 * k)) / vec2(2.4, 0.62)) - 8.0 * k;
+    c = mix(c, hex(0x1c3a3b), 0.85 * smoothstep(1.2, -1.2, min(d, sh)));
+    c = mix(c, hex(0xf06a3c), smoothstep(1.0, -1.0, max(d, p.y - at.y + 1.0)));
+    float w = abs(p.y - at.y - 16.0 * k - abs(p.x - at.x) * 0.10);
+    c += hex(0xffe2b8) * 0.35 * smoothstep(2.4, 0.0, w) * smoothstep(120.0, 20.0, abs(p.x - at.x));
+  }
+  c = mix(vec3(dot(c, vec3(0.3, 0.59, 0.11))), c, 1.18);
+  return c * (1.1 - 0.22 * length(p / R - 0.5));
+}
+</script>
+<script>draw({ samples: 2, grain: 0.10 });</script>
+</body>

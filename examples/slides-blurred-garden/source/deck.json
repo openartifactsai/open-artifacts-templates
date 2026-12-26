@@ -1,0 +1,20 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-12-26T00:00:00Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "[[Untitled garden deck::The garden, after dark]]",
+  "order": ["cover", "intro", "agenda", "chapter", "points", "gallery", "hours", "number", "picture", "chart", "quote", "compare", "route", "table", "ask", "close"],
+  "cover": "cover",
+  "sections": {
+    "open": { "description": "[[What this deck is about::Why a garden should stay open late]]", "start": "cover" },
+    "body": { "description": "[[The matter itself::The night shift, and the walk]]", "start": "chapter" },
+    "end": { "description": "[[What it asks for::What we need]]", "start": "table" }
+  },
+  "faces": {
+    "hanken-grotesk": { "family": "Hanken Grotesk", "href": "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..600&display=swap" },
+    "xanh-mono": { "family": "Xanh Mono", "href": "https://fonts.googleapis.com/css2?family=Xanh+Mono&display=swap" }
+  },
+  "designSystems": [],
+  "previews": ["cover", "chapter", "intro", "gallery", "ask", "route"]
+}

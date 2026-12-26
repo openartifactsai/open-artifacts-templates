@@ -1,0 +1,59 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-26T00:00:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "Untitled proposal",
+  "order": [
+    "cover",
+    "contents",
+    "today",
+    "chart",
+    "statement",
+    "section",
+    "idea",
+    "panorama",
+    "diagram",
+    "figures",
+    "timeline",
+    "costs",
+    "quote",
+    "team",
+    "ask",
+    "close"
+  ],
+  "cover": "cover",
+  "sections": {
+    "open": {
+      "description": "Why now",
+      "start": "cover"
+    },
+    "plan": {
+      "description": "What we propose",
+      "start": "section"
+    },
+    "deal": {
+      "description": "When, how much, who and what we ask",
+      "start": "timeline"
+    }
+  },
+  "faces": {
+    "inter": {
+      "family": "Inter",
+      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap"
+    },
+    "dm-sans": {
+      "family": "DM Sans",
+      "href": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..700&display=swap"
+    }
+  },
+  "designSystems": []
+}

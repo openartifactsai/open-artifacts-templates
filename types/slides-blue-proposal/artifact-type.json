@@ -1,0 +1,156 @@
+{
+  "slug": "slides-blue-proposal",
+  "uid": "e6293b38-bb46-4ffc-a79f-996081549cc2",
+  "name": "Blue proposal",
+  "title": "Blue proposal: discs, frosted glass and one bright blue",
+  "version": "1.0.0",
+  "description": "A slide deck for a proposal in one bright blue, pale blue and white, with a disc that disappears behind frosted glass. It begins with sixteen layouts in the order a proposal is read: a cover, contents, where things stand, a chart, the idea in one sentence, the plan with pictures, a section drawing, four figures, a timeline, costs, a quote, the team, three decisions and a close. The pictures and portraits it comes with are drawn by code; your own take their place, or the agent makes new ones in the same blue when an image model is set up. Every word stays editable; present it, or export PDF, PowerPoint or HTML.",
+  "summary": "Give your notes on a project; get a clear blue proposal that ends in the decisions you need.",
+  "artifactTitle": "Untitled proposal",
+  "icon": {
+    "file": "icon.svg"
+  },
+  "skill": "SKILL.md",
+  "media": [
+    "image"
+  ],
+  "intents": [
+    "blue proposal deck",
+    "business proposal slides",
+    "project proposal presentation",
+    "company introduction slides",
+    "pitch to a client or council",
+    "蓝色商业提案",
+    "项目方案 PPT",
+    "合作提案幻灯片"
+  ],
+  "when": "The person asks someone to approve, fund or buy something: a project or business proposal, a pitch to a client or a council, a company introduction with a plan, costs and a team. Not for a report full of measures, nor for a talk without a request.",
+  "base": "slides",
+  "inputs": [
+    {
+      "id": "material",
+      "label": "What you propose",
+      "type": "source",
+      "required": true,
+      "placeholder": "Notes, a brief, a document, a web address or a file",
+      "help": "The idea, the plan, the costs and the people come from here. Add your photos too, if you have them."
+    },
+    {
+      "id": "reader",
+      "label": "Who decides",
+      "type": "text",
+      "placeholder": "The town council, a client, the board"
+    },
+    {
+      "id": "length",
+      "label": "Slides",
+      "type": "select",
+      "options": [
+        "8",
+        "12",
+        "16"
+      ],
+      "help": "Auto picks by how much there is to say."
+    }
+  ],
+  "templates": [
+    {
+      "id": "project",
+      "name": "A project proposal",
+      "prompt": "Make a blue proposal deck{{#length}} of about {{length}} slides{{/length}} from {{material}}{{#reader}}, written for {{reader}}{{/reader}}: where things stand, the idea in one sentence, the plan, when, how much, who does it, and the decisions we ask for."
+    },
+    {
+      "id": "business",
+      "name": "A business or company proposal",
+      "prompt": "Make a blue proposal deck{{#length}} of about {{length}} slides{{/length}} that presents the company and its offer in {{material}}{{#reader}} to {{reader}}{{/reader}}: the need, what we offer, four figures that prove it, a customer's words, the price and the next step."
+    }
+  ],
+  "gallery": {
+    "title": "A proposal as clear as water",
+    "summary": "One bright blue, pale blue and white, discs behind frosted glass: sixteen layouts from the cover to the decisions.",
+    "category": "presentations",
+    "tags": [
+      "slides",
+      "proposal",
+      "business",
+      "blue"
+    ],
+    "preview": [
+      "preview/01.webp",
+      "preview/06.webp",
+      "preview/07.webp",
+      "preview/03.webp",
+      "preview/08.webp",
+      "preview/10.webp"
+    ],
+    "pages": [
+      "preview/01.webp",
+      "preview/02.webp",
+      "preview/03.webp",
+      "preview/04.webp",
+      "preview/05.webp",
+      "preview/06.webp",
+      "preview/07.webp",
+      "preview/08.webp",
+      "preview/09.webp",
+      "preview/10.webp",
+      "preview/11.webp",
+      "preview/12.webp",
+      "preview/13.webp",
+      "preview/14.webp",
+      "preview/15.webp",
+      "preview/16.webp"
+    ]
+  },
+  "author": {
+    "name": "Marvis, adapted by Open Artifacts",
+    "url": "https://www.figma.com/community/file/1388060716423634971"
+  },
+  "license": "CC-BY-4.0",
+  "homepage": "https://github.com/openartifactsai/open-artifacts-templates/tree/main/types/slides-blue-proposal",
+  "engines": {
+    "openArtifacts": ">=1"
+  },
+  "i18n": {
+    "zh-CN": {
+      "name": "蓝色提案",
+      "title": "蓝色提案：圆与磨砂玻璃，一抹明亮的蓝",
+      "description": "用来写提案的幻灯片，只有亮蓝、浅蓝和白，标志性的画面是一个圆没入磨砂玻璃后面。自带 16 种版式，按提案的阅读顺序排好：封面、目录、现状、图表、一句话观点、带图的方案、剖面示意图、四个数字、时间表、费用、引言、团队、三项决定和结尾。自带的图片和头像都是用代码画的，可以换成你自己的；接入了画图模型的话，Agent 也能按同样的蓝调画新的。文字都能直接改，可以放映，也能导出 PDF、PowerPoint 或 HTML。",
+      "summary": "给出项目的想法和资料，得到一份清爽的蓝色提案，最后落到需要对方拍板的几件事。",
+      "artifactTitle": "未命名的提案",
+      "gallery": {
+        "title": "像水一样清楚的提案",
+        "summary": "亮蓝、浅蓝和白，圆藏在磨砂玻璃后面，从封面到请对方拍板，共 16 种版式。",
+        "tags": [
+          "幻灯片",
+          "提案",
+          "商务",
+          "蓝色"
+        ]
+      },
+      "inputs": {
+        "material": {
+          "label": "要提的方案",
+          "placeholder": "笔记、需求说明、文档、网址或文件",
+          "help": "想法、计划、费用和人员都从这里来；有照片的话也一起给。"
+        },
+        "reader": {
+          "label": "谁来拍板",
+          "placeholder": "客户、董事会、主管部门"
+        },
+        "length": {
+          "label": "页数",
+          "help": "默认按内容多少来定。"
+        }
+      },
+      "templates": {
+        "project": {
+          "name": "项目提案"
+        },
+        "business": {
+          "name": "商务合作或公司介绍"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "slug": "slides-gradient-petals",
+  "uid": "09fd3861-9edc-464d-98a1-280061ac64ac",
+  "name": "Gradient petals",
+  "title": "Gradient petals: slides of tilted ovals in grainy coral, lilac and lemon",
+  "version": "1.0.0",
+  "description": "A bouncy slide deck on cream and one strong blue: big tilted ovals run into one another like drops, sprayed from coral through lilac to lemon, and roll in from the edges and corners. Heavy condensed titles, short friendly text, and bright studio pictures cut to the same oval. Sixteen layouts, among them six parts under a drape, three figures on petals, a climb of five steps, a poster, a chart and a table. Every word and chart stays editable, and each oval takes a picture of your own. Adapted from a template made by Figma, whose licence for it is still being confirmed: get Figma's permission yourself before you use it.",
+  "summary": "Give notes, a plan or a web address; get a lively deck of gradient petals, big titles and pictures in tilted ovals.",
+  "artifactTitle": "Untitled petal deck",
+  "icon": {
+    "file": "icon.svg"
+  },
+  "skill": "SKILL.md",
+  "media": [
+    "image"
+  ],
+  "intents": [
+    "energetic slides",
+    "gradient shapes presentation",
+    "festival deck",
+    "colourful event slides",
+    "活力幻灯片",
+    "渐变色块 PPT",
+    "活动发布 PPT"
+  ],
+  "when": "The person wants a cheerful, energetic deck with few words and big titles: an event, a festival, a sports or dance club, a product for young people, a community or team kick-off. Not for long text, dense data or a solemn subject.",
+  "base": "slides",
+  "inputs": [
+    {
+      "id": "material",
+      "label": "What it is about",
+      "type": "source",
+      "required": true,
+      "placeholder": "Notes, a plan, a document, a web address or a file",
+      "help": "The words come from here, and your own pictures if it holds any."
+    },
+    {
+      "id": "length",
+      "label": "Slides",
+      "type": "select",
+      "options": [
+        "6",
+        "10",
+        "15"
+      ],
+      "help": "Auto picks by how much there is to say."
+    }
+  ],
+  "templates": [
+    {
+      "id": "announce",
+      "name": "Announce an event",
+      "prompt": "Make a gradient petals deck{{#length}} of about {{length}} slides{{/length}} that announces the event in {{material}}: what it is, what is new, the programme, a few figures and how to come."
+    },
+    {
+      "id": "kickoff",
+      "name": "Kick off a project",
+      "prompt": "Make a gradient petals deck{{#length}} of about {{length}} slides{{/length}} that gets people excited about {{material}}: why, what we do first, the steps, the figures and the rules of the game."
+    }
+  ],
+  "gallery": {
+    "title": "Slides of tilted ovals in grainy gradients",
+    "summary": "Coral, lilac and lemon petals rolling in over cream and blue, heavy condensed titles, and studio pictures cut to the same oval.",
+    "category": "presentations",
+    "tags": [
+      "slides",
+      "gradient",
+      "energetic",
+      "events"
+    ],
+    "preview": [
+      "preview/01.webp",
+      "preview/08.webp",
+      "preview/03.webp",
+      "preview/04.webp",
+      "preview/09.webp",
+      "preview/07.webp"
+    ],
+    "pages": [
+      "preview/01.webp",
+      "preview/02.webp",
+      "preview/03.webp",
+      "preview/04.webp",
+      "preview/05.webp",
+      "preview/06.webp",
+      "preview/07.webp",
+      "preview/08.webp",
+      "preview/09.webp",
+      "preview/10.webp",
+      "preview/11.webp",
+      "preview/12.webp",
+      "preview/13.webp",
+      "preview/14.webp",
+      "preview/15.webp",
+      "preview/16.webp"
+    ]
+  },
+  "author": {
+    "name": "Figma, adapted by Open Artifacts",
+    "url": "https://www.figma.com/community/file/1574948563160591235"
+  },
+  "license": "CC-BY-4.0 per Figma Help Center; confirmation pending",
+  "homepage": "https://github.com/openartifactsai/open-artifacts-templates/tree/main/types/slides-gradient-petals",
+  "engines": {
+    "openArtifacts": ">=1"
+  },
+  "i18n": {
+    "zh-CN": {
+      "name": "渐变花瓣",
+      "title": "渐变花瓣：珊瑚、丁香、柠檬色的倾斜椭圆",
+      "description": "很有弹性的一套幻灯片：米色和一种浓郁的蓝作底，大大的倾斜椭圆像水滴一样连成一串，带颗粒感的渐变从珊瑚色过渡到丁香紫，再到柠檬黄，从页边和角落滚进来。标题又窄又重，正文短而亲切，明快的棚拍风图片也裁成同样的椭圆。共 16 种版式，包括花瓣幕布下的六格目录、放在花瓣上的三个数字、一路往上的五个步骤、海报页、图表和表格。文字和图表都能直接改，每个椭圆都可以换成你自己的图片。改编自 Figma 官方模板，授权还在确认中：使用前请自行向 Figma 官方获取授权。",
+      "summary": "给笔记、方案或网址，得到一套活泼的幻灯片：渐变花瓣、大标题，还有裁成椭圆的图片。",
+      "artifactTitle": "未命名的花瓣幻灯片",
+      "gallery": {
+        "title": "倾斜的椭圆，带颗粒的渐变",
+        "summary": "珊瑚、丁香、柠檬色的花瓣滚过米色和蓝色页面，配上又窄又重的标题和椭圆图片。",
+        "tags": [
+          "幻灯片",
+          "渐变",
+          "活力",
+          "活动"
+        ]
+      },
+      "inputs": {
+        "material": {
+          "label": "讲什么",
+          "placeholder": "笔记、方案、文档、网址或文件",
+          "help": "文字来自这里；里面有你自己的图片也会用上。"
+        },
+        "length": {
+          "label": "页数",
+          "help": "默认按内容多少来定。"
+        }
+      },
+      "templates": {
+        "announce": {
+          "name": "发布一场活动"
+        },
+        "kickoff": {
+          "name": "启动一个项目"
+        }
+      }
+    }
+  }
+}

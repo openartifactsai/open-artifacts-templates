@@ -1,0 +1,166 @@
+{
+  "slug": "slides-scrapbook",
+  "uid": "7f6e24ff-355a-43ba-8e54-0483b891c4e4",
+  "name": "Scrapbook",
+  "title": "Scrapbook: torn papers, instant photos, pressed plants and handwriting",
+  "version": "1.0.0",
+  "description": "A slide deck that looks like a book somebody made at a kitchen table: kraft, cream and faded blue papers in torn layers, washi tape, paper clips, instant photos, pressed plants, stamps, tickets and handwriting. It begins with sixteen layouts (cover, index cards, letter, one large photo, a pair, a map, a page of pressed plants, a film strip, tickets on a twine, a recipe, before and after, a ledger, figures on stamps, quote, six photos, last page) and says which to use when. Works best with an image model, such as GPT Image or Nano Banana: one built into your agent's app, or a source you set up in Settings → Models. With one, the agent makes photographs in one faded film look and cut-outs of your own subject; your own photos always come first. Without one, the papers, plants and twenty photographs it comes with, all drawn by code, still make a finished deck. Every word stays editable; present it, or export PDF, PowerPoint or HTML.",
+  "summary": "Hand over photos, dates and a few stories; get a scrapbook of slides with torn papers, tape and handwriting, ready to show.",
+  "artifactTitle": "Untitled scrapbook",
+  "icon": {
+    "file": "icon.svg"
+  },
+  "skill": "SKILL.md",
+  "intents": [
+    "scrapbook slides",
+    "photo album presentation",
+    "travel journal deck",
+    "collage presentation",
+    "手账风 PPT",
+    "拼贴风幻灯片",
+    "旅行纪念册",
+    "复古剪贴簿"
+  ],
+  "when": "The person wants to tell a trip, a year, a family, a wedding, a class or a small shop's story with photos and a handmade look. Not for a business report, dense data or a formal pitch.",
+  "base": "slides",
+  "media": [
+    "image"
+  ],
+  "inputs": [
+    {
+      "id": "material",
+      "label": "What goes in",
+      "type": "source",
+      "required": true,
+      "placeholder": "Photos, dates, notes, a diary, a list of places",
+      "help": "Your own photos come first; words and dates in the book come from here."
+    },
+    {
+      "id": "occasion",
+      "label": "What it is for",
+      "type": "text",
+      "placeholder": "Grandpa's 80th birthday, shown on the big screen"
+    },
+    {
+      "id": "length",
+      "label": "Slides",
+      "type": "select",
+      "options": [
+        "8",
+        "12",
+        "16"
+      ],
+      "help": "Auto picks by how much there is to tell."
+    }
+  ],
+  "templates": [
+    {
+      "id": "trip",
+      "name": "A trip",
+      "prompt": "Make a Scrapbook deck{{#length}} of about {{length}} slides{{/length}} about a trip, from {{material}}{{#occasion}}, for {{occasion}}{{/occasion}}: why we went, the route, the days in order, what we saw and ate, and what we took home. Use my photos wherever there are any."
+    },
+    {
+      "id": "story",
+      "name": "A person or a year",
+      "prompt": "Make a Scrapbook deck{{#length}} of about {{length}} slides{{/length}} from {{material}}{{#occasion}}, for {{occasion}}{{/occasion}}: find the thread, one thing to a page, with their own words quoted, a few figures, and one large photo that deserves a page of its own."
+    },
+    {
+      "id": "shop",
+      "name": "A small shop's story",
+      "prompt": "Make a Scrapbook deck{{#length}} of about {{length}} slides{{/length}} that tells how something small is made and by whom, from {{material}}{{#occasion}}, for {{occasion}}{{/occasion}}: where it began, how it is made, before and after, the figures, and what comes next."
+    }
+  ],
+  "gallery": {
+    "title": "A scrapbook of a week",
+    "summary": "Torn papers, instant photos, pressed plants and handwriting, in sixteen hand-arranged layouts.",
+    "category": "presentations",
+    "tags": [
+      "slides",
+      "scrapbook",
+      "photos",
+      "travel",
+      "handmade"
+    ],
+    "preview": [
+      "preview/01.webp",
+      "preview/07.webp",
+      "preview/04.webp",
+      "preview/08.webp",
+      "preview/10.webp",
+      "preview/13.webp"
+    ],
+    "pages": [
+      "preview/01.webp",
+      "preview/02.webp",
+      "preview/03.webp",
+      "preview/04.webp",
+      "preview/05.webp",
+      "preview/06.webp",
+      "preview/07.webp",
+      "preview/08.webp",
+      "preview/09.webp",
+      "preview/10.webp",
+      "preview/11.webp",
+      "preview/12.webp",
+      "preview/13.webp",
+      "preview/14.webp",
+      "preview/15.webp",
+      "preview/16.webp"
+    ]
+  },
+  "author": {
+    "name": "noam aharfi, adapted by Open Artifacts",
+    "url": "https://www.figma.com/community/file/1527151374620975464"
+  },
+  "license": "CC-BY-4.0",
+  "homepage": "https://github.com/openartifactsai/open-artifacts-templates/tree/main/types/slides-scrapbook",
+  "engines": {
+    "openArtifacts": ">=1"
+  },
+  "i18n": {
+    "zh-CN": {
+      "name": "剪贴簿",
+      "title": "剪贴簿：撕边的纸、拍立得、压花和手写字",
+      "description": "像是在餐桌上一页页亲手贴出来的册子：牛皮纸、米白手工纸和旧蓝纸层层叠着，边缘是撕出来的毛边，再配上和纸胶带、回形针、拍立得相片、压花、邮票、票根和手写字。自带 16 种版式（封面、索引卡目录、开篇信、一张大照片、一组对照、手绘地图、压花标本、胶片条、麻绳上的票根、食谱、前后对比、账页表格、邮票数字、引语、六张照片、尾页），并说明什么时候用哪一种。需要配合画图模型效果最好，比如 GPT Image 或 Nano Banana：可以是你所用应用自带的，也可以在“设置 → 模型”里配置。有了它，agent 会照同一种褪色胶片的质感，为你的内容画照片和剪下来的小物件；你自己的照片永远优先。不能画图也没关系，自带的纸张、压花和 20 张画面全由代码画成，本身就是一套完整的幻灯片。文字都能直接改，可以放映，也能导出 PDF、PowerPoint 或 HTML。",
+      "summary": "交出照片、日期和几段小故事，得到一本贴着胶带、写着手写字的剪贴簿，打开就能放映。",
+      "artifactTitle": "未命名的剪贴簿",
+      "gallery": {
+        "title": "一本贴满一周的剪贴簿",
+        "summary": "撕边的纸、拍立得、压花和手写字，16 种像亲手摆出来的版式。",
+        "tags": [
+          "幻灯片",
+          "剪贴簿",
+          "手账",
+          "照片",
+          "旅行"
+        ]
+      },
+      "inputs": {
+        "material": {
+          "label": "放进去的东西",
+          "placeholder": "照片、日期、笔记、日记、去过的地方",
+          "help": "优先用你自己的照片，册子里的文字和日期也都来自这里。"
+        },
+        "occasion": {
+          "label": "用在什么场合",
+          "placeholder": "外公八十大寿，在大屏幕上放"
+        },
+        "length": {
+          "label": "页数",
+          "help": "默认按可讲的内容多少来定。"
+        }
+      },
+      "templates": {
+        "trip": {
+          "name": "一次旅行"
+        },
+        "story": {
+          "name": "一个人，或者一年"
+        },
+        "shop": {
+          "name": "小店的故事"
+        }
+      }
+    }
+  }
+}

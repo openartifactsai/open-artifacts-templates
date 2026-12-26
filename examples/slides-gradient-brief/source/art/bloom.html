@@ -1,0 +1,112 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Bloom: a stem of magenta light opening between two blues</title>
+<body data-w="1840" data-h="920" data-samples="4" style="margin:0;background:#000">
+<canvas width="1840" height="920" style="display:block"></canvas>
+<script type="x-shader" id="art">
+#define PI 3.14159265
+mat2 turn2(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+float hash(uvec3 v) { v = v * 1664525u + 1013904223u; v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y; v ^= v >> 16u; v.x += v.y * v.z; return float(v.x) / 4294967295.0; }
+float cell(vec2 i, float s) { return hash(uvec3(ivec3(int(i.x) + 9000, int(i.y) + 9000, int(s)))); }
+float noise(vec2 p, float s) {
+  vec2 i = floor(p), f = p - i; f = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+  return mix(mix(cell(i, s), cell(i + vec2(1, 0), s), f.x), mix(cell(i + vec2(0, 1), s), cell(i + vec2(1, 1), s), f.x), f.y);
+}
+float fbm(vec2 p, float s) { float a = 0.5, v = 0.0; for (int i = 0; i < 4; i++) { v += a * noise(p, s + float(i)); p = mat2(1.6, 1.2, -1.2, 1.6) * p; a *= 0.5; } return v / 0.9375; }
+vec3 hex(int c) { vec3 s = vec3(c >> 16 & 255, c >> 8 & 255, c & 255) / 255.0; return pow(s, vec3(2.2)); }
+vec2 jitter(int f) { return vec2(fract(float(f) * 0.7548777 + 0.25), fract(float(f) * 0.5698403 + 0.4)); }
+// Film grain: soft, a little coarser than a pixel, strongest in the middle tones; and a few specks of dust.
+vec3 film(vec3 c, vec2 px, float amount) {
+  vec3 s = pow(clamp(c, 0.0, 1.0), vec3(1.0 / 2.2));
+  vec3 g = vec3(0);
+  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+    vec2 q = floor(px) + vec2(x, y); float k = x == 0 && y == 0 ? 0.36 : (x == 0 || y == 0 ? 0.11 : 0.05);
+    g += k * (vec3(cell(q, 71.0), cell(q, 72.0), cell(q, 73.0)) * 0.45 + cell(q, 74.0) * 0.55 - 0.5);
+  }
+  float l = dot(s, vec3(0.3, 0.59, 0.11));
+  return s + g * amount * (0.45 + 2.2 * l * (1.0 - l));
+}
+float smin(float a, float b, float k) { return -log(exp(-k * a) + exp(-k * b)) / k; }
+vec3 scene(vec2 px, int f) {
+  vec2 p = (px + jitter(f) - 0.5) / R.y;
+  vec2 q = p + 0.20 * (vec2(fbm(p * 0.9 + 3.0, 21.0), fbm(p * 0.9 + 11.0, 25.0)) - 0.5);
+  vec3 pink = hex(0xf062ac), hot = hex(0xfa86ca), rose = hex(0xe2559a), violet = hex(0x7446c4), blue = hex(0x2350b4), navy = hex(0x101f4c), ink = hex(0x0a151c);
+  vec3 c = mix(rose, pink, smoothstep(0.0, 0.75, q.y + 0.12 * q.x));
+  // The left: a long diagonal fall from pink through violet to ink, with beams in it.
+  vec2 n = normalize(vec2(-0.90, 0.36));
+  float t = dot(q - vec2(0.90, 0.95), n), along = dot(q, vec2(-n.y, n.x));
+  float beam = 0.6 * noise(vec2(t * 9.0, along * 0.8), 31.0) + 0.4 * noise(vec2(t * 21.0, along * 0.9), 32.0);
+  float u = t + 0.12 * (beam - 0.5) * smoothstep(0.0, 0.25, t);
+  vec3 left = mix(violet, blue * 0.92, smoothstep(0.14, 0.40, u));
+  left = mix(left, navy, smoothstep(0.36, 0.62, u)); left = mix(left, ink, smoothstep(0.56, 0.86, u));
+  c = mix(c, hot, 0.34 * exp(-pow((t + 0.02) * 9.0, 2.0)) * smoothstep(-0.1, 0.9, q.y));
+  c = mix(c, left, smoothstep(-0.06, 0.32, u));
+  // The right: a blue well with one rounded corner; its rim catches the light and lets it go again.
+  vec2 r = q - vec2(1.10 + 0.05 * (1.0 - q.y), 0.24);
+  r = mat2(0.985, -0.17, 0.17, 0.985) * r;
+  float h = smin(r.x, r.y, 7.5);
+  c = mix(c, hot, 0.80 * exp(-pow((h + 0.055) * 13.0, 2.0)) * mix(1.0, 0.35, smoothstep(0.1, 0.9, r.x)));
+  c = mix(c, hex(0xffb0de), 0.30 * exp(-pow((h + 0.03) * 40.0, 2.0)) * smoothstep(0.7, 0.1, r.x));
+  float k = mix(0.05, 0.16, smoothstep(0.1, 0.9, r.x));
+  vec3 well = mix(violet, blue, smoothstep(0.03, 0.17, h)); well = mix(well, hex(0x18408f), smoothstep(0.12, 0.36, h));
+  well = mix(well, navy, smoothstep(0.30, 0.64, h));
+  c = mix(c, well, smoothstep(-0.03, k, h));
+  // Blue again, rising from the bottom left corner.
+  c = mix(c, blue * 0.85, 0.8 * smoothstep(0.62, 0.05, length(q * vec2(0.85, 1.25))));
+  return c;
+}
+vec3 finish(vec3 c, vec2 px) { return film(c, px, 0.21); }
+</script>
+<script>
+// Draws the shader above: scene() is averaged over data-samples jittered passes in linear light, finish() turns the
+// average into the picture (tone, grain). No library, no network, the same picture every time.
+const canvas = document.querySelector('canvas');
+const gl = canvas.getContext('webgl2', { preserveDrawingBuffer: true, antialias: false, alpha: false });
+gl.getExtension('EXT_color_buffer_float'); gl.getExtension('EXT_float_blend');
+const head = `#version 300 es
+precision highp float; precision highp int;
+uniform vec2 R; uniform int F; uniform sampler2D A; uniform float N; out vec4 O;\n`;
+const art = document.getElementById('art').textContent;
+const program = (main) => {
+  const p = gl.createProgram();
+  for (const [kind, text] of [[gl.VERTEX_SHADER, '#version 300 es\nin vec2 a; void main() { gl_Position = vec4(a, 0, 1); }'], [gl.FRAGMENT_SHADER, head + art + main]]) {
+    const s = gl.createShader(kind);
+    gl.shaderSource(s, text); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { window.failed = gl.getShaderInfoLog(s); throw new Error(window.failed); }
+    gl.attachShader(p, s);
+  }
+  gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p);
+  return p;
+};
+const pass = program('void main() { O = vec4(scene(gl_FragCoord.xy, F), 1); }');
+const last = program('void main() { O = vec4(finish(texelFetch(A, ivec2(gl_FragCoord.xy), 0).rgb / N, gl_FragCoord.xy), 1); }');
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+const sum = gl.createTexture();
+gl.bindTexture(gl.TEXTURE_2D, sum);
+gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32F, canvas.width, canvas.height);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+const target = gl.createFramebuffer();
+gl.bindFramebuffer(gl.FRAMEBUFFER, target);
+gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, sum, 0);
+gl.viewport(0, 0, canvas.width, canvas.height);
+const samples = +document.body.dataset.samples;
+const draw = (p, frame) => {
+  gl.useProgram(p);
+  gl.uniform2f(gl.getUniformLocation(p, 'R'), canvas.width, canvas.height);
+  gl.uniform1i(gl.getUniformLocation(p, 'F'), frame); gl.uniform1f(gl.getUniformLocation(p, 'N'), samples);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+};
+let frame = 0;
+const step = () => {
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+  for (let i = 0; i < 4 && frame < samples; i++) draw(pass, frame++);
+  gl.finish();
+  if (frame < samples) return setTimeout(step);
+  gl.disable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  draw(last, 0); gl.finish();
+  window.drawn = true;
+};
+step();
+</script>

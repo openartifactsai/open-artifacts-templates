@@ -1,0 +1,41 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>A long arcade of round arches, sunlight lying in arches on its floor, one small figure far off, in grey tones</title>
+<body data-w="960" data-h="1040" style="margin:0;background:#ccc">
+<script src="gl.js"></script>
+<script type="x-shader" id="art">
+const vec3 SUN = normalize(vec3(0.72, 0.40, -0.30)), EYE = vec3(-0.35, 1.7, 0.0);
+const float BAY = 3.6;
+float bx(vec3 p, vec3 c, vec3 h) { vec3 d = abs(p - c) - h; return length(max(d, 0.0)) + min(max(d.x, max(d.y, d.z)), 0.0); }
+// A passage 4 m wide: a wall on the left, open arches on the right, a vault of round ribs above.
+float opening(float z, float y, float r, float spring) { return y > spring ? length(vec2(z, y - spring)) - r : max(abs(z) - r, -9.0); }
+float map(vec3 p) {
+  float z = p.z - BAY * (floor(p.z / BAY) + 0.5); float d = p.y; d = min(d, p.x + 2.05);
+  float right = max(abs(p.x - 2.35) - 0.35, -opening(z, p.y, 1.34, 2.75)); d = min(d, right * 0.96);
+  float cap = max(max(abs(p.x - 2.35) - 0.44, abs(p.y - 2.72) - 0.07), -(abs(z) - 1.25)); d = min(d, cap); float foot = max(max(abs(p.x - 2.35) - 0.42, p.y - 0.28), -(abs(z) - 1.28)); d = min(d, foot);
+  float vault = max(2.05 - length(vec2(p.x, max(p.y - 3.05, 0.0))), -max(opening(z, p.y, 1.34, 2.75), -p.x)); if (p.y > 3.05) d = min(d, vault); else if (abs(p.x) < 2.02) d = min(d, length(vec2(2.05 - abs(p.x), 3.05 - p.y))); float rib = max(1.93 - length(vec2(p.x, max(p.y - 3.05, 0.0))), 0.26 - (BAY * 0.5 - abs(z)) > 0.0 ? -1.0 : (BAY * 0.5 - abs(z)) - 0.26); if (p.y > 3.05) d = min(d, max(rib, vault - 0.14));
+  float pil = max(p.x + 1.90, (BAY * 0.5 - abs(z)) - 0.26); if (p.y < 3.1) d = min(d, pil);
+  d = min(d, bx(vec3(p.x, p.y, z), vec3(-1.68, 0.46, 0.0), vec3(0.24, 0.04, 0.85))); d = min(d, bx(vec3(p.x, p.y, abs(z)), vec3(-1.68, 0.22, 0.65), vec3(0.20, 0.22, 0.05)));
+  return min(d, 60.0 - p.z);
+}
+vec3 normal(vec3 p) { vec2 e = vec2(0.003, 0.0); return normalize(vec3(map(p + e.xyy) - map(p - e.xyy), map(p + e.yxy) - map(p - e.yxy), map(p + e.yyx) - map(p - e.yyx))); }
+float march(vec3 o, vec3 d, float t, float far, int n) { for (int i = 0; i < n; i++) { vec3 p = o + d * t; if (p.x > 2.8) return -1.0; float m = map(p); if (m < 0.0004 * t + 0.0006) return t; t += m; if (t > far) return -1.0; } return t; }
+float person(vec2 q) { float d = length((q - vec2(0.0, 1.62)) * vec2(1.1, 0.9)) - 0.105; d = min(d, seg(q, vec2(0.0, 1.34), vec2(0.0, 0.92)) - 0.19); d = min(d, max(seg(q, vec2(0.0, 1.0), vec2(0.0, 0.55)) - 0.23, 0.55 - q.y)); return min(d, min(seg(q, vec2(-0.07, 0.6), vec2(-0.15, 0.03)) - 0.065, seg(q, vec2(0.08, 0.6), vec2(0.13, 0.03)) - 0.065)); }
+vec3 scene(vec2 p) {
+  vec2 q = (p - vec2(520.0, 640.0)) / 800.0; vec3 d = normalize(vec3(q.x, -q.y, 1.0)); float t = march(EYE, d, 0.05, 90.0, 420), c; vec3 x = EYE + d * t;
+  if (t < 0.0) { float z = EYE.z + d.z / max(d.x, 0.001) * 2.8; c = 0.95 - 0.10 * fbm(vec2(z / 6.0, d.y * 6.0), 3.0); if (d.y < 0.0) c = 0.90; }
+  else {
+    vec3 n = normal(x); float base = 0.78 * (0.90 + 0.18 * fbm(x.zy * 0.9 + x.x, 5.0)) * (0.94 + 0.12 * fbm(x.zy * 9.0 + x.x * 7.0, 7.0));
+    if (n.y > 0.9 && x.y < 0.02) { vec2 g = abs(fract(vec2(x.x / 0.62, x.z / 0.62)) - 0.5); base = 0.66 * (0.90 + 0.22 * cell(floor(vec2(x.x, x.z) / 0.62), 9.0)); base *= 1.0 - 0.35 * smoothstep(0.485, 0.495, max(g.x, g.y)); }
+    float l = max(dot(n, SUN), 0.0); if (l > 0.0 && march(x + n * 0.006, SUN, 0.01, 12.0, 260) > 0.0) l = 0.0;
+    float occ = 1.0, w = 1.0; for (int i = 1; i <= 5; i++) { float h = 0.07 * float(i * i); occ -= w * sat((h - map(x + n * h)) / h) * 0.20; w *= 0.8; } occ = sat(occ);
+    float side = 0.5 + 0.5 * n.x, back = ramp(-0.4, 1.0, -n.x + 0.3) * 0.12; c = base * (0.20 + 0.28 * occ * side + 0.14 * occ + back * occ + 0.88 * l);
+    if (n.y > 0.9 && x.y < 0.02) c += 0.08 * pow(1.0 - abs(dot(n, d)), 4.0); c = mix(c, 0.80, 1.0 - exp(-t * 0.012));
+  }
+  float z = 17.5; vec2 o = (q * z + vec2(0.0, 0.0)); vec2 m = vec2(o.x + EYE.x - 0.25, EYE.y - o.y); if (t < 0.0 || t > z) { float a = person(m); c = mix(c, 0.10, smoothstep(0.012, -0.012, a)); } 
+  if (t > 0.0 && x.y < 0.02) { vec2 g = vec2(x.x - 0.25, x.z - z); vec2 s = -SUN.xz / SUN.y; float h = dot(g, s) / dot(s, s); vec2 r = g - s * h; c *= 1.0 - 0.55 * smoothstep(0.02, -0.02, person(vec2(length(r) * sign(r.y), h))); }
+  float v = length(p / R - 0.5); return vec3(pow(clamp(c * (1.10 - 0.55 * v * v), 0.0, 1.0), 1.5));
+}
+</script>
+<script>draw({ samples: 3, grain: 0.12, tile: 96 });</script>
+</body>

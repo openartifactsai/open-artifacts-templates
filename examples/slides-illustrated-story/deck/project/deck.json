@@ -1,0 +1,53 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-26T00:00:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "A garden for Marigold Street",
+  "order": [
+    "cover",
+    "contents",
+    "statement",
+    "section",
+    "points",
+    "picture",
+    "steps",
+    "chart",
+    "number",
+    "quote",
+    "compare",
+    "table",
+    "plan",
+    "close"
+  ],
+  "cover": "cover",
+  "sections": {
+    "open": {
+      "description": "A car park becomes a garden",
+      "start": "cover"
+    },
+    "body": {
+      "description": "How it will grow",
+      "start": "section"
+    },
+    "end": {
+      "description": "Costs, dates and who to ask",
+      "start": "compare"
+    }
+  },
+  "faces": {
+    "poppins": {
+      "family": "Poppins",
+      "href": "https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

@@ -1,0 +1,72 @@
+/* Illustrated story: flat fields of colour, round bold type and one family of ink drawings standing in them.
+   Design adapted from "Presentation Template with Yuppies Illustrations" by Lummi
+   (https://www.figma.com/community/file/948565179355115547), CC BY 4.0: rebuilt as HTML, with new layouts, words and
+   drawings. */
+:root {
+  --ink: #141414;
+  --paper: #ffffff;
+  --violet: #7a57e8;
+  --violet-line: #9a7ef0;
+  --lilac: #e4d4fb;
+  --butter: #fdeb9b;
+  --lime: #f6fbc0;
+  --pink: #f9dcdc;
+  --cream: #f3e9dd;
+  --brick: #a8452c;
+  --ochre: #dc9440;
+  --quiet: #55505f;
+  --edge: 112px;
+}
+section { background: var(--paper); color: var(--ink); font-family: Poppins, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; font-size: 30px; line-height: 1.5; }
+h1, h2, h3 { font-weight: 600; }
+h2 { font-size: 76px; line-height: 1.16; letter-spacing: -0.02em; }
+h3 { font-size: 40px; line-height: 1.25; letter-spacing: -0.01em; }
+p { font-size: 30px; line-height: 1.5; }
+
+/* The fields a drawing stands in. */
+.violet { background: var(--violet); color: var(--paper); }
+.lilac { background: var(--lilac); }
+.butter { background: var(--butter); }
+.lime { background: var(--lime); }
+.brick { background: var(--brick); color: var(--paper); }
+
+.pin { position: absolute; }
+.title { position: absolute; left: var(--edge); top: 104px; width: 1300px; }
+.lead { font-size: 36px; line-height: 1.5; }
+.quiet { color: var(--quiet); }
+.foot { position: absolute; left: var(--edge); bottom: 56px; width: 700px; font-size: 24px; line-height: 1.3; font-weight: 500; }
+.cut { position: absolute; }
+
+/* Cover and close */
+.cover-title { position: absolute; left: var(--edge); top: 176px; width: 720px; font-size: 116px; line-height: 1.06; font-weight: 700; letter-spacing: -0.03em; }
+.strip { position: absolute; left: 0; bottom: 0; width: 1920px; height: 104px; background: var(--lilac); }
+
+/* Contents */
+.toc { position: absolute; left: 976px; top: 176px; width: 832px; display: flex; flex-direction: column; }
+.toc .row { display: flex; align-items: center; gap: 40px; padding: 36px 0; border-bottom: 5px solid var(--ink); }
+.toc .no { width: 84px; font-size: 64px; line-height: 1.1; font-weight: 700; color: var(--brick); }
+.toc .what { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.toc p { font-size: 28px; line-height: 1.4; }
+
+/* Three points and four steps: a drawing over its words */
+.three { position: absolute; left: var(--edge); top: 640px; width: 1696px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 72px; }
+.four { position: absolute; left: var(--edge); top: 700px; width: 1696px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 56px; }
+.item { display: flex; flex-direction: column; gap: 14px; }
+.four p { font-size: 28px; line-height: 1.45; }
+
+/* A white card in ink line: charts, speech, tables */
+.card { position: absolute; box-sizing: border-box; background: var(--paper); border: 9px solid var(--ink); border-radius: 44px; }
+
+/* Dates on the plan */
+.dates { position: absolute; left: var(--edge); top: 332px; width: 1080px; display: flex; flex-direction: column; gap: 40px; }
+.dates .row { display: flex; align-items: center; gap: 48px; }
+.dates .when { box-sizing: border-box; width: 250px; padding: 14px 20px; border: 5px solid var(--ink); border-radius: 40px; background: var(--butter); font-size: 32px; line-height: 1.3; font-weight: 600; text-align: center; }
+.dates .what { flex: 1; font-size: 32px; line-height: 1.4; }
+
+.credit { position: absolute; left: var(--edge); bottom: 132px; width: 760px; font-size: 24px; line-height: 1.4; }
+.credit a { color: var(--paper); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cut { animation: grow 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+}
+@keyframes grow { from { opacity: 0; transform: translateY(36px); } }

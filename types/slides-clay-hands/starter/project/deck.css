@@ -1,0 +1,92 @@
+/* Clay hands: white, light grey, black, sunny yellow and soft pink, bold Inter, and glossy clay hands on long arms that
+   come in from the edges to point, hold, count and cheer.
+   Design adapted from "3d Emoji Gestures Startup App Presentation Template - Freebie" by Volodymyr Dzhevaha
+   (https://www.figma.com/community/file/1507382995062157833), CC BY 4.0: rebuilt as HTML, with new layouts, words and
+   pictures. */
+:root {
+  --ink: #0b0b0c;
+  --soft: #45454a;
+  --paper: #ffffff;
+  --grey: #ececed;
+  --yellow: #fde84b;
+  --pink: #fbe0dc;
+  --pill: #55565a;
+  --edge: 112px;
+}
+section { background: var(--paper); color: var(--ink); font-family: Inter, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; font-size: 32px; line-height: 1.45; }
+h1, h2, h3 { font-weight: 700; }
+h1 { font-size: 124px; line-height: 1.02; letter-spacing: -0.045em; }
+h2 { font-size: 88px; line-height: 1.06; letter-spacing: -0.04em; }
+h3 { font-size: 34px; line-height: 1.25; letter-spacing: -0.015em; }
+p { font-size: 32px; line-height: 1.45; }
+
+/* The slide's field. White is the habit. */
+.black { background: var(--ink); color: var(--paper); }
+.grey { background: var(--grey); }
+.yellow { background: var(--yellow); }
+
+.pin { position: absolute; }
+.title { position: absolute; left: var(--edge); top: 104px; width: 780px; }
+.right { text-align: right; }
+.soft { color: var(--soft); }
+.lead { font-size: 36px; line-height: 1.45; }
+/* A rounded field that a hand stands on or leans over. */
+.panel { position: absolute; top: 96px; height: 840px; border-radius: 56px; }
+/* A picture is pinned to the pixel: its arm meets the slide's edge. */
+.hand { position: absolute; }
+/* Bottom right on every slide but the last. */
+.pill { position: absolute; right: var(--edge); bottom: 60px; box-sizing: border-box; height: 48px; padding: 0 24px; border-radius: 24px; background: var(--pill); color: var(--paper); font-size: 24px; line-height: 48px; font-weight: 500; white-space: nowrap; }
+
+/* White cards */
+.card { position: absolute; box-sizing: border-box; background: var(--paper); border-radius: 40px; }
+.step { top: 296px; width: 540px; height: 624px; padding: 48px; display: flex; flex-direction: column; gap: 18px; }
+.step .no { font-size: 28px; font-weight: 600; color: var(--soft); }
+.step h3 { font-size: 42px; }
+.step .say { width: 430px; font-size: 30px; line-height: 1.4; color: var(--soft); }
+.trait { width: 520px; height: 236px; padding: 40px 44px; display: flex; flex-direction: column; gap: 12px; }
+.trait p { font-size: 28px; line-height: 1.4; color: var(--soft); }
+
+/* Rows: a black tag, a name, a line of explanation */
+.rows { position: absolute; display: flex; flex-direction: column; }
+.rows .row { display: flex; align-items: center; gap: 36px; padding: 32px 0; border-bottom: 3px solid var(--ink); }
+.rows .tag { box-sizing: border-box; width: 88px; height: 88px; border-radius: 28px 28px 8px 28px; background: var(--ink); color: var(--paper); font-size: 30px; line-height: 88px; font-weight: 700; text-align: center; }
+.rows .what { flex: 1; font-size: 34px; line-height: 1.35; font-weight: 500; }
+
+.toc { position: absolute; left: 976px; top: 104px; width: 832px; display: flex; flex-direction: column; gap: 24px; }
+.toc .row { box-sizing: border-box; height: 184px; display: flex; align-items: center; gap: 40px; padding: 0 48px; border-radius: 40px; background: var(--paper); }
+.toc .on { background: var(--yellow); }
+.toc .no { width: 72px; font-size: 56px; line-height: 1.1; font-weight: 700; letter-spacing: -0.03em; }
+.toc .what { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.toc p { font-size: 28px; line-height: 1.4; }
+
+/* Prices: ruled rows, nothing else */
+.prices { border: none; font-size: 34px; line-height: 1.3; color: var(--ink); }
+.prices th { border: none; padding: 24px 12px; font-size: 28px; font-weight: 600; border-bottom: 3px solid var(--ink); }
+.prices td { border: none; padding: 24px 12px; border-bottom: 2px solid #dcdcdf; }
+
+/* Dates down a line */
+.dates { position: absolute; left: var(--edge); top: 312px; width: 800px; display: flex; flex-direction: column; gap: 32px; }
+.dates .row { display: flex; align-items: center; gap: 36px; height: 116px; }
+.dates .when { box-sizing: border-box; width: 116px; height: 116px; border-radius: 58px; background: var(--ink); color: var(--paper); font-size: 32px; line-height: 116px; font-weight: 700; text-align: center; }
+.dates .what { flex: 1; font-size: 34px; line-height: 1.35; font-weight: 500; }
+
+/* The phone's screen: words of the slide standing on the picture's phone */
+.near { position: absolute; display: flex; align-items: center; gap: 14px; }
+.near img { width: 108px; height: 108px; }
+.near h3 { font-size: 26px; line-height: 1.25; }
+.near p { font-size: 24px; line-height: 1.3; color: var(--soft); }
+
+.day { box-sizing: border-box; width: 136px; height: 64px; border-radius: 24px; background: var(--ink); color: var(--paper); font-size: 26px; line-height: 64px; font-weight: 600; text-align: center; }
+.off { background: var(--grey); color: var(--ink); }
+
+.credit { position: absolute; left: var(--edge); bottom: 64px; width: 820px; font-size: 24px; line-height: 1.4; }
+.credit a { color: var(--ink); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hand { animation: reach 560ms cubic-bezier(0.2, 0.9, 0.25, 1.05) both; }
+  .from-right { animation-name: reach-right; }
+  .from-below { animation-name: reach-up; }
+}
+@keyframes reach { from { opacity: 0; transform: translateX(-120px); } }
+@keyframes reach-right { from { opacity: 0; transform: translateX(120px); } }
+@keyframes reach-up { from { opacity: 0; transform: translateY(120px); } }

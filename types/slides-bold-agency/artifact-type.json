@@ -1,0 +1,155 @@
+{
+  "slug": "slides-bold-agency",
+  "uid": "e7e6aa63-0b6e-4e8b-bab7-1bf55daaa1ff",
+  "name": "Bold agency",
+  "title": "Bold agency: a loud pitch deck in giant capitals and four bright colours",
+  "version": "1.0.0",
+  "description": "A pitch deck for studios, small brands and events that would rather be remembered than polite: giant condensed capitals on violet, orange, lime and white, words stuck on at an angle, framed pictures with a bite taken out for the title, and big-number cards. It begins with sixteen layouts (cover, about, services, a featured project, impact, process, team, growth, prices, awards, a one-sentence slide, contact) and says which to use when. Comes with toy-like still lifes, and with prompts for making your own in the same look. Every word stays editable; present it, or export PDF, PowerPoint or HTML.",
+  "summary": "Tell it who you are and what you did; get a loud, colourful pitch deck with stickers, big numbers and pictures to match.",
+  "artifactTitle": "Untitled pitch deck",
+  "icon": {
+    "file": "icon.svg"
+  },
+  "skill": "SKILL.md",
+  "intents": [
+    "bold pitch deck",
+    "agency pitch deck",
+    "creative studio deck",
+    "colorful pitch slides",
+    "撞色大字 PPT",
+    "广告公司提案",
+    "创意团队介绍幻灯片"
+  ],
+  "when": "The person wants a loud, colourful pitch or introduction for a studio, an agency, a small brand or an event. Not for sober reports, dense data or a formal business proposal.",
+  "base": "slides",
+  "media": [
+    "image"
+  ],
+  "inputs": [
+    {
+      "id": "material",
+      "label": "Who you are and what you did",
+      "type": "source",
+      "required": true,
+      "placeholder": "Notes, a website, an old deck or a file",
+      "help": "Every name, figure and price in the deck comes from here."
+    },
+    {
+      "id": "audience",
+      "label": "Who it is for",
+      "type": "text",
+      "placeholder": "A bakery chain looking for a new sign"
+    },
+    {
+      "id": "length",
+      "label": "Slides",
+      "type": "select",
+      "options": [
+        "8",
+        "12",
+        "16"
+      ],
+      "help": "Auto picks by how much there is to say."
+    }
+  ],
+  "templates": [
+    {
+      "id": "pitch",
+      "name": "Pitch to a client",
+      "prompt": "Make a Bold agency pitch deck{{#length}} of about {{length}} slides{{/length}} from {{material}}{{#audience}}, for {{audience}}{{/audience}}: who we are, one job shown well, what came of it, how it goes and what it costs."
+    },
+    {
+      "id": "intro",
+      "name": "Introduce a team or a brand",
+      "prompt": "Make a Bold agency deck{{#length}} of about {{length}} slides{{/length}} that introduces us, from {{material}}{{#audience}}, for {{audience}}{{/audience}}: what we do, who we are, what we are proud of, and one sentence people will remember."
+    }
+  ],
+  "gallery": {
+    "title": "Pitch it like a shop sign",
+    "summary": "Giant capitals, four bright colours, tilted stickers and toy still lifes, in sixteen layouts.",
+    "category": "presentations",
+    "tags": [
+      "slides",
+      "pitch",
+      "bold",
+      "agency"
+    ],
+    "preview": [
+      "preview/01.webp",
+      "preview/10.webp",
+      "preview/04.webp",
+      "preview/03.webp",
+      "preview/08.webp",
+      "preview/11.webp"
+    ],
+    "pages": [
+      "preview/01.webp",
+      "preview/02.webp",
+      "preview/03.webp",
+      "preview/04.webp",
+      "preview/05.webp",
+      "preview/06.webp",
+      "preview/07.webp",
+      "preview/08.webp",
+      "preview/09.webp",
+      "preview/10.webp",
+      "preview/11.webp",
+      "preview/12.webp",
+      "preview/13.webp",
+      "preview/14.webp",
+      "preview/15.webp",
+      "preview/16.webp"
+    ]
+  },
+  "author": {
+    "name": "RRGraph, adapted by Open Artifacts",
+    "url": "https://www.figma.com/community/file/1458748396350547827"
+  },
+  "license": "CC-BY-4.0",
+  "homepage": "https://github.com/openartifactsai/open-artifacts-templates/tree/main/types/slides-bold-agency",
+  "engines": {
+    "openArtifacts": ">=1"
+  },
+  "i18n": {
+    "zh-CN": {
+      "name": "撞色大字提案",
+      "title": "撞色大字提案：四种亮色配超大标题，让人一眼记住",
+      "description": "给工作室、小品牌和活动用的提案幻灯片，宁可张扬，也不要客套：超大的粗体标题，紫、橙、荧光绿、白四种底色，斜着贴上去的字条，图片缺一角给标题让位，还有大数字卡片。自带 16 种版式（封面、关于我们、服务、案例、成果、流程、团队、增长、报价、奖项、一句话、联系方式），并说明什么时候用哪一种。附带一组玩具质感的静物图，也写好了提示词，可以照同样的风格画你自己的。文字都能直接改，可以放映，也能导出 PDF、PowerPoint 或 HTML。",
+      "summary": "说说你是谁、做过什么，得到一套颜色大胆、带贴纸和大数字、配图统一的提案幻灯片。",
+      "artifactTitle": "未命名的提案",
+      "gallery": {
+        "title": "把提案做得像招牌一样响亮",
+        "summary": "超大粗体标题、四种亮色、斜贴的字条和玩具静物图，共 16 种版式。",
+        "tags": [
+          "幻灯片",
+          "提案",
+          "大胆",
+          "创意团队"
+        ]
+      },
+      "inputs": {
+        "material": {
+          "label": "你们是谁，做过什么",
+          "placeholder": "笔记、网站、旧的幻灯片或文件",
+          "help": "幻灯片里的名字、数字和价格都来自这里。"
+        },
+        "audience": {
+          "label": "讲给谁听",
+          "placeholder": "一家想换招牌的连锁面包店"
+        },
+        "length": {
+          "label": "页数",
+          "help": "默认按内容多少来定。"
+        }
+      },
+      "templates": {
+        "pitch": {
+          "name": "向客户提案"
+        },
+        "intro": {
+          "name": "介绍团队或品牌"
+        }
+      }
+    }
+  }
+}

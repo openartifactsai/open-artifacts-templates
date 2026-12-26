@@ -1,0 +1,59 @@
+/* Digital gallery: paper white with a breath of blush and sky, hairlines, staggered titles, and pictures of light.
+   Design adapted from "Vixtion Digital Art Presentation Template" by RRGraph
+   (https://www.figma.com/community/file/1496073720971284547), CC BY 4.0: rebuilt as HTML, with new layouts, words and pictures. */
+:root {
+  --paper: #fdfcfb;
+  --ink: #221f29;
+  --quiet: #5d5967;
+  --line: #d9d5de;
+  --rule: #9d98a8;
+  --coral: #cf5c4d;
+  --lilac: #8169c4;
+  --sky: #2f7fc6;
+  --mint: #2a8a68;
+  --edge: 72px;
+}
+section { background: var(--paper); color: var(--ink); font-family: 'Albert Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; font-size: 28px; font-weight: 400; line-height: 1.5; }
+h1, h2 { font-weight: 400; }
+h3 { font-weight: 500; }
+p { font-size: 28px; }
+.pin { position: absolute; }
+.haze { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+.pic { position: absolute; object-fit: cover; }
+
+/* The strip: whose deck, and which page */
+.strip { position: absolute; left: 0; top: 0; width: 1920px; height: 72px; border-bottom: 2px solid #ebe8ee; box-sizing: border-box; }
+.strip p { position: absolute; top: 18px; font-size: 24px; line-height: 1.4; white-space: nowrap; }
+.strip .name { left: 72px; font-weight: 500; }
+.strip .word { left: 1520px; color: var(--quiet); }
+.strip .no { left: 1748px; width: 100px; text-align: right; }
+.strip .thread { position: absolute; left: 1600px; top: 34px; width: 190px; height: 2px; background: var(--rule); }
+
+/* Words */
+.title { font-size: 88px; line-height: 1.12; letter-spacing: -0.035em; }
+.great { font-size: 208px; line-height: 1; letter-spacing: -0.055em; }
+.quiet { color: var(--quiet); }
+.label { font-size: 28px; font-weight: 500; line-height: 1.35; }
+.steps { font-size: 34px; line-height: 1.25; letter-spacing: -0.01em; }
+.thread { height: 2px; background: var(--rule); }
+.count { font-size: 132px; font-weight: 400; line-height: 1; letter-spacing: -0.05em; }
+.coral { color: var(--coral); }
+.lilac { color: var(--lilac); }
+.sky { color: var(--sky); }
+.mint { color: var(--mint); }
+
+/* Sheets of paper and glass */
+.leaf { position: absolute; box-sizing: border-box; background: #ffffff; box-shadow: 0 20px 60px rgba(76, 62, 110, 0.13); }
+.cell { position: absolute; box-sizing: border-box; border: 2px solid #ebe8ee; background: rgba(255, 255, 255, 0.62); }
+.oil { background: linear-gradient(105deg, #f9d2c8 0%, #ddcff2 52%, #bcd9fa 100%); }
+.pill { position: absolute; box-sizing: border-box; height: 72px; padding: 0 28px 0 34px; border-radius: 36px; background: #ffffff; box-shadow: 0 14px 40px rgba(76, 62, 110, 0.18); display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+.pill p { font-size: 26px; line-height: 1.2; white-space: nowrap; }
+
+.credit { font-size: 24px; line-height: 1.4; color: var(--quiet); }
+.credit a { color: var(--quiet); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pic { animation: appear 600ms ease-out both; }
+  .title, .great, .leaf, .pill { animation: appear 480ms ease-out both; }
+}
+@keyframes appear { from { opacity: 0; } }

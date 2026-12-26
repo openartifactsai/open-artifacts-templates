@@ -1,0 +1,81 @@
+/* Swiss numbers: one typeface, one red and a lot of air. The figure is the picture.
+   Design adapted from "Data Visualization" by Deck Supply (https://www.figma.com/community/file/1493538201810733534),
+   CC BY 4.0: rebuilt as HTML, with new layouts, words and figures. */
+:root {
+  --paper: #f5f6fa;
+  --ink: #0c0c0d;
+  --quiet: #55565c;
+  --red: #ee3a1f;
+  --red-2: #f05c56;
+  --red-3: #f39396;
+  --red-4: #f8c9cb;
+  --edge: 96px;
+}
+section { background: var(--paper); color: var(--ink); font-family: Inter, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; font-size: 28px; line-height: 1.4; }
+h1, h2, h3 { font-weight: 400; }
+p { font-size: 28px; }
+
+/* Top left on every content slide: what is being counted, two lines at most. */
+.topic { position: absolute; left: var(--edge); top: 88px; width: 420px; font-size: 40px; line-height: 1.2; letter-spacing: -0.01em; }
+/* Bottom left on every content slide. */
+.foot { position: absolute; left: var(--edge); bottom: 64px; width: 420px; font-size: 24px; line-height: 1.3; color: var(--quiet); }
+.pin { position: absolute; }
+/* The design's credit, on the last slide. */
+.credit { position: absolute; left: 1056px; bottom: 64px; width: 768px; font-size: 24px; line-height: 1.3; color: var(--quiet); }
+.credit a { color: var(--quiet); }
+.big-text { font-size: 40px; line-height: 1.3; letter-spacing: -0.01em; }
+
+/* Figures. A figure and its unit stand on one line, the unit small. */
+.fig { display: flex; align-items: baseline; gap: 16px; }
+.n { font-weight: 400; line-height: 0.9; letter-spacing: -0.05em; white-space: nowrap; font-variant-numeric: lining-nums; }
+.u { font-size: 88px; line-height: 1; letter-spacing: -0.03em; }
+.red { color: var(--red); }
+.n-560 { font-size: 760px; letter-spacing: -24px; }
+.n-330 { font-size: 330px; }
+.n-230 { font-size: 230px; }
+.n-200 { font-size: 200px; }
+.n-150 { font-size: 150px; }
+.n-120 { font-size: 120px; }
+.n-88 { font-size: 88px; }
+
+/* Cover */
+.cover-title { position: absolute; left: var(--edge); top: 168px; display: flex; align-items: end; gap: 28px; }
+.cover-title h1 { font-size: 168px; font-weight: 500; line-height: 1.12; letter-spacing: -0.045em; }
+.cover-title div { width: 400px; height: 18px; margin-bottom: 78px; background: var(--red); }
+.giant { position: absolute; left: 1120px; top: 330px; width: 980px; font-size: 1000px; font-weight: 700; line-height: 1; letter-spacing: -24px; white-space: nowrap; }
+
+/* Blocks of colour behind figures */
+.block { position: absolute; background: var(--red); }
+.b2 { background: var(--red-2); }
+.b3 { background: var(--red-3); }
+.b4 { background: var(--red-4); }
+
+/* Ledger: ruled rows that bleed off both sides */
+.ledger { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: flex; flex-direction: column; }
+.ledger .row { flex: 1; display: flex; align-items: center; gap: 48px; padding: 0 96px; border-bottom: 2px solid var(--ink); }
+.ledger .last { border-bottom: none; }
+.ledger h3 { width: 420px; font-size: 40px; line-height: 1.2; letter-spacing: -0.01em; }
+.ledger .say { flex: 1; font-size: 28px; }
+.ledger .n { width: 640px; font-size: 240px; }
+
+.stats { position: absolute; left: 728px; top: 96px; width: 1096px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 76px 72px; }
+.stat { display: flex; flex-direction: column; gap: 16px; }
+.stat .n { font-size: 140px; line-height: 0.95; }
+
+/* Circles */
+.dot { position: absolute; display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; border-radius: 50%; border: 3px solid var(--red); }
+.dot .of { font-size: 28px; line-height: 1.25; }
+.dot .small { font-size: 24px; }
+.solid { background: var(--red); }
+.dark { border: 3px solid var(--ink); }
+
+/* Columns with their figures turned on their side */
+.col { position: absolute; bottom: 0; width: 300px; box-sizing: border-box; padding: 20px 0 0 30px; }
+.col p { writing-mode: vertical-rl; font-size: 230px; line-height: 1; letter-spacing: -0.05em; white-space: nowrap; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .n, .giant { animation: figure-in 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .block, .dot, .col { animation: block-in 500ms ease-out both; }
+}
+@keyframes figure-in { from { opacity: 0; transform: translateY(40px); } }
+@keyframes block-in { from { opacity: 0; } }

@@ -1,0 +1,59 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-26T00:00:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "Untitled petal deck",
+  "order": [
+    "cover",
+    "statement",
+    "agenda",
+    "skate",
+    "points",
+    "chapter",
+    "figures",
+    "ball",
+    "steps",
+    "chart",
+    "quote",
+    "poster",
+    "table",
+    "pictures",
+    "rules",
+    "close"
+  ],
+  "cover": "cover",
+  "sections": {
+    "open": {
+      "description": "What this deck is about",
+      "start": "cover"
+    },
+    "body": {
+      "description": "The matter itself",
+      "start": "chapter"
+    },
+    "end": {
+      "description": "What happens next",
+      "start": "poster"
+    }
+  },
+  "faces": {
+    "sofia-sans-condensed": {
+      "family": "Sofia Sans Condensed",
+      "href": "https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&display=swap"
+    },
+    "host-grotesk": {
+      "family": "Host Grotesk",
+      "href": "https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..600&display=swap"
+    }
+  },
+  "designSystems": []
+}

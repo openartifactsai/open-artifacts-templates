@@ -1,0 +1,167 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Stairs: a white stair climbing out of soft clouds to a small sun</title>
+<body data-w="1080" data-h="900" data-samples="170" style="margin:0;background:#000">
+<canvas width="1080" height="900" style="display:block"></canvas>
+<script type="x-shader" id="art">
+#define PI 3.14159265
+mat2 turn2(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+float hash(uvec3 v) { v = v * 1664525u + 1013904223u; v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y; v ^= v >> 16u; v.x += v.y * v.z; return float(v.x) / 4294967295.0; }
+float cell(vec2 i, float s) { return hash(uvec3(ivec3(int(i.x) + 9000, int(i.y) + 9000, int(s)))); }
+float noise(vec2 p, float s) {
+  vec2 i = floor(p), f = p - i; f = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+  return mix(mix(cell(i, s), cell(i + vec2(1, 0), s), f.x), mix(cell(i + vec2(0, 1), s), cell(i + vec2(1, 1), s), f.x), f.y);
+}
+float fbm(vec2 p, float s) { float a = 0.5, v = 0.0; for (int i = 0; i < 4; i++) { v += a * noise(p, s + float(i)); p = mat2(1.6, 1.2, -1.2, 1.6) * p; a *= 0.5; } return v / 0.9375; }
+vec3 hex(int c) { vec3 s = vec3(c >> 16 & 255, c >> 8 & 255, c & 255) / 255.0; return pow(s, vec3(2.2)); }
+vec2 jitter(int f) { return vec2(fract(float(f) * 0.7548777 + 0.25), fract(float(f) * 0.5698403 + 0.4)); }
+// Film grain: soft, a little coarser than a pixel, strongest in the middle tones; and a few specks of dust.
+vec3 film(vec3 c, vec2 px, float amount) {
+  vec3 s = pow(clamp(c, 0.0, 1.0), vec3(1.0 / 2.2));
+  vec3 g = vec3(0);
+  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+    vec2 q = floor(px) + vec2(x, y); float k = x == 0 && y == 0 ? 0.36 : (x == 0 || y == 0 ? 0.11 : 0.05);
+    g += k * (vec3(cell(q, 71.0), cell(q, 72.0), cell(q, 73.0)) * 0.45 + cell(q, 74.0) * 0.55 - 0.5);
+  }
+  float l = dot(s, vec3(0.3, 0.59, 0.11));
+  return s + g * amount * (0.45 + 2.2 * l * (1.0 - l));
+}
+#define STEP 0.8
+#define FAR 26.0
+// A small path tracer over a distance field, with clear glass. The picture gives map() (distance, material), paint()
+// (colour, roughness, shine, clear), sky() (all the light there is) and back() (what the camera sees behind).
+struct Hit { float d; float m; };
+struct Skin { vec3 colour; float rough; float shine; float clear; };
+Hit map(vec3 p); Skin paint(vec3 p, vec3 n, float m); vec3 sky(vec3 d); vec3 back(vec2 uv, vec3 d);
+uvec3 seed;
+float rnd() { seed = seed * 1664525u + 1013904223u; seed.x += seed.y * seed.z; seed.y += seed.z * seed.x; seed.z += seed.x * seed.y; seed ^= seed >> 16u; seed.x += seed.y * seed.z; return float(seed.x) / 4294967295.0; }
+float blend(float a, float b, float k) { float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0); return mix(b, a, h) - k * h * (1.0 - h); }
+float box(vec3 p, vec3 b, float r) { vec3 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0) - r; }
+mat2 turn(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+vec3 lamp(vec3 d, vec3 to, float tight, vec3 colour) { return colour * exp(tight * (dot(d, normalize(to)) - 1.0)); }
+vec3 normal(vec3 p) { vec2 e = vec2(0.0008, -0.0008); return normalize(e.xyy * map(p + e.xyy).d + e.yyx * map(p + e.yyx).d + e.yxy * map(p + e.yxy).d + e.xxx * map(p + e.xxx).d); }
+float march(vec3 o, vec3 d, float side, out float m) {
+  float t = 0.0; m = -1.0;
+  for (int i = 0; i < 420; i++) { Hit h = map(o + d * t); float s = h.d * side; if (s < 0.0007) { m = h.m; return t; } t += s * STEP; if (t > FAR) break; }
+  return -1.0;
+}
+vec3 around(vec3 n) { float z = rnd() * 2.0 - 1.0, a = rnd() * 2.0 * PI, r = sqrt(1.0 - z * z); return normalize(n * 1.0001 + vec3(r * cos(a), r * sin(a), z)); }
+vec3 light(vec3 o, vec3 d, vec2 uv) {
+  vec3 sum = vec3(0), through = vec3(1); float side = 1.0; bool first = true;
+  for (int bounce = 0; bounce < 9; bounce++) {
+    float m, t = march(o, d, side, m);
+    if (m < 0.0) { if (side > 0.0) sum += through * (first ? back(uv, d) : sky(d)); break; }
+    vec3 p = o + d * t, n = normal(p) * side;
+    Skin s = paint(p, n, m);
+    if (s.rough < 0.0) { sum += through * s.colour; break; }
+    if (s.clear > 0.5) {
+      if (side < 0.0) through *= pow(s.colour, vec3(t * 2.2));
+      float from = side > 0.0 ? 1.0 : 1.47, to = side > 0.0 ? 1.47 : 1.0;
+      vec3 g = s.rough > 0.0 ? normalize(n + s.rough * s.rough * 0.7 * around(vec3(0.0)) * rnd()) : n;
+      vec3 r = refract(d, g, from / to);
+      float r0 = 0.036, f = r0 + (1.0 - r0) * pow(1.0 - clamp(dot(g, -d), 0.0, 1.0), 5.0);
+      if (dot(r, r) < 0.5 || rnd() < f) { d = reflect(d, g); o = p + n * 0.004; }
+      else { d = normalize(r); o = p - n * 0.004; side = -side; }
+      if (bounce > 0) first = false;
+      if (side > 0.0) first = false;
+      continue;
+    }
+    first = false;
+    float fresnel = s.shine + (1.0 - s.shine) * pow(1.0 - max(dot(n, -d), 0.0), 5.0) * (1.0 - s.rough * 0.7);
+    if (rnd() < fresnel) { d = normalize(reflect(d, n) + s.rough * s.rough * around(vec3(0.0)) * rnd()); if (dot(d, n) < 0.0) d = reflect(d, n); }
+    else { through *= s.colour; d = around(n); }
+    o = p + n * 0.004;
+  }
+  return min(sum, vec3(7.0));
+}
+vec3 shoot(vec2 px, int f, vec3 from, vec3 at, float zoom) {
+  seed = uvec3(uvec2(px), uint(f) + 1u) * uvec3(73u, 179u, 283u); rnd(); rnd();
+  vec2 q = px - 0.5 + vec2(rnd(), rnd()), uv = (q * 2.0 - R) / R.y;
+  vec3 w = normalize(at - from), u = normalize(cross(w, vec3(0, 1, 0))), v = cross(u, w);
+  return light(from, normalize(uv.x * u + uv.y * v + zoom * w), q / R);
+}
+float cloud(vec3 p) {   // two banks of round puffs, small ones resting on large ones
+  if (p.y > 1.15) return p.y - 0.95;
+  float d = 1e3;
+  for (int i = 0; i < 34; i++) {
+    float k = hash(uvec3(i, 4, 5)), side = i % 2 == 0 ? -1.0 : 1.0, big = float(i < 11);
+    vec3 c = vec3(side * mix(0.95, 3.7, pow(hash(uvec3(i, 1, 5)), 0.8)), 0.0, mix(-2.3, 1.7, hash(uvec3(i, 3, 5))));
+    float r = mix(0.20 + 0.20 * k, 0.55 + 0.32 * k, big);
+    c.y = mix(-0.05 + 0.62 * hash(uvec3(i, 2, 5)) * smoothstep(3.9, 1.0, abs(c.x)), -0.72, big) - 0.10;
+    d = blend(d, length((p - c) * vec3(0.92, 1.10, 1.0)) - r, 0.07);
+  }
+  d = blend(d, p.y + 0.86 + 0.08 * sin(p.x * 2.0) * sin(p.z * 2.4), 0.30);
+  return d * 0.85;
+}
+Hit map(vec3 p) {
+  float s = 1e3, n = clamp(floor((1.3 - p.z) / 0.26 + 0.5), 0.0, 8.0);
+  for (float k = -1.0; k <= 1.0; k++) { float j = clamp(n + k, 0.0, 8.0), h = 0.5 * (0.30 + 0.21 * j) + 0.30; s = min(s, box(p - vec3(0.0, h - 0.55, 1.3 - 0.26 * j), vec3(0.62, h, 0.131), 0.008)); }
+  s = min(s, box(p - vec3(0.0, 0.71, -1.35), vec3(0.62, 0.72, 0.44), 0.008));
+  float sun = length(p - vec3(0.0, 1.92, -1.35)) - 0.46, c = cloud(p);
+  if (sun < min(s, c)) return Hit(sun, 3.0);
+  if (s < c) return Hit(s, 1.0);
+  return Hit(c, 2.0);
+}
+Skin paint(vec3 p, vec3 n, float m) {
+  if (m > 2.5) return Skin(mix(hex(0xffd2a0), hex(0xff8f7a), smoothstep(2.35, 1.6, p.y)) * 1.15, -1.0, 0.0, 0.0);
+  if (m > 1.5) return Skin(hex(0xfaf0f6), 1.0, 0.0, 0.0);
+  return Skin(hex(0xf3e6e6), 0.7, 0.03, 0.0);
+}
+vec3 sky(vec3 d) { return mix(hex(0xd58fa8), hex(0x6a62b4), smoothstep(-0.1, 0.8, d.y)) * 0.55 + lamp(d, vec3(-0.9, 0.55, 0.45), 8.0, hex(0xffc8a8) * 4.6) + lamp(d, vec3(0.9, 0.4, 0.1), 6.0, hex(0x8c7af0) * 1.9); }
+vec3 back(vec2 uv, vec3 d) { return mix(hex(0xf0a9a6), hex(0x7a6cc0), smoothstep(0.15, 1.05, uv.y + 0.12 * (uv.x - 0.5))); }
+vec3 scene(vec2 px, int f) { return shoot(px, f, vec3(2.3, 2.15, 7.2), vec3(0.0, 0.86, 0.0), 3.95); }
+vec3 finish(vec3 c, vec2 px) { c = 1.0 - exp(-c * 1.5); return film(c, px, 0.035); }
+</script>
+<script>
+// Draws the shader above: scene() is averaged over data-samples jittered passes in linear light, finish() turns the
+// average into the picture (tone, grain). No library, no network, the same picture every time.
+const canvas = document.querySelector('canvas');
+const gl = canvas.getContext('webgl2', { preserveDrawingBuffer: true, antialias: false, alpha: false });
+gl.getExtension('EXT_color_buffer_float'); gl.getExtension('EXT_float_blend');
+const head = `#version 300 es
+precision highp float; precision highp int;
+uniform vec2 R; uniform int F; uniform sampler2D A; uniform float N; out vec4 O;\n`;
+const art = document.getElementById('art').textContent;
+const program = (main) => {
+  const p = gl.createProgram();
+  for (const [kind, text] of [[gl.VERTEX_SHADER, '#version 300 es\nin vec2 a; void main() { gl_Position = vec4(a, 0, 1); }'], [gl.FRAGMENT_SHADER, head + art + main]]) {
+    const s = gl.createShader(kind);
+    gl.shaderSource(s, text); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { window.failed = gl.getShaderInfoLog(s); throw new Error(window.failed); }
+    gl.attachShader(p, s);
+  }
+  gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p);
+  return p;
+};
+const pass = program('void main() { O = vec4(scene(gl_FragCoord.xy, F), 1); }');
+const last = program('void main() { O = vec4(finish(texelFetch(A, ivec2(gl_FragCoord.xy), 0).rgb / N, gl_FragCoord.xy), 1); }');
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+const sum = gl.createTexture();
+gl.bindTexture(gl.TEXTURE_2D, sum);
+gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32F, canvas.width, canvas.height);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+const target = gl.createFramebuffer();
+gl.bindFramebuffer(gl.FRAMEBUFFER, target);
+gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, sum, 0);
+gl.viewport(0, 0, canvas.width, canvas.height);
+const samples = +document.body.dataset.samples;
+const draw = (p, frame) => {
+  gl.useProgram(p);
+  gl.uniform2f(gl.getUniformLocation(p, 'R'), canvas.width, canvas.height);
+  gl.uniform1i(gl.getUniformLocation(p, 'F'), frame); gl.uniform1f(gl.getUniformLocation(p, 'N'), samples);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+};
+let frame = 0;
+const step = () => {
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+  for (let i = 0; i < 4 && frame < samples; i++) draw(pass, frame++);
+  gl.finish();
+  if (frame < samples) return setTimeout(step);
+  gl.disable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  draw(last, 0); gl.finish();
+  window.drawn = true;
+};
+step();
+</script>

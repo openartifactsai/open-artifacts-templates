@@ -1,0 +1,174 @@
+{
+  "slug": "slides-soft-tubes",
+  "uid": "a798de98-0604-4f67-b29b-c6b6f9acdced",
+  "name": "Soft tubes",
+  "title": "Soft tubes: calm pastel slides with huge, smooth 3D shapes",
+  "version": "1.0.0",
+  "description": "A slide deck in white and pale lilac, with fields that run from pink to periwinkle, deep violet Manrope and one very large, silky 3D tube to a slide: a knot, a spring, a snail, a chain, a wave that carries your dates. It begins with fifteen quiet layouts, twenty-two see-through pictures and three palettes. Works best with an image model, such as GPT Image or Nano Banana: one built into your agent's app, or a source you set up in Settings → Models. With one, the agent makes new shapes for your subject, or the whole set in your brand's colours. Every word, chart and table stays editable; present it, or export PDF, PowerPoint or HTML.",
+  "summary": "Give your notes or a document; get a calm, airy deck of few words, with a new soft 3D shape on every slide.",
+  "artifactTitle": "Untitled soft tubes deck",
+  "icon": {
+    "file": "icon.svg"
+  },
+  "skill": "SKILL.md",
+  "media": [
+    "image"
+  ],
+  "intents": [
+    "abstract 3D slides",
+    "soft pastel deck",
+    "gradient presentation",
+    "calm research talk",
+    "柔和渐变幻灯片",
+    "抽象 3D 幻灯片",
+    "粉紫色 PPT"
+  ],
+  "when": "The person wants a calm, elegant deck of few words with soft gradients and abstract 3D shapes: wellbeing, research findings, a studio, a brand, a keynote. Not for dense reports, loud sales decks or slides full of screenshots.",
+  "base": "slides",
+  "inputs": [
+    {
+      "id": "material",
+      "label": "What it is about",
+      "type": "source",
+      "required": true,
+      "placeholder": "Notes, a document, a web address or a file",
+      "help": "The words and the figures come from here."
+    },
+    {
+      "id": "length",
+      "label": "Slides",
+      "type": "select",
+      "options": [
+        "6",
+        "10",
+        "15"
+      ],
+      "help": "Auto picks by how much there is to tell."
+    },
+    {
+      "id": "colors",
+      "label": "Colours",
+      "type": "select",
+      "options": [
+        "Dawn",
+        "Sea",
+        "Orchid",
+        "My brand's colours"
+      ],
+      "help": "Dawn runs from pink to periwinkle. Your brand's colours need an image model, such as GPT Image or Nano Banana."
+    }
+  ],
+  "templates": [
+    {
+      "id": "talk",
+      "name": "Tell it calmly",
+      "prompt": "Make a soft tubes deck{{#length}} of about {{length}} slides{{/length}} from {{material}}, one thought to a slide and few words{{#colors}}, in these colours: {{colors}}{{/colors}}."
+    },
+    {
+      "id": "findings",
+      "name": "Present findings",
+      "prompt": "Make a soft tubes deck{{#length}} of about {{length}} slides{{/length}} that presents the findings in {{material}}: the question, what was done, the one figure to remember, the chart, the voices and what comes next{{#colors}}, in these colours: {{colors}}{{/colors}}."
+    },
+    {
+      "id": "studio",
+      "name": "Show a studio's or a brand's year",
+      "prompt": "Make a soft tubes deck{{#length}} of about {{length}} slides{{/length}} about the past year and the next one, from {{material}}{{#colors}}, in these colours: {{colors}}{{/colors}}."
+    }
+  ],
+  "gallery": {
+    "title": "Few words, soft light, one big shape",
+    "summary": "Huge satin tubes knot, coil and wave through pink, lilac and periwinkle, around quiet violet type.",
+    "category": "presentations",
+    "tags": [
+      "slides",
+      "3D",
+      "gradient",
+      "calm"
+    ],
+    "preview": [
+      "preview/01.webp",
+      "preview/03.webp",
+      "preview/08.webp",
+      "preview/11.webp",
+      "preview/13.webp",
+      "preview/05.webp"
+    ],
+    "pages": [
+      "preview/01.webp",
+      "preview/02.webp",
+      "preview/03.webp",
+      "preview/04.webp",
+      "preview/05.webp",
+      "preview/06.webp",
+      "preview/07.webp",
+      "preview/08.webp",
+      "preview/09.webp",
+      "preview/10.webp",
+      "preview/11.webp",
+      "preview/12.webp",
+      "preview/13.webp",
+      "preview/14.webp",
+      "preview/15.webp"
+    ]
+  },
+  "author": {
+    "name": "Ben Diagi, adapted by Open Artifacts",
+    "url": "https://www.figma.com/community/file/1326294110459526499"
+  },
+  "license": "CC-BY-4.0",
+  "homepage": "https://github.com/openartifactsai/open-artifacts-templates/tree/main/types/slides-soft-tubes",
+  "engines": {
+    "openArtifacts": ">=1"
+  },
+  "i18n": {
+    "zh-CN": {
+      "name": "柔光软管",
+      "title": "柔光软管：安静的淡彩幻灯片，配巨大柔滑的 3D 造型",
+      "description": "白底和浅丁香紫，色块从粉过渡到长春花蓝，深紫色的 Manrope 字体，每页一根又大又顺滑的 3D 软管：打成结、绕成弹簧、卷成蜗牛、连成链条，或者起伏成一道波浪，托着你的日期。自带 15 种安静的版式、22 张透明底图片和三套配色。需要配合画图模型效果最好，比如 GPT Image 或 Nano Banana：可以是你所用应用自带的，也可以在“设置 → 模型”里配置。有了它，agent 会为你的主题做新的造型，或者用你的品牌色重做一整套。文字、图表和表格都能直接改；可以放映，也能导出 PDF、PowerPoint 或 HTML。",
+      "summary": "给几条笔记或一份文档，得到一套安静、留白多、字不多的幻灯片，每页一个新的柔和 3D 造型。",
+      "artifactTitle": "未命名的柔光软管幻灯片",
+      "gallery": {
+        "title": "字少一点，光柔一点，造型大一点",
+        "summary": "缎面质感的大软管，在粉、丁香紫和长春花蓝之间打结、盘绕、起伏，配安静的深紫色文字。",
+        "tags": [
+          "幻灯片",
+          "3D",
+          "渐变",
+          "安静"
+        ]
+      },
+      "inputs": {
+        "material": {
+          "label": "讲什么",
+          "placeholder": "笔记、文档、网址或文件",
+          "help": "文字和数字都来自这里。"
+        },
+        "length": {
+          "label": "页数",
+          "help": "默认按内容多少来定。"
+        },
+        "colors": {
+          "label": "配色",
+          "help": "“晨光”从粉过渡到长春花蓝。用品牌色需要配合画图模型，比如 GPT Image 或 Nano Banana。",
+          "options": {
+            "Dawn": "晨光",
+            "Sea": "海水",
+            "Orchid": "兰花",
+            "My brand's colours": "我的品牌色"
+          }
+        }
+      },
+      "templates": {
+        "talk": {
+          "name": "安静地讲一件事"
+        },
+        "findings": {
+          "name": "汇报研究发现"
+        },
+        "studio": {
+          "name": "回顾工作室或品牌的一年"
+        }
+      }
+    }
+  }
+}

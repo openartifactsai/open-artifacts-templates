@@ -1,0 +1,155 @@
+{
+  "slug": "slides-pastel-editorial",
+  "uid": "b64a486a-5f6b-4cc5-ad8a-7b5896a6bb1f",
+  "name": "Pastel editorial",
+  "title": "Pastel editorial: a yearly report that reads like a small magazine",
+  "version": "1.0.0",
+  "description": "A report, lookbook or brand deck that people leaf through for pleasure: flat pages of lilac, butter, pink, ochre and pistachio, thin black rules, light capitals, and sunlit pictures in rounded frames with a hard black shadow. It begins with sixteen layouts (cover, contents, chapter openers, the year in one sentence, a ranking, principles, a quotation, growth, a cut-up total, a chart, team, plans, close) and says which to use when. Comes with twelve surreal still lifes, and with prompts for making your own in the same light. Every word stays editable; present it, or export PDF, PowerPoint or HTML.",
+  "summary": "Hand over your year, your brand or your campaign; get a pastel, magazine-like deck with chapters, figures drawn to scale and pictures to match.",
+  "artifactTitle": "Untitled yearly report",
+  "icon": {
+    "file": "icon.svg"
+  },
+  "skill": "SKILL.md",
+  "intents": [
+    "pastel slide deck",
+    "editorial annual report slides",
+    "year in review deck",
+    "brand lookbook presentation",
+    "年度报告 PPT",
+    "粉彩色杂志风幻灯片",
+    "品牌手册 PPT"
+  ],
+  "when": "The person wants a yearly review, a brand or lookbook deck or a campaign to look like a small, colourful magazine. Not for dense data, a legal or financial filing, or a sober board paper.",
+  "base": "slides",
+  "media": [
+    "image"
+  ],
+  "inputs": [
+    {
+      "id": "material",
+      "label": "What it is about",
+      "type": "source",
+      "required": true,
+      "placeholder": "Notes, figures, last year's report or a link",
+      "help": "Every name, figure and quotation in the deck comes from here."
+    },
+    {
+      "id": "audience",
+      "label": "Who will read it",
+      "type": "text",
+      "placeholder": "Customers, staff and the shops that stock us"
+    },
+    {
+      "id": "length",
+      "label": "Slides",
+      "type": "select",
+      "options": [
+        "10",
+        "13",
+        "16"
+      ],
+      "help": "Auto picks by how much there is to say."
+    }
+  ],
+  "templates": [
+    {
+      "id": "year",
+      "name": "Yearly report",
+      "prompt": "Make a Pastel editorial yearly report{{#length}} of about {{length}} slides{{/length}} from {{material}}{{#audience}}, for {{audience}}{{/audience}}: three or four chapters, the year in one sentence, the figures that matter drawn to scale, and what is next."
+    },
+    {
+      "id": "brand",
+      "name": "Brand or lookbook",
+      "prompt": "Make a Pastel editorial deck{{#length}} of about {{length}} slides{{/length}} that presents a brand or a collection, from {{material}}{{#audience}}, for {{audience}}{{/audience}}: what it is, what it holds to, three things to look at, and who is behind it."
+    }
+  ],
+  "gallery": {
+    "title": "A report like a small magazine",
+    "summary": "Lilac, butter and pink pages, thin black rules and sunlit still lifes, in sixteen layouts.",
+    "category": "presentations",
+    "tags": [
+      "slides",
+      "report",
+      "pastel",
+      "brand"
+    ],
+    "preview": [
+      "preview/01.webp",
+      "preview/03.webp",
+      "preview/05.webp",
+      "preview/09.webp",
+      "preview/14.webp",
+      "preview/11.webp"
+    ],
+    "pages": [
+      "preview/01.webp",
+      "preview/02.webp",
+      "preview/03.webp",
+      "preview/04.webp",
+      "preview/05.webp",
+      "preview/06.webp",
+      "preview/07.webp",
+      "preview/08.webp",
+      "preview/09.webp",
+      "preview/10.webp",
+      "preview/11.webp",
+      "preview/12.webp",
+      "preview/13.webp",
+      "preview/14.webp",
+      "preview/15.webp",
+      "preview/16.webp"
+    ]
+  },
+  "author": {
+    "name": "angel, adapted by Open Artifacts",
+    "url": "https://www.figma.com/community/file/1437837329685658103"
+  },
+  "license": "CC-BY-4.0",
+  "homepage": "https://github.com/openartifactsai/open-artifacts-templates/tree/main/types/slides-pastel-editorial",
+  "engines": {
+    "openArtifacts": ">=1"
+  },
+  "i18n": {
+    "zh-CN": {
+      "name": "粉彩杂志",
+      "title": "粉彩杂志：把年度报告做成一本好看的小刊物",
+      "description": "年度报告、品牌手册或新品画册，做得让人愿意一页页翻下去：丁香紫、奶油黄、粉、赭石、开心果绿的纯色页面，细黑线分栏，轻盈的大写标题，圆角图片带一道利落的黑色硬投影。自带 16 种版式（封面、目录、章节页、一句话总结、排行、原则、引语、增长、费用拆分、图表、团队、计划、结尾），并说明什么时候用哪一种。附带 12 张超现实的静物图，也写好了提示词，可以照同样的光线画你自己的。文字都能直接改，可以放映，也能导出 PDF、PowerPoint 或 HTML。",
+      "summary": "交出这一年、一个品牌或一次活动的材料，得到一套杂志感的粉彩幻灯片：分章节，数字按比例画，配图风格统一。",
+      "artifactTitle": "未命名的年度报告",
+      "gallery": {
+        "title": "像小杂志一样的报告",
+        "summary": "淡紫、奶黄、浅粉的纯色页面，细黑线和阳光下的静物图，共 16 种版式。",
+        "tags": [
+          "幻灯片",
+          "报告",
+          "粉彩",
+          "品牌"
+        ]
+      },
+      "inputs": {
+        "material": {
+          "label": "写什么",
+          "placeholder": "笔记、数据、去年的报告或链接",
+          "help": "幻灯片里的名字、数字和引语都来自这里。"
+        },
+        "audience": {
+          "label": "给谁看",
+          "placeholder": "顾客、员工和经销我们产品的店"
+        },
+        "length": {
+          "label": "页数",
+          "help": "默认按内容多少来定。"
+        }
+      },
+      "templates": {
+        "year": {
+          "name": "年度报告"
+        },
+        "brand": {
+          "name": "品牌或新品画册"
+        }
+      }
+    }
+  }
+}

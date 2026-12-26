@@ -1,0 +1,49 @@
+/* Rounded arches: quarter circles on one grid. A picture seen through them, or the shapes alone in sage and blue.
+   Design adapted from "Civic Geometry" by Figma (https://www.figma.com/community/file/1574942374861968202): rebuilt as HTML,
+   with new layouts, words and pictures. */
+:root {
+  --sky: #bcd9fb;
+  --blue: #a5c7f5;
+  --stone: #eeeee4;
+  --sage: #c8d5b3;
+  --navy: #1e3450;
+  --edge: 64px;
+}
+section { background: var(--stone); color: var(--navy); counter-increment: page; font-family: 'Instrument Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; font-size: 32px; line-height: 1.42; }
+h1, h2, h3, .big { font-family: 'Mona Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; font-weight: 600; }
+h1 { font-size: 136px; line-height: 1.04; letter-spacing: -0.04em; }
+h2 { font-size: 92px; line-height: 1.08; letter-spacing: -0.035em; }
+h3 { font-size: 36px; line-height: 1.2; letter-spacing: -0.015em; }
+p { font-size: 32px; line-height: 1.42; }
+
+.sky { background: var(--sky); }
+.sage { background: var(--sage); }
+.pin { position: absolute; }
+
+/* The line at the top, with three small words on it */
+.line { position: absolute; left: var(--edge); top: 56px; width: 1792px; height: 0; border-top: 2px solid var(--navy); }
+.cap { position: absolute; top: 72px; width: 560px; font-size: 24px; line-height: 32px; font-weight: 500; }
+.c1 { left: var(--edge); }
+.c2 { left: 960px; }
+.no { left: 1736px; width: 120px; text-align: right; }
+.no::after { content: counter(page); }
+
+/* A picture in one tone: grey, multiplied into the field behind it. The drawing above it is painted in the field's
+   colour and has the arches cut out. */
+.photo { position: absolute; object-fit: cover; filter: grayscale(1) contrast(1.05); mix-blend-mode: multiply; }
+.mask { position: absolute; }
+.tiles { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+.big { line-height: 0.9; letter-spacing: -0.05em; white-space: nowrap; }
+.rows { position: absolute; display: flex; flex-direction: column; }
+.rows .row { display: flex; align-items: baseline; gap: 48px; padding: 27px 0; border-bottom: 2px solid var(--navy); }
+.rows .n { width: 100px; font-weight: 600; }
+.rows h3 { font-size: 44px; }
+
+.credit { font-size: 24px; line-height: 1.35; }
+.credit a { color: var(--navy); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 560ms cubic-bezier(.2,.7,.2,1) both; }
+}
+@keyframes rise { from { transform: translateY(120px); opacity: 0; } }

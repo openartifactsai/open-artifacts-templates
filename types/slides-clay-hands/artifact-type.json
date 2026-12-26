@@ -1,0 +1,152 @@
+{
+  "slug": "slides-clay-hands",
+  "uid": "59a1ddeb-54af-4e39-aafd-af0558c74629",
+  "name": "Clay hands",
+  "title": "Clay hands: a cheerful pitch where toy hands point, hold and count",
+  "version": "1.0.0",
+  "description": "A slide deck in white, grey, black, sunny yellow and soft pink, with bold Inter titles and glossy clay hands on long bendy arms. They come in from the edges and do something with each slide: hold up the phone, count the steps, frame the figure, point at the tallest column, lift the table by its edge, wave goodbye. It begins with fifteen layouts and twenty-one see-through 3D pictures. Works best with an image model, such as GPT Image or Nano Banana: one built into your agent's app, or a source you set up in Settings → Models. With one, the agent makes the objects and gestures of your subject in the same clay. Every word, chart and table stays editable, the phone's screen included; present it, or export PDF, PowerPoint or HTML.",
+  "summary": "Give your idea or your notes; get a playful pitch deck in which clay hands hold, point at and count what matters.",
+  "artifactTitle": "Untitled clay hands deck",
+  "icon": {
+    "file": "icon.svg"
+  },
+  "skill": "SKILL.md",
+  "media": [
+    "image"
+  ],
+  "intents": [
+    "clay hands deck",
+    "3D hands slides",
+    "playful startup pitch",
+    "app presentation",
+    "黏土手势幻灯片",
+    "3D 小手幻灯片",
+    "创业路演幻灯片"
+  ],
+  "when": "The person wants a playful, colourful deck for an app, a startup, a product, a club or a class: a pitch, a launch, a how-it-works. Not for dense reports, formal boards or sad subjects.",
+  "base": "slides",
+  "inputs": [
+    {
+      "id": "material",
+      "label": "Your idea",
+      "type": "source",
+      "required": true,
+      "placeholder": "Notes, a document, a web address or a file",
+      "help": "The words, the figures and the things the hands hold come from here."
+    },
+    {
+      "id": "length",
+      "label": "Slides",
+      "type": "select",
+      "options": [
+        "6",
+        "10",
+        "15"
+      ],
+      "help": "Auto picks by how much there is to tell."
+    }
+  ],
+  "templates": [
+    {
+      "id": "pitch",
+      "name": "Pitch an app or a startup",
+      "prompt": "Make a clay hands pitch deck{{#length}} of about {{length}} slides{{/length}} from {{material}}: the problem, the answer, how it works, who it is for, the proof, the money and what we ask for."
+    },
+    {
+      "id": "howto",
+      "name": "Show how something works",
+      "prompt": "Make a clay hands deck{{#length}} of about {{length}} slides{{/length}} that shows newcomers how {{material}} works, one step and one gesture to a slide."
+    },
+    {
+      "id": "launch",
+      "name": "Introduce a club, a class or a project",
+      "prompt": "Make a clay hands deck{{#length}} of about {{length}} slides{{/length}} that introduces {{material}}: what it is, what people do there, when it starts and how to join."
+    }
+  ],
+  "gallery": {
+    "title": "Let clay hands do the pointing",
+    "summary": "Toy hands on bendy arms hold the phone, count the steps and frame your figure, over yellow, pink, black and white.",
+    "category": "presentations",
+    "tags": [
+      "slides",
+      "3D",
+      "pitch",
+      "playful"
+    ],
+    "preview": [
+      "preview/01.webp",
+      "preview/03.webp",
+      "preview/08.webp",
+      "preview/07.webp",
+      "preview/14.webp",
+      "preview/13.webp"
+    ],
+    "pages": [
+      "preview/01.webp",
+      "preview/02.webp",
+      "preview/03.webp",
+      "preview/04.webp",
+      "preview/05.webp",
+      "preview/06.webp",
+      "preview/07.webp",
+      "preview/08.webp",
+      "preview/09.webp",
+      "preview/10.webp",
+      "preview/11.webp",
+      "preview/12.webp",
+      "preview/13.webp",
+      "preview/14.webp",
+      "preview/15.webp"
+    ]
+  },
+  "author": {
+    "name": "Volodymyr Dzhevaha, adapted by Open Artifacts",
+    "url": "https://www.figma.com/community/file/1507382995062157833"
+  },
+  "license": "CC-BY-4.0",
+  "homepage": "https://github.com/openartifactsai/open-artifacts-templates/tree/main/types/slides-clay-hands",
+  "engines": {
+    "openArtifacts": ">=1"
+  },
+  "i18n": {
+    "zh-CN": {
+      "name": "黏土小手",
+      "title": "黏土小手：让玩具手来指、来拿、来数的路演幻灯片",
+      "description": "白、灰、黑，加上明黄和浅粉；标题用粗体 Inter，黏土质感的小手拖着长长的软胳膊从页面边上伸进来，每一页都在干活：举手机、数步骤、把数字框起来、指着最高的那根柱子、捏着表格的边、最后挥手告别。自带 15 种版式和 21 张透明底的 3D 图。需要配合画图模型效果最好，比如 GPT Image 或 Nano Banana：可以是你所用应用自带的，也可以在“设置 → 模型”里配置。有了它，agent 会用同样的黏土质感，做出你这个主题里的物件和手势。文字、图表和表格都能直接改，手机屏幕上的字也能改；可以放映，也能导出 PDF、PowerPoint 或 HTML。",
+      "summary": "说说你的想法或给几条笔记，得到一套好玩的路演幻灯片：黏土小手替你拿、替你指、替你数。",
+      "artifactTitle": "未命名的黏土小手幻灯片",
+      "gallery": {
+        "title": "重点交给黏土小手来指",
+        "summary": "软胳膊玩具手，举手机、数步骤、框数字，配明黄、浅粉和黑白。",
+        "tags": [
+          "幻灯片",
+          "3D",
+          "路演",
+          "活泼"
+        ]
+      },
+      "inputs": {
+        "material": {
+          "label": "你的想法",
+          "placeholder": "笔记、文档、网址或文件",
+          "help": "文字、数字，还有小手里拿的东西，都来自这里。"
+        },
+        "length": {
+          "label": "页数",
+          "help": "默认按内容多少来定。"
+        }
+      },
+      "templates": {
+        "pitch": {
+          "name": "介绍一款应用或一个创业项目"
+        },
+        "howto": {
+          "name": "讲清楚一件东西怎么用"
+        },
+        "launch": {
+          "name": "介绍一个社团、课程或活动"
+        }
+      }
+    }
+  }
+}

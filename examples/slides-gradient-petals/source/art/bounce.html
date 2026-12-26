@@ -1,0 +1,7 @@
+<!doctype html><body><script src="stage.js"></script><script>
+// One ball, eleven moments: down, up, and down again, each a little lower.
+studio({ w: 1600, h: 900, eye: [0.1, 1.9, 9.2], look: [-0.05, 1.12, 0], lens: 2.0, wall: '#4766ee', sun: [-0.6, 0.95, 0.6], hard: 12, map: `
+vec3 at(float i){float y,s;if(i<3.5){s=i/3.;y=2.45*(1.-s*s);}else if(i<7.5){s=(i-5.)/2.;y=1.5*(1.-s*s);}else{s=(i-8.5)/1.5;y=.8*(1.-s*s);}return vec3(-3.28+i*.655,y+.30,.12*sin(i*1.3));}
+float map(vec3 p){float d=min(p.y,p.z+1.5);float b=-(length(max(vec2(.9-p.y,.9-(p.z+1.5)),0.))-.9);d=(p.y<.9&&p.z<-.6)?b:d;id=1.;for(int i=0;i<11;i++)d=near(d,ball(p-at(float(i)),.30),10.+float(i));return d;}`, paint: `
+Paint paintOf(vec3 p,vec3 n,float i){if(i<1.5)return Paint(BLUE*1.02,0.,0.);float t=(i-10.)/10.;vec3 c=mix(CORAL,PINK,smoothstep(0.,.35,t));c=mix(c,LILAC,smoothstep(.3,.6,t));c=mix(c,LEMON,smoothstep(.6,1.,t));vec3 q=p-at(i-10.);q.xy=rot((i-10.)*.7)*q.xy;float s=abs(q.y+.22*q.z);c=mix(c,CREAM,smoothstep(.062,.052,s));return Paint(c,.75,0.);}` });
+</script>

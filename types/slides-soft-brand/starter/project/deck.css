@@ -1,0 +1,62 @@
+/* Soft brand: warm paper, large pebbles in quiet colours, wide soft headings, and calm things in morning light.
+   Design adapted from "Soft Tones Elegant Brand" by Stieve Lourenço (https://www.figma.com/community/file/1498351982693993020),
+   CC BY 4.0: rebuilt as HTML, with new layouts, words and pictures. */
+:root {
+  --paper: #fbf8f3;
+  --pebble: #f2eee5;
+  --olive: #cec9b7;
+  --sand: #e6d6c0;
+  --apricot: #f2dab8;
+  --rose: #e1d0c7;
+  --ink: #1f1e1c;
+  --quiet: #69645b;
+}
+section { background: var(--paper); color: var(--ink); font-family: 'Outfit', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; font-size: 32px; font-weight: 400; line-height: 1.42; }
+h1, h2, h3, .syne { font-family: 'Syne', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; }
+h1, h2 { font-weight: 700; line-height: 1.08; letter-spacing: -0.015em; }
+h3 { font-size: 36px; font-weight: 700; line-height: 1.2; }
+.pin { position: absolute; }
+.shape { position: absolute; }
+.title { position: absolute; left: 120px; top: 156px; font-size: 80px; }
+.quiet { color: var(--quiet); }
+/* A heading and its text, in one column at the left */
+.words { position: absolute; left: 120px; display: flex; flex-direction: column; }
+
+/* The three small words along the top of every slide */
+.head { position: absolute; left: 120px; top: 60px; width: 1680px; display: flex; justify-content: space-between; font-size: 24px; line-height: 32px; color: var(--quiet); }
+.head p { width: 560px; }
+.head .c { text-align: center; }
+.head .r { text-align: right; }
+.dark { color: var(--ink); }
+
+/* Pebbles that carry words: the drawing lies under, the words are centred over it */
+.stone { position: absolute; }
+.stone svg { position: absolute; left: 0; top: 0; }
+.stone .in { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+
+.card { position: absolute; box-sizing: border-box; border-radius: 20px; display: flex; flex-direction: column; justify-content: space-between; padding: 40px 44px 44px; }
+.card .big { font-family: 'Syne', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; font-size: 50px; font-weight: 700; line-height: 1.16; }
+
+/* Colour chips, like cards from a paint shop */
+.chip { position: absolute; box-sizing: border-box; top: 372px; width: 260px; height: 420px; border-radius: 28px; background: #ffffff; padding: 14px; box-shadow: 0 10px 30px 0 rgba(120, 100, 70, 0.10); display: flex; flex-direction: column; }
+.chip .paint { width: 232px; height: 246px; border-radius: 18px; }
+.chip h3 { margin: 24px 14px 0; font-size: 32px; }
+.chip p { margin: 4px 14px 0; font-size: 26px; color: var(--quiet); }
+
+table { width: 1680px; font-size: 34px; }
+th { padding: 0 24px 22px 0; text-align: left; font-family: 'Syne', Arial, sans-serif; font-weight: 700; border-top: none; border-left: none; border-right: none; border-bottom: 2px solid var(--ink); }
+td { padding: 26px 24px 26px 0; border-top: none; border-left: none; border-right: none; border-bottom: 2px solid #dcd5c8; }
+
+.shot { position: absolute; top: 316px; width: 536px; height: 474px; object-fit: cover; border-radius: 20px; }
+.under { position: absolute; top: 822px; width: 516px; display: flex; flex-direction: column; gap: 8px; }
+
+.line { position: absolute; background: var(--ink); }
+.axis { position: absolute; font-size: 28px; line-height: 1.2; color: var(--quiet); }
+
+.credit { font-size: 24px; line-height: 1.4; }
+.credit a { color: var(--ink); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .shape, .stone { animation: settle 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+}
+@keyframes settle { from { opacity: 0; transform: translateY(24px) scale(0.97); } }

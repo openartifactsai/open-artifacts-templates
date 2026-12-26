@@ -1,0 +1,21 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-12-26T00:00:00Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "[[Untitled brand guide::Pebbit Soap: brand guide]]",
+  "order": ["cover", "agenda", "story", "principles", "mark", "colours", "amounts", "type", "voice", "pictures", "light", "range", "wear", "scents", "place", "close"],
+  "cover": "cover",
+  "sections": {
+    "who": { "description": "[[Who the brand is::Who Pebbit Soap is]]", "start": "cover" },
+    "looks": { "description": "[[How it looks::Mark, colour and type]]", "start": "mark" },
+    "speaks": { "description": "[[How it speaks and is photographed::Words and pictures]]", "start": "voice" },
+    "things": { "description": "[[What it makes::The soaps, and where they sit]]", "start": "range" }
+  },
+  "faces": {
+    "syne": { "family": "Syne", "href": "https://fonts.googleapis.com/css2?family=Syne:wght@500;700&display=swap" },
+    "outfit": { "family": "Outfit", "href": "https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" }
+  },
+  "designSystems": [],
+  "previews": ["cover", "story", "agenda", "light", "pictures", "range"]
+}

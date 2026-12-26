@@ -1,0 +1,53 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-26T00:00:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "A year at Harbour Street Library",
+  "order": [
+    "cover",
+    "two-figures",
+    "split",
+    "bars",
+    "hero",
+    "four-figures",
+    "amount",
+    "ledger",
+    "bubbles",
+    "pair",
+    "columns",
+    "share",
+    "stats",
+    "close"
+  ],
+  "cover": "cover",
+  "sections": {
+    "open": {
+      "description": "The year at a glance",
+      "start": "cover"
+    },
+    "body": {
+      "description": "Loans, money and people",
+      "start": "bars"
+    },
+    "end": {
+      "description": "What comes next year",
+      "start": "share"
+    }
+  },
+  "faces": {
+    "inter": {
+      "family": "Inter",
+      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap"
+    }
+  },
+  "designSystems": []
+}

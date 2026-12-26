@@ -1,0 +1,105 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Silk: dark cloth in long waves, lit blue from one side and orange from the other</title>
+<body data-w="1400" data-h="760" data-samples="4" style="margin:0;background:#000">
+<canvas width="1400" height="760" style="display:block"></canvas>
+<script type="x-shader" id="art">
+#define PI 3.14159265
+mat2 turn2(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+float hash(uvec3 v) { v = v * 1664525u + 1013904223u; v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y; v ^= v >> 16u; v.x += v.y * v.z; return float(v.x) / 4294967295.0; }
+float cell(vec2 i, float s) { return hash(uvec3(ivec3(int(i.x) + 9000, int(i.y) + 9000, int(s)))); }
+float noise(vec2 p, float s) {
+  vec2 i = floor(p), f = p - i; f = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+  return mix(mix(cell(i, s), cell(i + vec2(1, 0), s), f.x), mix(cell(i + vec2(0, 1), s), cell(i + vec2(1, 1), s), f.x), f.y);
+}
+float fbm(vec2 p, float s) { float a = 0.5, v = 0.0; for (int i = 0; i < 4; i++) { v += a * noise(p, s + float(i)); p = mat2(1.6, 1.2, -1.2, 1.6) * p; a *= 0.5; } return v / 0.9375; }
+vec3 hex(int c) { vec3 s = vec3(c >> 16 & 255, c >> 8 & 255, c & 255) / 255.0; return pow(s, vec3(2.2)); }
+vec2 jitter(int f) { return vec2(fract(float(f) * 0.7548777 + 0.25), fract(float(f) * 0.5698403 + 0.4)); }
+// Film grain: soft, a little coarser than a pixel, strongest in the middle tones; and a few specks of dust.
+vec3 film(vec3 c, vec2 px, float amount) {
+  vec3 s = pow(clamp(c, 0.0, 1.0), vec3(1.0 / 2.2));
+  vec3 g = vec3(0);
+  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+    vec2 q = floor(px) + vec2(x, y); float k = x == 0 && y == 0 ? 0.36 : (x == 0 || y == 0 ? 0.11 : 0.05);
+    g += k * (vec3(cell(q, 71.0), cell(q, 72.0), cell(q, 73.0)) * 0.45 + cell(q, 74.0) * 0.55 - 0.5);
+  }
+  float l = dot(s, vec3(0.3, 0.59, 0.11));
+  return s + g * amount * (0.45 + 2.2 * l * (1.0 - l));
+}
+// Long waves that run up to the right; they swell, thin out and join.
+float height(vec2 p) {
+  p = turn2(0.24) * p;
+  float y = p.y * 4.4 + 0.85 * sin(p.x * 1.7 + 0.9) + 0.42 * sin(p.x * 3.3 + p.y * 2.4 + 1.7) + 1.3 * (noise(p * vec2(1.3, 2.0), 111.0) - 0.5);
+  float a = 0.5 + 0.5 * sin(y * 2.0), b = 0.5 + 0.5 * sin(y * 3.3 + 1.1 + 1.0 * sin(p.x * 2.1));
+  return 0.66 * a * a + 0.34 * b * (0.3 + 0.7 * noise(p * vec2(1.6, 0.9) + 5.0, 113.0));
+}
+vec3 scene(vec2 px, int f) {
+  vec2 p = (px + jitter(f) - 0.5) / R.y;
+  float e = 0.003, h = height(p);
+  vec2 g = vec2(height(p + vec2(e, 0)) - h, height(p + vec2(0, e)) - h) / e;
+  vec3 n = normalize(vec3(-g, 2.1));
+  float top = smoothstep(0.02, 0.75, h);
+  float b = max(dot(n, normalize(vec3(-0.30, 0.90, 0.24))), 0.0), o = max(dot(n, normalize(vec3(0.38, -0.88, 0.20))), 0.0);
+  vec3 c = hex(0x04040a) + hex(0x1a1040) * top * 0.7;
+  c += hex(0x1c2cff) * pow(b, 3.0) * 2.0 + hex(0xb8c6ff) * pow(b, 14.0) * 1.7;
+  float warm = 0.25 + 0.75 * smoothstep(0.75, 0.25, noise(p * vec2(0.9, 1.2) + 2.0, 117.0));
+  c += (hex(0xff6420) * pow(o, 3.5) * 2.0 + hex(0xffd8b0) * pow(o, 15.0) * 1.8) * warm;
+  c += hex(0x6a24e8) * pow(o, 2.6) * (1.0 - warm) * 1.9;
+  c *= 0.06 + 1.1 * top;
+  return 1.0 - exp(-c * 1.6);
+}
+vec3 finish(vec3 c, vec2 px) { return film(c, px, 0.24); }
+</script>
+<script>
+// Draws the shader above: scene() is averaged over data-samples jittered passes in linear light, finish() turns the
+// average into the picture (tone, grain). No library, no network, the same picture every time.
+const canvas = document.querySelector('canvas');
+const gl = canvas.getContext('webgl2', { preserveDrawingBuffer: true, antialias: false, alpha: false });
+gl.getExtension('EXT_color_buffer_float'); gl.getExtension('EXT_float_blend');
+const head = `#version 300 es
+precision highp float; precision highp int;
+uniform vec2 R; uniform int F; uniform sampler2D A; uniform float N; out vec4 O;\n`;
+const art = document.getElementById('art').textContent;
+const program = (main) => {
+  const p = gl.createProgram();
+  for (const [kind, text] of [[gl.VERTEX_SHADER, '#version 300 es\nin vec2 a; void main() { gl_Position = vec4(a, 0, 1); }'], [gl.FRAGMENT_SHADER, head + art + main]]) {
+    const s = gl.createShader(kind);
+    gl.shaderSource(s, text); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { window.failed = gl.getShaderInfoLog(s); throw new Error(window.failed); }
+    gl.attachShader(p, s);
+  }
+  gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p);
+  return p;
+};
+const pass = program('void main() { O = vec4(scene(gl_FragCoord.xy, F), 1); }');
+const last = program('void main() { O = vec4(finish(texelFetch(A, ivec2(gl_FragCoord.xy), 0).rgb / N, gl_FragCoord.xy), 1); }');
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+const sum = gl.createTexture();
+gl.bindTexture(gl.TEXTURE_2D, sum);
+gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32F, canvas.width, canvas.height);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+const target = gl.createFramebuffer();
+gl.bindFramebuffer(gl.FRAMEBUFFER, target);
+gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, sum, 0);
+gl.viewport(0, 0, canvas.width, canvas.height);
+const samples = +document.body.dataset.samples;
+const draw = (p, frame) => {
+  gl.useProgram(p);
+  gl.uniform2f(gl.getUniformLocation(p, 'R'), canvas.width, canvas.height);
+  gl.uniform1i(gl.getUniformLocation(p, 'F'), frame); gl.uniform1f(gl.getUniformLocation(p, 'N'), samples);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+};
+let frame = 0;
+const step = () => {
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+  for (let i = 0; i < 4 && frame < samples; i++) draw(pass, frame++);
+  gl.finish();
+  if (frame < samples) return setTimeout(step);
+  gl.disable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  draw(last, 0); gl.finish();
+  window.drawn = true;
+};
+step();
+</script>

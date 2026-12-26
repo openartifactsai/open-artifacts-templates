@@ -1,0 +1,147 @@
+{
+  "slug": "slides-lime-shapes",
+  "uid": "1786b0a4-f936-42ea-9908-00557f0dc0ef",
+  "name": "Lime shapes",
+  "title": "Lime shapes: a talk or workshop deck of big plain shapes that count, measure and point",
+  "version": "1.0.0",
+  "description": "A slide deck for talks and workshops: warm stone pages, charcoal DM Sans, sharp lime and periwinkle, and big plain shapes that stand on a thin rule. Each shape has a job: checkers count minutes, a half ring is a gauge, stairs are the steps, a slice of a disc is the time left for an exercise. It begins with sixteen layouts, among them an agenda, a speaker, a question to the room, an exercise, a wall of ideas, a chart, a table and takeaways, in three colour themes you can switch at any time. No pictures needed, and every word and shape stays editable; present it, or export PDF, PowerPoint or HTML.",
+  "summary": "Give your topic and notes; get a lively talk or workshop deck built from big plain shapes, in one of three colour themes.",
+  "artifactTitle": "Untitled talk",
+  "icon": {
+    "file": "icon.svg"
+  },
+  "skill": "SKILL.md",
+  "intents": [
+    "workshop slides",
+    "talk deck",
+    "training presentation",
+    "lime geometric slides",
+    "工作坊幻灯片",
+    "分享会 PPT",
+    "几何图形幻灯片"
+  ],
+  "when": "The person will stand in front of people: a talk, a workshop, a class or a team session, with a question, an exercise and a few figures. Not for long reports to read alone, or for showing photos.",
+  "base": "slides",
+  "inputs": [
+    {
+      "id": "material",
+      "label": "The topic and your notes",
+      "type": "source",
+      "required": true,
+      "placeholder": "An outline, notes, an article, a web address or a file",
+      "help": "Say who will be in the room and how long you have."
+    },
+    {
+      "id": "theme",
+      "label": "Colours",
+      "type": "select",
+      "options": [
+        "Stone, lime and periwinkle",
+        "Cream, tomato and sky",
+        "Ice, light blue and coral"
+      ],
+      "help": "One line in the deck changes them all, now or later."
+    }
+  ],
+  "templates": [
+    {
+      "id": "workshop",
+      "name": "A workshop",
+      "prompt": "Make a lime shapes deck for a workshop on {{material}}: who leads it, the agenda with its minutes, a question to the room, the main points, an exercise with its time, a place for the room's ideas, and what to take home.{{#theme}} Colours: {{theme}}.{{/theme}}"
+    },
+    {
+      "id": "talk",
+      "name": "A talk",
+      "prompt": "Make a lime shapes deck for a talk on {{material}}: open with a question, show the finding in a chart or a gauge, give three points, a before and after, one line worth quoting, and three takeaways.{{#theme}} Colours: {{theme}}.{{/theme}}"
+    }
+  ],
+  "gallery": {
+    "title": "Big plain shapes with a job to do",
+    "summary": "Talks and workshops in stone, lime and periwinkle: checkers that count, a gauge, stairs, a clock.",
+    "category": "presentations",
+    "tags": [
+      "slides",
+      "workshop",
+      "talk",
+      "geometric"
+    ],
+    "preview": [
+      "preview/01.webp",
+      "preview/07.webp",
+      "preview/08.webp",
+      "preview/06.webp",
+      "preview/09.webp",
+      "preview/10.webp"
+    ],
+    "pages": [
+      "preview/01.webp",
+      "preview/02.webp",
+      "preview/03.webp",
+      "preview/04.webp",
+      "preview/05.webp",
+      "preview/06.webp",
+      "preview/07.webp",
+      "preview/08.webp",
+      "preview/09.webp",
+      "preview/10.webp",
+      "preview/11.webp",
+      "preview/12.webp",
+      "preview/13.webp",
+      "preview/14.webp",
+      "preview/15.webp",
+      "preview/16.webp"
+    ]
+  },
+  "author": {
+    "name": "Geena Yin, adapted by Open Artifacts",
+    "url": "https://www.figma.com/community/file/1162281073102570063"
+  },
+  "license": "CC-BY-4.0",
+  "homepage": "https://github.com/openartifactsai/open-artifacts-templates/tree/main/types/slides-lime-shapes",
+  "engines": {
+    "openArtifacts": ">=1"
+  },
+  "i18n": {
+    "zh-CN": {
+      "name": "青柠几何",
+      "title": "青柠几何：用大块几何图形讲清楚的分享会、工作坊幻灯片",
+      "description": "适合分享会和工作坊的幻灯片：暖灰底、炭黑字、亮眼的青柠绿配长春花蓝，大块的几何图形稳稳立在一条细线上。每个图形都有用处：棋盘格数分钟，半圆环当仪表，台阶就是步骤，圆盘切出的一角是练习时间。自带 16 种版式，包括议程、讲者介绍、向全场提问、限时练习、点子墙、图表、表格和要点回顾；三套配色随时能换。不需要配图，文字和图形都能直接改，可以放映，也能导出 PDF、PowerPoint 或 HTML。",
+      "summary": "给出主题和笔记，得到一套用大块几何图形搭起来的分享会或工作坊幻灯片，三套配色可选。",
+      "artifactTitle": "未命名的分享",
+      "gallery": {
+        "title": "大块几何图形，个个有用处",
+        "summary": "暖灰、青柠绿、长春花蓝的分享会与工作坊幻灯片：棋盘格计时，还有仪表、台阶和时钟。",
+        "tags": [
+          "幻灯片",
+          "工作坊",
+          "分享会",
+          "几何图形"
+        ]
+      },
+      "inputs": {
+        "material": {
+          "label": "主题和笔记",
+          "placeholder": "提纲、笔记、文章、网址或文件",
+          "help": "顺便说说听众是谁、一共有多长时间。"
+        },
+        "theme": {
+          "label": "配色",
+          "help": "整套颜色只由一行决定，以后也能换。",
+          "options": {
+            "Stone, lime and periwinkle": "暖灰、青柠绿、长春花蓝",
+            "Cream, tomato and sky": "奶油白、番茄红、天蓝",
+            "Ice, light blue and coral": "冰白、浅蓝、珊瑚红"
+          }
+        }
+      },
+      "templates": {
+        "workshop": {
+          "name": "一场工作坊"
+        },
+        "talk": {
+          "name": "一次分享"
+        }
+      }
+    }
+  }
+}

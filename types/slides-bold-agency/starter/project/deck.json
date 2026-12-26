@@ -1,0 +1,67 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-26T00:00:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "Untitled pitch deck",
+  "order": [
+    "cover",
+    "agenda",
+    "about",
+    "services",
+    "vision",
+    "project",
+    "impact",
+    "why",
+    "plan",
+    "team",
+    "growth",
+    "proof",
+    "rates",
+    "awards",
+    "statement",
+    "close"
+  ],
+  "cover": "cover",
+  "sections": {
+    "open": {
+      "description": "Who you are",
+      "start": "cover"
+    },
+    "work": {
+      "description": "What you do and what came of it",
+      "start": "services"
+    },
+    "terms": {
+      "description": "How it goes and what it costs",
+      "start": "why"
+    },
+    "end": {
+      "description": "The last word",
+      "start": "statement"
+    }
+  },
+  "faces": {
+    "barlow-condensed": {
+      "family": "Barlow Condensed",
+      "href": "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&display=swap"
+    },
+    "bricolage-grotesque": {
+      "family": "Bricolage Grotesque",
+      "href": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600&display=swap"
+    },
+    "bagel-fat-one": {
+      "family": "Bagel Fat One",
+      "href": "https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap"
+    }
+  },
+  "designSystems": []
+}

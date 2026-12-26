@@ -1,0 +1,19 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-12-26T00:00:00Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "[[Untitled programme::Slow Light: a season at Pale Rooms]]",
+  "order": ["cover", "welcome", "statement", "work", "question", "makers", "gallery", "rooms", "quote", "day", "shares", "chart", "arcs", "list", "prices", "close"],
+  "cover": "cover",
+  "sections": {
+    "open": { "description": "[[What the show is::What the season is]]", "start": "cover" },
+    "works": { "description": "[[The works, the rooms and the people behind them::The five works, their rooms and their makers]]", "start": "work" },
+    "visit": { "description": "[[The day, the figures and the tickets::Opening day, what the preview week showed, and tickets]]", "start": "day" }
+  },
+  "faces": {
+    "albert-sans": { "family": "Albert Sans", "href": "https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,300..600;1,300..600&display=swap" }
+  },
+  "designSystems": [],
+  "previews": ["statement", "gallery", "cover", "rooms", "work", "question"]
+}

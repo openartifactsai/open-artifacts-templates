@@ -1,0 +1,19 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-12-26T00:00:00Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "[[Untitled brief::Halfmoon: the identity brief]]",
+  "order": ["cover", "contents", "intro", "section", "statement", "numeral", "chapter", "audience", "chart", "sheet", "references", "moodboard", "budget", "sum", "timeline", "close"],
+  "cover": "cover",
+  "sections": {
+    "open": { "description": "[[What the project is::The project in one page]]", "start": "cover" },
+    "body": { "description": "[[What it must do, for whom, and what is made::Goals, travellers and what gets made]]", "start": "section" },
+    "end": { "description": "[[What it costs and when it is done::Money and dates]]", "start": "budget" }
+  },
+  "faces": {
+    "poppins": { "family": "Poppins", "href": "https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" }
+  },
+  "designSystems": [],
+  "previews": ["cover", "chapter", "section", "audience", "moodboard", "sheet"]
+}

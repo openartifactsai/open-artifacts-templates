@@ -1,0 +1,19 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-12-26T00:00:00Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "[[Untitled grid deck::The Quiet Line]]",
+  "order": ["cover","contents","section","statement","pair","tall","wide","columns","steps","gallery","specs","table","cards","figures","team","close"],
+  "cover": "cover",
+  "sections": {
+    "open": { "description": "[[What this deck is about::The idea and what is there now]]", "start": "cover" },
+    "body": { "description": "[[The plan and its parts::The route, stop by stop]]", "start": "columns" },
+    "end": { "description": "[[Costs, results, people::What it costs, what it gives, who does it]]", "start": "table" }
+  },
+  "faces": {
+    "inter-tight": { "family": "Inter Tight", "href": "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..700&display=swap" }
+  },
+  "designSystems": [],
+  "previews": ["cover", "pair", "gallery", "tall", "team", "figures"]
+}

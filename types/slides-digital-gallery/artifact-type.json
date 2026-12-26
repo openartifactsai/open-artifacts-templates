@@ -1,0 +1,150 @@
+{
+  "slug": "slides-digital-gallery",
+  "uid": "ff8dbf50-22b6-4828-8d28-819818f36b98",
+  "name": "Digital gallery",
+  "title": "Digital gallery: a pale, airy deck built around rendered art",
+  "version": "1.0.0",
+  "description": "A slide deck for showing visual work: an exhibition, a portfolio, a studio or a season programme. Near-white pages with a breath of blush and sky, hairlines, page numbers and light titles set in stepped lines around large rendered pictures: a ruffled shell, silk, a rope knot, spheres, glass, water at dusk. It begins with sixteen layouts, among them a picture wall, two rooms, a quote, an opening day, arcs, a chart and ticket prices, and twenty pictures drawn for it. An image model can make new ones in the same look. Every word stays editable; present it, or export PDF, PowerPoint or HTML.",
+  "summary": "Give your works, names and dates; get a pale, airy deck where large rendered pictures do the talking.",
+  "artifactTitle": "Untitled programme",
+  "icon": {
+    "file": "icon.svg"
+  },
+  "skill": "SKILL.md",
+  "media": [
+    "image"
+  ],
+  "intents": [
+    "digital gallery deck",
+    "exhibition programme slides",
+    "art portfolio presentation",
+    "studio showcase deck",
+    "数字艺术展览幻灯片",
+    "作品集 PPT",
+    "展览介绍"
+  ],
+  "when": "The person wants to present visual work, such as an exhibition, a portfolio, a studio or a season programme, with large pictures on pale pages. Not for text-heavy reports, or when there is nothing to look at.",
+  "base": "slides",
+  "inputs": [
+    {
+      "id": "material",
+      "label": "The show or the work",
+      "type": "source",
+      "required": true,
+      "placeholder": "Notes, a press text, a folder of pictures, a web address or a file",
+      "help": "Works, makers, places, dates and prices, as far as you have them."
+    },
+    {
+      "id": "pictures",
+      "label": "Pictures",
+      "type": "select",
+      "options": [
+        "My own works and photos",
+        "New renders for this show",
+        "Keep the drawn ones"
+      ],
+      "help": "New ones need an app or a key that can make images."
+    }
+  ],
+  "templates": [
+    {
+      "id": "programme",
+      "name": "An exhibition programme",
+      "prompt": "Make a digital gallery deck that presents the exhibition in {{material}}: what it is about, the works and their rooms, who made them, the opening day, and tickets.{{#pictures}} Pictures: {{pictures}}.{{/pictures}}"
+    },
+    {
+      "id": "portfolio",
+      "name": "A portfolio",
+      "prompt": "Make a digital gallery deck that shows the work in {{material}} to a client or a jury: who we are, one work seen closely, a wall of the others, what people said, and how to reach us.{{#pictures}} Pictures: {{pictures}}.{{/pictures}}"
+    }
+  ],
+  "gallery": {
+    "title": "Pale rooms, luminous pictures",
+    "summary": "Exhibitions, portfolios and studio decks on near-white pages, led by large rendered art.",
+    "category": "presentations",
+    "tags": [
+      "slides",
+      "exhibition",
+      "portfolio",
+      "3D art"
+    ],
+    "preview": [
+      "preview/03.webp",
+      "preview/07.webp",
+      "preview/01.webp",
+      "preview/08.webp",
+      "preview/04.webp",
+      "preview/05.webp"
+    ],
+    "pages": [
+      "preview/01.webp",
+      "preview/02.webp",
+      "preview/03.webp",
+      "preview/04.webp",
+      "preview/05.webp",
+      "preview/06.webp",
+      "preview/07.webp",
+      "preview/08.webp",
+      "preview/09.webp",
+      "preview/10.webp",
+      "preview/11.webp",
+      "preview/12.webp",
+      "preview/13.webp",
+      "preview/14.webp",
+      "preview/15.webp",
+      "preview/16.webp"
+    ]
+  },
+  "author": {
+    "name": "RRGraph, adapted by Open Artifacts",
+    "url": "https://www.figma.com/community/file/1496073720971284547"
+  },
+  "license": "CC-BY-4.0",
+  "homepage": "https://github.com/openartifactsai/open-artifacts-templates/tree/main/types/slides-digital-gallery",
+  "engines": {
+    "openArtifacts": ">=1"
+  },
+  "i18n": {
+    "zh-CN": {
+      "name": "数字展厅",
+      "title": "数字展厅：浅色留白里，让三维画面当主角",
+      "description": "适合展示视觉作品的幻灯片：展览、作品集、工作室介绍、季度节目单。近乎纯白的页面透着一点腮红和天蓝，细线、页码、错落排开的轻盈标题，围着大幅三维画面：褶皱的贝壳、丝绸、绳结、球体、玻璃和黄昏的水面。自带 16 种版式（图片墙、双展厅、引言、开幕日程、弧形图、折线图、票价等）和 20 张专门画的图；有能画图的模型时，还能按同样的风格画新的。文字都能直接改，可以放映，也能导出 PDF、PowerPoint 或 HTML。",
+      "summary": "给出作品、作者和日期，得到一套浅色、通透，由大幅画面主导的幻灯片。",
+      "artifactTitle": "未命名的节目单",
+      "gallery": {
+        "title": "浅色展厅，发光的画面",
+        "summary": "展览、作品集和工作室介绍：近白的页面，大幅三维画面当主角。",
+        "tags": [
+          "幻灯片",
+          "展览",
+          "作品集",
+          "三维艺术"
+        ]
+      },
+      "inputs": {
+        "material": {
+          "label": "展览或作品资料",
+          "placeholder": "笔记、新闻稿、图片文件夹、网址或文件",
+          "help": "作品、作者、地点、日期、票价，有多少给多少。"
+        },
+        "pictures": {
+          "label": "配图",
+          "help": "画新图需要应用自带画图功能，或配好图像模型的密钥。",
+          "options": {
+            "My own works and photos": "用我自己的作品和照片",
+            "New renders for this show": "为这个展览画新的",
+            "Keep the drawn ones": "用自带的图"
+          }
+        }
+      },
+      "templates": {
+        "programme": {
+          "name": "一份展览介绍"
+        },
+        "portfolio": {
+          "name": "一份作品集"
+        }
+      }
+    }
+  }
+}

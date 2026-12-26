@@ -1,0 +1,163 @@
+{
+  "slug": "slides-paper-cutouts",
+  "uid": "d497b193-55a9-46d6-9c77-c234f149fa85",
+  "name": "Paper cut-outs",
+  "title": "Paper cut-outs: slides made of cut and torn coloured paper",
+  "version": "1.0.0",
+  "description": "A slide deck cut from paper: warm white and five coloured sheets, scissor-cut stars, zigzags, flowers and arrows with real edges and shadows, torn bands, and a wide, odd display face set slightly askew. Sixteen layouts, among them a story arc, a timeline on pins, torn halves and a banner, and thirty-six cut-outs to reuse. Works best with an image model, such as GPT Image or Nano Banana: one built into your agent's app, or a source you set up in Settings → Models. With one, the agent cuts new paper objects for your subject; without one, the cut-outs it comes with make a finished deck. Every word and chart stays editable. Adapted from a template made by Figma, whose licence for it is still being confirmed: get Figma's permission yourself before you use it.",
+  "summary": "Give a book, a lesson or a story; get a playful deck of cut and torn paper, with cut-outs made for your subject.",
+  "artifactTitle": "Untitled paper deck",
+  "icon": {
+    "file": "icon.svg"
+  },
+  "skill": "SKILL.md",
+  "media": [
+    "image"
+  ],
+  "intents": [
+    "paper cut-out slides",
+    "collage presentation",
+    "book report slides",
+    "playful classroom deck",
+    "剪纸幻灯片",
+    "拼贴风 PPT",
+    "读书报告 PPT"
+  ],
+  "when": "The person wants a playful, handmade deck: a book report, a lesson, a children's or community event, a story with a beginning, a turn and an end. Not for financial reports, dense data or a sober corporate look.",
+  "base": "slides",
+  "inputs": [
+    {
+      "id": "material",
+      "label": "What it is about",
+      "type": "source",
+      "required": true,
+      "placeholder": "A book, notes, a document, a web address or a file",
+      "help": "The words, and the subjects of the cut-outs, come from here."
+    },
+    {
+      "id": "length",
+      "label": "Slides",
+      "type": "select",
+      "options": [
+        "6",
+        "10",
+        "15"
+      ],
+      "help": "Auto picks by how much there is to tell."
+    },
+    {
+      "id": "cutouts",
+      "label": "Cut-outs",
+      "type": "select",
+      "options": [
+        "Made for the subject",
+        "The ones it comes with"
+      ],
+      "help": "New ones need an image model, such as GPT Image or Nano Banana. Auto makes them when one can be used."
+    }
+  ],
+  "templates": [
+    {
+      "id": "story",
+      "name": "Tell a story",
+      "prompt": "Make a paper cut-out deck{{#length}} of about {{length}} slides{{/length}} that tells the story in {{material}}: how it begins, what goes wrong, the turn and the end.{{#cutouts}} Cut-outs: {{cutouts}}.{{/cutouts}}"
+    },
+    {
+      "id": "report",
+      "name": "Report on a book",
+      "prompt": "Make a book report as a paper cut-out deck{{#length}} of about {{length}} slides{{/length}} from {{material}}: who is in it, how the story climbs, a line worth quoting and what we thought.{{#cutouts}} Cut-outs: {{cutouts}}.{{/cutouts}}"
+    }
+  ],
+  "gallery": {
+    "title": "Slides cut from coloured paper",
+    "summary": "Scissor-cut shapes, torn bands and crooked titles on warm paper, with new cut-outs made for your story by an image model.",
+    "category": "presentations",
+    "tags": [
+      "slides",
+      "collage",
+      "playful",
+      "generated pictures"
+    ],
+    "preview": [
+      "preview/01.webp",
+      "preview/07.webp",
+      "preview/06.webp",
+      "preview/05.webp",
+      "preview/10.webp",
+      "preview/04.webp"
+    ],
+    "pages": [
+      "preview/01.webp",
+      "preview/02.webp",
+      "preview/03.webp",
+      "preview/04.webp",
+      "preview/05.webp",
+      "preview/06.webp",
+      "preview/07.webp",
+      "preview/08.webp",
+      "preview/09.webp",
+      "preview/10.webp",
+      "preview/11.webp",
+      "preview/12.webp",
+      "preview/13.webp",
+      "preview/14.webp",
+      "preview/15.webp",
+      "preview/16.webp"
+    ]
+  },
+  "author": {
+    "name": "Figma, adapted by Open Artifacts",
+    "url": "https://www.figma.com/community/file/1440852531484213653"
+  },
+  "license": "CC-BY-4.0 per Figma Help Center; confirmation pending",
+  "homepage": "https://github.com/openartifactsai/open-artifacts-templates/tree/main/types/slides-paper-cutouts",
+  "engines": {
+    "openArtifacts": ">=1"
+  },
+  "i18n": {
+    "zh-CN": {
+      "name": "剪纸拼贴",
+      "title": "剪纸拼贴：用彩纸剪出来的幻灯片",
+      "description": "整套幻灯片像用彩纸剪出来的：暖白纸和五种颜色的彩纸，剪刀剪的星星、折线、花和箭头，边缘和影子都像真的，还有撕开的纸边，标题字体又宽又怪，摆得微微歪一点。共 16 种版式，包括故事起伏线、钉在图钉上的时间线、撕成两半的对比页和横幅页，另有 36 个剪纸可以随意取用。需要配合画图模型效果最好，比如 GPT Image 或 Nano Banana：可以是你所用应用自带的，也可以在“设置 → 模型”里配置。有了它，agent 会照同样的纸质为你的内容剪出新物件；没有也没关系，自带的剪纸就能撑起一套完整的幻灯片。文字和图表都能直接改。改编自 Figma 官方模板，授权还在确认中：使用前请自行向 Figma 官方获取授权。",
+      "summary": "给一本书、一堂课或一个故事，得到一套剪纸拼贴风的幻灯片，剪纸可以按你的内容来做。",
+      "artifactTitle": "未命名的剪纸幻灯片",
+      "gallery": {
+        "title": "用彩纸剪出一套幻灯片",
+        "summary": "剪出来的图形、撕开的纸边、歪一点的标题；配合画图模型，还能为你的故事剪出新物件。",
+        "tags": [
+          "幻灯片",
+          "拼贴",
+          "活泼",
+          "AI 画图"
+        ]
+      },
+      "inputs": {
+        "material": {
+          "label": "讲什么",
+          "placeholder": "一本书、笔记、文档、网址或文件",
+          "help": "文字和剪纸的主题都来自这里。"
+        },
+        "length": {
+          "label": "页数",
+          "help": "默认按内容多少来定。"
+        },
+        "cutouts": {
+          "label": "剪纸",
+          "help": "做新的剪纸需要配合画图模型，比如 GPT Image 或 Nano Banana。默认能做就做。",
+          "options": {
+            "Made for the subject": "按内容现做",
+            "The ones it comes with": "用自带的"
+          }
+        }
+      },
+      "templates": {
+        "story": {
+          "name": "讲一个故事"
+        },
+        "report": {
+          "name": "做一份读书报告"
+        }
+      }
+    }
+  }
+}

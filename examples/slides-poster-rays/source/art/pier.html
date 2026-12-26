@@ -1,0 +1,111 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>A low sun over the sea, a wooden pier on the left and one small figure in an orange coat at its end</title>
+<body data-w="1824" data-h="800" style="margin:0;background:#333">
+<script src="gl.js"></script>
+<script type="x-shader" id="art">
+const vec3 SUN = normalize(vec3(0.20, 0.085, 1.0));
+vec3 sky(vec3 d) {
+  float h = max(d.y, 0.0);
+  vec3 c = mix(hex(0xe8b98a), hex(0xd9cdb0), ramp(0.0, 0.10, h));
+  c = mix(c, hex(0xa3a594), ramp(0.06, 0.36, h));
+  float a = max(dot(d, SUN), 0.0);
+  c += hex(0xffa95c) * 0.55 * pow(a, 60.0) + hex(0xff8a3c) * 0.7 * pow(a, 700.0);
+  // Long thin clouds.
+  vec2 q = vec2(d.x / (h + 0.11), 1.0 / (h + 0.11));
+  float cl = ramp(0.48, 0.86, fbm(vec2(q.x * 0.8, q.y * 1.5) + 0.9 * fbm(q * 0.6, 21.0), 11.0)) * ramp(0.02, 0.09, h);
+  c = mix(c, mix(hex(0x8f8a80), hex(0xf0b487), pow(a, 9.0)), 0.62 * cl);
+  c = mix(c, vec3(1.45, 1.02, 0.62), smoothstep(0.99930, 0.99946, a));
+  // Haze lies on the water.
+  return mix(hex(0xe3b48c), c, ramp(-0.004, 0.03, d.y));
+}
+float cyl(vec3 p, vec3 a, vec3 b, float r) { vec3 q = p - a, d = b - a; return length(q - d * clamp(dot(q, d) / dot(d, d), 0.0, 1.0)) - r; }
+float bx(vec3 p, vec3 c, vec3 h) { vec3 d = abs(p - c) - h; return length(max(d, 0.0)) + min(max(d.x, max(d.y, d.z)), 0.0); }
+const float END = 46.0;
+float pier(vec3 p) {
+  float d = bx(p, vec3(-5.0, 1.42, END * 0.5 - 5.0), vec3(1.25, 0.09, END * 0.5 + 5.0));
+  d = min(d, bx(p, vec3(-3.86, 1.22, END * 0.5 - 5.0), vec3(0.07, 0.13, END * 0.5 + 5.0)));
+  vec3 q = p; float n = clamp(floor(p.z / 3.2 + 0.5), 0.0, 14.0); q.z -= n * 3.2;
+  float lean = 0.05 * (cell(vec2(n, 1.0), 3.0) - 0.5);
+  d = min(d, cyl(q, vec3(-3.86 + lean, -2.0, 0.0), vec3(-3.86, 2.42 + 0.10 * cell(vec2(n, 2.0), 3.0), 0.0), 0.105));
+  d = min(d, cyl(q, vec3(-6.12, -2.0, 0.0), vec3(-6.12, 2.42, 0.0), 0.105));
+  d = min(d, cyl(q, vec3(-3.86, 0.25, 0.0), vec3(-6.12, 1.30, 0.0), 0.055));
+  d = min(d, cyl(p, vec3(-3.86, 2.28, -8.0), vec3(-3.86, 2.28, END - 1.0), 0.045));
+  d = min(d, cyl(p, vec3(-3.86, 1.88, -8.0), vec3(-3.86, 1.88, END - 1.0), 0.030));
+  d = min(d, cyl(p, vec3(-6.12, 2.28, -8.0), vec3(-6.12, 2.28, END - 1.0), 0.045));
+  return d * 0.9;
+}
+vec2 person(vec3 p) {
+  p = (p - vec3(-4.62, 1.5, 17.5)) / 1.06;
+  if (dot(p, p) > 9.0) return vec2(length(p) - 2.4, 0.0);
+  float legs = min(cyl(p, vec3(-0.10, 0.0, 0.0), vec3(-0.09, 0.85, 0.0), 0.085), cyl(p, vec3(0.13, 0.0, 0.05), vec3(0.09, 0.85, 0.0), 0.085));
+  float coat = cyl(p, vec3(0.0, 0.72, 0.0), vec3(0.0, 1.30, 0.0), 0.0);
+  coat = (length((p - vec3(0.0, clamp(p.y, 0.62, 1.34), 0.0)) * vec3(1.0, 1.0, 1.3)) - mix(0.30, 0.20, sat((p.y - 0.6) / 0.8)));
+  coat = min(coat, cyl(p, vec3(-0.22, 1.32, 0.0), vec3(-0.27, 0.80, -0.06), 0.075));
+  coat = min(coat, cyl(p, vec3(0.22, 1.32, 0.0), vec3(0.27, 0.80, -0.06), 0.075));
+  float head = min(length((p - vec3(0.0, 1.66, 0.0)) * vec3(1.0, 0.86, 1.0)) - 0.125, length(p - vec3(0.0, 1.76, -0.01)) - 0.115);
+  float d = min(min(legs, coat), head) * 0.8;
+  return vec2(d, d == coat * 0.8 ? 1.0 : (d == head * 0.8 ? 2.0 : 3.0));
+}
+vec2 map(vec3 p) { float a = pier(p); vec2 b = person(p); return a < b.x ? vec2(a, 0.0) : b; }
+vec3 normal(vec3 p) { vec2 e = vec2(0.004, 0.0); return normalize(vec3(map(p + e.xyy).x - map(p - e.xyy).x, map(p + e.yxy).x - map(p - e.yxy).x, map(p + e.yyx).x - map(p - e.yyx).x)); }
+float march(vec3 o, vec3 d, float far, out float id) {
+  float t = 0.05; id = -1.0;
+  for (int i = 0; i < 150; i++) { vec2 m = map(o + d * t); if (m.x < 0.0008 * t + 0.0006) { id = m.y; return t; } t += m.x; if (t > far) break; }
+  return -1.0;
+}
+vec3 thing(vec3 p, vec3 d, float t, float id) {
+  vec3 n = normal(p), base = hex(0x51453a);
+  if (id < 0.5) {
+    float board = cell(vec2(floor(p.z / 0.19), 4.0), 5.0);
+    base *= n.y > 0.7 ? (0.8 + 0.7 * board) * smoothstep(0.0, 0.09, abs(fract(p.z / 0.19) - 0.5) * 2.0 < 0.9 ? 1.0 : 0.0) + 0.12 : 0.55 + 0.6 * fbm(p.zy * vec2(3.0, 14.0), 7.0);
+    base = mix(base, hex(0x20231c), smoothstep(0.75, 0.1, p.y));
+  } else if (id < 1.5) base = hex(0xf0561c) * 1.25;
+  else if (id < 2.5) base = hex(0x2c211a);
+  else base = hex(0x24272c);
+  float sun = max(dot(n, SUN), 0.0), rim = pow(1.0 - abs(dot(n, d)), 3.0);
+  vec3 c = base * (hex(0xaab0a8) * (0.55 + 0.35 * n.y) + vec3(1.9, 1.15, 0.62) * sun) + vec3(1.0, 0.55, 0.26) * rim * 0.22 * ramp(-0.2, 0.7, dot(n, SUN));
+  return mix(c, hex(0xe0b48e), 1.0 - exp(-t * 0.008));
+}
+vec3 water(vec3 o, vec3 d) {
+  float t = -o.y / d.y; vec3 p = o + d * t;
+  // Wave slopes: long swell, chop and ripples; the far ones melt into each other.
+  vec2 s = vec2(0);
+  float amp = 0.18, f = 0.55;
+  for (int i = 0; i < 6; i++) {
+    float fade = exp(-t * f * 0.010);
+    vec2 q = turn(0.35 * float(i) - 0.7) * p.xz * vec2(0.42, 1.0) * f + float(i) * 7.3;
+    float e = 0.12, m = noise(q, 31.0 + float(i));
+    s += amp * fade * vec2(noise(q + vec2(e, 0), 31.0 + float(i)) - m, noise(q + vec2(0, e), 31.0 + float(i)) - m) / e;
+    f *= 2.05; amp *= 0.74;
+  }
+  vec3 n = normalize(vec3(-s.x * 0.45, 1.0, -s.y * 0.62));
+  vec3 r = reflect(d, n); r.y = abs(r.y) + 0.004;
+  float fres = 0.03 + 0.97 * pow(1.0 - max(dot(n, -d), 0.0), 4.0);
+  vec3 up = sky(normalize(r));
+  float id; float k = p.x < 1.0 && t < 90.0 ? march(p + n * 0.01, normalize(r), 50.0, id) : -1.0;
+  if (k > 0.0) up = thing(p + normalize(r) * k, normalize(r), t + k, id) * 0.8;
+  vec3 deep = mix(hex(0x27424a), hex(0x3d5a5a), ramp(0.0, 0.5, s.y + 0.3));
+  vec3 c = mix(deep * 0.8, up, sat(fres * 1.05));
+  // The sun's road.
+  float g = pow(max(dot(normalize(r), SUN), 0.0), 520.0);
+  c += vec3(1.7, 1.02, 0.52) * g * (k > 0.0 ? 0.0 : 1.5);
+  return mix(c, hex(0xe0b48e), 1.0 - exp(-t * 0.0045));
+}
+vec3 scene(vec2 p) {
+  vec2 q = (p - vec2(1010.0, 385.0)) / 1120.0;
+  vec3 o = vec3(0.0, 2.55, -1.5), d = normalize(vec3(q.x, -q.y, 1.0));
+  float id, t = march(o, d, 70.0, id);
+  vec3 c = d.y < -0.0006 ? water(o, d) : sky(d);
+  // A headland far off with a mast on it.
+  float hill = 0.0042 + 0.017 * ramp(0.30, 0.62, q.x) * (0.75 + 0.35 * fbmN(vec2(q.x * 14.0, 1.0), 41.0, 4));
+  if (q.x > 0.28 && -q.y < hill * ramp(0.28, 0.34, q.x) && d.y > -0.0006) c = mix(hex(0xb99a80), hex(0x8b8074), ramp(0.3, 0.7, q.x));
+  float mast = abs(q.x - 0.575) - 0.0011; if (-q.y > 0.0 && -q.y < 0.105) c = mix(c, hex(0x8b8074), smoothstep(0.0007, 0.0, mast));
+  c += hex(0xff5a24) * 1.6 * exp(-length(q - vec2(0.575, -0.106)) / 0.0022);
+  if (t > 0.0 && (d.y >= 0.0 || t < -o.y / d.y)) c = thing(o + d * t, d, t, id);
+  float v = length((p / R - 0.5) * vec2(1.05, 1.0)); c *= 1.04 - 0.5 * v * v;
+  c = c / (1.0 + 0.16 * c); return pow(c, vec3(1.08)) * 1.04;
+}
+</script>
+<script>draw({ samples: 3, grain: 0.13, tile: 128 });</script>
+</body>

@@ -1,0 +1,145 @@
+{
+  "slug": "slides-poster-rays",
+  "uid": "3bed0e58-d85b-4402-a1ae-b22cd76cff46",
+  "name": "Poster rays",
+  "title": "Poster rays: a framed poster deck in signal orange and black",
+  "version": "1.0.0",
+  "description": "A slide deck that looks like a set of printed posters: khaki-grey paper, signal orange and black, every slide inside a thin frame that hairlines split into cells, with heavy condensed capitals, panels of rays and diagonal lines, and quiet cinematic pictures. It begins with fifteen layouts: a cover, contents, a chapter, a full picture, three columns, three pictures, a claim, large percentages, columns by the hour, a story, a statement, a chart, a table and a close. Words, tables and charts stay editable; present it, or export PDF, PowerPoint or HTML. Adapted from a template made by Figma, whose licence for it is still being confirmed: get Figma's permission yourself before you use it.",
+  "summary": "Give your notes or a plan; get a framed poster deck in signal orange, black and khaki grey.",
+  "artifactTitle": "Untitled rays deck",
+  "icon": {
+    "file": "icon.svg"
+  },
+  "skill": "SKILL.md",
+  "media": [
+    "image"
+  ],
+  "intents": [
+    "poster style deck",
+    "modernist slides",
+    "orange and black presentation",
+    "campaign or appeal deck",
+    "documentary story slides",
+    "海报风幻灯片",
+    "现代主义风格 PPT",
+    "橙黑配色演示文稿"
+  ],
+  "when": "The person wants a strong, graphic deck for a plan, an appeal, a campaign, a documentary subject or a talk, with short titles and a few good pictures. Not for long text, playful subjects or soft pastel brands.",
+  "base": "slides",
+  "inputs": [
+    {
+      "id": "material",
+      "label": "What it is about",
+      "type": "source",
+      "required": true,
+      "placeholder": "Notes, a plan, a web address or a file",
+      "help": "Every word and figure in the deck comes from here."
+    },
+    {
+      "id": "length",
+      "label": "Slides",
+      "type": "select",
+      "options": [
+        "6",
+        "10",
+        "14"
+      ],
+      "help": "Auto picks by how much there is to tell."
+    }
+  ],
+  "templates": [
+    {
+      "id": "appeal",
+      "name": "A plan and an appeal",
+      "prompt": "Make a poster rays deck{{#length}} of about {{length}} slides{{/length}} from {{material}}: who we are, what we do, who it reaches in figures, what it costs, what happens when and what we ask for."
+    },
+    {
+      "id": "story",
+      "name": "A story told in pictures",
+      "prompt": "Make a poster rays deck{{#length}} of about {{length}} slides{{/length}} that tells the story in {{material}} with a few large pictures, short captions and one sentence to remember."
+    }
+  ],
+  "gallery": {
+    "title": "Every slide a printed poster",
+    "summary": "Signal orange, black and khaki, thin frames, panels of rays and cinematic pictures: fifteen layouts for a plan or a story.",
+    "category": "presentations",
+    "tags": [
+      "slides",
+      "poster",
+      "modernist",
+      "bold"
+    ],
+    "preview": [
+      "preview/01.webp",
+      "preview/03.webp",
+      "preview/05.webp",
+      "preview/04.webp",
+      "preview/07.webp",
+      "preview/08.webp"
+    ],
+    "pages": [
+      "preview/01.webp",
+      "preview/02.webp",
+      "preview/03.webp",
+      "preview/04.webp",
+      "preview/05.webp",
+      "preview/06.webp",
+      "preview/07.webp",
+      "preview/08.webp",
+      "preview/09.webp",
+      "preview/10.webp",
+      "preview/11.webp",
+      "preview/12.webp",
+      "preview/13.webp",
+      "preview/14.webp",
+      "preview/15.webp"
+    ]
+  },
+  "author": {
+    "name": "Figma, adapted by Open Artifacts",
+    "url": "https://www.figma.com/community/file/1574946838718935914"
+  },
+  "license": "CC-BY-4.0 per Figma Help Center; confirmation pending",
+  "homepage": "https://github.com/openartifactsai/open-artifacts-templates/tree/main/types/slides-poster-rays",
+  "engines": {
+    "openArtifacts": ">=1"
+  },
+  "i18n": {
+    "zh-CN": {
+      "name": "光芒海报",
+      "title": "光芒海报：信号橙配黑色、带细框的海报式幻灯片",
+      "description": "每一页都像一张印刷海报：卡其灰纸面、信号橙和黑色，细黑框里用发丝线分格，配粗重的窄体大写标题、放射线和斜线色块，以及安静的电影感画面。自带 15 种版式：封面、目录、章节页、整幅图片、三栏、三张图片、一句主张、大百分比、按小时的柱图、一段故事、居中陈述、图表、表格和收尾。文字、表格和图表都能直接改，可以放映，也能导出 PDF、PowerPoint 或 HTML。改编自 Figma 官方模板，授权还在确认中：使用前请自行向 Figma 官方获取授权。",
+      "summary": "给几条笔记或一份计划，得到一套橙黑配色、像海报一样的幻灯片。",
+      "artifactTitle": "未命名的光芒幻灯片",
+      "gallery": {
+        "title": "每一页都是一张海报",
+        "summary": "信号橙、黑和卡其灰，细框分格，放射线色块配电影感画面，15 种版式，适合讲计划和故事。",
+        "tags": [
+          "幻灯片",
+          "海报",
+          "现代主义",
+          "醒目"
+        ]
+      },
+      "inputs": {
+        "material": {
+          "label": "讲什么",
+          "placeholder": "笔记、计划、网址或文件",
+          "help": "幻灯片里的文字和数字都来自这里。"
+        },
+        "length": {
+          "label": "页数",
+          "help": "默认按内容多少来定。"
+        }
+      },
+      "templates": {
+        "appeal": {
+          "name": "一份计划和一次呼吁"
+        },
+        "story": {
+          "name": "用画面讲一个故事"
+        }
+      }
+    }
+  }
+}

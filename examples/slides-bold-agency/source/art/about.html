@@ -1,0 +1,396 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>A camera taking the picture of a round loaf on a violet plinth, baguettes in a lime pot behind it</title>
+<body data-w="1720" data-h="874" style="margin:0;background:#888"><canvas style="display:block"></canvas>
+<script>
+const OPT = {"samples":256};
+const SCENE = `
+// A ring doughnut lying flat at the origin: icing (I) on dough (D), sprinkles in three colours (I + 2, 3, 4).
+float doughnut(vec3 p, float R, float r, int D, int I, out int id) {
+  float a = atan(p.z, p.x), d; id = D;
+  vec3 q = p; q.y *= 1.12; d = (sdTor(q, R, r) - .012 * sin(a * 5. + 1.)) * .86;
+  float edge = -.05 * r + r * .16 * sin(a * 7.) + r * .12 * sin(a * 11. + 2.) + r * .1 * sin(a * 3. + .7);
+  float ice = max(sdTor(q, R, r + .035), edge - p.y); ice = smax(sdTor(q, R, r + .04), edge - p.y, .06) * .8;
+  if (ice < d) { d = ice; id = I; }
+  // Sprinkles: one to a cell of the ring's skin, turned by the cell's number.
+  float v = atan(p.y * 1.12, length(p.xz) - R), n = 34.; vec2 c = vec2(a / (2. * PI) * n, v / (2. * PI) * 13.), ic = floor(c);
+  if (v > .3 && v < 2.9 && ice < .12) {
+    float h = h21(ic + 3.3), k = h21(ic + 9.1);
+    vec2 m = (ic + .5 + vec2(h - .5, k - .5) * .22) * 2. * PI / vec2(n, 13.);
+    vec3 o = vec3(cos(m.x), 0, sin(m.x)), pos = o * (R + (r + .045) * cos(m.y)) + vec3(0, (r + .045) * sin(m.y) / 1.12, 0);
+    vec3 t1 = vec3(-sin(m.x), 0, cos(m.x)), t2 = -o * sin(m.y) + vec3(0, cos(m.y), 0), t = t1 * cos(h * 9.) + t2 * sin(h * 9.);
+    float s = sdCap(p, pos - t * .046, pos + t * .046, .02) * .8;
+    if (k > .18 && s < d) { d = s; id = I + 2 + int(h * 2.999); }
+  }
+  return d;
+}
+// A croissant lying flat, its horns turned towards +z. y of the answer is the place within a layer of the roll, 0 to 1.
+vec2 croissant(vec3 p, float size) {
+  p /= size; const float R = .8; vec3 q = p - vec3(0, 0, R); float a = atan(q.x, -q.z), r = length(q.xz) - R;
+  float x = clamp(a / 1.95, -1., 1.), body = .47 * pow(1. - pow(abs(x), 1.7), .9) + .055;
+  float v = atan(p.y, r), lay = abs(a) * 2.75 + .16 * cos(v * 1. - 2.6) + .32, s = fract(lay), rise = smoothstep(0., .1, s) * (1. - .75 * smoothstep(.1, 1., s));
+  float crease = .02 * noise(vec3(a * 6., v * 9., 3.)) * body;
+  float rad = body * (.8 + .22 * rise) + crease, d = length(vec2(r, p.y * 1.1)) - rad;
+  float e = length(q - vec3(sin(1.95) * R * sign(a), 0, -cos(1.95) * R)) - .05; d = abs(a) > 1.95 ? e : d;
+  return vec2(d * .55 * size, s);
+}
+vec3 baked(vec3 p, float s) { float f = fbm(p * vec3(7, 16, 7)), g = fbm(p * 3. + 4.); vec3 c = mix(hex(0xe5a04a), hex(0xa9541a), smoothstep(.75, .08, s)); c = mix(c, hex(0xf6c97e), smoothstep(.55, 1., s) * .6); c = mix(c, hex(0xf4c273), smoothstep(.5, .75, f) * .35); return mix(c, hex(0x7a3510), smoothstep(.5, .8, g) * .55); }
+// A mug with its handle towards +x: shell and handle are one piece, the drink a disc inside.
+float mug(vec3 p, float r, float h, float ribs) {
+  float a = atan(p.z, p.x), w = ribs * cos(a * 30.) * smoothstep(h * .9, h * .7, abs(p.y));
+  float d = sdCyl(p, r + w, h, .07); d = smax(d, -sdCyl(p - vec3(0, .12, 0), r - .075, h, .05), .03);
+  vec3 q = p - vec3(r + .02, -.02, 0); q.y *= .82; float t = length(vec2(length(q.xy) - h * .52, q.z * .8)) - .068; t = smax(t, -(length(p.xz) - r + .03), .02);
+  return smin(d, t, .05) * .85;
+}
+float cactusStem(vec3 p, float r, float h, float n) { float a = atan(p.z, p.x), y = clamp(p.y, 0., h); float d = length(vec3(p.x, p.y - y, p.z)); return (d - r - r * .16 * cos(a * n)) * .78; }
+float spines(vec3 p, float r, float h, float n) {
+  float a = atan(p.z, p.x), k = floor(a / (2. * PI) * n + .5) * 2. * PI / n, y = (floor(clamp(p.y, 0., h + r * .4) / .13) + .5) * .13;
+  vec3 dir = vec3(cos(k), .25, sin(k)); float rr = r * 1.16 * sqrt(max(0., 1. - pow(max(0., y - h) / r, 2.))); vec3 o = vec3(cos(k) * rr, y, sin(k) * rr);
+  return min(sdCap(p, o - dir * .01, o + dir * .055, .006), length(p - o) - .014) * .8;
+}
+float tin(vec3 p, float r, float h) { float w = .014 * cos(p.y * 44.) * smoothstep(h * .82, h * .6, abs(p.y)); float d = sdCyl(p, r + w, h, .02); d = smin(d, sdTor(p - vec3(0, h, 0), r, .03), .02); d = min(d, sdTor(p + vec3(0, h - .02, 0), r, .03)); return max(d, -sdCyl(p - vec3(0, h, 0), r - .04, .14, .01)) * .85; }
+// A heavy curtain across z = 0, its folds uneven.
+float curtain(vec3 p, float amp) { float x = p.x + .12 * sin(p.y * .5 + p.x), f = sin(x * 5.2 + 1.3 * sin(x * .9)) * .7 + .3 * sin(x * 11. + 2. * sin(x * 1.7)); return (p.z - amp * f - .05 * sin(p.y * .8 + x * 2.)) * .45; }
+float pencil(vec3 p, float len, out int part) {
+  float a = atan(p.z, p.x), r = length(p.xz), hx = r * cos(mod(a, PI / 3.) - PI / 6.); float body = max(hx - .06, abs(p.y) - len); part = 0;
+  vec3 q = p - vec3(0, len, 0); float cone = max(r * .94 + (q.y) * .34 - .068, -q.y) * .94; cone = max(cone, q.y - .2); float d = body;
+  if (cone < d) { d = cone; part = q.y > .13 ? 2 : 1; } return d * .95;
+}
+// A gooseneck lamp: base at the origin, the head at E looking along D. Parts: 0 painted metal, 1 neck, 2 bulb, 3 inside of the shade.
+float lamp(vec3 p, vec3 E, vec3 D, out int part) {
+  part = 0; float d = sdCyl(p - vec3(0, .07, 0), .66, .07, .05); d = smin(d, sdEll(p - vec3(0, .12, 0), vec3(.34, .16, .34)), .1);
+  vec2 b = sdBez(p, vec3(0, .15, 0), vec3(-.3, E.y + .85, 0), E - D * .1); float neck = b.x - .062 - .008 * sin(b.y * 260.); neck *= .8; if (neck < d) { d = neck; part = 1; }
+  D = normalize(D); vec3 q = p - E; float y = dot(q, D), r = length(q - D * y);
+  float prof = mix(.2, .68, smoothstep(-.05, .95, y) * .75 + .25 * clamp(y / .95, 0., 1.));
+  float sh = max(abs(r - prof) * .86 - .022, max(-y, y - .95)); sh = min(sh, length(vec2(r - .68, y - .95)) - .034);
+  sh = min(sh, max(length(q - D * .03) - .235, y - .03)); sh = min(sh, sdCap(p, E - D * .3, E, .09));
+  if (sh < d) { d = sh; part = r < prof - .005 && y > .02 ? 3 : 0; }
+  float bulb = length(q - D * .5) - .2; if (bulb < d) { d = bulb; part = 2; }
+  return d * .9;
+}
+const int LOAF[12] = int[](0x0FF0, 0x3FFC, 0x7FFE, 0xFFFF, 0xFFFF, 0x7FFE, 0x67E6, 0x67E6, 0x7FFE, 0x7BDE, 0x7C3E, 0x7FFE);
+// An old desk computer standing on its box, its screen towards +z. Parts: 0 case, 1 screen, 3 and 4 knobs.
+float computer(vec3 p, out int part) {
+  part = 0; vec3 q = p - vec3(0, 1.62, 0); float tz = smoothstep(.5, -1., q.z) * .32; vec3 b = q; b.xy *= 1. + tz;
+  float d = sdBox(b, vec3(1.36, 1.06, .86), .14) * .8; d = smax(d, -sdBox(q - vec3(0, .1, .9), vec3(1.14, .82, .3), .12), .05);
+  float sc = max(length(q - vec3(0, .1, -5.24)) - 6., sdRect(q.xy - vec2(0, .1), vec2(1.18, .86), .1)); if (sc < d) { d = sc; part = 1; }
+  float k = sdCyl((q - vec3(.98, -.86, .86)).xzy, .06, .06, .015); if (k < d) { d = k; part = 3; } k = sdCyl((q - vec3(.78, -.86, .86)).xzy, .06, .06, .015); if (k < d) { d = k; part = 4; }
+  float c = sdCyl(p - vec3(0, .55, 0), .7, .08, .02); c = min(c, sdBox(p - vec3(0, .28, .05), vec3(1.62, .25, 1.05), .07));
+  c = smax(c, -sdBox(p - vec3(.78, .3, 1.1), vec3(.56, .035, .1), .01), .012);
+  if (c < d) { d = c; part = 0; }
+  return d;
+}
+float keyboard(vec3 p, out int part) {
+  part = 0; vec3 q = p; q.yz = rot(-.09) * q.yz; float d = sdBox(q - vec3(0, .1, 0), vec3(1.45, .1, .5), .05);
+  vec2 g = vec2(.186), o = vec2(clamp(floor(q.x / g.x + .5), -7., 7.), clamp(floor(q.z / g.y + .5), -2., 2.)); vec3 c = vec3(q.x - o.x * g.x, q.y - .23, q.z - o.y * g.y);
+  bool bar = o.y == 2. && abs(o.x) < 3.; if (bar) c.x = q.x - clamp(q.x, -.37, .37); float k = sdBox(c, vec3(.078, .055, .078), .025);
+  if (k < d) { d = k; part = o.x > 6. ? 3 : bar ? 4 : h21(o + 3.) > .92 ? 2 : 1; } return d * .9;
+}
+// A round loaf with a cross cut into its crust.
+float boulecut(vec3 p, float r) { vec3 q = p; q.xz = rot(.95) * q.xz; return min(abs(q.x + .1 * r * sin(q.z * 3. / r)), abs(q.z + .08 * r * sin(q.x * 3. / r))) / r; }
+float boule(vec3 p, float r) { float d = sdEll(p, vec3(r, r * .66, r)) - .012 * fbm(p * 7.); float cut = boulecut(p, r) * r - r * .1 * smoothstep(.15, .7, p.y / (r * .66)); return smax(d, -max(cut, -d - r * .12), .05) * .75; }
+// A baguette along y, its slashes on the +z side; y of the answer is how deep in a slash, 0 to 1.
+vec2 baguette(vec3 p, float len, float r) {
+  float t = clamp(abs(p.y) / len, 0., 1.), y = clamp(p.y, -len, len), rr = r * (1. - .72 * pow(t, 5.)); float d = length((p - vec3(0, y, 0)) * vec3(1., 1., 1.08)) - rr;
+  float s = p.y / .52 + p.x * 1.15 / r * .3, k = abs(fract(s) - .5) * .52, w = .085 * smoothstep(.98, .8, t) * smoothstep(.0, .75, p.z / r); float cut = max(k - w, d - .5); float g = smoothstep(.0, .05, w - k);
+  return vec2(smax(d, -max(k - w, -d - r * .2), .03) * .65, g);
+}
+vec3 crust(vec3 p, float cut, vec3 n) { float f = fbm(p * 5.), g = fbm(p * 21.); vec3 c = mix(hex(0xc98038), hex(0x8f4a17), smoothstep(.3, .7, f)); c = mix(c, hex(0xf3dcb4), smoothstep(.52, .62, g) * .55 * smoothstep(0., .8, n.y)); return mix(hex(0xf2cf94), c, cut); }
+// An old camera, its lens towards +z. Parts: 0 leather, 1 metal, 2 black, 3 glass, 4 ring, 5 button.
+float camera(vec3 p, out int part) {
+  part = 0; float d = sdBox(p, vec3(1.02, .4, .3), .1);
+  float k = sdBox(p - vec3(0, .52, 0), vec3(1.02, .15, .3), .08); k = smin(k, sdBox(p - vec3(0, .7, 0), vec3(.34, .16, .25), .08), .1); k = min(k, sdBox(p + vec3(0, .47, 0), vec3(1.02, .1, .3), .07)); k = min(k, sdCyl(p - vec3(.72, .72, 0), .17, .07, .02)); k = min(k, sdCyl(p - vec3(-.72, .72, 0), .2, .05, .02)); if (k < d) { d = k; part = 1; }
+  vec3 q = (p - vec3(0, .06, 0)).xzy; float r = length(q.xz);
+  k = sdCyl(q - vec3(0, .45, 0), .47 + .012 * cos(atan(q.z, q.x) * 44.) * smoothstep(.1, .06, abs(q.y - .52)), .2, .03); k = min(k, sdCyl(q - vec3(0, .72, 0), .41, .16, .03)); k = max(k, -sdCyl(q - vec3(0, .92, 0), .33, .12, .02)); if (k < d) { d = k; part = 2; }
+  k = max(length(q - vec3(0, .3, 0)) - .56, r - .34); if (k < d) { d = k; part = 3; }
+  k = sdTor(q - vec3(0, .67, 0), .45, .028); if (k < d) { d = k; part = 4; }
+  k = sdCyl(p - vec3(-.36, .7, .05), .07, .06, .02); if (k < d) { d = k; part = 5; }
+  k = sdBox(p - vec3(.62, .54, .3), vec3(.17, .08, .02), .02); if (k < d) { d = k; part = 3; }
+  return d * .9;
+}
+const vec3 CAM = vec3(0., 3.0, 10.), CAM_AT = vec3(0., 1.35, 0); const float CAM_ZOOM = 2.25, CAM_LENS = .06, CAM_FOCUS = 9.4; const vec2 CAM_SHIFT = vec2(0);
+const vec3 SUN = vec3(-.85, .9, .55), SUN_C = vec3(2.0, 1.84, 1.62); const float SUN_R = .1;
+const float EXPOSURE = 1., CONTRAST = .4, VIGNETTE = .12, GRAIN = .009; const int FLAT_BACK = 0;
+#define FLOOR 0.
+vec3 backdrop(vec2 p) { return vec3(0); }
+float gobo(vec3 p, vec3 l) { return 1.; }
+vec3 env(vec3 d, bool shiny) {
+  vec3 c = mix(vec3(.36, .33, .31), vec3(.54, .55, .62), smoothstep(-.3, .9, d.y));
+  if (shiny) { c = c * .5 + vec3(3.6) * smoothstep(.04, .0, sdRect(vec2(d.x + .5, d.y - .55), vec2(.2, .2), .02)) * step(-.2, d.z); c += vec3(1.8) * smoothstep(.06, 0., sdRect(vec2(d.x - .8, d.y - .35), vec2(.07, .3), .02)) * step(0., d.z); }
+  return c;
+}
+const vec3 KAM = vec3(-2.05, .62, 1.3), LOAFP = vec3(1.25, 1.62, .1), POT = vec3(3.05, 0, -.9);
+vec3 inKam(vec3 p) { vec3 q = p - KAM; q.xz = rot(.62) * q.xz; q.yz = rot(.1) * q.yz; return q; }
+vec3 bag(vec3 p, int i) { vec3 m = p - POT; if (i == 0) { m -= vec3(-.22, 1.85, .12); m.xy = rot(.16) * m.xy; m.xz = rot(.35) * m.xz; } else if (i == 1) { m -= vec3(.27, 1.75, .1); m.xy = rot(-.2) * m.xy; m.xz = rot(-.3) * m.xz; } else { m -= vec3(.03, 2.05, -.25); m.xy = rot(-.02) * m.xy; } return m; }
+float map(vec3 p, out int id) {
+  float d = 1e3; id = 0; int k;
+  HIT(p.z + 3.6, 2)
+  float b = length(p - KAM - vec3(0, .1, 0)) - 1.45;
+  if (b < .2) { float e = camera(inKam(p), k); HIT(e, 30 + k) } else HIT(b, 30)
+  vec3 q = p - LOAFP; HIT(sdCyl(q + vec3(0, 1.06, 0), 1.12, .56, .04), 8)
+  b = length(q) - 1.1; if (b < .2) { HIT(boule(q + vec3(0, .02, 0), .92), 9) } else HIT(b, 9)
+  q = p - POT; b = sdCyl(q - vec3(0, 1.6, 0), 1.5, 1.9, 0.);
+  if (b < .2) {
+    float a = atan(q.z, q.x); float pot = sdCyl(q - vec3(0, .72, 0), .62 + .02 * cos(a * 26.), .72, .05); pot = smax(pot, -sdCyl(q - vec3(0, 1.4, 0), .52, .7, .04), .03) * .85; HIT(pot, 7)
+    HIT(baguette(bag(p, 0), 1.45, .235).x, 10) HIT(baguette(bag(p, 1), 1.4, .225).x, 11) HIT(baguette(bag(p, 2), 1.5, .23).x, 12)
+  } else HIT(b, 7)
+  // An orange paper cup and a pencil between them.
+  q = p - vec3(-.45, .06, 1.7); q.xz = rot(-.5) * q.xz; float e = pencil(q.yxz, .75, k); HIT(e, 16 + k)
+  return d;
+}
+Mat material(int id, vec3 p, inout vec3 n) {
+  if (id == 1) return mat(hex(0xece7e1), .55, .04);
+  if (id == 2) return mat(hex(0xe6e0da), .9, .02);
+  if (id == 7) return mat(hex(0xc6ec3a), .28, .05);
+  if (id == 8) return mat(hex(0x7048e0), .5, .04);
+  if (id == 9) { vec3 q = p - LOAFP + vec3(0, .02, 0); float c = boulecut(q, .92), t = smoothstep(.02, .13, c + .05 * (1. - q.y / .6)); vec3 col = crust(q, t, n); return mat(col, .7, .035); }
+  if (id >= 10 && id <= 12) { vec3 m = bag(p, id - 10), q = m * 1.6 + float(id) * 3.; float cut = baguette(m, 1.45, .235).y, f = fbm(q * 3.); vec3 c = mix(hex(0xd58a3a), hex(0x9c5018), smoothstep(.3, .7, f)); c = mix(c, hex(0xf6ddae), smoothstep(.55, .66, fbm(q * 9.)) * .3); return mat(mix(c, hex(0xf6d9a2), cut * .85), .6, .035); }
+  if (id == 16) return mat(hex(0xf75000), .38, .04);
+  if (id == 17) return mat(hex(0xe9c08d), .8, .03);
+  if (id == 18) return mat(hex(0x222222), .5, .03);
+  if (id == 30) { vec3 q = inKam(p) * 38.; n = normalize(n + .22 * vec3(noise(q) - .5, noise(q + 9.) - .5, noise(q + 21.) - .5)); return mat(hex(0xf75000), .45, .045); }
+  if (id == 31) return mat(hex(0xf0e8da), .28, .05);
+  if (id == 32) return mat(vec3(.025), .28, .05);
+  if (id == 33) return mat(vec3(.02, .012, .05), .03, .09);
+  if (id == 34) return mat(hex(0xc6ec3a), .3, .05);
+  if (id == 35) return mat(hex(0x7048e0), .3, .05);
+  return mat(vec3(.5), .8, .04);
+}
+`;
+
+// A small path tracer for still lifes made of signed distance fields. The scene above says what stands where, what it
+// is made of and how it is lit; this part sends light through it, smooths what little noise is left and develops the
+// picture. Everything is seeded, so the same page always draws the same picture.
+const W = +document.body.dataset.w, H = +document.body.dataset.h;
+const N = OPT.samples ?? 128; // a power of two: the samples of a pixel are one shuffled grid
+const canvas = document.querySelector('canvas');
+canvas.width = W; canvas.height = H;
+const gl = canvas.getContext('webgl2', { preserveDrawingBuffer: true, antialias: false, alpha: false, powerPreference: 'high-performance' });
+gl.getExtension('EXT_color_buffer_float');
+
+const HEAD = `#version 300 es
+precision highp float; precision highp int; precision highp sampler2D;
+const float PI = 3.14159265;
+const vec2 RES = vec2(${W}., ${H}.);
+vec3 hex(int h) { vec3 c = vec3((h >> 16) & 255, (h >> 8) & 255, h & 255) / 255.; return mix(c / 12.92, pow((c + .055) / 1.055, vec3(2.4)), step(.04045, c)); }
+uint pcg(uint v) { uint s = v * 747796405u + 2891336453u; uint w = ((s >> ((s >> 28u) + 4u)) ^ s) * 277803737u; return (w >> 22u) ^ w; }
+float h11(float p) { p = fract(p * .1031); p *= p + 33.33; p *= p + p; return fract(p); }
+float h21(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float h31(vec3 p) { p = fract(p * .1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
+float noise(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * f * (f * (f * 6. - 15.) + 10.);
+  return mix(mix(mix(h31(i), h31(i + vec3(1,0,0)), f.x), mix(h31(i + vec3(0,1,0)), h31(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(h31(i + vec3(0,0,1)), h31(i + vec3(1,0,1)), f.x), mix(h31(i + vec3(0,1,1)), h31(i + vec3(1,1,1)), f.x), f.y), f.z); }
+float fbm(vec3 p) { float a = .5, s = 0.; for (int i = 0; i < 5; i++) { s += a * noise(p); p = mat3(0., 1.6, 1.2, -1.6, .72, -.96, -1.2, -.96, 1.28) * p + vec3(17.1, 3.7, 9.2); a *= .5; } return s; }
+mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+`;
+
+const SHAPES = `
+float smin(float a, float b, float k) { float h = max(k - abs(a - b), 0.) / k; return min(a, b) - h * h * k * .25; }
+float smax(float a, float b, float k) { return -smin(-a, -b, k); }
+float sdBox(vec3 p, vec3 b, float r) { vec3 q = abs(p) - b + r; return length(max(q, 0.)) + min(max(q.x, max(q.y, q.z)), 0.) - r; }
+float sdRect(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }
+float sdCyl(vec3 p, float r, float h, float k) { return sdRect(vec2(length(p.xz), p.y), vec2(r, h), k); }
+float sdEll(vec3 p, vec3 r) { float k0 = length(p / r), k1 = length(p / (r * r)); return k0 * (k0 - 1.) / k1; }
+float sdCap(vec3 p, vec3 a, vec3 b, float r) { vec3 pa = p - a, ba = b - a; return length(pa - ba * clamp(dot(pa, ba) / dot(ba, ba), 0., 1.)) - r; }
+float sdCone(vec3 p, vec3 a, vec3 b, float ra, float rb) { vec3 pa = p - a, ba = b - a; float t = clamp(dot(pa, ba) / dot(ba, ba), 0., 1.); return length(pa - ba * t) - mix(ra, rb, t); }
+float sdTor(vec3 p, float R, float r) { return length(vec2(length(p.xz) - R, p.y)) - r; }
+float sdSeg(vec2 p, vec2 a, vec2 b) { vec2 pa = p - a, ba = b - a; return length(pa - ba * clamp(dot(pa, ba) / dot(ba, ba), 0., 1.)); }
+// A quadratic curve as a tube: x is the distance to its middle line, y how far along it.
+vec2 sdBez(vec3 pos, vec3 A, vec3 B, vec3 C) {
+  vec3 a = B - A, b = A - 2. * B + C, c = a * 2., d = A - pos;
+  float kk = 1. / dot(b, b), kx = kk * dot(a, b), ky = kk * (2. * dot(a, a) + dot(d, b)) / 3., kz = kk * dot(d, a);
+  float p = ky - kx * kx, q = kx * (2. * kx * kx - 3. * ky) + kz, h = q * q + 4. * p * p * p;
+  if (h >= 0.) { h = sqrt(h); vec2 x = (vec2(h, -h) - q) / 2.; vec2 uv = sign(x) * pow(abs(x), vec2(1. / 3.)); float t = clamp(uv.x + uv.y - kx, 0., 1.); return vec2(length(d + (c + b * t) * t), t); }
+  float z = sqrt(-p), v = acos(q / (p * z * 2.)) / 3., m = cos(v), n = sin(v) * 1.732050808;
+  vec3 t = clamp(vec3(m + m, -n - m, n - m) * z - kx, 0., 1.);
+  float d1 = length(d + (c + b * t.x) * t.x), d2 = length(d + (c + b * t.y) * t.y);
+  return d1 < d2 ? vec2(d1, t.x) : vec2(d2, t.y);
+}
+struct Mat { vec3 a; float rough; float f0; float metal; vec3 e; };
+Mat mat(vec3 a, float rough, float f0) { return Mat(a, rough, f0, 0., vec3(0)); }
+#define HIT(dist, name) { float _d = dist; if (_d < d) { d = _d; id = name; } }
+`;
+
+const TRACE = `
+uniform int uS; uniform sampler2D uBack, uC, uG, uA;
+layout(location=0) out vec4 oC; layout(location=1) out vec4 oG; layout(location=2) out vec4 oA;
+uint seed; int dim;
+bool bad(float x) { return (floatBitsToUint(x) & 0x7f800000u) == 0x7f800000u; }
+uint permute(uint i, uint l, uint p) { uint w = l - 1u;
+  i ^= p; i *= 0xe170893du; i ^= p >> 16; i ^= (i & w) >> 4; i ^= p >> 8; i *= 0x0929eb3fu; i ^= p >> 23; i ^= (i & w) >> 1; i *= 1u | p >> 27; i *= 0x6935fa69u; i ^= (i & w) >> 11; i *= 0x74dcb303u; i ^= (i & w) >> 2; i *= 0x9e501cc3u; i ^= (i & w) >> 2; i *= 0xc860a3dfu; i &= w; i ^= i >> 5;
+  return (i + p) & w; }
+float vdc(uint b) { b = (b << 16u) | (b >> 16u); b = ((b & 0x55555555u) << 1u) | ((b & 0xAAAAAAAAu) >> 1u); b = ((b & 0x33333333u) << 2u) | ((b & 0xCCCCCCCCu) >> 2u); b = ((b & 0x0F0F0F0Fu) << 4u) | ((b & 0xF0F0F0F0u) >> 4u); b = ((b & 0x00FF00FFu) << 8u) | ((b & 0xFF00FF00u) >> 8u); return float(b) * 2.3283064365386963e-10; }
+vec2 rnd() { uint h = pcg(seed + uint(dim) * 7919u); dim++; uint i = permute(uint(uS), ${N}u, h); vec2 q = vec2((float(i) + .5) / ${N}., vdc(i)); uint g = pcg(h); return fract(q + vec2(float(h & 0xffffu), float(g & 0xffffu)) / 65536.); }
+// The floor is a plane, so it is met by arithmetic, not by marching: rays that skim it stay cheap. Its id is 1.
+float march(vec3 ro, vec3 rd, float tmax, int most, float eps, out int id) {
+  float t = 0.; id = -1; int m = -1; bool floor_ = false;
+#ifdef FLOOR
+  if (rd.y < -1e-5) { float f = (FLOOR - ro.y) / rd.y; if (f > 0. && f < tmax) { tmax = f; floor_ = true; } }
+#endif
+  for (int i = 0; i < most; i++) { float d = map(ro + rd * t, m); if (d < eps + t * eps * .5) { id = m; return t; } t += d; if (t > tmax) break; }
+  if (t <= tmax) { id = m; return t; }
+  if (floor_) { id = 1; return tmax; }
+  return -1.;
+}
+float clear(vec3 ro, vec3 rd, float tmax) {
+  float t = .012; int m;
+  for (int i = 0; i < 64; i++) { float d = map(ro + rd * t, m); if (d < .0003) return 0.; t += max(d, .0025); if (t > tmax) return 1.; }
+  return 1.;
+}
+vec3 normalAt(vec3 p, float e) { vec3 n = vec3(0); int m; for (int i = min(uS, 0); i < 4; i++) { vec3 k = .5773 * (2. * vec3((((i + 3) >> 1) & 1), ((i >> 1) & 1), (i & 1)) - 1.); n += k * map(p + k * e, m); } return normalize(n + 1e-9); }
+void basis(vec3 n, out vec3 a, out vec3 b) { float s = n.z >= 0. ? 1. : -1., q = -1. / (s + n.z), r = n.x * n.y * q; a = vec3(1. + s * n.x * n.x * q, s * r, -s * n.x); b = vec3(r, s + n.y * n.y * q, -n.y); }
+vec3 around(vec3 n, vec3 l) { vec3 a, b; basis(n, a, b); return a * l.x + b * l.y + n * l.z; }
+#ifdef LAMP
+const int LIGHTS = 2;
+#else
+const int LIGHTS = 1;
+#endif
+// Light that comes straight from the sun (a disc in the sky) and from the lamp (a small ball), with soft shadows.
+vec3 direct(vec3 p, vec3 n) {
+  vec3 L = vec3(0);
+  for (int i = min(uS, 0); i < LIGHTS; i++) {
+    vec2 u = rnd(); vec3 l, c; float far = 14.;
+#ifdef LAMP
+    if (i == 1) { float z = 2. * u.x - 1.; l = LAMP.xyz + LAMP.w * vec3(sqrt(1. - z * z) * vec2(cos(2. * PI * u.y), sin(2. * PI * u.y)), z) - p; float r2 = dot(l, l); far = sqrt(r2); l /= far; far -= LAMP.w * 1.6; c = LAMP_C / r2; } else
+#endif
+    { float k = 1. - u.x * (1. - cos(SUN_R)), s = sqrt(1. - k * k); l = around(normalize(SUN), vec3(s * cos(2. * PI * u.y), s * sin(2. * PI * u.y), k)); c = SUN_C * gobo(p, l); }
+    float nl = dot(n, l); if (nl > 0. && c.r + c.g + c.b > .002) L += c * nl * clear(p, l, far);
+  }
+  return L;
+}
+void main() {
+  ivec2 px = ivec2(gl_FragCoord.xy);
+  seed = pcg(uint(px.x) + pcg(uint(px.y) * 65537u)); dim = 0;
+  vec2 j = rnd(); j = vec2(j.x < .5 ? sqrt(2. * j.x) - 1. : 1. - sqrt(2. - 2. * j.x), j.y < .5 ? sqrt(2. * j.y) - 1. : 1. - sqrt(2. - 2. * j.y)) * .85 + .5;
+  vec2 fc = (vec2(px) + j), uv = (fc - RES * .5) / RES.y;
+  vec3 f = normalize(CAM_AT - CAM), r = normalize(cross(f, vec3(0, 1, 0))), up = cross(r, f);
+  vec2 sh = CAM_SHIFT;
+  vec3 rd = normalize(f * CAM_ZOOM + (uv.x + sh.x) * r + (uv.y + sh.y) * up), ro = CAM;
+  vec2 q = rnd(); float ang = 2. * PI * q.y; vec3 off = (r * cos(ang) + up * sin(ang)) * sqrt(q.x) * CAM_LENS;
+  vec3 fp = ro + rd * (CAM_FOCUS / dot(rd, f)); ro += off; rd = normalize(fp - ro);
+  vec3 T = vec3(1), L = vec3(0); bool shiny = false; float cover = 1.;
+  vec4 g0 = vec4(0, 0, 0, 90.); vec3 a0 = vec3(0);
+  for (int b = 0; b < ${OPT.bounces ?? 3}; b++) {
+    int id; float t = march(ro, rd, 60., b == 0 ? ${OPT.steps ?? 160} : 72, b == 0 ? .0003 : .0012, id);
+    if (t < 0.) { if (b == 0) cover = 0.; else L += b == 0 ? T * env(rd, shiny) : min(T * env(rd, shiny), vec3(4.)); break; }
+    vec3 p = ro + rd * t, n = vec3(0, 1, 0);
+#ifdef FLOOR
+    if (id != 1)
+#endif
+    n = normalAt(p, .0006 + t * .00022);
+    Mat m = material(id, p, n);
+    if (b == 0) { g0 = vec4(n, t); a0 = m.a; }
+    if (b == 0 || shiny) L += T * m.e;
+    float c = max(dot(n, -rd), 0.), F = m.metal > .5 ? 1. : m.f0 + (1. - m.f0) * pow(1. - c, 5.) * (1. - m.rough * .85);
+    float ps = m.metal > .5 ? 1. : clamp(F, b == 0 ? .12 : .04, .9);
+    vec2 pick = rnd(), v = rnd(); p += n * (b == 0 ? .002 : .004); vec3 lit = T, nl = n;
+    if (pick.x < ps) {
+      float al = m.rough * m.rough, ch = sqrt((1. - v.x) / (1. + (al * al - 1.) * v.x)), shh = sqrt(max(0., 1. - ch * ch));
+      vec3 h = around(n, vec3(shh * cos(2. * PI * v.y), shh * sin(2. * PI * v.y), ch)); rd = reflect(rd, h);
+      if (dot(rd, n) <= 0.) rd = reflect(rd, n);
+      T *= (m.metal > .5 ? m.a + (1. - m.a) * pow(1. - c, 5.) : vec3(F)) / ps; shiny = true;
+      lit = m.rough > .3 ? T * .25 : vec3(0); nl = normalize(mix(n, rd, .5));
+    } else {
+      T *= m.a * (1. - F) / (1. - ps); lit = T;
+      float ph = 2. * PI * v.y, rr = sqrt(v.x); rd = around(n, vec3(rr * cos(ph), rr * sin(ph), sqrt(max(0., 1. - v.x)))); shiny = false;
+    }
+    if (lit.r + lit.g + lit.b > .003) L += min(lit * direct(p, nl), vec3(b == 0 ? 50. : 3.));
+    ro = p;
+if (b == ${(OPT.bounces ?? 3) - 1}) L += min(T, vec3(2.)) * env(shiny ? rd : n, false) * ${OPT.rest_ ?? .45}; // what further bounces would bring
+  }
+  L = min(L, vec3(${OPT.clamp ?? 12}.));
+  if (bad(L.r + L.g + L.b)) L = vec3(0); if (bad(dot(g0, vec4(1)))) g0 = vec4(0, 1, 0, 9); if (bad(a0.r + a0.g + a0.b)) a0 = vec3(0);
+  ivec2 at = px;
+  oC = texelFetch(uC, at, 0) + vec4(L, cover);
+  oG = texelFetch(uG, at, 0) + g0;
+  oA = texelFetch(uA, at, 0) + vec4(a0, 1);
+}`;
+
+// One pass of an edge-aware blur: it averages neighbours that share the surface, the colour and nearly the light.
+const SMOOTH = `
+uniform sampler2D uC, uG, uA; uniform int uStep; out vec4 o;
+void main() {
+  ivec2 p = ivec2(gl_FragCoord.xy), e = ivec2(RES) - 1; vec4 c = texelFetch(uC, p, 0), g = texelFetch(uG, p, 0) / ${N}., s = vec4(0); vec3 a = texelFetch(uA, p, 0).rgb / ${N}.; float w = 0.;
+  float k[3] = float[](.375, .25, .0625);
+  for (int y = -2; y <= 2; y++) for (int x = -2; x <= 2; x++) {
+    ivec2 q = clamp(p + ivec2(x, y) * uStep, ivec2(0), e); vec4 cq = texelFetch(uC, q, 0), gq = texelFetch(uG, q, 0) / ${N}.; vec3 aq = texelFetch(uA, q, 0).rgb / ${N}.;
+    vec3 dc = (cq.rgb - c.rgb) / (.03 + .5 * (cq.rgb + c.rgb)); vec3 da = aq - a;
+    float ww = k[abs(x)] * k[abs(y)] * exp(-dot(dc, dc) * ${OPT.sharp ?? 60}. / float(1 + 0 * uStep)) * exp(-dot(da, da) * 900.) * pow(max(dot(normalize(gq.xyz + 1e-5), normalize(g.xyz + 1e-5)), 0.), 60.) * exp(-abs(gq.w - g.w) * 6.);
+    if (x == 0 && y == 0) ww = max(ww, k[0] * k[0]);
+    s += cq * ww; w += ww;
+  }
+  o = s / w;
+}`;
+
+const DEVELOP = `
+uniform sampler2D uC, uBack; out vec4 o;
+vec3 neutral(vec3 c) { float x = min(c.r, min(c.g, c.b)), off = x < .08 ? x - 6.25 * x * x : .04; c -= off; float pk = max(c.r, max(c.g, c.b)); if (pk < .76) return c; float n = 1. - .0576 / (pk + .24 - .76); c *= n / pk; return mix(c, vec3(n), 1. - 1. / (.05 * (pk - n) + 1.)); }
+vec3 srgb(vec3 c) { c = clamp(c, 0., 1.); return mix(c * 12.92, 1.055 * pow(c, vec3(1. / 2.4)) - .055, step(.0031308, c)); }
+void main() {
+  ivec2 p = ivec2(gl_FragCoord.xy); vec4 c = texelFetch(uC, p, 0) / ${N}.;
+  vec3 back = texelFetch(uBack, p, 0).rgb, fg = c.a > .0005 ? c.rgb / c.a : vec3(0);
+#ifdef GLOW
+  vec3 gl = vec3(0); float gw = 0.; for (int i = 1; i < 160; i++) { float a = float(i) * 2.399963 + h21(gl_FragCoord.xy) * 6.283, r = sqrt((float(i) - h21(gl_FragCoord.yx + 3.)) / 160.) * RES.y * .13; ivec2 q = clamp(p + ivec2(vec2(cos(a), sin(a)) * r), ivec2(0), ivec2(RES) - 1); float w = exp(-r * r / (RES.y * RES.y * .0035)); vec4 s = texelFetch(uC, q, 0) / ${N}.; gl += min(max(s.rgb - 1., 0.), 1.5) * w; gw += w; } fg += gl / gw * GLOW;
+#endif
+  fg = srgb(neutral(fg * EXPOSURE));
+  fg = mix(fg, fg * fg * (3. - 2. * fg), CONTRAST);
+  #ifdef MASK
+  c.a *= MASK(vec2(gl_FragCoord.x, RES.y - gl_FragCoord.y));
+#endif
+  vec3 col = mix(back, fg, c.a);
+  vec2 v = gl_FragCoord.xy / RES - .5; col *= 1. - VIGNETTE * smoothstep(.25, .95, length(v * vec2(1.05, 1.)) * 1.25) * mix(1., c.a, float(FLAT_BACK));
+  float g = h21(gl_FragCoord.xy + 7.) + h21(gl_FragCoord.xy + 91.7) - 1.;
+  col += g * GRAIN * mix(1., c.a, float(FLAT_BACK));
+  o = vec4(col, 1);
+}`;
+
+const BACKDROP = `
+layout(location=0) out vec4 o;
+void main() { o = vec4(backdrop(vec2(gl_FragCoord.x, RES.y - gl_FragCoord.y)), 1); }`;
+
+const program = (fragment) => {
+  const p = gl.createProgram();
+  for (const [type, src] of [[gl.VERTEX_SHADER, '#version 300 es\nvoid main() { vec2 v = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(v * 2. - 1., 0, 1); }'], [gl.FRAGMENT_SHADER, HEAD + SHAPES + SCENE + fragment]]) {
+    const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { const log = gl.getShaderInfoLog(s) ?? ''; const at = +(log.match(/0:(\d+)/)?.[1] ?? 0); throw new Error(`${log}\n${src.split('\n').slice(Math.max(0, at - 3), at + 2).join('\n')}`); }
+    gl.attachShader(p, s);
+  }
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  return p;
+};
+const target = (count) => {
+  const t = Array.from({ length: count }, () => { const x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32F, W, H); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST); return x; });
+  const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+  t.forEach((x, i) => gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + i, gl.TEXTURE_2D, x, 0));
+  gl.drawBuffers(t.map((_, i) => gl.COLOR_ATTACHMENT0 + i)); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+  return { f, t };
+};
+const pass = (p, to, textures, ints = {}) => {
+  gl.useProgram(p); gl.bindFramebuffer(gl.FRAMEBUFFER, to?.f ?? null); gl.viewport(0, 0, W, H);
+  Object.entries(textures).forEach(([name, t], i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(gl.getUniformLocation(p, name), i); });
+  for (const [k, v] of Object.entries(ints)) gl.uniform1i(gl.getUniformLocation(p, k), v);
+};
+const bands = async (count) => { for (let i = 0; i < count; i++) { const y = Math.floor(H * i / count); gl.enable(gl.SCISSOR_TEST); gl.scissor(0, y, W, Math.ceil(H / count) + 1); gl.drawArrays(gl.TRIANGLES, 0, 3); await rest(); } gl.disable(gl.SCISSOR_TEST); };
+const one = new Float32Array(4), channel = new MessageChannel();
+const rest = () => new Promise((r) => { gl.readBuffer(gl.COLOR_ATTACHMENT0); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.FLOAT, one); channel.port1.onmessage = r; channel.port2.postMessage(0); });
+
+(async () => {
+  const began = performance.now();
+  try {
+    const back = target(1), smooth = [target(1), target(1)]; let from = target(3), to = target(3);
+    pass(program(BACKDROP), back, {}); await bands(OPT.bands ?? 1);
+    const trace = program(TRACE);
+    for (let s = 0; s < N; s++) {
+      pass(trace, to, { uBack: back.t[0], uC: from.t[0], uG: from.t[1], uA: from.t[2] }, { uS: s });
+      gl.drawArrays(gl.TRIANGLES, 0, 3); [from, to] = [to, from];
+      if (s % 4 === 3) await rest();
+    }
+    const blur = program(SMOOTH); let c = from.t[0];
+    for (let i = 0; i < (OPT.smooth ?? 4); i++) { pass(blur, smooth[i % 2], { uC: c, uG: from.t[1], uA: from.t[2] }, { uStep: 1 << i }); gl.drawArrays(gl.TRIANGLES, 0, 3); c = smooth[i % 2].t[0]; }
+    pass(program(DEVELOP), null, { uC: c, uBack: back.t[0] }); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.finish();
+    document.title += ` (${Math.round(performance.now() - began)} ms)`;
+  } catch (e) { console.error(e.message); document.title = e.message; }
+  window.drawn = true;
+})();
+</script>

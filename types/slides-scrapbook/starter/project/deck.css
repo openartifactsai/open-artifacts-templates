@@ -1,0 +1,68 @@
+/* Scrapbook: torn and folded papers, tape, pressed plants and instant photos, with handwriting and typed slips on them.
+   Design adapted from "My Scrapbook Album" by noam aharfi (https://www.figma.com/community/file/1527151374620975464),
+   CC BY 4.0: rebuilt as HTML, with new layouts, words and pictures. */
+:root {
+  --cream: #efe6d6;
+  --kraft: #c2a588;
+  --blue: #abbcc7;
+  --ink: #33302e;
+  --rose: #8c4743;
+  --photo: #fbf8f1;
+}
+section { background: var(--cream); color: var(--ink); font-family: 'Courier Prime', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; font-size: 30px; font-weight: 400; line-height: 1.5; }
+h1, h2, .hand, .cap { font-family: 'Caveat', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; }
+h1, h2 { font-weight: 700; line-height: 1; }
+.hand { font-weight: 500; }
+.typed { font-size: 30px; line-height: 1.5; }
+.long { font-size: 32px; }
+.pin, .bit, .tape, .ink { position: absolute; }
+.ground { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+/* A postmark or a stain: it prints on what lies under it */
+.ink { mix-blend-mode: multiply; }
+
+/* An instant photo: a white card with a wide foot, the picture and its caption inside */
+.print { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; background: var(--photo); border-radius: 4px; box-shadow: 0 1px 2px 0 rgba(60, 40, 25, 0.35), 0 4px 7px 0 rgba(60, 40, 25, 0.22), 0 16px 26px -4px rgba(60, 40, 25, 0.34); }
+.print img { flex: none; object-fit: cover; }
+.cap { text-align: center; font-size: 48px; font-weight: 500; white-space: nowrap; }
+.cap.big { font-size: 62px; }
+
+/* A sheet, a ticket, a stamp or a film strip: the paper is a picture, the words over it are text */
+.sheet, .reel, .ticket, .stamp { position: absolute; }
+.at, .sheet img, .sheet svg, .reel img, .ticket img, .ticket p, .stamp img, .stamp p { position: absolute; }
+.reel { width: 1960px; height: 450px; }
+.reel img { object-fit: cover; }
+.ticket { width: 380px; height: 600px; }
+.ticket .day { left: 53px; top: 88px; width: 270px; font-size: 116px; line-height: 104px; font-weight: 700; text-align: center; }
+.ticket .what { left: 62px; top: 220px; width: 252px; font-size: 60px; line-height: 60px; text-align: center; }
+.ticket .stub { left: 44px; top: 466px; width: 288px; font-size: 46px; line-height: 70px; text-align: center; }
+.stamp { width: 430px; height: 532px; }
+.stamp .fig { left: 54px; top: 74px; width: 316px; font-family: 'Caveat', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; font-size: 164px; font-weight: 700; line-height: 118px; text-align: center; }
+.f1 { color: #3f5a72; }
+.f2 { color: #8c4743; }
+.f3 { color: #5b5638; }
+.f4 { color: #75512b; }
+
+/* The tab of an index card */
+.tab { width: 320px; font-size: 48px; line-height: 64px; text-align: center; }
+/* Stops of a route: a number in a ring, on the map and in the list */
+.stop { position: absolute; width: 68px; height: 68px; box-sizing: border-box; border: 4px solid var(--rose); border-radius: 50%; background: #f8f1e2; font-family: 'Caveat', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; font-size: 46px; font-weight: 700; line-height: 58px; text-align: center; color: var(--rose); }
+.leg { display: flex; gap: 22px; width: 500px; }
+.leg .n { width: 56px; font-family: 'Caveat', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; font-size: 72px; font-weight: 700; line-height: 60px; text-align: right; color: var(--rose); }
+/* Writing on ruled paper: one line to a rule */
+.lines p { font-family: 'Caveat', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; font-size: 45px; font-weight: 500; line-height: 58px; }
+/* The ledger: ruled by the table itself, so that it follows its rows */
+.ledger { font-family: 'Caveat', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; font-size: 50px; font-weight: 500; line-height: 1.1; }
+.ledger th, .ledger td { padding: 15px 14px 13px; text-align: left; vertical-align: middle; border-top: none; border-left: none; border-right: none; border-bottom: 2px solid #a9bcc6; }
+.ledger th { font-weight: 700; color: var(--rose); }
+
+/* The page number, on a punched paper dot in the bottom right corner */
+.disc { position: absolute; left: 1828px; top: 992px; width: 60px; height: 60px; border-radius: 50%; background: var(--photo); box-shadow: 0 3px 6px 0 rgba(60, 40, 25, 0.35); font-family: 'Caveat', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; font-size: 40px; font-weight: 700; line-height: 58px; text-align: center; }
+.credit { font-size: 24px; line-height: 36px; }
+.credit a { color: var(--ink); text-decoration: underline; }
+
+/* Papers are laid down first, then what is stuck on them */
+@media (prefers-reduced-motion: no-preference) {
+  .print, .bit, .sheet, .reel, .ticket, .stamp { animation: laid 420ms ease-out both; }
+  .tape, .ink { animation: laid 300ms ease-out 260ms both; }
+}
+@keyframes laid { from { opacity: 0; } }

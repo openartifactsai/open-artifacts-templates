@@ -1,0 +1,84 @@
+/* Ink wash: rice paper, black ink with its grey washes, one vermilion, and a great deal of empty paper.
+   Design adapted from "JAPAN: Country Presentation Template" by Rehan Raihan
+   (https://www.figma.com/community/file/1537509703391261244), CC BY 4.0: rebuilt as HTML, with new layouts, words and
+   pictures. */
+:root {
+  --paper: #f4ebda;
+  --ink: #1d1b19;
+  --soft: #5a544c;
+  --red: #b8371f;
+  --hair: #cfc4b0;
+  --silk: #dfd2b8;
+  --edge: 120px;
+}
+section { counter-increment: page; background: var(--paper); color: var(--ink); font-family: 'Zen Kaku Gothic New', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; font-size: 30px; line-height: 1.6; }
+h1, h2, h3, .serif { font-family: 'Shippori Mincho', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; font-weight: 500; }
+h1 { font-size: 172px; line-height: 1.04; letter-spacing: -0.02em; }
+h2 { font-size: 80px; line-height: 1.16; letter-spacing: -0.012em; }
+h3 { font-size: 40px; line-height: 1.25; }
+p { font-size: 30px; line-height: 1.6; }
+
+/* The sheet of paper: first on every slide that has no painting of its own size. */
+.sheet { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+.pin { position: absolute; }
+.lead { font-size: 36px; line-height: 1.5; }
+.small { font-size: 26px; line-height: 1.5; }
+.soft { color: var(--soft); }
+.red { color: var(--red); }
+
+/* The foot: the deck's name at the left, the page at the right. */
+.foot { position: absolute; left: var(--edge); bottom: 56px; width: 800px; font-size: 24px; line-height: 1.4; color: var(--soft); }
+.folio { position: absolute; right: var(--edge); bottom: 56px; width: 120px; font-size: 24px; line-height: 1.4; color: var(--soft); text-align: right; }
+.folio::after { content: counter(page); }
+
+/* Contents */
+.toc { position: absolute; left: var(--edge); top: 372px; width: 900px; display: flex; flex-direction: column; }
+.toc .row { display: flex; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--hair); }
+.toc .no { width: 100px; font-size: 48px; line-height: 1.2; color: var(--red); }
+.toc h3 { width: 380px; font-size: 48px; line-height: 1.2; }
+.toc .what { flex: 1; font-size: 28px; line-height: 1.4; color: var(--soft); }
+
+/* Dates along the stroke; stops along the route. */
+.when { position: absolute; width: 264px; display: flex; flex-direction: column; gap: 4px; }
+.over { top: 236px; height: 224px; justify-content: end; }
+.under { top: 688px; }
+.when .year { font-size: 56px; line-height: 1.15; }
+.when .what { font-size: 26px; line-height: 1.45; }
+.bead { position: absolute; width: 26px; height: 26px; border-radius: 13px; background: #d8482f; }
+.stop { position: absolute; width: 220px; display: flex; flex-direction: column; align-items: center; }
+.stop h3 { width: 220px; font-size: 32px; line-height: 1.25; text-align: center; }
+.stop p { width: 220px; font-size: 24px; line-height: 1.4; color: var(--soft); text-align: center; }
+
+/* A figure inside the circle */
+.within { position: absolute; left: 240px; top: 332px; width: 600px; display: flex; flex-direction: column; align-items: center; }
+.big { font-size: 300px; line-height: 1; letter-spacing: -0.04em; font-weight: 500; font-variant-numeric: lining-nums; text-align: center; white-space: nowrap; }
+.unit { font-size: 40px; line-height: 1.3; text-align: center; }
+
+/* Table */
+table { font-size: 28px; line-height: 1.4; font-variant-numeric: lining-nums tabular-nums; }
+th, td { padding: 8px 0; vertical-align: middle; text-align: left; border: none; border-bottom: 1px solid var(--hair); }
+th { font-size: 26px; font-weight: 500; color: var(--soft); border-bottom: 2px solid var(--ink); }
+
+/* The hanging scroll: silk, a painting between two strips of brocade, a rod at the foot. */
+.silk { position: absolute; left: 1040px; top: 0; width: 680px; height: 1000px; background: var(--silk); }
+.brocade { position: absolute; left: 1085px; width: 590px; height: 26px; background: #b3a07a; }
+.rod { position: absolute; left: 1016px; top: 990px; width: 728px; height: 24px; border-radius: 12px; background: #2b2623; }
+.facts { position: absolute; left: var(--edge); top: 720px; width: 820px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.fact { display: flex; flex-direction: column; gap: 4px; }
+.fact .serif { font-size: 60px; line-height: 1.15; font-variant-numeric: lining-nums; white-space: nowrap; }
+
+/* Three across */
+.three { position: absolute; left: var(--edge); width: 1680px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 90px; }
+.col { display: flex; flex-direction: column; gap: 12px; }
+.col p { font-size: 28px; line-height: 1.55; }
+
+/* The design's credit, on the last slide. */
+.credit { position: absolute; left: var(--edge); bottom: 56px; width: 1100px; font-size: 24px; line-height: 1.4; color: var(--soft); }
+.credit a { color: var(--soft); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ink { animation: soak 600ms ease-out both; }
+  h1, h2, .big { animation: settle 500ms ease-out both; }
+}
+@keyframes soak { from { opacity: 0; filter: blur(10px); } }
+@keyframes settle { from { opacity: 0; } }

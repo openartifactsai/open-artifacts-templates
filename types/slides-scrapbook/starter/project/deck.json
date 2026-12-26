@@ -1,0 +1,67 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-26T00:00:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "Untitled scrapbook",
+  "order": [
+    "cover",
+    "contents",
+    "letter",
+    "morning",
+    "pair",
+    "route",
+    "herbarium",
+    "strip",
+    "tickets",
+    "recipe",
+    "before-after",
+    "ledger",
+    "stamps",
+    "quote",
+    "six",
+    "close"
+  ],
+  "cover": "cover",
+  "sections": {
+    "place": {
+      "description": "The place",
+      "start": "cover"
+    },
+    "round": {
+      "description": "What we saw",
+      "start": "route"
+    },
+    "days": {
+      "description": "What we did",
+      "start": "tickets"
+    },
+    "kitchen": {
+      "description": "What we made",
+      "start": "recipe"
+    },
+    "home": {
+      "description": "What we kept",
+      "start": "stamps"
+    }
+  },
+  "faces": {
+    "caveat": {
+      "family": "Caveat",
+      "href": "https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&display=swap"
+    },
+    "courier-prime": {
+      "family": "Courier Prime",
+      "href": "https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

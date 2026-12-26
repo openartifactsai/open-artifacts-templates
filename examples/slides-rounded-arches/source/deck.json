@@ -1,0 +1,20 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-12-26T00:00:00Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "[[Untitled arches deck::A town with room to sit down]]",
+  "order": ["cover", "contents", "about", "chapter", "three", "crowd", "arches", "people", "pair", "quote", "chart", "timeline", "table", "close"],
+  "cover": "cover",
+  "sections": {
+    "open": { "description": "[[What this deck is about::The town and its ten squares]]", "start": "cover" },
+    "body": { "description": "[[The main part::What we found and what we change]]", "start": "chapter" },
+    "end": { "description": "[[What follows::The order of work and what it costs]]", "start": "timeline" }
+  },
+  "faces": {
+    "mona-sans": { "family": "Mona Sans", "href": "https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@125,600&display=swap" },
+    "instrument-sans": { "family": "Instrument Sans", "href": "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&display=swap" }
+  },
+  "designSystems": [],
+  "previews": ["cover", "crowd", "arches", "chapter", "pair", "contents"]
+}

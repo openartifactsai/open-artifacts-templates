@@ -1,0 +1,104 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>A folded wall from above and the shadow it throws</title>
+<!-- A folded wall from above and the shadow it throws. A path tracer over a handful of simple solids: sun, sky and 4 bounces, 128 rays a pixel, fixed seeds. -->
+<body data-w="648" data-h="606" style="margin:0;background:#000">
+<canvas id="c" width="648" height="606" style="display:block"></canvas>
+<script>
+const COMMON = `#version 300 es
+precision highp float;
+precision highp int;
+`;
+const TRACE = COMMON + `
+uniform uint pass;
+out vec4 color;
+const vec2 R = vec2(648., 606.);
+const float PI = 3.14159265;
+uvec4 s;
+float rnd() { s = s * 1664525u + 1013904223u; s.x += s.y * s.w; s.y += s.z * s.x; s.z += s.x * s.y; s.w += s.y * s.z; s ^= s >> 16u; s.x += s.y * s.w; return float(s.x >> 8u) / 16777216.; }
+float hash(vec3 p) { p = fract(p * .1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
+float noise(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(mix(hash(i), hash(i + vec3(1,0,0)), f.x), mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x), mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z); }
+float fbm(vec3 p) { float a = .5, v = 0.; for (int i = 0; i < 5; i++) { v += a * noise(p); p = p * 2.03 + 7.1; a *= .5; } return v; }
+mat2 rot(float a) { float c = cos(a), d = sin(a); return mat2(c, -d, d, c); }
+float box(vec3 p, vec3 b) { vec3 q = abs(p) - b; return length(max(q, 0.)) + min(max(q.x, max(q.y, q.z)), 0.); }
+float rbox(vec3 p, vec3 b, float r) { return box(p, b - r) - r; }
+float box2(vec2 p, vec2 b) { vec2 q = abs(p) - b; return length(max(q, 0.)) + min(max(q.x, q.y), 0.); }
+float cyl(vec3 p, float r, float h) { vec2 q = vec2(length(p.xz) - r, abs(p.y) - h); return length(max(q, 0.)) + min(max(q.x, q.y), 0.); }
+float cone(vec3 p, float r1, float r2, float h) { vec2 q = vec2(length(p.xz), p.y), k1 = vec2(r2, h), k2 = vec2(r2 - r1, 2. * h);
+  vec2 ca = vec2(q.x - min(q.x, q.y < 0. ? r1 : r2), abs(q.y) - h), cb = q - k1 + k2 * clamp(dot(k1 - q, k2) / dot(k2, k2), 0., 1.);
+  return (cb.x < 0. && ca.y < 0. ? -1. : 1.) * sqrt(min(dot(ca, ca), dot(cb, cb))); }
+float torus(vec3 p, float R1, float r) { return length(vec2(length(p.xz) - R1, p.y)) - r; }
+float arch(vec2 p, float r, float h) { return p.y > h ? length(p - vec2(0, h)) - r : max(abs(p.x) - r, -p.y - 1.); }
+float seg(vec3 p, vec3 a, vec3 b) { vec3 q = p - a, d = b - a; return length(q - d * clamp(dot(q, d) / dot(d, d), 0., 1.)); }
+
+/* The scene: x is the distance to it, y names the material. */
+vec2 map(vec3 p) {
+  float d = 1e3; for (float j = -2.; j <= 3.; j++) { float x = p.x - j * 3.1; float c = 1.05 * sin(p.z * 1.05 + j * .9); d = min(d, max((abs(x - c) - .13) * .66, p.y - 1.9)); }
+  return vec2(min(d, p.y), 0.);
+}
+vec4 paint(vec3 p, vec3 n, float id) { float a = .86 - .10 * fbm(p * 1.7) - .05 * fbm(p * 9.); return vec4(vec3(id > 1.5 ? .05 : id > .5 ? a * .8 : a), 0.); }
+vec3 normal(vec3 p, float t) { vec2 e = vec2(max(.0006, .0004 * t), 0); return normalize(vec3(map(p + e.xyy).x - map(p - e.xyy).x, map(p + e.yxy).x - map(p - e.yxy).x, map(p + e.yyx).x - map(p - e.yyx).x)); }
+float march(vec3 o, vec3 d, float far) { float t = 0.; for (int i = 0; i < 160; i++) { float r = map(o + d * t).x; if (r < 0.0008 * (1. + .35 * t)) return t; t += r * 0.8; if (t > far) return -1.; } return t; }
+vec3 around(vec3 n) { float a = 6.2831853 * rnd(), z = 2. * rnd() - 1.; return normalize(n * 1.0005 + vec3(sqrt(1. - z * z) * vec2(cos(a), sin(a)), z)); }
+vec3 sky(vec3 d) { return vec3(.34); }
+vec3 back(vec3 d) { return vec3(0); }
+vec3 light(vec3 o, vec3 d) {
+  vec3 c = vec3(0), through = vec3(1), toSun = normalize(vec3(-.72, .60, -.10));
+  for (int b = 0; b < 4; b++) {
+    float t = march(o, d, 120.);
+    if (t < 0.) { c += through * (b == 0 ? back(d) : sky(d)); break; }
+    vec3 p = o + d * t, n = normal(p, t);
+    float id = map(p).y;
+    
+    vec4 m = paint(p, n, id);
+    if (m.w > 0.) { c += through * m.rgb * m.w; break; }
+    through *= m.rgb;
+    p += n * (.002 + .0006 * t);
+    vec3 l = normalize(toSun + 0.012 * around(vec3(0)));
+    float nl = dot(n, l);
+    if (nl > 0. && march(p, l, 120.) < 0.) c += through * vec3(4.4) * nl;
+    o = p; d = around(n);
+  }
+  return c;
+}
+void main() {
+  s = uvec4(uvec2(gl_FragCoord.xy), pass, 7919u + pass * 31u); rnd(); rnd();
+  vec2 uv = ((gl_FragCoord.xy + vec2(rnd(), rnd())) * 2. - R) / R.y;
+  vec3 eye, look; eye = vec3(.6, 21, 7.5); look = vec3(.6, 0, .4);
+  vec3 f = normalize(look - eye), r = normalize(cross(f, vec3(0, 1, 0))), u = cross(r, f);
+  vec3 d = normalize(f * 3.300 + r * uv.x + u * uv.y);
+  
+  color = vec4(min(light(eye, d), vec3(12)), 1);
+}`;
+const SHOW = COMMON + `
+uniform sampler2D sum; out vec4 color;
+const vec2 R = vec2(648., 606.);
+float h1(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float curve(float x) { return clamp((x * (2.51 * x + .03)) / (x * (2.43 * x + .59) + .14), 0., 1.); }
+void main() {
+  ivec2 at = ivec2(gl_FragCoord.xy); vec4 t = texelFetch(sum, at, 0); vec3 c = t.rgb / t.a; vec2 uv = gl_FragCoord.xy / R;
+  float v = dot(c, vec3(.3, .59, .11)) * 0.600; v = pow(curve(v), 1.250); c = vec3(mix(0.000, 1., v));
+  float g = h1(gl_FragCoord.xy) + h1(gl_FragCoord.xy + 91.7) - 1.;
+  color = vec4(clamp(c + g * 0.02, 0., 1.), 1);
+}`;
+const gl = document.getElementById('c').getContext('webgl2', { antialias: false, preserveDrawingBuffer: true });
+gl.getExtension('EXT_color_buffer_float'); gl.getExtension('EXT_float_blend');
+const program = (fs) => { const p = gl.createProgram();
+  for (const [type, src] of [[gl.VERTEX_SHADER, COMMON + 'void main() { gl_Position = vec4(vec2(gl_VertexID & 1, gl_VertexID >> 1) * 4. - 1., 0, 1); }'], [gl.FRAGMENT_SHADER, fs]]) {
+    const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); }
+  gl.linkProgram(p); return p; };
+const trace = program(TRACE), show = program(SHOW);
+const sum = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, sum); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32F, 648, 606);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+const into = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, into);
+gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, sum, 0);
+gl.viewport(0, 0, 648, 606); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+gl.useProgram(trace); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+const pass = gl.getUniformLocation(trace, 'pass');
+for (let i = 0; i < 128; i++) { gl.uniform1ui(pass, i + 1); gl.drawArrays(gl.TRIANGLES, 0, 3); if (i % 8 === 7) gl.finish(); }
+gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.disable(gl.BLEND); gl.useProgram(show); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.finish();
+window.drawn = true;
+</script>

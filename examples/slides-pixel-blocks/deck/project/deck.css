@@ -1,0 +1,78 @@
+/* Pixel blocks: squares of 120 px on one grid of 16 by 9, stepping in from the edges.
+   Design adapted from "Pixel Grid" by Figma (https://www.figma.com/community/file/1574948435881517952): rebuilt as HTML,
+   with new layouts, words and pictures. */
+:root {
+  --paper: #f5f4ef;
+  --ink: #232323;
+  --orange: #f38d4b;
+  --aqua: #7bfbfb;
+  --amber: #f8bd51;
+  --edge: 60px;
+}
+section { background: var(--paper); color: var(--ink); counter-increment: page; font-family: 'DM Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; font-size: 32px; line-height: 1.4; }
+h1, h2, h3 { font-family: 'Archivo Narrow', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; font-weight: 700; }
+h1 { font-size: 232px; line-height: 0.94; letter-spacing: -0.045em; }
+h2 { font-size: 120px; line-height: 0.98; letter-spacing: -0.04em; }
+h3 { font-size: 56px; line-height: 1.05; letter-spacing: -0.03em; }
+p { font-size: 32px; line-height: 1.4; }
+
+.orange { background: var(--orange); }
+.aqua { background: var(--aqua); }
+.amber { background: var(--amber); }
+.pin { position: absolute; }
+
+/* The blocks: one drawing, first on the slide, every corner on a multiple of 120 px. */
+.blocks { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+/* Mono: small captions at the edges, and every figure. */
+.cap { position: absolute; font-family: 'DM Mono', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Courier New', monospace; font-size: 24px; line-height: 1.2; text-transform: uppercase; letter-spacing: 0.02em; }
+.tl { left: var(--edge); top: 44px; width: 420px; }
+.tm { left: 660px; top: 44px; width: 420px; }
+.bl { left: var(--edge); bottom: 44px; width: 420px; }
+.no { right: var(--edge); bottom: 44px; width: 60px; text-align: right; }
+.no::after { content: counter(page); }
+.num { font-family: 'DM Mono', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Courier New', monospace; font-weight: 400; line-height: 1; letter-spacing: -0.05em; white-space: nowrap; }
+.mono { font-family: 'DM Mono', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Courier New', monospace; font-size: 26px; line-height: 1.3; }
+
+/* A dotted rule */
+.dots { position: absolute; height: 0; border-top: 6px dotted var(--ink); }
+
+/* Contents: one word to a line, in capitals */
+.toc { position: absolute; left: var(--edge); top: 428px; width: 900px; display: flex; flex-direction: column; gap: 34px; }
+.toc h3 { font-size: 68px; text-transform: uppercase; letter-spacing: -0.025em; }
+
+/* Numbered columns, each starting on the grid */
+.cols { position: absolute; left: var(--edge); display: grid; grid-template-columns: repeat(3, 540px); gap: 60px; }
+.item { display: flex; flex-direction: column; gap: 22px; }
+.item .tag { box-sizing: border-box; width: 120px; height: 120px; padding: 32px 0 0; background: var(--aqua); font-size: 60px; line-height: 1; text-align: center; }
+
+/* Hours or dates in two rows of four */
+.hours { position: absolute; left: 600px; top: 300px; width: 1260px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 108px 0; }
+.hour { display: flex; flex-direction: column; gap: 18px; }
+.hour .num { font-size: 76px; }
+.hour p { font-size: 28px; line-height: 1.3; }
+
+/* Rows between dotted rules */
+.rows { position: absolute; left: var(--edge); top: 290px; width: 1800px; display: flex; flex-direction: column; }
+.rows .row { display: flex; align-items: start; gap: 60px; padding: 34px 0 46px; border-top: 6px dotted var(--ink); }
+.rows .num { width: 780px; font-size: 156px; line-height: 0.8; letter-spacing: -0.07em; padding: 14px 0 0; }
+.rows .say { flex: 1; font-size: 34px; }
+
+/* A step of the staircase: its height is the figure */
+.step { position: absolute; bottom: 0; width: 360px; box-sizing: border-box; padding: 28px 30px; background: var(--paper); display: flex; flex-direction: column; gap: 10px; }
+.step .num { font-size: 132px; letter-spacing: -0.07em; }
+
+/* A column of blocks: 120 px stand for one unit */
+.pile { position: absolute; bottom: 120px; width: 120px; box-sizing: border-box; padding: 14px 0 0; background: var(--amber); }
+.pile .mono, .month { text-align: center; }
+
+.credit { font-size: 24px; line-height: 1.35; }
+.credit a { color: var(--ink); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .from-right { animation: from-right 480ms steps(4, end) both; }
+  .from-below { animation: from-below 480ms steps(4, end) both; }
+  .step, .pile { animation: from-below 480ms steps(4, end) both; }
+}
+@keyframes from-right { from { transform: translateX(480px); } }
+@keyframes from-below { from { transform: translateY(480px); } }

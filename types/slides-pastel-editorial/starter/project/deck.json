@@ -1,0 +1,59 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-26T00:00:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "Untitled yearly report",
+  "order": [
+    "cover",
+    "agenda",
+    "part-one",
+    "short-version",
+    "new",
+    "part-two",
+    "ranking",
+    "rules",
+    "quote",
+    "part-three",
+    "growth",
+    "split",
+    "season",
+    "team",
+    "next",
+    "close"
+  ],
+  "cover": "cover",
+  "sections": {
+    "year": {
+      "description": "The first part",
+      "start": "cover"
+    },
+    "flavours": {
+      "description": "The second part",
+      "start": "part-two"
+    },
+    "money": {
+      "description": "The third part",
+      "start": "part-three"
+    },
+    "people": {
+      "description": "The last part",
+      "start": "team"
+    }
+  },
+  "faces": {
+    "urbanist": {
+      "family": "Urbanist",
+      "href": "https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

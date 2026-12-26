@@ -1,0 +1,144 @@
+{
+  "slug": "slides-rounded-arches",
+  "uid": "1be75615-f1f4-4853-ad57-d0275e1cd7e3",
+  "name": "Rounded arches",
+  "title": "Rounded arches: pictures seen through quarter circles",
+  "version": "1.0.0",
+  "description": "A slide deck for places and the people in them: photographs in one blue or grey tone, seen through patterns of quarter circles and arches, on pale sky blue, stone and sage, with wide bold headings in navy. It begins with fourteen layouts: a cover, contents, a chapter under an aerial view, columns, a crowd, figures as arches, a share out of ten, two arched pictures, a quote, a line chart, steps that grow, a table and a close. Any photo turns into the deck's tone by itself. Words, tables and charts stay editable; present it, or export PDF, PowerPoint or HTML. Adapted from a template made by Figma, whose licence for it is still being confirmed: get Figma's permission yourself before you use it.",
+  "summary": "Give your notes or a plan; get a calm blue deck whose pictures are seen through arches.",
+  "artifactTitle": "Untitled arches deck",
+  "icon": {
+    "file": "icon.svg"
+  },
+  "skill": "SKILL.md",
+  "media": [
+    "image"
+  ],
+  "intents": [
+    "civic presentation",
+    "city or town plan deck",
+    "architecture slides",
+    "public project presentation",
+    "blue monotone picture slides",
+    "城市规划幻灯片",
+    "公共项目汇报 PPT",
+    "拱形图片版式"
+  ],
+  "when": "The person wants a calm, trustworthy deck about a place, a public project, a building, transport, culture or an institution, with a few photographs. Not for loud launches, dark themes or decks without any pictures or figures.",
+  "base": "slides",
+  "inputs": [
+    {
+      "id": "material",
+      "label": "What it is about",
+      "type": "source",
+      "required": true,
+      "placeholder": "Notes, a plan, a web address or a file",
+      "help": "Every word and figure in the deck comes from here."
+    },
+    {
+      "id": "length",
+      "label": "Slides",
+      "type": "select",
+      "options": [
+        "6",
+        "10",
+        "14"
+      ],
+      "help": "Auto picks by how much there is to tell."
+    }
+  ],
+  "templates": [
+    {
+      "id": "plan",
+      "name": "A plan for a place",
+      "prompt": "Make a rounded arches deck{{#length}} of about {{length}} slides{{/length}} from {{material}}: the place today, what was counted, what will change, in which order, what it costs and what we ask for."
+    },
+    {
+      "id": "results",
+      "name": "What a study found",
+      "prompt": "Make a rounded arches deck{{#length}} of about {{length}} slides{{/length}} that presents the findings in {{material}}: how it was done, the three figures that matter, one voice and what follows from it."
+    }
+  ],
+  "gallery": {
+    "title": "See your pictures through arches",
+    "summary": "Blue monotone photographs cut by quarter circles, wide navy headings, sky, stone and sage: fourteen layouts.",
+    "category": "presentations",
+    "tags": [
+      "slides",
+      "civic",
+      "geometric",
+      "photos"
+    ],
+    "preview": [
+      "preview/01.webp",
+      "preview/06.webp",
+      "preview/07.webp",
+      "preview/04.webp",
+      "preview/09.webp",
+      "preview/02.webp"
+    ],
+    "pages": [
+      "preview/01.webp",
+      "preview/02.webp",
+      "preview/03.webp",
+      "preview/04.webp",
+      "preview/05.webp",
+      "preview/06.webp",
+      "preview/07.webp",
+      "preview/08.webp",
+      "preview/09.webp",
+      "preview/10.webp",
+      "preview/11.webp",
+      "preview/12.webp",
+      "preview/13.webp",
+      "preview/14.webp"
+    ]
+  },
+  "author": {
+    "name": "Figma, adapted by Open Artifacts",
+    "url": "https://www.figma.com/community/file/1574942374861968202"
+  },
+  "license": "CC-BY-4.0 per Figma Help Center; confirmation pending",
+  "homepage": "https://github.com/openartifactsai/open-artifacts-templates/tree/main/types/slides-rounded-arches",
+  "engines": {
+    "openArtifacts": ">=1"
+  },
+  "i18n": {
+    "zh-CN": {
+      "name": "圆拱",
+      "title": "圆拱：透过四分之一圆看图片的幻灯片",
+      "description": "适合讲一个地方和那里的人：照片统一成蓝色或灰色单色，透过四分之一圆和拱形拼成的图案露出来，底色是浅天蓝、石灰白和鼠尾草绿，配宽体粗标题和深蓝文字。自带 14 种版式：封面、目录、俯瞰城市的章节页、三栏、人群、拱形柱图、十分之几、两张拱形图片、引语、折线图、逐级长高的步骤、表格和收尾。任何照片放进去都会自动变成同一种色调。文字、表格和图表都能直接改，可以放映，也能导出 PDF、PowerPoint 或 HTML。改编自 Figma 官方模板，授权还在确认中：使用前请自行向 Figma 官方获取授权。",
+      "summary": "给几条笔记或一份计划，得到一套沉静的蓝色幻灯片，图片从拱形里露出来。",
+      "artifactTitle": "未命名的圆拱幻灯片",
+      "gallery": {
+        "title": "透过拱形看你的图片",
+        "summary": "单色蓝照片被四分之一圆切开，配宽体深蓝标题和天蓝、石灰白、鼠尾草绿，共 14 种版式。",
+        "tags": [
+          "幻灯片",
+          "城市",
+          "几何",
+          "图片"
+        ]
+      },
+      "inputs": {
+        "material": {
+          "label": "讲什么",
+          "placeholder": "笔记、计划、网址或文件",
+          "help": "幻灯片里的文字和数字都来自这里。"
+        },
+        "length": {
+          "label": "页数",
+          "help": "默认按内容多少来定。"
+        }
+      },
+      "templates": {
+        "plan": {
+          "name": "一个地方的规划"
+        },
+        "results": {
+          "name": "一项调查的结果"
+        }
+      }
+    }
+  }
+}

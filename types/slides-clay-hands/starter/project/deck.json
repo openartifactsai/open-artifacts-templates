@@ -1,0 +1,58 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-26T00:00:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "Untitled clay hands deck",
+  "order": [
+    "cover",
+    "contents",
+    "problem",
+    "solution",
+    "steps",
+    "demo",
+    "features",
+    "audience",
+    "number",
+    "chart",
+    "model",
+    "table",
+    "quote",
+    "plan",
+    "close"
+  ],
+  "cover": "cover",
+  "sections": {
+    "open": {
+      "description": "What this is, and why now",
+      "start": "cover"
+    },
+    "body": {
+      "description": "How it works",
+      "start": "steps"
+    },
+    "proof": {
+      "description": "Why it will work",
+      "start": "audience"
+    },
+    "end": {
+      "description": "What happens next",
+      "start": "quote"
+    }
+  },
+  "faces": {
+    "inter": {
+      "family": "Inter",
+      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap"
+    }
+  },
+  "designSystems": []
+}

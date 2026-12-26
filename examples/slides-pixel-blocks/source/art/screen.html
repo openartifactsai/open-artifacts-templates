@@ -1,0 +1,74 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>The title screen of a made-up game: a harbour at sunset in five colours of large squares</title>
+<body data-w="1800" data-h="480" style="margin:0;background:#232323">
+<canvas width="1800" height="480" style="display:block"></canvas>
+<script>
+// Drawn on a small screen of 225 by 60 squares, then enlarged by eight. Shades between two colours are dithered.
+const W = 225, H = 60, INK = [30, 27, 33], NIGHT = [58, 40, 66], ORANGE = [243, 141, 75], AMBER = [248, 189, 81], PAPER = [245, 244, 239], AQUA = [111, 236, 238], DEEP = [27, 92, 104];
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+let seed = 7; const rand = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+const px = Array.from({ length: H }, () => Array(W).fill(INK));
+const set = (x, y, c) => { x = Math.round(x); y = Math.round(y); if (x >= 0 && y >= 0 && x < W && y < H) px[y][x] = c; };
+const blend = (x, y, a, b, t) => (t * 16 > BAYER[(y % 4) * 4 + (x % 4)] + 0.5 ? b : a);
+const SEA = 41, SUN = [152, 26];
+// Sky: amber at the horizon, then orange, then night.
+for (let y = 0; y < SEA; y++) for (let x = 0; x < W; x++) {
+  const d = Math.hypot((x - SUN[0]) / 1.9, y - SUN[1]) / 46, t = Math.min(1, Math.max(0, 1 - d));
+  const c = t > 0.62 ? blend(x, y, ORANGE, AMBER, (t - 0.62) / 0.3) : t > 0.2 ? blend(x, y, NIGHT, ORANGE, (t - 0.2) / 0.42) : blend(x, y, INK, NIGHT, t / 0.2 + 0.25);
+  px[y][x] = c;
+}
+for (let i = 0; i < 34; i++) { const x = Math.floor(rand() * 96), y = Math.floor(rand() * 22); set(x, y, i % 5 ? AMBER : PAPER); }
+// Sun, in bars that grow thinner towards the sea.
+for (let y = -19; y <= 19; y++) for (let x = -20; x <= 20; x++) if (x * x + y * y <= 19.4 * 19.4 && SUN[1] + y < SEA) {
+  if ([1, 5, 6, 9, 10, 13].includes(y)) continue;
+  set(SUN[0] + x, SUN[1] + y, y < -6 ? PAPER : blend(SUN[0] + x, SUN[1] + y + 60, PAPER, AMBER, (y + 6) / 12));
+}
+// Clouds: long bars.
+for (const [x, y, w] of [[92, 12, 26], [98, 13, 34], [104, 14, 18], [176, 9, 30], [170, 10, 44], [182, 11, 22], [60, 20, 20], [52, 21, 34], [186, 20, 26], [192, 21, 33]]) for (let i = 0; i < w; i++) set(x + i, y, y < 15 ? ORANGE : AMBER);
+// Town: two rows of houses, cranes, a lighthouse.
+const block = (x, y, w, h, c) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) set(x + i, y + j, c); };
+for (let x = 0; x < 118;) { const w = 5 + Math.floor(rand() * 7), h = 5 + Math.floor(rand() * 10) * (x < 70 ? 1 : 0.6); block(x, SEA - h, w, h, NIGHT); x += w; }
+for (let x = 0; x < 104;) {
+  const w = 6 + Math.floor(rand() * 8), h = Math.floor((4 + rand() * 11) * (x < 60 ? 1.15 : 0.6)); block(x, SEA - h, w, h, INK);
+  if (rand() > 0.55) block(x + 2, SEA - h - 2, 2, 2, INK);
+  for (let j = SEA - h + 2; j < SEA - 1; j += 2) for (let i = x + 1; i < x + w - 1; i += 2) if (rand() > 0.5) set(i, j, rand() > 0.2 ? AMBER : AQUA);
+  x += w;
+}
+// A crane: a mast, an arm with stays, a hook with its box.
+const crane = (x, s, top) => {
+  block(x, top, 2, SEA - top, INK); block(x - 2, SEA - 3, 6, 3, INK); block(x, top - 5, 1, 5, INK);
+  for (let i = -6; i < 20; i++) set(x + i * s, top, INK);
+  for (let i = 0; i < 18; i++) set(x + i * s, top - 5 + i * 0.29, INK);
+  for (let i = 0; i < 6; i++) set(x - i * s, top - 5 + i * 0.9, INK);
+  block(x - 6 * s - 1, top, 3, 3, INK);
+  for (let j = 0; j < 7; j++) set(x + 16 * s, top + j, INK);
+  block(x + 16 * s - 2, top + 7, 5, 3, ORANGE);
+};
+crane(76, 1, 20); crane(106, 1, 25);
+block(199, 22, 5, 19, PAPER); block(199, 26, 5, 3, ORANGE); block(199, 33, 5, 3, ORANGE); block(198, 20, 7, 2, INK); block(200, 17, 3, 3, AMBER); block(199, 16, 5, 1, INK); block(201, 14, 1, 2, INK);
+for (let i = 0; i < 20; i++) for (let j = -Math.floor(i / 5); j <= Math.floor(i / 5); j++) if ((i + j) % 2 === 0) set(197 - i, 18 + j, AMBER);
+for (let x = 186; x < W; x++) { const h = Math.max(0, Math.round(5 - Math.abs(x - 208) / 4 + (rand() - 0.5))); block(x, SEA - h, 1, h, INK); }
+// Sea: the sky again in bars, darker towards us.
+for (let y = SEA; y < H; y++) for (let x = 0; x < W; x++) {
+  const n = y - SEA;
+  let c = blend(x, y, DEEP, INK, 0.15 + n / 26);
+  if (n === 0) c = AQUA; else if ((n * 5 + Math.floor(x / 9) * 3) % 11 < 2 && (x * 7 + n * 13) % 9 < 6) c = blend(x, y, DEEP, AQUA, 0.55);
+  px[y][x] = c;
+}
+// The sun on the water: short bars that wander and thin out.
+for (let n = 1; n < H - SEA; n++) {
+  if (n % 3 === 0) continue;
+  const w = 19 - n * 0.45 + (rand() - 0.5) * 9, mid = SUN[0] + (rand() - 0.5) * 5;
+  for (let x = Math.round(mid - w); x <= mid + w; x++) { const t = Math.abs(x - mid) / w; if ((x + n * 5) % 13 < 2 + n / 6) continue; set(x, SEA + n, t < 0.34 ? PAPER : t < 0.68 ? AMBER : ORANGE); }
+}
+// The player's boat, and the prize.
+const sprite = (x, y, rows, map) => rows.forEach((r, j) => [...r].forEach((ch, i) => map[ch] && set(x + i, y + j, map[ch])));
+sprite(118, 36, ['........P.......', '........PP......', '........PPP.....', '........PPPP....', '....OO..PPPPP...', '....OO..P.......', '.KKKKKKKPKKKKKK.', '.OOOOOOOOOOOOOO.', '..KKKKKKKKKKKK..', '...KKKKKKKKKK...'], { P: PAPER, O: ORANGE, K: INK });
+for (let i = 0; i < 26; i++) if (i % 3) set(113 - i, 45 + (i % 2), PAPER);
+for (let k = 0; k < 4; k++) sprite(26 + k * 13, 49, ['.AAA.', 'AAPAA', 'AAPAA', 'AAPAA', '.AAA.'], { A: AMBER, P: ORANGE });
+const g = document.querySelector('canvas').getContext('2d');
+for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { g.fillStyle = `rgb(${px[y][x]})`; g.fillRect(x * 8, y * 8, 8, 8); }
+window.drawn = true;
+</script>
+</body>

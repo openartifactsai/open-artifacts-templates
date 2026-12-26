@@ -1,0 +1,105 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Tide: navy pools, violet shallows and a yellow sun under pink</title>
+<body data-w="1200" data-h="1240" data-samples="4" style="margin:0;background:#000">
+<canvas width="1200" height="1240" style="display:block"></canvas>
+<script type="x-shader" id="art">
+#define PI 3.14159265
+mat2 turn2(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+float hash(uvec3 v) { v = v * 1664525u + 1013904223u; v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y; v ^= v >> 16u; v.x += v.y * v.z; return float(v.x) / 4294967295.0; }
+float cell(vec2 i, float s) { return hash(uvec3(ivec3(int(i.x) + 9000, int(i.y) + 9000, int(s)))); }
+float noise(vec2 p, float s) {
+  vec2 i = floor(p), f = p - i; f = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+  return mix(mix(cell(i, s), cell(i + vec2(1, 0), s), f.x), mix(cell(i + vec2(0, 1), s), cell(i + vec2(1, 1), s), f.x), f.y);
+}
+float fbm(vec2 p, float s) { float a = 0.5, v = 0.0; for (int i = 0; i < 4; i++) { v += a * noise(p, s + float(i)); p = mat2(1.6, 1.2, -1.2, 1.6) * p; a *= 0.5; } return v / 0.9375; }
+vec3 hex(int c) { vec3 s = vec3(c >> 16 & 255, c >> 8 & 255, c & 255) / 255.0; return pow(s, vec3(2.2)); }
+vec2 jitter(int f) { return vec2(fract(float(f) * 0.7548777 + 0.25), fract(float(f) * 0.5698403 + 0.4)); }
+// Film grain: soft, a little coarser than a pixel, strongest in the middle tones; and a few specks of dust.
+vec3 film(vec3 c, vec2 px, float amount) {
+  vec3 s = pow(clamp(c, 0.0, 1.0), vec3(1.0 / 2.2));
+  vec3 g = vec3(0);
+  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+    vec2 q = floor(px) + vec2(x, y); float k = x == 0 && y == 0 ? 0.36 : (x == 0 || y == 0 ? 0.11 : 0.05);
+    g += k * (vec3(cell(q, 71.0), cell(q, 72.0), cell(q, 73.0)) * 0.45 + cell(q, 74.0) * 0.55 - 0.5);
+  }
+  float l = dot(s, vec3(0.3, 0.59, 0.11));
+  return s + g * amount * (0.45 + 2.2 * l * (1.0 - l));
+}
+float smin(float a, float b, float k) { return -log(exp(-k * a) + exp(-k * b)) / k; }
+vec3 scene(vec2 px, int f) {
+  vec2 p = (px + jitter(f) - 0.5) / R.y;
+  vec2 q = p + 0.34 * (vec2(fbm(p * 1.15 + 1.7, 81.0), fbm(p * 1.15 + 5.1, 85.0)) - 0.5);
+  vec3 pink = hex(0xf07ab8), sun = hex(0xffcf6e), apricot = hex(0xff9d6b), violet = hex(0x6a3fd6), navy = hex(0x120f44), cobalt = hex(0x2a2be0), haze = hex(0xf7c4dd);
+  vec3 c = mix(hex(0xe867b4), haze, smoothstep(0.2, 1.0, q.y));
+  float s = length((q - vec2(0.80, 0.80)) * vec2(1.0, 1.15));
+  c = mix(c, apricot, smoothstep(0.46, 0.18, s)); c = mix(c, sun, smoothstep(0.30, 0.04, s));
+  // A pool from the left, crisp above and dissolving below.
+  float a = 0.62 - 0.16 * sin(q.x * 4.2 + 0.3) - q.y;
+  float wa = mix(0.008, 0.10, smoothstep(0.35, 0.95, q.x));
+  vec3 pool = mix(violet, navy, smoothstep(0.0, 0.16, a)); pool = mix(pool, cobalt, smoothstep(0.17, 0.42, a)); pool = mix(pool, violet, smoothstep(0.36, 0.60, a)); pool = mix(pool, hex(0xf07ab8), smoothstep(0.50, 0.82, a));
+  c = mix(c, hex(0xffe3ea), 0.5 * exp(-max(-a, 0.0) * 30.0) * smoothstep(0.7, 0.2, q.x));
+  c = mix(c, pool, smoothstep(-wa, wa, a));
+  // A second sheet over it, lit along its crease.
+  float b = 0.10 + 0.44 * smoothstep(0.25, 1.05, q.x) + 0.02 * sin(q.x * 9.0) - q.y;
+  float wb = mix(0.05, 0.006, smoothstep(0.3, 0.75, q.x));
+  c *= 1.0 - 0.45 * exp(-max(-b, 0.0) * 10.0) * smoothstep(0.2, 0.8, q.x);
+  vec3 sheet = mix(hex(0xffd2dc), mix(pink, violet, smoothstep(0.3, 1.0, q.x)), smoothstep(0.0, 0.20, b)); sheet = mix(sheet, navy, smoothstep(0.16, 0.52, b) * smoothstep(0.35, 0.95, q.x));
+  c = mix(c, sheet, smoothstep(-wb, wb, b));
+  return c;
+}
+vec3 finish(vec3 c, vec2 px) { return film(c, px, 0.24); }
+</script>
+<script>
+// Draws the shader above: scene() is averaged over data-samples jittered passes in linear light, finish() turns the
+// average into the picture (tone, grain). No library, no network, the same picture every time.
+const canvas = document.querySelector('canvas');
+const gl = canvas.getContext('webgl2', { preserveDrawingBuffer: true, antialias: false, alpha: false });
+gl.getExtension('EXT_color_buffer_float'); gl.getExtension('EXT_float_blend');
+const head = `#version 300 es
+precision highp float; precision highp int;
+uniform vec2 R; uniform int F; uniform sampler2D A; uniform float N; out vec4 O;\n`;
+const art = document.getElementById('art').textContent;
+const program = (main) => {
+  const p = gl.createProgram();
+  for (const [kind, text] of [[gl.VERTEX_SHADER, '#version 300 es\nin vec2 a; void main() { gl_Position = vec4(a, 0, 1); }'], [gl.FRAGMENT_SHADER, head + art + main]]) {
+    const s = gl.createShader(kind);
+    gl.shaderSource(s, text); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { window.failed = gl.getShaderInfoLog(s); throw new Error(window.failed); }
+    gl.attachShader(p, s);
+  }
+  gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p);
+  return p;
+};
+const pass = program('void main() { O = vec4(scene(gl_FragCoord.xy, F), 1); }');
+const last = program('void main() { O = vec4(finish(texelFetch(A, ivec2(gl_FragCoord.xy), 0).rgb / N, gl_FragCoord.xy), 1); }');
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+const sum = gl.createTexture();
+gl.bindTexture(gl.TEXTURE_2D, sum);
+gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32F, canvas.width, canvas.height);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+const target = gl.createFramebuffer();
+gl.bindFramebuffer(gl.FRAMEBUFFER, target);
+gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, sum, 0);
+gl.viewport(0, 0, canvas.width, canvas.height);
+const samples = +document.body.dataset.samples;
+const draw = (p, frame) => {
+  gl.useProgram(p);
+  gl.uniform2f(gl.getUniformLocation(p, 'R'), canvas.width, canvas.height);
+  gl.uniform1i(gl.getUniformLocation(p, 'F'), frame); gl.uniform1f(gl.getUniformLocation(p, 'N'), samples);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+};
+let frame = 0;
+const step = () => {
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+  for (let i = 0; i < 4 && frame < samples; i++) draw(pass, frame++);
+  gl.finish();
+  if (frame < samples) return setTimeout(step);
+  gl.disable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  draw(last, 0); gl.finish();
+  window.drawn = true;
+};
+step();
+</script>

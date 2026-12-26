@@ -1,0 +1,19 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-12-26T00:00:00Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "[[Untitled launch::Ebbway: the launch]]",
+  "order": ["cover", "promise", "agenda", "three", "phone", "laptop", "browser", "panorama", "numbers", "chart", "bento", "reasons", "prices", "tilted", "roadmap", "close"],
+  "cover": "cover",
+  "sections": {
+    "open": { "description": "[[What it is::What Ebbway is]]", "start": "cover" },
+    "body": { "description": "[[How it works, and what the numbers say::How it works, and what the first summer showed]]", "start": "three" },
+    "end": { "description": "[[What it costs and when it comes::Price, plan and the day it opens]]", "start": "reasons" }
+  },
+  "faces": {
+    "inter": { "family": "Inter", "href": "https://fonts.googleapis.com/css2?family=Inter:wght@200..600&display=swap" }
+  },
+  "designSystems": [],
+  "previews": ["cover", "phone", "browser", "panorama", "bento", "tilted"]
+}

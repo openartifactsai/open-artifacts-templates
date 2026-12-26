@@ -1,0 +1,75 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>A lattice radio mast from below at dusk, its lamp lit and a few gulls around it</title>
+<body data-w="840" data-h="984" style="margin:0;background:#999">
+<script src="gl.js"></script>
+<script type="x-shader" id="art">
+float cyl(vec3 p, vec3 a, vec3 b, float r) { vec3 q = p - a, d = b - a; return length(q - d * clamp(dot(q, d) / dot(d, d), 0.0, 1.0)) - r; }
+const float TOP = 60.0, UNIT = 2.0;
+const vec3 SUN = normalize(vec3(-0.8, 0.12, 0.35));
+float wide(float y) { return mix(1.75, 0.62, sat(y / 52.0)); }
+vec2 map(vec3 p) {
+  // One quarter of the tower, mirrored; one bay, repeated upwards.
+  float n = clamp(floor(p.y / UNIT), -1.0, 25.0), y0 = n * UNIT, y1 = y0 + UNIT, a = wide(y0), b = wide(y1);
+  vec3 q = vec3(abs(p.x), p.y, abs(p.z));
+  float d = cyl(q, vec3(a, y0, a), vec3(b, y1, b), 0.085);
+  d = min(d, min(cyl(q, vec3(0, y0, a), vec3(a, y0, a), 0.045), cyl(q, vec3(a, y0, 0), vec3(a, y0, a), 0.045)));
+  d = min(d, min(cyl(q, vec3(0, y1, b), vec3(b, y1, b), 0.045), cyl(q, vec3(b, y1, 0), vec3(b, y1, b), 0.045)));
+  vec3 s = vec3(p.x * (mod(n, 2.0) < 0.5 ? 1.0 : -1.0), p.y, abs(p.z)), w = vec3(abs(p.x), p.y, p.z * (mod(n, 2.0) < 0.5 ? 1.0 : -1.0));
+  d = min(d, min(cyl(s, vec3(-a, y0, a), vec3(b, y1, b), 0.032), cyl(w, vec3(a, y0, -a), vec3(b, y1, b), 0.032)));
+  // The pole at the top, with rings of short arms.
+  d = min(d, cyl(p, vec3(0, 52, 0), vec3(0, TOP, 0), 0.10));
+  for (float k = 0.0; k < 4.0; k++) { float y = 53.4 + k * 1.45; d = min(d, min(cyl(p, vec3(-1.0, y, 0), vec3(1.0, y, 0), 0.04), cyl(p, vec3(0, y, -1.0), vec3(0, y, 1.0), 0.04))); d = min(d, cyl(q, vec3(1.0, y - 0.45, 0), vec3(1.0, y + 0.45, 0), 0.055)); }
+  // A platform and two drums.
+  vec3 f = abs(p - vec3(0, 34.0, 0)) - vec3(1.75, 0.07, 1.75); d = min(d, length(max(f, 0.0)) + min(max(f.x, max(f.y, f.z)), 0.0));
+  d = min(d, min(cyl(q, vec3(1.72, 34.0, 1.72), vec3(1.72, 35.1, 1.72), 0.04), min(cyl(q, vec3(0, 35.1, 1.72), vec3(1.72, 35.1, 1.72), 0.04), cyl(q, vec3(1.72, 35.1, 0), vec3(1.72, 35.1, 1.72), 0.04))));
+  float id = 0.0;
+  vec3 g = p - vec3(-1.9, 29.6, -1.3); g.xz = turn(0.5) * g.xz; float drum = max(length(g.yz) - 1.05, abs(g.x + 0.2) - 0.42);
+  vec3 h = p - vec3(1.75, 38.0, -0.9); h.xz = turn(-0.7) * h.xz; float drum2 = max(length(h.yz) - 0.72, abs(h.x - 0.2) - 0.30);
+  float dr = min(drum, drum2); if (dr < d) { d = dr; id = 1.0; }
+  // Stays.
+  for (float k = 0.0; k < 2.0; k++) { float y = 33.0 + 18.0 * k; d = min(d, min(cyl(p, vec3(0, y, 0), vec3(38, 0, 10), 0.028), cyl(p, vec3(0, y, 0), vec3(-34, 0, 18), 0.028))); }
+  float lamp = length(p - vec3(0, TOP + 0.35, 0)) - 0.32; if (lamp < d) { d = lamp; id = 2.0; }
+  return vec2(d, id);
+}
+vec3 normal(vec3 p) { vec2 e = vec2(0.006, 0.0); return normalize(vec3(map(p + e.xyy).x - map(p - e.xyy).x, map(p + e.yxy).x - map(p - e.yxy).x, map(p + e.yyx).x - map(p - e.yyx).x)); }
+vec3 sky(vec2 p) {
+  float y = p.y / R.y;
+  vec3 c = mix(hex(0x8d9287), hex(0xcfc3a4), ramp(-0.05, 0.62, y)); c = mix(c, hex(0xeeb27c), ramp(0.50, 1.06, y)); c = mix(c, hex(0xf08a50), 0.55 * ramp(0.82, 1.18, y));
+  vec2 q = vec2(p.x * 0.55 + p.y * 0.28, p.y * 1.25) / 210.0;
+  float f = fbmN(q + 1.3 * vec2(fbm(q * 0.8, 3.0), fbm(q * 0.8, 5.0)), 7.0, 6);
+  float cl = ramp(0.44, 0.74, f);
+  float shade = ramp(-0.05, 0.10, f - fbmN(q + 1.3 * vec2(fbm(q * 0.8, 3.0), fbm(q * 0.8, 5.0)) + vec2(0.10, 0.09), 7.0, 6));
+  c = mix(c, mix(hex(0x7f7f78), mix(hex(0xf2dcb8), hex(0xf5a468), ramp(0.35, 1.0, y)), shade), 0.66 * cl);
+  return c;
+}
+float gull(vec2 p, vec2 at, float s, float a, float bend) {
+  vec2 q = turn(a) * (p - at) / s; float x = abs(q.x);
+  float y = -bend * x * (1.7 - x) - 0.10 * x; float d = abs(q.y - y) - 0.10 * (1.0 - x) - 0.012;
+  return max(max(d, x - 1.0), 0.0) + min(0.0, d) * step(x, 1.0) - 0.0;
+}
+vec3 scene(vec2 p) {
+  vec2 q = (p - vec2(500.0, 492.0)) / 900.0;
+  vec3 o = vec3(4.5, 1.6, -19.5), look = normalize(vec3(0.0, 33.5, 0.0) - o), r = normalize(cross(vec3(0, 1, 0), look)), u = cross(look, r);
+  vec2 k = turn(0.05) * q; vec3 d = normalize(look + r * k.x - u * k.y);
+  vec3 c = sky(p);
+  // Gulls.
+  float g = 1e3; g = min(g, gull(p, vec2(170.0, 330.0), 34.0, 0.25, 0.42) * 34.0); g = min(g, gull(p, vec2(248.0, 262.0), 24.0, -0.2, 0.30) * 24.0); g = min(g, gull(p, vec2(120.0, 214.0), 17.0, 0.1, 0.5) * 17.0); g = min(g, gull(p, vec2(700.0, 560.0), 28.0, -0.3, 0.36) * 28.0);
+  c = mix(c, hex(0x3b352f), smoothstep(1.0, -0.4, g));
+  float t = 0.5, id = -1.0; for (int i = 0; i < 170; i++) { vec2 m = map(o + d * t); if (m.x < 0.0012 * t * 0.4) { id = m.y; break; } t += m.x * 0.92; if (t > 95.0) break; }
+  if (id >= 0.0) {
+    vec3 x = o + d * t, n = normal(x);
+    vec3 base = id > 1.5 ? hex(0xff5a24) : (id > 0.5 ? hex(0xc9bfa8) : mix(hex(0xd4502a), hex(0xcfc6ae), step(0.5, fract(x.y / 16.0 + 0.30))));
+    vec3 s = base * (hex(0x9aa09a) * 0.10 * (1.2 + n.y) + vec3(1.35, 0.72, 0.36) * pow(max(dot(n, SUN), 0.0), 1.2) * 0.95);
+    if (id > 1.5) s = vec3(1.9, 0.72, 0.30);
+    c = mix(s, sky(p), 0.10 + 0.22 * ramp(20.0, 80.0, t));
+  }
+  // The lamp's glow.
+  vec3 l = vec3(0, TOP + 0.35, 0) - o; vec2 lp = turn(-0.05) * (vec2(dot(l, r), -dot(l, u)) / dot(l, look)) * 900.0 + vec2(500.0, 492.0);
+  float ld = length(p - lp); c += hex(0xff5a24) * (0.55 * exp(-ld / 24.0) + 0.16 * exp(-ld / 90.0));
+  float v = length((p / R - 0.5) * vec2(0.9, 1.0)); c *= 1.05 - 0.45 * v * v;
+  return c;
+}
+</script>
+<script>draw({ samples: 3, grain: 0.14, tile: 128 });</script>
+</body>

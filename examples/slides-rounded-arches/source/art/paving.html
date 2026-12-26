@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>A square from straight above: fans of paving stones, round tree crowns, people and their long shadows, in grey tones</title>
+<body data-w="960" data-h="1040" style="margin:0;background:#ccc">
+<script src="gl.js"></script>
+<script type="x-shader" id="art">
+const vec2 FALL = vec2(0.80, 0.60);            // where shadows fall
+// Fans: each stone course is an arc round the foot of its fan; rows of fans are shifted by half a fan.
+vec3 fan(vec2 p) {
+  float W = 172.0, H = 86.0; for (float k = 2.0; k >= -1.0; k--) { float row = floor(p.y / H) + k; float off = mod(row, 2.0) * W * 0.5; float col = floor((p.x - off) / W + 0.5); vec2 c = vec2(col * W + off, row * H + 0.0); vec2 q = p - c; float r = length(q); if (r < W * 0.5 + 0.5 && q.y <= 0.0) return vec3(q, cell(vec2(col, row), 3.0)); }
+  float row = floor(p.y / H) + 1.0; return vec3(p - vec2(0.0, row * H), 0.5);
+}
+float crown(vec2 p, vec2 c, float r, float k) { vec2 q = p - c; float a = atan(q.y, q.x); return length(q) - r * (0.90 + 0.22 * (fbmN(q / r * 2.4 + k, 11.0, 4) - 0.35)); }
+float walker(vec2 p, vec2 at, float a, float k) { vec2 q = turn(a) * (p - at); float d = length(q / vec2(15.0, 8.5)) - 1.0; return min(d * 8.5, min(length(q - vec2(0.0, -1.0)) - 7.0, min(seg(q, vec2(-5.0, 0.0), vec2(-6.0, -12.0)) - 3.4, seg(q, vec2(5.0, 0.0), vec2(6.0, 11.0)) - 3.4))); }
+float shadowOf(vec2 p, vec2 at, float len) { vec2 q = p - at; float h = dot(q, FALL), w = dot(q, vec2(-FALL.y, FALL.x)); float legs = min(abs(w - 3.5) - 2.8, abs(w + 3.5) - 2.8), body = abs(w) - mix(7.0, 10.5, ramp(0.45, 0.72, h / len)), head = length(vec2(h - len * 0.95, w)) - 6.4; float d = h < len * 0.42 ? legs : body; d = max(d, max(-h, h - len * 0.86)); return min(d, head); }
+vec3 scene(vec2 p) {
+  vec3 f = fan(p + vec2(20.0, 30.0)); float r = length(f.xy), a = atan(f.x, -f.y); float ring = floor(r / 11.5); float n = max(3.0, floor((ring + 0.6) * 11.5 * 3.1416 / 12.5)), st = floor((a / 3.1416 + 0.5) * n + 0.5 * mod(ring, 2.0));
+  vec2 g = vec2(abs(fract(r / 11.5) - 0.5) * 11.5, abs(fract((a / 3.1416 + 0.5) * n + 0.5 * mod(ring, 2.0)) - 0.5) * r * 3.1416 / n); float stone = cell(vec2(ring * 40.0 + st, f.z * 900.0), 7.0); float c = 0.66 + 0.20 * (stone - 0.5) + 0.06 * (f.z - 0.5); if (ring > 6.0) c -= 0.16; if (ring < 1.0) c -= 0.05;
+  float joint = max(smoothstep(4.5, 5.6, g.x), smoothstep(-1.4, -0.2, g.y - r * 3.1416 / n * 0.5)); c *= 1.0 - 0.34 * joint; c *= 0.93 + 0.16 * fbm(p / 120.0, 9.0);
+  // Trees, with their shade.
+  float sh = 1e3, tr = 1e3, tid = 0.0; vec2 tc = vec2(0);
+  for (float i = 0.0; i < 6.0; i++) { vec2 at = i < 3.0 ? vec2(150.0 + 26.0 * cell(vec2(i, 1.0), 13.0), 120.0 + 372.0 * i) : vec2(842.0 + 20.0 * cell(vec2(i, 1.0), 13.0), -30.0 + 372.0 * (i - 3.0)); float s = 92.0 + 20.0 * cell(vec2(i, 2.0), 13.0); sh = min(sh, crown(p, at + FALL * 118.0, s * 1.02, i * 5.0)); float t = crown(p, at, s, i * 5.0); if (t < tr) { tr = t; tc = at; tid = i; } }
+  float dark = smoothstep(7.0, -7.0, sh) * (1.0 - 0.55 * ramp(0.60, 0.70, fbm(p / 13.0, 15.0)));
+  // People: a few, and long shadows.
+  vec2 at[9]; at[0] = vec2(430.0, 250.0); at[1] = vec2(474.0, 262.0); at[2] = vec2(610.0, 520.0); at[3] = vec2(360.0, 640.0); at[4] = vec2(560.0, 806.0); at[5] = vec2(596.0, 836.0); at[6] = vec2(330.0, 905.0); at[7] = vec2(560.0, 96.0); at[8] = vec2(395.0, 440.0);
+  for (int i = 0; i < 9; i++) dark = max(dark, smoothstep(1.6, -1.0, shadowOf(p, at[i], 112.0 + 16.0 * cell(vec2(i, 3.0), 13.0)))); c *= 1.0 - 0.60 * dark;
+  for (int i = 0; i < 9; i++) { float d = walker(p, at[i], 6.28 * cell(vec2(i, 5.0), 13.0), 0.0); float tone = mix(0.10, 0.92, step(0.62, cell(vec2(i, 7.0), 13.0))); c = mix(c, tone * (1.0 - 0.2 * step(0.0, dot(p - at[i], FALL))), smoothstep(0.7, -0.7, d)); c = mix(c, 0.14, smoothstep(0.7, -0.7, length(p - at[i]) - 6.4)); }
+  if (tr < 1.5) { vec2 q = p - tc; vec2 g2 = vec2(0.0); vec3 l1 = spots(q / 8.0 + tid * 9.0, 17.0, 1.0), l2 = spots(q / 5.0 + tid * 5.0, 21.0, 1.0); float h0 = fbmN(q / 30.0 + tid * 7.0, 23.0, 4), h1 = fbmN((q - FALL * 9.0) / 30.0 + tid * 7.0, 23.0, 4); float l = 0.36 + 0.75 * (h0 - h1) + 0.17 * (l1.z - 0.5) + 0.12 * (l2.z - 0.5) - 0.13 * l1.x - 0.0026 * dot(q, FALL); c = mix(c, clamp(l, 0.06, 0.74), smoothstep(1.2, -1.2, tr)); }
+  float v = length(p / R - 0.5); return vec3(pow(clamp(c * (1.12 - 0.4 * v * v), 0.0, 1.0), 1.9));
+}
+</script>
+<script>draw({ samples: 3, grain: 0.11, tile: 192 });</script>
+</body>

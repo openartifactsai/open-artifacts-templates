@@ -1,0 +1,150 @@
+{
+  "slug": "slides-gradient-brief",
+  "uid": "e27d7774-d7e3-485e-80d2-9bd95d70166d",
+  "name": "Gradient brief",
+  "title": "Gradient brief: a black deck lit by grainy gradients",
+  "version": "1.0.0",
+  "description": "A slide deck for creative briefs, brand work and project proposals: pure black, huge tight white type, and wide panels of grainy coloured light. It begins with sixteen layouts (section covers, giant numerals, a ticket or page on a gradient, a moodboard, a budget, cards that add up, a stepped timeline, a chart) and ten pictures drawn for it: folds of peach and cobalt, magenta blooms, lit forms. An image model can make new ones in the same look. Every word stays editable; present it, or export PDF, PowerPoint or HTML.",
+  "summary": "Give a project and its facts; get a black deck with giant type, glowing gradients, a budget and a timeline.",
+  "artifactTitle": "Untitled brief",
+  "icon": {
+    "file": "icon.svg"
+  },
+  "skill": "SKILL.md",
+  "media": [
+    "image"
+  ],
+  "intents": [
+    "gradient brief deck",
+    "creative brief slides",
+    "brand brief",
+    "design proposal deck",
+    "渐变创意简报",
+    "品牌简报幻灯片",
+    "设计提案 PPT"
+  ],
+  "when": "The person wants a creative brief, a brand or design proposal, or a project kick-off as slides with a strong, dark, visual look. Not for dense reports or data-heavy reviews.",
+  "base": "slides",
+  "inputs": [
+    {
+      "id": "material",
+      "label": "The project",
+      "type": "source",
+      "required": true,
+      "placeholder": "Notes, a client email, a document, a web address or a file",
+      "help": "Goals, audience, what gets made, money and dates."
+    },
+    {
+      "id": "pictures",
+      "label": "Pictures",
+      "type": "select",
+      "options": [
+        "Keep the gradients",
+        "New ones for this project",
+        "My own photos"
+      ],
+      "help": "New ones need an app or a key that can make images."
+    }
+  ],
+  "templates": [
+    {
+      "id": "brief",
+      "name": "A creative brief",
+      "prompt": "Make a gradient brief deck from {{material}}: what the project is, its goals, who it is for, what gets made, references, budget and timeline.{{#pictures}} Pictures: {{pictures}}.{{/pictures}}"
+    },
+    {
+      "id": "proposal",
+      "name": "A design proposal",
+      "prompt": "Make a gradient brief deck that proposes our work to a client, from {{material}}: what we understood, what we will make, how it will feel, what it costs and when it is done.{{#pictures}} Pictures: {{pictures}}.{{/pictures}}"
+    }
+  ],
+  "gallery": {
+    "title": "A brief that glows in the dark",
+    "summary": "Creative briefs and proposals in black, with giant white type and panels of grainy coloured light.",
+    "category": "presentations",
+    "tags": [
+      "slides",
+      "creative brief",
+      "gradient",
+      "branding"
+    ],
+    "preview": [
+      "preview/01.webp",
+      "preview/07.webp",
+      "preview/04.webp",
+      "preview/08.webp",
+      "preview/12.webp",
+      "preview/10.webp"
+    ],
+    "pages": [
+      "preview/01.webp",
+      "preview/02.webp",
+      "preview/03.webp",
+      "preview/04.webp",
+      "preview/05.webp",
+      "preview/06.webp",
+      "preview/07.webp",
+      "preview/08.webp",
+      "preview/09.webp",
+      "preview/10.webp",
+      "preview/11.webp",
+      "preview/12.webp",
+      "preview/13.webp",
+      "preview/14.webp",
+      "preview/15.webp",
+      "preview/16.webp"
+    ]
+  },
+  "author": {
+    "name": "SlideKit, adapted by Open Artifacts",
+    "url": "https://www.figma.com/community/file/1498501134628149904"
+  },
+  "license": "CC-BY-4.0",
+  "homepage": "https://github.com/openartifactsai/open-artifacts-templates/tree/main/types/slides-gradient-brief",
+  "engines": {
+    "openArtifacts": ">=1"
+  },
+  "i18n": {
+    "zh-CN": {
+      "name": "渐变创意简报",
+      "title": "渐变创意简报：纯黑底上，几块会发光的颗粒渐变",
+      "description": "适合创意简报、品牌项目和设计提案的幻灯片：纯黑底、巨大的白色标题，配上大块带胶片颗粒的渐变光影。自带 16 种版式（章节封面、巨型编号、渐变上的票据或页面、情绪板、预算表、加总卡片、阶梯时间线、柱状图）和 10 张专门画的图：蜜桃色与钴蓝的光褶、洋红光晕、打了彩光的几何体。有能画图的模型时，还能按同样的风格为你的项目画新图。文字都能直接改，可以放映，也能导出 PDF、PowerPoint 或 HTML。",
+      "summary": "说清项目和手头的信息，得到一套黑底大字、渐变发光，带预算和时间线的简报。",
+      "artifactTitle": "未命名的简报",
+      "gallery": {
+        "title": "让简报在黑底上发光",
+        "summary": "创意简报和设计提案：纯黑底、巨大的白字、大块颗粒渐变。",
+        "tags": [
+          "幻灯片",
+          "创意简报",
+          "渐变",
+          "品牌"
+        ]
+      },
+      "inputs": {
+        "material": {
+          "label": "项目资料",
+          "placeholder": "笔记、客户邮件、文档、网址或文件",
+          "help": "目标、受众、要做什么、预算和时间。"
+        },
+        "pictures": {
+          "label": "配图",
+          "help": "画新图需要应用自带画图功能，或配好图像模型的密钥。",
+          "options": {
+            "Keep the gradients": "用自带的渐变图",
+            "New ones for this project": "按这个项目画新的",
+            "My own photos": "用我自己的照片"
+          }
+        }
+      },
+      "templates": {
+        "brief": {
+          "name": "一份创意简报"
+        },
+        "proposal": {
+          "name": "一份设计提案"
+        }
+      }
+    }
+  }
+}

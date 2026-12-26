@@ -1,0 +1,77 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>A grassy headland above the sea in the evening, a white cottage with an orange roof, a fence along the path</title>
+<body data-w="912" data-h="648" style="margin:0;background:#998">
+<script src="gl.js"></script>
+<script type="x-shader" id="art">
+const vec3 SUN = normalize(vec3(-0.80, 0.34, 0.28));
+float land(vec2 p, int n) {
+  // A long back that falls to the sea on the left and ends in a cliff.
+  float coast = p.x + 9.0 * sin(p.y * 0.055 + 0.6) + 5.0 * (fbmN(p / 9.0, 3.0, n) - 0.5) - 1.0;
+  float body = 5.4 + 3.4 * fbmN(p / 34.0 + 1.7, 5.0, 3) + 0.05 * coast + 0.9 * (fbmN(p / 6.0, 9.0, n) - 0.5);
+  body -= 0.032 * max(p.y - 62.0, 0.0) * step(62.0, p.y);
+  float cliff = ramp(-3.2, 1.6, coast);
+  float h = mix(-3.0, body, cliff);
+  h += 1.6 * (fbmN(p / vec2(2.2, 3.4), 13.0, n) - 0.5) * cliff * (1.0 - cliff) * 4.0;
+  return h;
+}
+float path(vec2 p) { return abs(p.x - 8.0 + 5.2 * sin(p.y * 0.058 + 0.75) - 0.5 * sin(p.y * 0.21)); }
+float bx(vec3 p, vec3 c, vec3 h) { vec3 d = abs(p - c) - h; return length(max(d, 0.0)) + min(max(d.x, max(d.y, d.z)), 0.0); }
+const vec2 HOUSE = vec2(13.5, 58.0);
+vec2 things(vec3 p) {
+  float g = land(HOUSE, 4) - 0.25; vec3 q = p - vec3(HOUSE.x, g, HOUSE.y); if (length(q) > 9.0) return vec2(length(q) - 8.0, 0.0); q.xz = turn(0.45) * q.xz;
+  float body = bx(q, vec3(0.0, 1.3, 0.0), vec3(3.1, 1.4, 1.5));
+  float gable = max(max(abs(q.x) - 3.1, q.y - 2.6 - 1.55 * (1.0 - abs(q.z) / 1.5)), 2.5 - q.y);
+  float wall = min(body, gable * 0.7), top = max(max(abs(q.x) - 3.3, (q.y - 2.72 - 1.62 * (1.0 - abs(q.z) / 1.5)) * 0.7), -(q.y - 2.56 - 1.62 * (1.0 - abs(q.z) / 1.5)) * 0.7);
+  float ch = min(bx(q, vec3(2.6, 4.3, 0.0), vec3(0.32, 0.75, 0.32)), bx(q, vec3(-2.6, 4.3, 0.0), vec3(0.32, 0.75, 0.32)));
+  wall = min(wall, ch); return top < wall ? vec2(top, 2.0) : vec2(wall, 1.0);
+}
+vec3 sky(vec3 d) {
+  float h = max(d.y, 0.0); vec3 c = mix(hex(0xe9c49a), hex(0xc9c6b2), ramp(0.0, 0.16, h)); c = mix(c, hex(0x8ea2a2), ramp(0.08, 0.5, h));
+  vec2 q = d.xz / (d.y + 0.16); float cl = ramp(0.46, 0.80, fbm(q * vec2(0.7, 1.3) + 0.8 * fbm(q, 51.0), 53.0)); return mix(c, hex(0xf0d8b4), 0.7 * cl * ramp(0.0, 0.08, h));
+}
+float march(vec3 o, vec3 d, float far, int n, out float id) {
+  float t = 0.3; id = 0.0; for (int i = 0; i < 340; i++) { vec3 p = o + d * t; float g = p.y - land(p.xz, n); vec2 h = things(p); if (h.x < 0.004 * t * 0.4) { id = h.y; return t; } if (g < 0.0016 * t) return t; t += min(g * 0.42, h.x * 0.8) + 0.004; if (t > far) return -1.0; } return t;
+}
+float shade(vec3 p, float n) { float t = 0.3, r = 1.0; for (int i = 0; i < 44; i++) { vec3 q = p + SUN * t; float h = min(q.y - land(q.xz, 3), things(q).x); if (h < 0.0) return 0.0; r = min(r, 9.0 * h / t); t += clamp(h * 0.6, 0.12, 2.5); if (t > 34.0) break; } return sat(r); }
+vec3 scene(vec2 p) {
+  vec2 q = (p - vec2(456.0, 250.0)) / 830.0; vec3 o = vec3(4.6, 0.0, -6.0); o.y = 12.4; vec3 d = normalize(vec3(q.x, -q.y, 1.0)); d.yz = turn(0.085) * d.yz;
+  float id, t = march(o, d, 170.0, 5, id), w = d.y < 0.0 ? -o.y / d.y : -1.0; vec3 c;
+  if (t > 0.0 && (w < 0.0 || t < w)) {
+    vec3 x = o + d * t; vec3 n;
+    if (id < 0.5) {
+      float e = 0.02 + 0.004 * t; n = normalize(vec3(land(x.xz - vec2(e, 0), 6) - land(x.xz + vec2(e, 0), 6), 2.0 * e, land(x.xz - vec2(0, e), 6) - land(x.xz + vec2(0, e), 6)));
+      float tuft = fbm(x.xz * vec2(3.2, 1.1), 61.0), patchy = fbm(x.xz / 5.0, 63.0);
+      vec3 grass = mix(hex(0x5f6a38), hex(0xb0a05a), sat(0.25 + 0.9 * (patchy - 0.4) + 0.7 * (tuft - 0.5))); vec3 rock = mix(hex(0x5c5147), hex(0xa08c74), fbm(x.xy * vec2(0.6, 2.6) + x.z, 65.0));
+      c = mix(rock, grass, ramp(0.55, 0.80, n.y)); c = mix(c, hex(0xd3b88c), 0.86 * smoothstep(0.52, 0.30, path(x.xz) + 0.22 * (tuft - 0.5)) * ramp(0.6, 0.8, n.y));
+      c = mix(c, hex(0xe6dcc6), smoothstep(0.55, 0.0, x.y) * 0.75 * step(x.x + 9.0 * sin(x.z * 0.055 + 0.6), 3.0));
+    } else {
+      vec2 e = vec2(0.02, 0); n = normalize(vec3(things(x + e.xyy).x - things(x - e.xyy).x, things(x + e.yxy).x - things(x - e.yxy).x, things(x + e.yyx).x - things(x - e.yyx).x));
+      c = id < 1.5 ? hex(0xf1ead9) : hex(0xff6a2c) * 1.5;
+      if (id < 1.5) { vec3 h = x - vec3(HOUSE.x, land(HOUSE, 4) - 0.25, HOUSE.y); h.xz = turn(0.45) * h.xz; if (h.z < -1.45 && h.y < 2.6) { float win = min(min(box(h.xy, vec2(-1.9, 1.55), vec2(0.36, 0.45)), box(h.xy, vec2(1.9, 1.55), vec2(0.36, 0.45))), box(h.xy, vec2(0.0, 1.1), vec2(0.38, 0.95))); if (win < 0.0) c = hex(0x3a3630); } }
+    }
+    float sun = max(dot(n, SUN), 0.0); if (sun > 0.0) sun *= shade(x + n * 0.05, 1.0);
+    c = c * (hex(0xa9b4b0) * 0.34 * (0.6 + 0.4 * n.y) + vec3(1.75, 1.18, 0.72) * sun);
+    c = mix(c, hex(0xdcc09c), 1.0 - exp(-t * 0.0055));
+  } else if (d.y < 0.0) {
+    vec3 x = o + d * w; float s = 0.0, a = 0.5, f = 0.22; vec2 g = vec2(0); for (int i = 0; i < 5; i++) { vec2 k = turn(0.4 + 0.5 * float(i)) * x.xz * f * vec2(1.0, 0.45); float fade = exp(-w * f * 0.012); g += a * fade * (vec2(noise(k + vec2(0.2, 0), 71.0 + float(i)), noise(k + vec2(0, 0.2), 71.0 + float(i))) - noise(k, 71.0 + float(i))) / 0.2; f *= 2.0; a *= 0.7; }
+    vec3 n = normalize(vec3(-g.x * 0.30, 1.0, -g.y * 0.30)), r = reflect(d, n); r.y = abs(r.y); float fr = 0.05 + 0.95 * pow(1.0 - max(dot(n, -d), 0.0), 4.0);
+    float deep = land(x.xz, 4); vec3 sea = mix(hex(0x2f6466), hex(0x74a99a), ramp(-3.0, -0.6, deep + 0.9 * (fbm(x.xz / 7.0, 81.0) - 0.5)));
+    c = mix(sea * 0.72, sky(r), fr); c = mix(c, hex(0xf3e9d6), 0.8 * ramp(0.55, 0.70, fbm(x.xz * vec2(0.9, 0.5), 83.0) + 0.38 * ramp(-2.6, -0.2, deep)) * ramp(-2.9, -1.2, deep));
+    c = mix(c, hex(0xe3c39b), 1.0 - exp(-w * 0.0042));
+  } else c = sky(d);
+  // The fence along the path: posts and two wires, drawn over the land where nothing hides them.
+  for (float k = 0.0; k < 15.0; k++) {
+    float z = 2.6 + k * 2.6, z2 = z + 2.6; vec2 a = vec2(8.0 - 5.2 * sin(z * 0.058 + 0.75) + 0.5 * sin(z * 0.21) - 1.25, z), b = vec2(8.0 - 5.2 * sin(z2 * 0.058 + 0.75) + 0.5 * sin(z2 * 0.21) - 1.25, z2);
+    vec3 f0 = vec3(a.x, land(a, 5) - 0.05, a.y) - o, f1 = vec3(b.x, land(b, 5) - 0.05, b.y) - o; f0.yz = f0.yz * mat2(1, 0, 0, 1); mat2 m = turn(-0.085); f0.yz = m * f0.yz; f1.yz = m * f1.yz;
+    vec3 t0 = vec3(a.x, land(a, 5) + 1.08, a.y) - o, t1 = vec3(b.x, land(b, 5) + 1.08, b.y) - o; t0.yz = m * t0.yz; t1.yz = m * t1.yz;
+    if (f0.z < 0.8) continue; vec2 A = vec2(456.0, 250.0) + vec2(f0.x, -f0.y) / f0.z * 830.0, B = vec2(456.0, 250.0) + vec2(t0.x, -t0.y) / t0.z * 830.0, A1 = vec2(456.0, 250.0) + vec2(f1.x, -f1.y) / f1.z * 830.0, B1 = vec2(456.0, 250.0) + vec2(t1.x, -t1.y) / t1.z * 830.0;
+    float s = 830.0 / f0.z, far = 1.0 - exp(-f0.z * 0.006); if (t > 0.0 && t < length(f0) - 1.6) continue;
+    float wire = min(seg(p, mix(A, B, 0.92), mix(A1, B1, 0.92)), seg(p, mix(A, B, 0.52), mix(A1, B1, 0.52))) - max(0.012 * s, 0.35); c = mix(c, hex(0x4a4036), 0.75 * smoothstep(0.6, -0.4, wire));
+    float post = seg(p, A, B) - 0.065 * s; vec3 pc = mix(hex(0x5a4c3e), hex(0xc79a68), smoothstep(0.03 * s, -0.06 * s, p.x - mix(A.x, B.x, 0.5))); c = mix(c, mix(pc, hex(0xdcc09c), far), smoothstep(0.7, -0.7, post));
+  }
+  float v = length(p / R - 0.5); return c * (1.10 - 0.55 * v * v);
+}
+</script>
+<script>draw({ samples: 2, grain: 0.13, tile: 96 });</script>
+</body>

@@ -1,0 +1,62 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-26T00:00:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "Untitled pixel deck",
+  "order": [
+    "cover",
+    "contents",
+    "about",
+    "chapter",
+    "hours",
+    "three",
+    "picture",
+    "claim",
+    "piles",
+    "figures",
+    "steps",
+    "chart",
+    "wide",
+    "table",
+    "close"
+  ],
+  "cover": "cover",
+  "sections": {
+    "open": {
+      "description": "What this deck is about",
+      "start": "cover"
+    },
+    "body": {
+      "description": "The main part",
+      "start": "chapter"
+    },
+    "end": {
+      "description": "What follows",
+      "start": "chart"
+    }
+  },
+  "faces": {
+    "archivo-narrow": {
+      "family": "Archivo Narrow",
+      "href": "https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400..700&display=swap"
+    },
+    "dm-sans": {
+      "family": "DM Sans",
+      "href": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..700&display=swap"
+    },
+    "dm-mono": {
+      "family": "DM Mono",
+      "href": "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap"
+    }
+  },
+  "designSystems": []
+}

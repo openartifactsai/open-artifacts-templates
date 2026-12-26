@@ -1,0 +1,89 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>A concrete stairwell crossed by long evening light, an orange door at the top</title>
+<body data-w="840" data-h="984" style="margin:0;background:#333">
+<script src="gl.js"></script>
+<script type="x-shader" id="art">
+const vec3 SUN = normalize(vec3(-0.86, 0.40, -0.52));  // towards the window
+float bx(vec3 p, vec3 c, vec3 h) { vec3 d = abs(p - c) - h; return length(max(d, 0.0)) + min(max(d.x, max(d.y, d.z)), 0.0); }
+float cyl(vec3 p, vec3 a, vec3 b, float r) { vec3 q = p - a, d = b - a; return length(q - d * clamp(dot(q, d) / dot(d, d), 0.0, 1.0)) - r; }
+const float RUN = 0.29, RISE = 0.178;
+// The flight climbs to the right (x), the wall is at z = 1.5, the open side at z = 0. Ten steps, then a landing.
+vec2 map(vec3 p) {
+  float wall = 1.55 - p.z;
+  float n = clamp(floor(p.x / RUN), -4.0, 10.0);
+  float st = 1e3;
+  for (float k = -1.0; k <= 1.0; k++) { float m = clamp(n + k, -5.0, 10.0); st = min(st, bx(p, vec3((m + 0.5) * RUN + (m == 10.0 ? 2.0 : 0.0), (m + 1.0) * RISE - 2.0, 0.85), vec3(RUN * 0.5 + (m == 10.0 ? 2.0 : 0.0), 2.0, 0.85))); }
+  // Cut the flight's underside to a slope.
+  vec2 s = normalize(vec2(RUN, RISE)); float under = dot(p.xy - vec2(0.0, -0.20), vec2(-s.y, s.x));
+  float flight = max(st, -(under + 0.12)); if (p.x > 2.9 + 0.15) flight = max(st, -(p.y - 1.72));
+  vec2 r = vec2(min(wall, flight), wall < flight ? 1.0 : 2.0);
+  // Handrail with posts on the open side.
+  float slope = RISE / RUN, y0 = p.x < 2.95 ? p.x * slope : 2.95 * slope;
+  vec3 q = p; float i = clamp(floor(p.x / (RUN * 2.0) + 0.5), -2.0, 9.0); float px = i * RUN * 2.0 + 0.08;
+  float py = min(px, 2.95) * slope;
+  float rail = cyl(p, vec3(px, py + 0.02, 0.10), vec3(px, py + 1.00, 0.10), 0.013);
+  rail = min(rail, cyl(p, vec3(-1.6, -1.6 * slope + 1.02, 0.10), vec3(2.95, 2.95 * slope + 1.02, 0.10), 0.024));
+  rail = min(rail, cyl(p, vec3(2.95, 2.95 * slope + 1.02, 0.10), vec3(6.0, 2.95 * slope + 1.02, 0.10), 0.024));
+  rail = min(rail, cyl(p, vec3(-1.6, -1.6 * slope + 0.55, 0.10), vec3(2.95, 2.95 * slope + 0.55, 0.10), 0.010));
+  rail = min(rail, cyl(p, vec3(2.95, 2.95 * slope + 0.55, 0.10), vec3(6.0, 2.95 * slope + 0.55, 0.10), 0.010));
+  if (rail < r.x) r = vec2(rail, 3.0);
+  // The door on the landing: a frame and an orange leaf.
+  float leaf = bx(p, vec3(3.62, 1.96 + 1.02, 1.52), vec3(0.42, 1.02, 0.03));
+  float frame = max(bx(p, vec3(3.62, 1.96 + 1.02, 1.53), vec3(0.50, 1.10, 0.06)), -bx(p, vec3(3.62, 1.96 + 0.97, 1.4), vec3(0.42, 1.07, 0.3)));
+  if (leaf < r.x) r = vec2(leaf, 4.0); if (frame < r.x) r = vec2(frame, 5.0);
+  // A lamp over the door, a cable that climbs the wall.
+  float lamp = length((p - vec3(3.62, 4.22, 1.42)) * vec3(1.0, 1.4, 1.0)) - 0.09; if (lamp < r.x) r = vec2(lamp * 0.7, 6.0);
+  float cable = min(cyl(p, vec3(-3.0, -3.0 * slope + 1.72, 1.535), vec3(2.6, 2.6 * slope + 1.72, 1.535), 0.012), cyl(p, vec3(2.6, 2.6 * slope + 1.72, 1.535), vec3(2.6, 6.0, 1.535), 0.012));
+  if (cable < r.x) r = vec2(cable, 7.0);
+  float floorY = p.y + 5.0 * RISE; if (floorY < r.x) r = vec2(floorY, 8.0);
+  float ceilY = 5.3 - p.y; if (ceilY < r.x) r = vec2(ceilY, 9.0);
+  return r;
+}
+float march(vec3 o, vec3 d, float far, out float id) { float t = 0.01; id = -1.0; for (int i = 0; i < 160; i++) { vec2 m = map(o + d * t); if (m.x < 0.0006) { id = m.y; return t; } t += m.x * 0.9; if (t > far) break; } return -1.0; }
+vec3 normal(vec3 p) { vec2 e = vec2(0.0015, 0.0); return normalize(vec3(map(p + e.xyy).x - map(p - e.xyy).x, map(p + e.yxy).x - map(p - e.yxy).x, map(p + e.yyx).x - map(p - e.yyx).x)); }
+// The window: a tall pane field in the plane x = -3.4, far on the left; its bars cut the light.
+float window(vec3 p, float soft) {
+  float t = (-3.4 - p.x) / SUN.x; vec3 w = p + SUN * t;
+  vec2 q = vec2(w.z, w.y) - vec2(-1.55, 3.55); vec2 h = vec2(1.15, 1.75);
+  float in_ = smoothstep(soft, -soft, max(abs(q.x) - h.x, abs(q.y) - h.y));
+  vec2 c = vec2(abs(fract((q.x + h.x) / (2.0 * h.x) * 3.0 + 0.5) - 0.5) * 2.0 * h.x / 3.0, abs(fract((q.y + h.y) / (2.0 * h.y) * 5.0 + 0.5) - 0.5) * 2.0 * h.y / 5.0);
+  return in_ * smoothstep(0.02, 0.02 + soft * 1.4, c.x) * smoothstep(0.02, 0.02 + soft * 1.4, c.y);
+}
+float shadow(vec3 p) { float t = 0.02, r = 1.0; for (int i = 0; i < 60; i++) { float d = map(p + SUN * t).x; if (d < 0.0008) return 0.0; r = min(r, 34.0 * d / t); t += clamp(d, 0.012, 0.3); if (t > 5.0) break; } return smoothstep(0.0, 1.0, r); }
+float ao(vec3 p, vec3 n) { float a = 0.0, k = 1.0; for (int i = 1; i <= 5; i++) { float h = 0.055 * float(i * i) * 0.6 + 0.02; a += (h - map(p + n * h).x) * k; k *= 0.62; } return sat(1.0 - 1.25 * a); }
+vec3 scene(vec2 p) {
+  vec2 q = (p - vec2(420.0, 540.0)) / 1010.0;
+  vec3 o = vec3(1.62, 1.25, -5.6), d = normalize(vec3(q.x, -q.y, 1.0));
+  d.yz = turn(-0.055) * d.yz; d.xz = turn(-0.10) * d.xz;
+  float id, t = march(o, d, 14.0, id); if (t < 0.0) return hex(0x14110e);
+  vec3 x = o + d * t, n = normal(x);
+  float pores = fbm(x.xy * 5.0 + x.z * 3.0, 3.0), fine = fbm(x.xy * 42.0 + x.z * 20.0, 5.0);
+  vec3 base = hex(0xb0a48f) * (0.74 + 0.34 * pores) * (0.90 + 0.2 * fine);
+  if (id < 1.5) { // Board-marked concrete with joints and tie holes.
+    vec2 j = abs(fract(vec2(x.x / 1.30 + 0.33, x.y / 1.55 + 0.12)) - 0.5) * vec2(1.30, 1.55);
+    base *= 1.0 - 0.5 * smoothstep(0.010, 0.003, min(0.65 - j.x, 0.775 - j.y));
+    vec2 hole = vec2(abs(j.x - 0.36), abs(j.y - 0.42)); base *= 1.0 - 0.75 * smoothstep(0.022, 0.016, length(hole));
+    base *= 1.0 - 0.18 * ramp(0.45, 0.8, fbm(vec2(x.x * 7.0, x.y * 0.8), 9.0));
+  } else if (id < 2.5) base *= n.y > 0.6 ? 0.92 : 0.80;
+  else if (id < 3.5) base = hex(0x171513);
+  else if (id < 4.5) { base = hex(0xe85a20); vec2 v = x.xy - vec2(3.62, 2.98); base *= 1.0 - 0.45 * smoothstep(0.008, 0.002, abs(box(v, vec2(0.0, 0.42), vec2(0.22, 0.36)))); if (length(v - vec2(-0.32, -0.02)) < 0.028) base = hex(0x231d18); }
+  else if (id < 5.5) base = hex(0x2c2620);
+  else if (id < 6.5) return vec3(1.6, 0.9, 0.42);
+  else if (id < 7.5) base = hex(0x1c1a18);
+  else base *= 0.7;
+  float occ = ao(x, n), lit = max(dot(n, SUN), 0.0) * window(x, 0.05);
+  if (lit > 0.0) lit *= shadow(x + n * 0.004);
+  // Cool light from the sky, warm light thrown back by the lit wall, the lamp.
+  vec3 c = base * (hex(0x7d8b92) * 0.115 * (0.6 + 0.4 * n.y) + hex(0xd98a50) * 0.075 * ramp(5.0, 0.0, length(x - vec3(1.2, 1.6, 1.2)))) * occ;
+  c += base * vec3(2.6, 1.50, 0.78) * lit;
+  vec3 l = vec3(3.62, 4.15, 1.20) - x; float ld = length(l); c += base * vec3(1.0, 0.52, 0.22) * 0.20 * (0.3 + 0.7 * max(dot(n, l / ld), 0.0)) / (0.12 + ld * ld) * occ;
+  // Dust in the beam.
+  float beam = 0.0; for (int i = 0; i < 26; i++) { vec3 a = o + d * (3.9 + (t - 3.9) * (float(i) + 0.5) / 26.0); beam += window(a, 0.12) * (0.65 + 0.7 * fbmN(a.xy * 1.6 + a.z, 13.0, 3)); }
+  c += vec3(1.0, 0.60, 0.32) * 0.055 * beam / 26.0 * (t - 3.9);
+  float v = length((p / R - 0.5) * vec2(0.9, 1.0)); c *= 1.10 - 0.85 * v * v;
+  c *= 1.35; return c / (1.0 + 0.35 * c);
+}
+</script>
+<script>draw({ samples: 3, grain: 0.15, tile: 128 });</script>
+</body>

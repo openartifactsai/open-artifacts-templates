@@ -1,0 +1,55 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-26T00:00:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "A summer in the river",
+  "order": [
+    "cover",
+    "contents",
+    "about",
+    "chapter",
+    "three",
+    "picture",
+    "figures",
+    "timeline",
+    "pair",
+    "bars",
+    "overlap",
+    "shares",
+    "quote",
+    "totals",
+    "table",
+    "close"
+  ],
+  "cover": "cover",
+  "sections": {
+    "open": {
+      "description": "Who we are",
+      "start": "cover"
+    },
+    "body": {
+      "description": "The season, the water, the people",
+      "start": "chapter"
+    },
+    "end": {
+      "description": "What it cost and what comes next",
+      "start": "totals"
+    }
+  },
+  "faces": {
+    "host-grotesk": {
+      "family": "Host Grotesk",
+      "href": "https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&display=swap"
+    }
+  },
+  "designSystems": []
+}

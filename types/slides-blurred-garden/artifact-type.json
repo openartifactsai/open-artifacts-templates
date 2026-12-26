@@ -1,0 +1,145 @@
+{
+  "slug": "slides-blurred-garden",
+  "uid": "8d2a70e8-a120-46b4-8b60-8dff7b4531f6",
+  "name": "Blurred garden",
+  "title": "Blurred garden: slides of moving colour and one-line flowers",
+  "version": "1.0.0",
+  "description": "A quiet, painterly slide deck: fields of green, blue and rust as a moving camera leaves them, white flowers drawn over them in one line or in thick dry chalk, and cream pages whose panels end in clouds and scallops. Light sans titles with a narrow typewriter serif. Sixteen layouts, among them an agenda, three framed pictures, the hours of a day, one large number, a comparison, a walk with stops, a chart and a table. Every word and chart stays editable, and each panel takes a picture of your own. Adapted from a template made by Figma, whose licence for it is still being confirmed: get Figma's permission yourself before you use it.",
+  "summary": "Give notes, a plan or a web address; get an airy deck over blurred garden colours, with flowers drawn in one line.",
+  "artifactTitle": "Untitled garden deck",
+  "icon": {
+    "file": "icon.svg"
+  },
+  "skill": "SKILL.md",
+  "media": [
+    "image"
+  ],
+  "intents": [
+    "botanical slides",
+    "painterly presentation",
+    "calm deck with flowers",
+    "blurred gradient slides",
+    "花卉风幻灯片",
+    "清新文艺 PPT",
+    "模糊光影演示文稿"
+  ],
+  "when": "The person wants a calm, sensuous deck: a garden, a perfume, a spa, an exhibition, food, craft, a season or a cultural event. Not for dense data, code, or a loud launch.",
+  "base": "slides",
+  "inputs": [
+    {
+      "id": "material",
+      "label": "What it is about",
+      "type": "source",
+      "required": true,
+      "placeholder": "Notes, a plan, a document, a web address or a file",
+      "help": "The words come from here, and your own pictures if it holds any."
+    },
+    {
+      "id": "length",
+      "label": "Slides",
+      "type": "select",
+      "options": [
+        "6",
+        "10",
+        "15"
+      ],
+      "help": "Auto picks by how much there is to say."
+    }
+  ],
+  "templates": [
+    {
+      "id": "present",
+      "name": "Present a plan",
+      "prompt": "Make a blurred garden deck{{#length}} of about {{length}} slides{{/length}} from {{material}}: what it is, why now, what happens and what we ask for."
+    },
+    {
+      "id": "event",
+      "name": "Invite people to an event",
+      "prompt": "Make a blurred garden deck{{#length}} of about {{length}} slides{{/length}} that invites people to the event in {{material}}: what they will see, hour by hour, the programme and how to come."
+    }
+  ],
+  "gallery": {
+    "title": "Slides of moving colour and one-line flowers",
+    "summary": "Fields of green, blue and rust seen from a moving camera, chalk flowers over them, and cream pages with cloud-edged panels.",
+    "category": "presentations",
+    "tags": [
+      "slides",
+      "botanical",
+      "painterly",
+      "calm"
+    ],
+    "preview": [
+      "preview/01.webp",
+      "preview/04.webp",
+      "preview/02.webp",
+      "preview/06.webp",
+      "preview/15.webp",
+      "preview/13.webp"
+    ],
+    "pages": [
+      "preview/01.webp",
+      "preview/02.webp",
+      "preview/03.webp",
+      "preview/04.webp",
+      "preview/05.webp",
+      "preview/06.webp",
+      "preview/07.webp",
+      "preview/08.webp",
+      "preview/09.webp",
+      "preview/10.webp",
+      "preview/11.webp",
+      "preview/12.webp",
+      "preview/13.webp",
+      "preview/14.webp",
+      "preview/15.webp",
+      "preview/16.webp"
+    ]
+  },
+  "author": {
+    "name": "Figma, adapted by Open Artifacts",
+    "url": "https://www.figma.com/community/file/1574940234772638526"
+  },
+  "license": "CC-BY-4.0 per Figma Help Center; confirmation pending",
+  "homepage": "https://github.com/openartifactsai/open-artifacts-templates/tree/main/types/slides-blurred-garden",
+  "engines": {
+    "openArtifacts": ">=1"
+  },
+  "i18n": {
+    "zh-CN": {
+      "name": "流光花园",
+      "title": "流光花园：流动的色彩与一笔画成的花",
+      "description": "安静又有画意的幻灯片：绿、蓝、铁锈红像用晃动的镜头拍下的花园，上面用一根白线或粗粗的干粉笔画出花朵；浅米色页面上的色块，边缘是云朵和扇贝的形状。标题用轻盈的无衬线体，副标题用窄窄的打字机衬线体。共 16 种版式，包括目录、三图并列、一天的时刻、一个大数字、前后对比、带站点的路线、图表和表格。文字和图表都能直接改，每个色块都可以换成你自己的图片。改编自 Figma 官方模板，授权还在确认中：使用前请自行向 Figma 官方获取授权。",
+      "summary": "给笔记、方案或网址，得到一套清爽透气的幻灯片：流动的花园色彩，加上一笔画成的花。",
+      "artifactTitle": "未命名的花园幻灯片",
+      "gallery": {
+        "title": "流动的色彩，一笔画成的花",
+        "summary": "像晃动镜头拍下的绿、蓝和铁锈红，粉笔画的花，还有云朵边的米色页面。",
+        "tags": [
+          "幻灯片",
+          "植物",
+          "画意",
+          "安静"
+        ]
+      },
+      "inputs": {
+        "material": {
+          "label": "讲什么",
+          "placeholder": "笔记、方案、文档、网址或文件",
+          "help": "文字来自这里；里面有你自己的图片也会用上。"
+        },
+        "length": {
+          "label": "页数",
+          "help": "默认按内容多少来定。"
+        }
+      },
+      "templates": {
+        "present": {
+          "name": "介绍一个方案"
+        },
+        "event": {
+          "name": "邀请大家来参加活动"
+        }
+      }
+    }
+  }
+}

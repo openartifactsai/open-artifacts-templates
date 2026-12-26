@@ -1,0 +1,90 @@
+/* Soft tubes: white and pale lilac, fields that run from pink to periwinkle, deep violet Manrope, and huge smooth
+   tubes that coil in from the corners, a new shape on every slide.
+   Design adapted from "Abstract 3D Presentation Templates - Light Pastel" by Ben Diagi
+   (https://www.figma.com/community/file/1326294110459526499), CC BY 4.0: rebuilt as HTML, with new layouts, words and
+   pictures. */
+:root {
+  --ink: #2f1a57;
+  --soft: #574d68;
+  --paper: #ffffff;
+  --mist: #f3effc;
+  --line: #d9d0ee;
+  --accent: #5642cf;
+  /* The three stops of every pastel field, the two of the pale one, and the two of the dark one */
+  --from: #f9dbe5;
+  --by: #d3c4f7;
+  --to: #aea8fb;
+  --pale: #efe6fd;
+  --deep: #dcd5fd;
+  --night: #1d1038;
+  --dusk: #3a2478;
+  --edge: 120px;
+}
+section { background: var(--mist); color: var(--ink); font-family: Manrope, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; font-size: 34px; line-height: 1.5; }
+h1, h2, h3 { font-weight: 500; }
+h1 { font-size: 136px; line-height: 1.04; letter-spacing: -0.045em; }
+h2 { font-size: 88px; line-height: 1.12; letter-spacing: -0.035em; }
+h3 { font-size: 36px; line-height: 1.3; letter-spacing: -0.01em; }
+p { font-size: 34px; line-height: 1.5; }
+
+/* The slide's field. Pale lilac is the habit. */
+.white { background: var(--paper); }
+.dawn { background: linear-gradient(100deg, var(--from) 0%, var(--by) 48%, var(--to) 100%); }
+.sky { background: linear-gradient(115deg, var(--pale) 0%, var(--deep) 100%); }
+.night { background: var(--night); color: #ffffff; }
+
+.pin { position: absolute; }
+.title { position: absolute; left: var(--edge); top: 100px; width: 1200px; }
+.mid { text-align: center; }
+.soft { color: var(--soft); }
+.lead { font-size: 38px; line-height: 1.5; }
+/* A small line over a title */
+.over { font-size: 28px; line-height: 1.4; font-weight: 600; }
+/* A field of gradient from edge to edge */
+.panel { position: absolute; top: 0; height: 1080px; background: linear-gradient(90deg, var(--from) 0%, var(--by) 50%, var(--to) 100%); }
+.night .panel { background: linear-gradient(110deg, var(--night) 0%, var(--night) 30%, var(--dusk) 100%); }
+/* A picture is pinned to the pixel: its tube is cut by the slide's edge. */
+.tube { position: absolute; }
+
+/* Agenda */
+.toc { position: absolute; left: var(--edge); top: 312px; width: 980px; display: flex; flex-direction: column; }
+.toc .row { box-sizing: border-box; height: 144px; display: flex; align-items: center; gap: 40px; border-bottom: 2px solid var(--line); }
+.toc .no { width: 72px; font-size: 30px; font-weight: 600; color: var(--accent); }
+.toc h3 { width: 340px; font-size: 40px; }
+.toc .what { flex: 1; font-size: 28px; line-height: 1.4; color: var(--soft); }
+
+/* A figure and its words */
+.fact { position: absolute; display: flex; flex-direction: column; gap: 8px; }
+.fact .big { font-size: 64px; line-height: 1.1; font-weight: 500; letter-spacing: -0.035em; }
+.fact .huge { font-size: 132px; line-height: 1.1; font-weight: 500; letter-spacing: -0.05em; }
+.fact.mid { align-items: center; }
+.fact.mid .say { width: 380px; }
+.fact .say { font-size: 28px; line-height: 1.45; color: var(--soft); }
+
+/* A moment: when, what, a word more */
+.moment { position: absolute; width: 380px; display: flex; flex-direction: column; gap: 6px; }
+.moment .when { font-size: 28px; line-height: 1.4; font-weight: 600; color: var(--accent); }
+.moment .say { font-size: 28px; line-height: 1.45; color: var(--soft); }
+
+/* Ruled rows, nothing else */
+.rows { border: none; font-size: 34px; line-height: 1.3; color: var(--ink); }
+.rows th { border: none; padding: 24px 8px; font-size: 28px; font-weight: 600; color: var(--soft); border-bottom: 3px solid var(--ink); }
+.rows td { border: none; padding: 30px 8px; border-bottom: 2px solid var(--line); }
+
+/* Places for small round portraits */
+.person { position: absolute; width: 300px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.person img { width: 200px; height: 200px; margin-bottom: 18px; border-radius: 100px; }
+.person h3 { font-size: 32px; }
+.person p { font-size: 26px; line-height: 1.4; color: var(--soft); }
+
+.credit { position: absolute; left: var(--edge); bottom: 72px; width: 860px; font-size: 24px; line-height: 1.45; }
+.credit a { color: var(--ink); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tube { animation: drift 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .from-left { animation-name: drift-left; }
+  .from-right { animation-name: drift-right; }
+}
+@keyframes drift { from { opacity: 0; transform: translateY(56px); } }
+@keyframes drift-left { from { opacity: 0; transform: translateX(-56px); } }
+@keyframes drift-right { from { opacity: 0; transform: translateX(56px); } }

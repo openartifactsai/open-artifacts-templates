@@ -1,0 +1,67 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-26T00:00:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "A Week at Marmalade Lake",
+  "order": [
+    "cover",
+    "contents",
+    "letter",
+    "morning",
+    "pair",
+    "route",
+    "herbarium",
+    "strip",
+    "tickets",
+    "recipe",
+    "before-after",
+    "ledger",
+    "stamps",
+    "quote",
+    "six",
+    "close"
+  ],
+  "cover": "cover",
+  "sections": {
+    "place": {
+      "description": "The lake",
+      "start": "cover"
+    },
+    "round": {
+      "description": "Once round it",
+      "start": "route"
+    },
+    "days": {
+      "description": "The days",
+      "start": "tickets"
+    },
+    "kitchen": {
+      "description": "Her kitchen",
+      "start": "recipe"
+    },
+    "home": {
+      "description": "What came home",
+      "start": "stamps"
+    }
+  },
+  "faces": {
+    "caveat": {
+      "family": "Caveat",
+      "href": "https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&display=swap"
+    },
+    "courier-prime": {
+      "family": "Courier Prime",
+      "href": "https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

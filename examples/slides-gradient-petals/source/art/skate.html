@@ -1,0 +1,22 @@
+<!doctype html><body><script src="stage.js"></script><script>
+// A roller skate in mid-air, its shadow on the wall behind it.
+studio({ w: 1100, h: 1100, eye: [1.5, 1.0, 6.6], look: [0.06, 0.16, 0], lens: 2.05, wall: '#a9d8d6', sun: [-0.5, 0.75, 0.85], hard: 26, map: `
+vec3 pose(vec3 p){p.xy=rot(-.42)*p.xy;p.xz=rot(.42)*p.xz;return p-vec3(-.02,.12,0.);}
+float map(vec3 w){float d=w.z+1.15;id=1.;vec3 p=pose(w),q=vec3(p.x,p.y,p.z*1.08);
+ float leg=cone(q,vec3(-.42,.1,0.),vec3(-.5,1.12,0.),.31,.36),foot=cone(q,vec3(-.36,-.06,0.),vec3(.62,-.17,0.),.31,.25);
+ float boot=melt(leg,foot,.34);boot=max(boot,-(q.y+.33));boot=max(boot,(q.y-1.16)+.10*(q.x+.5));boot=max(boot,-cone(q,vec3(-.5,.86,0.),vec3(-.52,1.6,0.),.26,.33))-.018;
+ d=near(d,boot*.9,2.);
+ vec3 t=p-vec3(-.215,1.06,0.);t.xy=rot(.12)*t.xy;t.x+=t.z*t.z*1.6;d=near(d,box(t,vec3(.03,.26,.16),.03)*.8,3.);
+ // Laces hug the front of the boot: slices of a skin a little larger than it.
+ float s=p.y*.9-p.x*.45,l=abs(fract((s-.03)/.135)-.5)*.135-.021;l=max(max(l,boot-.030),max(abs(p.z)-.15,max(.10-s,s-.98)));l=max(l,.02-(p.x+.36+.12*step(p.y,.3)));d=near(d,l*.8,4.);
+ d=near(d,box(p-vec3(.12,-.375,0.),vec3(.80,.045,.265),.04),5.);d=near(d,box(p-vec3(-.42,-.46,0.),vec3(.24,.07,.23),.04),5.);
+ d=near(d,box(p-vec3(.1,-.56,0.),vec3(.62,.03,.13),.02),6.);
+ vec3 a=vec3(p.x,p.y,abs(p.z));for(int i=0;i<2;i++){vec3 c=a-vec3(i==0?-.40:.55,-.80,0.);d=near(d,rod(c,vec3(0.),vec3(0.,.22,0.),.07),6.);d=near(d,rod(c,vec3(0.,0.,0.),vec3(0.,0.,.42),.035),6.);
+  float wheel=drum(c-vec3(0.,0.,.27),.235,.115,.05);wheel=max(wheel,-drum(c-vec3(0.,0.,.40),.12,.05,.01));d=near(d,wheel,7.);d=near(d,drum(c-vec3(0.,0.,.33),.105,.03,.01),8.);}
+ d=near(d,cone(p,vec3(.83,-.44,0.),vec3(.90,-.55,0.),.075,.115),9.);return d;}`, paint: `
+Paint paintOf(vec3 w,vec3 n,float i){vec3 p=pose(w);
+ if(i<1.5)return Paint(AQUA,0.,0.);
+ if(i<2.5){vec3 c=CORAL;float band=p.y-.07*p.x;if(band>.62&&band<.70)c=CREAM;if(band>.70&&band<.84)c=BLUE;if(band>.84&&band<.92)c=CREAM;float s=p.y*.9-p.x*.45;if(abs(p.z)<.10&&p.x>-.36&&s>.09)c=PINK;if(p.y<-.27)c=CREAM;return Paint(c,.7,0.);}
+ if(i<3.5)return Paint(PINK,.25,0.);if(i<4.5)return Paint(CREAM,.2,0.);if(i<5.5)return Paint(CREAM,.35,0.);if(i<6.5)return Paint(vec3(.72,.75,.82),1.,.75);
+ if(i<7.5)return Paint(LEMON,.8,0.);if(i<8.5)return Paint(BLUE,.8,0.);return Paint(PINK,.5,0.);}` });
+</script>

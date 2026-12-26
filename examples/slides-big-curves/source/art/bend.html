@@ -1,0 +1,104 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>A river bend from above: woods, a sandbank and a line of swimmers</title>
+<body data-w="1374" data-h="1374" style="margin:0;background:#1d3d3a">
+<script src="gl.js"></script>
+<script type="x-shader" id="art">
+const vec2 C = vec2(1130.0, 830.0);
+const vec2 SUN = vec2(-0.62, -0.78);
+// Along the river (pixels, from the top) and across it (0 in the middle, below 0 towards the inside of the bend).
+vec2 river(vec2 p) {
+  vec2 q = p - C; float a = atan(-q.y, -q.x) + PI;
+  float r = length(q), base = 640.0 + 46.0 * sin(a * 2.0 + 0.6) + 20.0 * sin(a * 5.0 + 1.0);
+  return vec2(a * 640.0, r - base);
+}
+float halfWidth(vec2 s) { return 178.0 + 26.0 * sin(s.x / 210.0 + 1.0); }
+float bankNoise(vec2 p) { return 34.0 * (fbm(p / 120.0, 3.0) - 0.5) + 10.0 * (fbm(p / 22.0, 4.0) - 0.5); }
+// How far out of the water a point is: below 0 is water.
+float shore(vec2 p) { vec2 s = river(p); return abs(s.y) - halfWidth(s) + bankNoise(p); }
+float sandWidth(vec2 p) { vec2 s = river(p); return s.y < 0.0 ? 26.0 + 120.0 * smoothstep(1700.0, 2250.0, s.x) * smoothstep(3000.0, 2500.0, s.x) + 40.0 * smoothstep(1900.0, 1300.0, s.x) : 10.0 + 12.0 * noise(vec2(s.x / 90.0, 0.0), 6.0); }
+// Tree tops: domes of two sizes; x is the height, y a number for the colour.
+vec2 trees(vec2 p) {
+  p += 9.0 * (vec2(fbm(p / 26.0, 41.0), fbm(p / 26.0, 47.0)) - 0.5);
+  vec3 a = spots(p / 66.0, 11.0, 0.85), b = spots(p / 40.0 + 7.3, 21.0, 0.9), c = spots(p / 25.0 + 3.1, 31.0, 0.9);
+  float ha = 1.0 - 1.9 * a.x * a.x + 0.18 * a.z, hb = 0.86 * (1.0 - 1.9 * b.x * b.x) + 0.16 * b.z, hc = 0.62 * (1.0 - 1.9 * c.x * c.x);
+  vec2 best = vec2(ha, a.z); if (hb > best.x) best = vec2(hb, b.z); if (hc > best.x) best = vec2(hc, c.z);
+  best.x += 0.26 * (fbmN(p / 10.0, 51.0, 3) - 0.5) + 0.07 * (noise(p / 3.4, 57.0) - 0.5);
+  return best;
+}
+float wood(vec2 p) { return smoothstep(4.0, 26.0, shore(p) - sandWidth(p) - 26.0 * (noise(p / 70.0, 61.0) - 0.1)); }
+float ground(vec2 p) { float w = wood(p); return w * max(0.0, trees(p).x) * 40.0; }
+vec3 land(vec2 p) {
+  float w = wood(p);
+  vec2 t = trees(p);
+  float e = 1.6, h = t.x * w;
+  vec2 g = vec2(trees(p + vec2(e, 0)).x * wood(p + vec2(e, 0)) - h, trees(p + vec2(0, e)).x * wood(p + vec2(0, e)) - h) / e * 24.0;
+  float light = sat(0.36 - 0.62 * dot(g, SUN) * 1.1);
+  vec3 dark = mix(hex(0x0f302d), hex(0x1a3f37), t.y), mid = mix(hex(0x3a7363), hex(0x74935c), smoothstep(0.45, 1.0, t.y));
+  mid = mix(mid, hex(0xc99a4c), smoothstep(0.955, 0.975, t.y) * 0.75);
+  vec3 leaf = mix(dark, mid, light) * (0.35 + 0.9 * sat(h));
+  leaf += hex(0xf4d493) * 0.13 * pow(light, 3.0) * sat(h);
+  // Sand, damp at the water's edge, with grass above it.
+  float s = shore(p);
+  vec3 sand = mix(hex(0xc79a66), hex(0xe9cfa0), sat(s / 60.0 + 0.3 * (fbm(p / 30.0, 71.0) - 0.4)));
+  sand *= 0.93 + 0.16 * noise(p / 2.6, 73.0);
+  sand = mix(hex(0x8a6a48), sand, smoothstep(0.0, 13.0, s));
+  float grass = smoothstep(-34.0, 6.0, s - sandWidth(p) + 30.0 * (fbm(p / 18.0, 75.0) - 0.5));
+  sand = mix(sand, mix(hex(0x5b7f47), hex(0x9aa257), noise(p / 5.0, 77.0)), 0.85 * grass);
+  // Shade thrown by the trees: is there a crown between here and the sun?
+  float shade = 0.0;
+  for (int i = 1; i <= 7; i++) { float d = float(i) * 6.5; shade = max(shade, smoothstep(0.0, 9.0, ground(p + SUN * d) - d * 0.62)); }
+  sand *= mix(vec3(1), vec3(0.33, 0.42, 0.55), shade * (1.0 - w));
+  return mix(sand, leaf, w);
+}
+vec3 water(vec2 p) {
+  vec2 s = river(p); float d = -shore(p);
+  float deep = smoothstep(0.0, 150.0, d + 26.0 * (fbm(p / 80.0, 81.0) - 0.5));
+  vec3 c = mix(hex(0xb9ad84), hex(0x7fb3ab), smoothstep(0.0, 0.13, deep));
+  c = mix(c, hex(0x4a94b4), smoothstep(0.08, 0.45, deep));
+  c = mix(c, hex(0x2f6fb4), smoothstep(0.35, 1.0, deep));
+  // Ripples lie across the current and are drawn out along the banks.
+  vec2 q = vec2(s.x, s.y);
+  float r = fbmN(q / vec2(26.0, 9.0) + 1.5 * fbm(q / 60.0, 83.0), 85.0, 4), r2 = fbmN((q + vec2(1.4, 2.0)) / vec2(26.0, 9.0) + 1.5 * fbm((q + vec2(1.4, 2.0)) / 60.0, 83.0), 85.0, 4);
+  float tilt = clamp((r2 - r) * 9.0, -1.0, 1.0);
+  c *= 1.0 + 0.17 * tilt * (0.35 + 0.65 * deep);
+  c += hex(0xdff0f6) * 0.10 * smoothstep(0.62, 1.0, tilt) * deep;
+  c = mix(c, hex(0x8fc0ea), 0.22 * smoothstep(0.42, 0.66, fbm(q / vec2(320.0, 46.0), 89.0)));
+  float shade = 0.0;
+  for (int i = 1; i <= 7; i++) { float k = float(i) * 6.5; shade = max(shade, smoothstep(0.0, 9.0, ground(p + SUN * k) - k * 0.62)); }
+  c *= mix(vec3(1), vec3(0.36, 0.46, 0.55), shade);
+  c += hex(0xf2f6ee) * 0.35 * smoothstep(2.6, 0.0, abs(d - 3.0)) * noise(p / 7.0, 91.0);
+  return c;
+}
+// One swimmer: a cap, two arms, a float on a cord and the wake behind.
+vec3 swimmer(vec3 c, vec2 p, vec2 at, float dir, float arm) {
+  vec2 q = turn(-dir) * (p - at);
+  float back = -q.x, w = back * 0.42;
+  float v = exp(-pow((abs(q.y) - w) / (2.2 + back * 0.05), 2.0)) * smoothstep(0.0, 14.0, back) * smoothstep(130.0, 20.0, back);
+  float churn = exp(-pow(q.y / (3.0 + back * 0.09), 2.0)) * smoothstep(6.0, 20.0, back) * smoothstep(74.0, 18.0, back) * noise(p / 4.0, 95.0);
+  c += hex(0xe8f6f8) * (0.13 * v + 0.5 * churn);
+  float body = seg(q, vec2(-22.0, 0.0), vec2(-5.0, 0.0)) - 4.0;
+  c = mix(c, hex(0x3a5560), 0.7 * smoothstep(1.0, -1.0, body));
+  float a = min(seg(q, vec2(-6.0, 4.0 * arm), vec2(12.0, 7.0 * arm)), seg(q, vec2(-6.0, -4.0 * arm), vec2(-17.0, -8.0 * arm))) - 1.6;
+  c = mix(c, hex(0xe3b690), smoothstep(0.8, -0.8, a));
+  float cap = length(q - vec2(2.0, 0.0)) - 5.6;
+  c = mix(c, hex(0xf2f0e8) * (0.82 + 0.4 * sat(dot(normalize(q - vec2(2.0, 0.0) + 0.01), turn(-dir) * SUN))), smoothstep(0.8, -0.8, cap));
+  float tow = seg(q, vec2(-46.0, 3.0), vec2(-38.0, 3.0)) - 5.4;
+  c = mix(c, hex(0xf0602f) * (0.95 + 0.35 * sat(dot(normalize(q - vec2(-42.0, 3.0) + 0.01), turn(-dir) * SUN))), smoothstep(0.8, -0.8, tow));
+  return c;
+}
+vec3 scene(vec2 p) {
+  float s = shore(p);
+  vec3 c = s > 0.0 ? land(p) : water(p);
+  if (s < 0.0) for (int i = 0; i < 7; i++) {
+    float k = float(i), a = 3.76 - k * 0.118 - 0.02 * cell(vec2(k, 1.0), 97.0), off = 40.0 * (cell(vec2(k, 2.0), 98.0) - 0.5) + (i > 3 ? -30.0 : 14.0);
+    float base = 640.0 + 46.0 * sin(a * 2.0 + 0.6) + 20.0 * sin(a * 5.0 + 1.0);
+    c = swimmer(c, p, C + (base + off) * vec2(cos(a), sin(a)), a - 1.5708, mod(k, 2.0) < 0.5 ? 1.0 : -1.0);
+  }
+  float far = length(p - R * 0.5) / R.x;
+  c = mix(c, c * hex(0xfff0d8) * 1.12, 0.6);
+  return c * (1.12 - 0.35 * far * far);
+}
+</script>
+<script>draw({ samples: 2, grain: 0.03 });</script>
+</body>

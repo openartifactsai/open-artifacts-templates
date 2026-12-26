@@ -1,0 +1,165 @@
+{
+  "slug": "slides-illustrated-story",
+  "uid": "c33749d0-e7eb-458b-a30c-b601ec08f616",
+  "name": "Illustrated story",
+  "title": "Illustrated story: slides with drawings made for your subject",
+  "version": "1.0.0",
+  "description": "A slide deck of flat colour fields, round bold type and one family of drawings standing in them. It begins with fourteen layouts and seventeen ink drawings. Works best with an image model, such as GPT Image or Nano Banana: one built into your agent's app, or a source you set up in Settings → Models. With one, the agent draws new ones for your subject in one consistent style: cut-outs on a transparent or matched background, and full background scenes. Without one, the drawings it comes with still make a finished deck. Every word and chart stays editable; present it, or export PDF, PowerPoint or HTML.",
+  "summary": "Give your notes or a document; get a friendly deck whose drawings are made for your subject and share one style.",
+  "artifactTitle": "Untitled illustrated deck",
+  "icon": {
+    "file": "icon.svg"
+  },
+  "skill": "SKILL.md",
+  "media": [
+    "image"
+  ],
+  "intents": [
+    "illustrated slides",
+    "illustrated story deck",
+    "slides with generated illustrations",
+    "storybook presentation",
+    "插画幻灯片",
+    "配图幻灯片",
+    "AI 画图做 PPT"
+  ],
+  "when": "The person wants a friendly deck carried by illustrations: a community project, a lesson, a team story, a product explained to newcomers, or asks for slides with generated drawings. Not for dense reports or a strict corporate look.",
+  "base": "slides",
+  "inputs": [
+    {
+      "id": "material",
+      "label": "What it is about",
+      "type": "source",
+      "required": true,
+      "placeholder": "Notes, a document, a web address or a file",
+      "help": "The words and the subjects of the drawings come from here."
+    },
+    {
+      "id": "length",
+      "label": "Slides",
+      "type": "select",
+      "options": [
+        "6",
+        "10",
+        "14"
+      ],
+      "help": "Auto picks by how much there is to tell."
+    },
+    {
+      "id": "drawings",
+      "label": "Drawings",
+      "type": "select",
+      "options": [
+        "Ink line",
+        "Paper cut-out",
+        "Clay models",
+        "Riso print"
+      ],
+      "help": "Auto is ink line, the style the deck comes with. The others need an image model, such as GPT Image or Nano Banana."
+    }
+  ],
+  "templates": [
+    {
+      "id": "story",
+      "name": "Tell it with drawings",
+      "prompt": "Make an illustrated deck{{#length}} of about {{length}} slides{{/length}} from {{material}}, with drawings made for its subject{{#drawings}} in this style: {{drawings}}{{/drawings}}."
+    },
+    {
+      "id": "explain",
+      "name": "Explain it to newcomers",
+      "prompt": "Make an illustrated deck{{#length}} of about {{length}} slides{{/length}} that explains {{material}} to someone who has never heard of it, one idea and one drawing to a slide{{#drawings}}, drawn in this style: {{drawings}}{{/drawings}}."
+    }
+  ],
+  "gallery": {
+    "title": "Slides with drawings made for your story",
+    "summary": "Bright fields, round type and one family of cut-out drawings, made for your subject by your app's image tool.",
+    "category": "presentations",
+    "tags": [
+      "slides",
+      "illustration",
+      "generated pictures",
+      "friendly"
+    ],
+    "preview": [
+      "preview/01.webp",
+      "preview/02.webp",
+      "preview/10.webp",
+      "preview/07.webp",
+      "preview/04.webp",
+      "preview/08.webp"
+    ],
+    "pages": [
+      "preview/01.webp",
+      "preview/02.webp",
+      "preview/03.webp",
+      "preview/04.webp",
+      "preview/05.webp",
+      "preview/06.webp",
+      "preview/07.webp",
+      "preview/08.webp",
+      "preview/09.webp",
+      "preview/10.webp",
+      "preview/11.webp",
+      "preview/12.webp",
+      "preview/13.webp",
+      "preview/14.webp"
+    ]
+  },
+  "author": {
+    "name": "Lummi, adapted by Open Artifacts",
+    "url": "https://www.figma.com/community/file/948565179355115547"
+  },
+  "license": "CC-BY-4.0",
+  "homepage": "https://github.com/openartifactsai/open-artifacts-templates/tree/main/types/slides-illustrated-story",
+  "engines": {
+    "openArtifacts": ">=1"
+  },
+  "i18n": {
+    "zh-CN": {
+      "name": "插画故事",
+      "title": "插画故事：为你的内容现画插图的幻灯片",
+      "description": "大色块、圆润的粗体字，加上一整套风格统一的插画。自带 14 种版式和 17 幅墨线插画。需要配合画图模型效果最好，比如 GPT Image 或 Nano Banana：可以是你所用应用自带的，也可以在“设置 → 模型”里配置。有了它，agent 会照同一种画风为你的内容画新插图：透明底或与页面同色底的单个物件，以及整页的背景场景。不能画图也没关系，自带的插画本身就能撑起一套完整的幻灯片。文字和图表都能直接改，可以放映，也能导出 PDF、PowerPoint 或 HTML。",
+      "summary": "给几条笔记或一份文档，得到一套亲切的幻灯片，插画按你的内容来画，画风统一。",
+      "artifactTitle": "未命名的插画幻灯片",
+      "gallery": {
+        "title": "为你的故事现画插图",
+        "summary": "明亮的色块、圆润的字，和一套由你的应用现画、画风统一的插画。",
+        "tags": [
+          "幻灯片",
+          "插画",
+          "AI 画图",
+          "亲切"
+        ]
+      },
+      "inputs": {
+        "material": {
+          "label": "讲什么",
+          "placeholder": "笔记、文档、网址或文件",
+          "help": "文字和插画的主题都来自这里。"
+        },
+        "length": {
+          "label": "页数",
+          "help": "默认按内容多少来定。"
+        },
+        "drawings": {
+          "label": "画风",
+          "help": "默认是自带的墨线风格。其他画风需要配合画图模型，比如 GPT Image 或 Nano Banana。",
+          "options": {
+            "Ink line": "墨线",
+            "Paper cut-out": "剪纸",
+            "Clay models": "黏土",
+            "Riso print": "孔版印刷"
+          }
+        }
+      },
+      "templates": {
+        "story": {
+          "name": "用插画讲一件事"
+        },
+        "explain": {
+          "name": "讲给第一次听说的人"
+        }
+      }
+    }
+  }
+}

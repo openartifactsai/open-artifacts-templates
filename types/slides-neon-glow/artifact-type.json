@@ -1,0 +1,150 @@
+{
+  "slug": "slides-neon-glow",
+  "uid": "5107a4c6-42ee-47e5-a320-0e5487f33079",
+  "name": "Neon glow",
+  "title": "Neon glow: a black launch deck with light in the corners",
+  "version": "1.0.0",
+  "description": "A slide deck for launching or pitching an app or a digital product: black, thin white Inter, sea-green and blue light bleeding in from the corners, and hairline cards in neon yellow, mint, violet and pink. It begins with sixteen layouts: an upright phone, a tilted phone, a laptop and a browser whose screens are real shapes and text you can edit, a wide picture, progress cards, a line chart, a results grid, two price cards and a month-by-month plan. Every word stays editable; present it, or export PDF, PowerPoint or HTML.",
+  "summary": "Give an app and its facts; get a black launch deck with device screens, neon figures, prices and a plan.",
+  "artifactTitle": "Untitled launch",
+  "icon": {
+    "file": "icon.svg"
+  },
+  "skill": "SKILL.md",
+  "media": [
+    "image"
+  ],
+  "intents": [
+    "neon glow deck",
+    "app launch slides",
+    "software pitch deck",
+    "product launch presentation",
+    "霓虹发布会幻灯片",
+    "App 发布 PPT",
+    "软件产品路演"
+  ],
+  "when": "The person wants to launch, demo or pitch an app, a piece of software or a digital device as slides with a dark, luminous look. Not for text-heavy reports, lessons or anything printed on paper.",
+  "base": "slides",
+  "inputs": [
+    {
+      "id": "material",
+      "label": "The product",
+      "type": "source",
+      "required": true,
+      "placeholder": "Notes, a product page, a document, a web address or a file",
+      "help": "What it does, for whom, what the numbers say, what it costs and when it comes."
+    },
+    {
+      "id": "screens",
+      "label": "Screens",
+      "type": "select",
+      "options": [
+        "Draw them from my notes",
+        "Use my screenshots",
+        "No device pictures"
+      ],
+      "help": "Screenshots go inside the phone, laptop and browser frames."
+    }
+  ],
+  "templates": [
+    {
+      "id": "launch",
+      "name": "A product launch",
+      "prompt": "Make a neon glow deck that launches the product in {{material}}: the promise, what it does, its screens, what the first users did, what it costs and when it opens.{{#screens}} Screens: {{screens}}.{{/screens}}"
+    },
+    {
+      "id": "pitch",
+      "name": "A software pitch",
+      "prompt": "Make a neon glow deck that pitches the software in {{material}} to an investor or a buyer: the problem, the product on its screens, growth, how it earns money, and the plan.{{#screens}} Screens: {{screens}}.{{/screens}}"
+    }
+  ],
+  "gallery": {
+    "title": "A launch that lights up the room",
+    "summary": "App launches and software pitches in black, with thin type, sea-coloured light and neon cards.",
+    "category": "presentations",
+    "tags": [
+      "slides",
+      "app launch",
+      "pitch",
+      "neon"
+    ],
+    "preview": [
+      "preview/01.webp",
+      "preview/05.webp",
+      "preview/07.webp",
+      "preview/08.webp",
+      "preview/11.webp",
+      "preview/14.webp"
+    ],
+    "pages": [
+      "preview/01.webp",
+      "preview/02.webp",
+      "preview/03.webp",
+      "preview/04.webp",
+      "preview/05.webp",
+      "preview/06.webp",
+      "preview/07.webp",
+      "preview/08.webp",
+      "preview/09.webp",
+      "preview/10.webp",
+      "preview/11.webp",
+      "preview/12.webp",
+      "preview/13.webp",
+      "preview/14.webp",
+      "preview/15.webp",
+      "preview/16.webp"
+    ]
+  },
+  "author": {
+    "name": "Deck Supply, adapted by Open Artifacts",
+    "url": "https://www.figma.com/community/file/1493642781820259943"
+  },
+  "license": "CC-BY-4.0",
+  "homepage": "https://github.com/openartifactsai/open-artifacts-templates/tree/main/types/slides-neon-glow",
+  "engines": {
+    "openArtifacts": ">=1"
+  },
+  "i18n": {
+    "zh-CN": {
+      "name": "霓虹微光",
+      "title": "霓虹微光：黑底上，光从四角漫进来的产品发布",
+      "description": "适合 App 发布、软件演示和产品路演的幻灯片：纯黑底、纤细的白字，海绿与蓝色的光从角落漫进来，再配上黄、薄荷、紫、粉四色细线卡片。自带 16 种版式：正面手机、倾斜手机、笔记本、浏览器（屏幕内容都是可以直接改的图形和文字）、通栏大图、进度卡片、折线图、成果拼图、两档价格、按月排期。文字都能直接改，可以放映，也能导出 PDF、PowerPoint 或 HTML。",
+      "summary": "说清产品和手头的数据，得到一套黑底发光的发布幻灯片，有设备界面、霓虹数字、价格和排期。",
+      "artifactTitle": "未命名的发布",
+      "gallery": {
+        "title": "一开场就发光的产品发布",
+        "summary": "App 发布和软件路演：纯黑底、细字体、海水色的光、霓虹细线卡片。",
+        "tags": [
+          "幻灯片",
+          "App 发布",
+          "路演",
+          "霓虹"
+        ]
+      },
+      "inputs": {
+        "material": {
+          "label": "产品资料",
+          "placeholder": "笔记、产品页、文档、网址或文件",
+          "help": "它做什么、给谁用、数据怎么说、多少钱、什么时候上线。"
+        },
+        "screens": {
+          "label": "界面",
+          "help": "截图会放进手机、笔记本和浏览器的外框里。",
+          "options": {
+            "Draw them from my notes": "按我的说明画出来",
+            "Use my screenshots": "用我的截图",
+            "No device pictures": "不放设备图"
+          }
+        }
+      },
+      "templates": {
+        "launch": {
+          "name": "一场产品发布"
+        },
+        "pitch": {
+          "name": "一次软件路演"
+        }
+      }
+    }
+  }
+}

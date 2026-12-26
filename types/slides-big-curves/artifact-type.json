@@ -1,0 +1,146 @@
+{
+  "slug": "slides-big-curves",
+  "uid": "f47180a1-032a-4fcd-a759-12631c856223",
+  "name": "Big curves",
+  "title": "Big curves: a deck carried by a few very large flat curves",
+  "version": "1.0.0",
+  "description": "A slide deck where the picture is a curve: waves, arches, leaves and hills in vermilion, deep green, sky blue and lilac that come in from the edge of an off-white slide, with large light capitals beside them. It begins with sixteen layouts: a cover, contents, a chapter, columns, circular pictures, figures, a timeline, two overlapping circles, a ring, columns to scale, a quote, a table and a close. Words, tables and charts stay editable; present it, or export PDF, PowerPoint or HTML. Adapted from a template made by Figma, whose licence for it is still being confirmed: get Figma's permission yourself before you use it.",
+  "summary": "Give your notes or a report; get a calm, bright deck of light capitals and very large flat curves.",
+  "artifactTitle": "Untitled curves deck",
+  "icon": {
+    "file": "icon.svg"
+  },
+  "skill": "SKILL.md",
+  "media": [
+    "image"
+  ],
+  "intents": [
+    "big curves deck",
+    "colourful geometric slides",
+    "season report slides",
+    "annual report deck",
+    "association or club presentation",
+    "曲线色块幻灯片",
+    "几何风格 PPT",
+    "年度报告幻灯片"
+  ],
+  "when": "The person wants a bright, spacious deck for a review, a season or yearly report, a cultural or community project or a talk, with short texts and a few figures. Not for dense text, or for a dark or strictly corporate look.",
+  "base": "slides",
+  "inputs": [
+    {
+      "id": "material",
+      "label": "What it is about",
+      "type": "source",
+      "required": true,
+      "placeholder": "Notes, a report, a web address or a file",
+      "help": "Every word and figure in the deck comes from here."
+    },
+    {
+      "id": "length",
+      "label": "Slides",
+      "type": "select",
+      "options": [
+        "6",
+        "10",
+        "14"
+      ],
+      "help": "Auto picks by how much there is to tell."
+    }
+  ],
+  "templates": [
+    {
+      "id": "report",
+      "name": "A season or a year, looked back on",
+      "prompt": "Make a big curves deck{{#length}} of about {{length}} slides{{/length}} from {{material}}: what happened in order, the figures that matter, what it cost and what comes next."
+    },
+    {
+      "id": "talk",
+      "name": "A talk about one subject",
+      "prompt": "Make a big curves deck{{#length}} of about {{length}} slides{{/length}} for a talk about {{material}}, one idea to a slide, with round pictures where a picture helps."
+    }
+  ],
+  "gallery": {
+    "title": "Let a very large curve carry the slide",
+    "summary": "Vermilion, green, blue and lilac curves, light capitals and round pictures: sixteen layouts for a report or a talk.",
+    "category": "presentations",
+    "tags": [
+      "slides",
+      "geometric",
+      "colourful",
+      "report"
+    ],
+    "preview": [
+      "preview/01.webp",
+      "preview/03.webp",
+      "preview/06.webp",
+      "preview/07.webp",
+      "preview/13.webp",
+      "preview/11.webp"
+    ],
+    "pages": [
+      "preview/01.webp",
+      "preview/02.webp",
+      "preview/03.webp",
+      "preview/04.webp",
+      "preview/05.webp",
+      "preview/06.webp",
+      "preview/07.webp",
+      "preview/08.webp",
+      "preview/09.webp",
+      "preview/10.webp",
+      "preview/11.webp",
+      "preview/12.webp",
+      "preview/13.webp",
+      "preview/14.webp",
+      "preview/15.webp",
+      "preview/16.webp"
+    ]
+  },
+  "author": {
+    "name": "Figma, adapted by Open Artifacts",
+    "url": "https://www.figma.com/community/file/1580380815063014407"
+  },
+  "license": "CC-BY-4.0 per Figma Help Center; confirmation pending",
+  "homepage": "https://github.com/openartifactsai/open-artifacts-templates/tree/main/types/slides-big-curves",
+  "engines": {
+    "openArtifacts": ">=1"
+  },
+  "i18n": {
+    "zh-CN": {
+      "name": "大曲线",
+      "title": "大曲线：靠几道巨大色块曲线撑起画面的幻灯片",
+      "description": "画面的主角是曲线：朱红、深绿、天蓝和淡紫的波浪、拱形、叶片和山丘，从灰白页面的边缘伸进来，旁边是又大又细的大写标题。自带 16 种版式：封面、目录、章节页、三栏、圆形图片、数字、时间线、两圆相交、环形图、柱状图、引语、表格和收尾。文字、表格和图表都能直接改，可以放映，也能导出 PDF、PowerPoint 或 HTML。改编自 Figma 官方模板，授权还在确认中：使用前请自行向 Figma 官方获取授权。",
+      "summary": "给几条笔记或一份报告，得到一套疏朗明快、靠大曲线说话的幻灯片。",
+      "artifactTitle": "未命名的曲线幻灯片",
+      "gallery": {
+        "title": "让一道大曲线撑起整页",
+        "summary": "朱红、深绿、天蓝、淡紫的大色块，配细体大字和圆形图片，16 种版式，适合做报告和演讲。",
+        "tags": [
+          "幻灯片",
+          "几何",
+          "明快",
+          "报告"
+        ]
+      },
+      "inputs": {
+        "material": {
+          "label": "讲什么",
+          "placeholder": "笔记、报告、网址或文件",
+          "help": "幻灯片里的文字和数字都来自这里。"
+        },
+        "length": {
+          "label": "页数",
+          "help": "默认按内容多少来定。"
+        }
+      },
+      "templates": {
+        "report": {
+          "name": "回顾一季或一年"
+        },
+        "talk": {
+          "name": "围绕一个主题的演讲"
+        }
+      }
+    }
+  }
+}

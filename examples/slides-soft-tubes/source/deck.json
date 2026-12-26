@@ -1,0 +1,20 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-12-26T00:00:00Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "[[Untitled soft tubes deck::The quiet hour, a year of sleep research]]",
+  "order": ["cover", "contents", "idea", "question", "study", "steps", "section", "number", "chart", "figures", "quote", "table", "plan", "team", "close"],
+  "cover": "cover",
+  "sections": {
+    "open": { "description": "[[What this is about::What we asked, and why]]", "start": "cover" },
+    "work": { "description": "[[What was done::How the study ran]]", "start": "study" },
+    "found": { "description": "[[What came of it::What changed for the sleepers]]", "start": "section" },
+    "next": { "description": "[[What happens next::Dates, people and an invitation]]", "start": "plan" }
+  },
+  "faces": {
+    "manrope": { "family": "Manrope", "href": "https://fonts.googleapis.com/css2?family=Manrope:wght@300..700&display=swap" }
+  },
+  "designSystems": [],
+  "previews": ["cover", "idea", "number", "quote", "plan", "study"]
+}

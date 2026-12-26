@@ -1,0 +1,20 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-12-26T00:00:00Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "[[Untitled ink deck::The Salt Road]]",
+  "order": ["cover", "contents", "chapter", "statement", "timeline", "route", "figure", "table", "picture", "scroll", "landscape", "studies", "chart", "band", "quote", "close"],
+  "cover": "cover",
+  "sections": {
+    "open": { "description": "[[How the deck opens::The road and where it goes]]", "start": "cover" },
+    "body": { "description": "[[The middle of the story::Seven days, inn to inn]]", "start": "figure" },
+    "end": { "description": "[[What to do now::When to come, and when not to]]", "start": "chart" }
+  },
+  "faces": {
+    "shippori-mincho": { "family": "Shippori Mincho", "href": "https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&display=swap" },
+    "zen-kaku-gothic-new": { "family": "Zen Kaku Gothic New", "href": "https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" }
+  },
+  "designSystems": [],
+  "previews": ["cover", "chapter", "figure", "landscape", "route", "studies"]
+}

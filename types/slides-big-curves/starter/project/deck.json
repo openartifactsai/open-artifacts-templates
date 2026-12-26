@@ -1,0 +1,55 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-26T00:00:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "Untitled curves deck",
+  "order": [
+    "cover",
+    "contents",
+    "about",
+    "chapter",
+    "three",
+    "picture",
+    "figures",
+    "timeline",
+    "pair",
+    "bars",
+    "overlap",
+    "shares",
+    "quote",
+    "totals",
+    "table",
+    "close"
+  ],
+  "cover": "cover",
+  "sections": {
+    "open": {
+      "description": "What this deck is about",
+      "start": "cover"
+    },
+    "body": {
+      "description": "The main part",
+      "start": "chapter"
+    },
+    "end": {
+      "description": "What follows",
+      "start": "totals"
+    }
+  },
+  "faces": {
+    "host-grotesk": {
+      "family": "Host Grotesk",
+      "href": "https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&display=swap"
+    }
+  },
+  "designSystems": []
+}

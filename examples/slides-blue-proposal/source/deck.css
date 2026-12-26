@@ -1,0 +1,97 @@
+/* Blue proposal: one bright blue, a pale blue and white; discs half behind frosted glass, plain words, a lot of air.
+   Design adapted from "Bluey - Business/Company Proposal Presentation" by Marvis
+   (https://www.figma.com/community/file/1388060716423634971), CC BY 4.0: rebuilt as HTML, with new layouts, words and pictures. */
+:root {
+  --blue: #3592f8;
+  --deep: #1263cf; /* blue for small words on white */
+  --pale: #c3e1fe;
+  --mist: #d9ebfe;
+  --grey: #f4f6f9;
+  --ink: #0b1a30;
+  --edge: 144px;
+}
+section { background: #ffffff; color: var(--ink); font-family: 'DM Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; font-size: 28px; line-height: 1.45; counter-increment: page; }
+section.blue-page { background: var(--blue); }
+section.grey { background: var(--grey); }
+section.mist { background: #eaf4ff; }
+h1, h2, h3 { font-family: Inter, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; font-weight: 600; letter-spacing: -0.035em; }
+.blue-page h2 { color: #ffffff; }
+p { font-size: 28px; }
+.pin, .pic { position: absolute; }
+.pic { object-fit: cover; }
+.face { object-fit: cover; border-radius: 50%; }
+.blue { color: var(--deep); }
+
+/* The head of every slide: who speaks at the left, the page at the right */
+.who { position: absolute; left: var(--edge); top: 84px; width: 800px; font-size: 26px; line-height: 34px; font-weight: 500; }
+.page { position: absolute; right: var(--edge); top: 84px; width: 120px; font-size: 26px; line-height: 34px; font-weight: 500; text-align: right; }
+.page::after { content: counter(page); }
+.credit { left: var(--edge); bottom: 60px; width: 1632px; font-size: 24px; line-height: 32px; }
+.credit a { color: var(--ink); }
+
+.title { font-size: 72px; line-height: 1.12; }
+.big { font-size: 112px; line-height: 1.06; }
+h3 { font-size: 40px; line-height: 1.2; letter-spacing: -0.025em; }
+.fig { font-family: Inter, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; font-weight: 600; line-height: 1; letter-spacing: -0.045em; white-space: nowrap; }
+
+/* Glass: legible without the blur, softer with it */
+.glass { box-sizing: border-box; padding: 34px 40px; background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(20px); }
+.frost { background: rgba(195, 225, 254, 0.78); backdrop-filter: blur(20px); }
+
+/* Contents */
+.four { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 130px; }
+.item { display: flex; flex-direction: column; gap: 12px; }
+.no { width: 88px; height: 88px; border-radius: 50%; background: var(--pale); display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+.no h3 { font-size: 38px; }
+.item p { font-size: 30px; }
+
+/* Number cards, from solid to outline */
+.num { box-sizing: border-box; padding: 0 36px 40px; display: flex; flex-direction: column; justify-content: end; gap: 20px; overflow: hidden; }
+.num .fig { font-size: 104px; }
+.num p { line-height: 1.36; }
+.num.white { background: #ffffff; border: 3px solid #ffffff; }
+.num.pale { background: var(--pale); border: 3px solid var(--pale); }
+.num.line { border: 3px solid #ffffff; }
+.num.last { border: 3px solid #a5d0fd; }
+.num.line .fig, .num.last .fig { color: #ffffff; }
+
+/* Timeline: a blue rule beside each year */
+.year { box-sizing: border-box; padding: 0 40px 0 44px; border-left: 5px solid var(--blue); }
+.year h3 { font-size: 56px; line-height: 1; }
+.year ol { margin-top: 44px; padding: 0 0 0 36px; display: flex; flex-direction: column; gap: 26px; }
+.year li { font-size: 32px; line-height: 1.3; }
+/* The disc under each year fills up as the pool does */
+.fill { box-sizing: border-box; width: 148px; height: 148px; margin-top: 62px; border: 5px solid var(--blue); }
+.f1 { background: linear-gradient(0deg, #3592f8 50%, #ffffff 50%); }
+.f2 { background: var(--blue); }
+
+.money { font-size: 28px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.money th, .money td { padding: 12px 0; border: none; border-bottom: 2px solid var(--pale); text-align: left; vertical-align: middle; font-weight: 400; }
+.money th { font-size: 24px; color: #4c5b70; border-bottom: 4px solid var(--blue); }
+.money .r { text-align: right; }
+.money tr:last-child td { border-bottom: none; }
+
+.sum { border-radius: 50%; background: var(--blue); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; color: #ffffff; }
+.sum .fig { font-size: 132px; }
+.sum h3 { font-size: 44px; font-weight: 500; }
+
+/* The quote's card: three soft corners and a sharp one, where the voice comes from */
+.say { box-sizing: border-box; padding: 0 88px; background: #ffffff; border-radius: 96px 96px 96px 0; display: flex; align-items: center; }
+.say h2 { font-size: 58px; line-height: 1.28; letter-spacing: -0.03em; color: var(--ink); }
+
+.mark { font-size: 28px; line-height: 36px; }
+
+/* Three asks, from solid to outline */
+.ring { box-sizing: border-box; border-radius: 50%; padding: 0 84px; display: flex; flex-direction: column; justify-content: center; gap: 14px; text-align: center; }
+.ring h3 { font-size: 56px; }
+.r1 { background: var(--blue); }
+.r1 h3 { color: #ffffff; }
+.r2 { background: rgba(195, 225, 254, 0.88); }
+.r3 { border: 4px solid var(--blue); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .pic, .face { animation: appear 500ms ease-out both; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(40px); } }
+@keyframes appear { from { opacity: 0; } }

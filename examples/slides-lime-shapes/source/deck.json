@@ -1,0 +1,20 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-12-26T00:00:00Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "[[Untitled talk::Turn left at the tuba]]",
+  "order": ["cover", "speaker", "agenda", "question", "chart", "gauge", "chapter", "points", "contrast", "exercise", "ideas", "steps", "table", "quote", "takeaways", "thanks"],
+  "cover": "cover",
+  "sections": {
+    "open": { "description": "[[What the talk is about, who gives it and how the time is spent::The evening, who leads it and how the time is spent]]", "start": "cover" },
+    "problem": { "description": "[[The problem, with its figures::Where visitors lose their way]]", "start": "question" },
+    "practice": { "description": "[[What to do about it, tried out in the room::Sentences people can follow, tried out in the room]]", "start": "chapter" },
+    "after": { "description": "[[What came of it, and what to remember::What the new words did, and what to remember]]", "start": "table" }
+  },
+  "faces": {
+    "dm-sans": { "family": "DM Sans", "href": "https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap" }
+  },
+  "designSystems": [],
+  "previews": ["cover", "chapter", "points", "gauge", "contrast", "exercise"]
+}

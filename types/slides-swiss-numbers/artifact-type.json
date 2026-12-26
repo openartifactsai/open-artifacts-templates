@@ -1,0 +1,140 @@
+{
+  "slug": "slides-swiss-numbers",
+  "uid": "45eb8c98-4924-4533-85ef-92402ef95941",
+  "name": "Swiss numbers",
+  "title": "Swiss numbers: a data deck where the figure is the picture",
+  "version": "1.0.0",
+  "description": "A slide deck for results, reviews and survey findings in a Swiss poster style: near-white paper, black Inter, one red, and figures so large that they are the picture. It begins with fourteen layouts (one hero figure, pairs, a split, bars, columns, circles, a ledger, a close) and says which to use when. Bars, columns and circles are drawn to scale from the figures. Every word stays editable; present it, or export PDF, PowerPoint or HTML.",
+  "summary": "Give a report, a spreadsheet or your notes; get a deck of a few giant figures in black and red, drawn to scale.",
+  "artifactTitle": "Untitled numbers deck",
+  "icon": {
+    "file": "icon.svg"
+  },
+  "skill": "SKILL.md",
+  "intents": [
+    "swiss numbers deck",
+    "big number slides",
+    "data story slides",
+    "annual review in numbers",
+    "大数字幻灯片",
+    "数据故事幻灯片",
+    "年度数据汇报"
+  ],
+  "when": "The person wants slides that tell a story with a few big figures: an annual review, results, survey findings, a year in numbers. Not for a plan or a pitch that is mostly words.",
+  "base": "slides",
+  "inputs": [
+    {
+      "id": "material",
+      "label": "Your figures",
+      "type": "source",
+      "required": true,
+      "placeholder": "A report, a table, notes, a web address or a file",
+      "help": "Every figure in the deck comes from here."
+    },
+    {
+      "id": "length",
+      "label": "Slides",
+      "type": "select",
+      "options": [
+        "6",
+        "9",
+        "12"
+      ],
+      "help": "Auto picks by how many figures are worth showing."
+    }
+  ],
+  "templates": [
+    {
+      "id": "story",
+      "name": "A data story in a few big figures",
+      "prompt": "Make a Swiss numbers deck{{#length}} of about {{length}} slides{{/length}} from {{material}}: one figure to remember, the few that explain it, and the decision they ask for."
+    },
+    {
+      "id": "review",
+      "name": "A year in numbers",
+      "prompt": "Make a year-in-numbers deck{{#length}} of about {{length}} slides{{/length}} from {{material}}: what grew, what fell, what it cost and what comes next, one idea to a slide."
+    }
+  ],
+  "gallery": {
+    "title": "Let one giant figure do the talking",
+    "summary": "Results and reviews as Swiss posters: black figures, one red, fourteen layouts drawn to scale.",
+    "category": "presentations",
+    "tags": [
+      "slides",
+      "data",
+      "minimal",
+      "annual review"
+    ],
+    "preview": [
+      "preview/01.webp",
+      "preview/04.webp",
+      "preview/09.webp",
+      "preview/03.webp",
+      "preview/11.webp",
+      "preview/05.webp"
+    ],
+    "pages": [
+      "preview/01.webp",
+      "preview/02.webp",
+      "preview/03.webp",
+      "preview/04.webp",
+      "preview/05.webp",
+      "preview/06.webp",
+      "preview/07.webp",
+      "preview/08.webp",
+      "preview/09.webp",
+      "preview/10.webp",
+      "preview/11.webp",
+      "preview/12.webp",
+      "preview/13.webp",
+      "preview/14.webp"
+    ]
+  },
+  "author": {
+    "name": "Deck Supply, adapted by Open Artifacts",
+    "url": "https://www.figma.com/community/file/1493538201810733534"
+  },
+  "license": "CC-BY-4.0",
+  "homepage": "https://github.com/openartifactsai/open-artifacts-templates/tree/main/types/slides-swiss-numbers",
+  "engines": {
+    "openArtifacts": ">=1"
+  },
+  "i18n": {
+    "zh-CN": {
+      "name": "瑞士大数字",
+      "title": "瑞士大数字：让数字自己当画面的数据幻灯片",
+      "description": "用瑞士海报的风格做业绩、年度回顾和调研结果：近白的底、黑色 Inter、只用一种红，数字大到自己就是画面。自带 14 种版式（单个大数、成对、一分为二、横条、立柱、圆、账本、收尾），并说明什么时候用哪一种；横条、立柱和圆都按数值比例画。文字都能直接改，可以放映，也能导出 PDF、PowerPoint 或 HTML。",
+      "summary": "给一份报告、一张表或几条笔记，得到一套黑红两色、按比例画的大数字幻灯片。",
+      "artifactTitle": "未命名的数据幻灯片",
+      "gallery": {
+        "title": "让一个大数字替你说话",
+        "summary": "把业绩和年度回顾做成瑞士海报：黑色大数字、一种红、14 种按比例画的版式。",
+        "tags": [
+          "幻灯片",
+          "数据",
+          "极简",
+          "年度回顾"
+        ]
+      },
+      "inputs": {
+        "material": {
+          "label": "你的数据",
+          "placeholder": "报告、表格、笔记、网址或文件",
+          "help": "幻灯片里的每个数字都来自这里。"
+        },
+        "length": {
+          "label": "页数",
+          "help": "默认按值得展示的数字多少来定。"
+        }
+      },
+      "templates": {
+        "story": {
+          "name": "用几个大数字讲一个故事"
+        },
+        "review": {
+          "name": "年度数字回顾"
+        }
+      }
+    }
+  }
+}

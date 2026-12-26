@@ -67,6 +67,7 @@ jobs:
           node platform/artifact-types/design/scripts/cli.mjs check examples/architecture-diagram/design
           node platform/artifact-types/motion/scripts/cli.mjs check examples/explainer-video/headphones
           node platform/artifact-types/motion/scripts/cli.mjs check examples/explainer-video/window
+          for deck in examples/slides-*/deck; do node platform/artifact-types/slides/scripts/cli.mjs check "$deck"; done
 
       - name: See whether it reads templates
         id: reads

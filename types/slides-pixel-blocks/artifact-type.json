@@ -1,0 +1,153 @@
+{
+  "slug": "slides-pixel-blocks",
+  "uid": "4ed57c88-d1a3-4370-8ff5-ef46f82b0ff5",
+  "name": "Pixel blocks",
+  "title": "Pixel blocks: a deck of large squares that step in from the edges",
+  "version": "1.0.0",
+  "description": "A slide deck built on one grid of large squares: orange, aqua and amber blocks step in from the corners of a warm paper slide, with bold narrow headings, monospace figures and dotted rules. It begins with fifteen layouts: a cover, contents, a chapter, a day by the hour, columns, a picture with a stepped outline, a claim, columns made of squares, large figures, a staircase of numbers, a chart, a wide picture, a table and a close. Words, tables and charts stay editable; present it, or export PDF, PowerPoint or HTML. Adapted from a template made by Figma, whose licence for it is still being confirmed: get Figma's permission yourself before you use it.",
+  "summary": "Give your notes or a plan; get a playful, strict deck of large squares in orange, aqua and amber.",
+  "artifactTitle": "Untitled pixel deck",
+  "icon": {
+    "file": "icon.svg"
+  },
+  "skill": "SKILL.md",
+  "media": [
+    "image"
+  ],
+  "intents": [
+    "pixel blocks deck",
+    "pixel style slides",
+    "retro game presentation",
+    "open data report slides",
+    "event or festival deck",
+    "像素风幻灯片",
+    "色块网格 PPT",
+    "复古游戏风格演示文稿"
+  ],
+  "when": "The person wants a playful but orderly deck for an event, a product, a museum, a game or a technology project, with short titles and clear figures. Not for long text, solemn subjects, or a quiet monochrome look.",
+  "base": "slides",
+  "inputs": [
+    {
+      "id": "material",
+      "label": "What it is about",
+      "type": "source",
+      "required": true,
+      "placeholder": "Notes, a plan, a web address or a file",
+      "help": "Every word and figure in the deck comes from here."
+    },
+    {
+      "id": "length",
+      "label": "Slides",
+      "type": "select",
+      "options": [
+        "6",
+        "10",
+        "14"
+      ],
+      "help": "Auto picks by how much there is to tell."
+    }
+  ],
+  "templates": [
+    {
+      "id": "plan",
+      "name": "A plan and what it asks for",
+      "prompt": "Make a pixel blocks deck{{#length}} of about {{length}} slides{{/length}} from {{material}}: what it is, where it stands in figures, what happens when, what it costs and what we ask for."
+    },
+    {
+      "id": "numbers",
+      "name": "A year in figures",
+      "prompt": "Make a pixel blocks deck{{#length}} of about {{length}} slides{{/length}} that shows the figures in {{material}}: one measure built out of squares, one that climbs, three to remember and what they mean."
+    },
+    {
+      "id": "event",
+      "name": "An event and its programme",
+      "prompt": "Make a pixel blocks deck{{#length}} of about {{length}} slides{{/length}} that presents the event in {{material}}: what it is, the day by the hour, who takes part and how to join."
+    }
+  ],
+  "gallery": {
+    "title": "Build the deck out of large squares",
+    "summary": "Orange, aqua and amber blocks on one strict grid, narrow bold headings and monospace figures: fifteen layouts.",
+    "category": "presentations",
+    "tags": [
+      "slides",
+      "pixel",
+      "playful",
+      "grid"
+    ],
+    "preview": [
+      "preview/01.webp",
+      "preview/04.webp",
+      "preview/07.webp",
+      "preview/09.webp",
+      "preview/13.webp",
+      "preview/08.webp"
+    ],
+    "pages": [
+      "preview/01.webp",
+      "preview/02.webp",
+      "preview/03.webp",
+      "preview/04.webp",
+      "preview/05.webp",
+      "preview/06.webp",
+      "preview/07.webp",
+      "preview/08.webp",
+      "preview/09.webp",
+      "preview/10.webp",
+      "preview/11.webp",
+      "preview/12.webp",
+      "preview/13.webp",
+      "preview/14.webp",
+      "preview/15.webp"
+    ]
+  },
+  "author": {
+    "name": "Figma, adapted by Open Artifacts",
+    "url": "https://www.figma.com/community/file/1574948435881517952"
+  },
+  "license": "CC-BY-4.0 per Figma Help Center; confirmation pending",
+  "homepage": "https://github.com/openartifactsai/open-artifacts-templates/tree/main/types/slides-pixel-blocks",
+  "engines": {
+    "openArtifacts": ">=1"
+  },
+  "i18n": {
+    "zh-CN": {
+      "name": "像素方块",
+      "title": "像素方块：大方格从页边一级级走进来的幻灯片",
+      "description": "整套画面建在同一张大方格上：橙色、水蓝和琥珀色的方块从暖白页面的四角一级级走进来，配窄体粗标题、等宽数字和点线。自带 15 种版式：封面、目录、章节页、一天的时刻表、三栏、阶梯轮廓的图片、一句主张、用方格堆成的柱图、大数字、台阶式增长、图表、宽幅图片、表格和收尾。文字、表格和图表都能直接改，可以放映，也能导出 PDF、PowerPoint 或 HTML。改编自 Figma 官方模板，授权还在确认中：使用前请自行向 Figma 官方获取授权。",
+      "summary": "给几条笔记或一份计划，得到一套好玩又规整的大方格幻灯片。",
+      "artifactTitle": "未命名的像素幻灯片",
+      "gallery": {
+        "title": "用大方格搭一套幻灯片",
+        "summary": "橙、水蓝、琥珀三色方块严格落在同一张网格上，配窄体粗标题和等宽数字，共 15 种版式。",
+        "tags": [
+          "幻灯片",
+          "像素",
+          "活泼",
+          "网格"
+        ]
+      },
+      "inputs": {
+        "material": {
+          "label": "讲什么",
+          "placeholder": "笔记、计划、网址或文件",
+          "help": "幻灯片里的文字和数字都来自这里。"
+        },
+        "length": {
+          "label": "页数",
+          "help": "默认按内容多少来定。"
+        }
+      },
+      "templates": {
+        "plan": {
+          "name": "一份计划和它的请求"
+        },
+        "numbers": {
+          "name": "用数字讲一年"
+        },
+        "event": {
+          "name": "一场活动和它的日程"
+        }
+      }
+    }
+  }
+}

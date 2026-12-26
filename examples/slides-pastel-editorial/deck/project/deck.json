@@ -1,0 +1,59 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-26T00:00:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "Slow Melt: our year in scoops",
+  "order": [
+    "cover",
+    "agenda",
+    "part-one",
+    "short-version",
+    "new",
+    "part-two",
+    "ranking",
+    "rules",
+    "quote",
+    "part-three",
+    "growth",
+    "split",
+    "season",
+    "team",
+    "next",
+    "close"
+  ],
+  "cover": "cover",
+  "sections": {
+    "year": {
+      "description": "What happened in the year",
+      "start": "cover"
+    },
+    "flavours": {
+      "description": "What was made, and how it sold",
+      "start": "part-two"
+    },
+    "money": {
+      "description": "What came in and where it went",
+      "start": "part-three"
+    },
+    "people": {
+      "description": "Who does it, and what is next",
+      "start": "team"
+    }
+  },
+  "faces": {
+    "urbanist": {
+      "family": "Urbanist",
+      "href": "https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

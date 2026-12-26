@@ -1,0 +1,113 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>A wall of windows at night, an arcade machine glowing behind most of them</title>
+<body data-w="1280" data-h="1120" style="margin:0;background:#111">
+<script src="gl.js"></script>
+<script type="x-shader" id="art">
+const float W = 160.0;                       // one window is one block of the slide
+vec3 lampColor(float k) { return k < 0.55 ? hex(0xffd9a0) : (k < 0.8 ? hex(0xf7b766) : hex(0xe9f1ee)); }
+vec3 screenColor(float k) { return k < 0.36 ? hex(0x6ff6f6) : (k < 0.68 ? hex(0xf38d4b) : hex(0xf8bd51)); }
+// A small picture on a screen: 14 by 12 squares of a game.
+vec3 game(vec2 q, float id, vec3 tint) {
+  vec2 g = floor(q * vec2(14.0, 12.0));
+  float kind = floor(cell(vec2(id, 5.0), 11.0) * 4.0), on = 0.0;
+  if (kind < 1.0) on = step(0.52, cell(g, 13.0 + id)) * step(g.y, 5.0) * step(0.5, mod(g.y, 2.0)) + step(abs(g.x - 6.0), 1.0) * step(9.5, g.y);
+  else if (kind < 2.0) on = step(abs(g.x - 6.5), 5.0 - abs(mod(g.y, 6.0) - 2.5)) * step(0.5, mod(g.y + g.x, 2.0));
+  else if (kind < 3.0) on = step(g.y, 11.0) * step(11.0 - floor(cell(vec2(g.x, id), 17.0) * 8.0), g.y);
+  else on = step(abs(length(g - vec2(6.5, 5.0)) - 3.6), 0.8) + step(10.5, g.y);
+  return mix(tint * 0.10, tint * 1.5, sat(on));
+}
+// One machine: cabinet, lit sign, screen, panel. `at` is the middle of its foot, `s` its scale.
+vec3 machine(vec3 c, vec2 p, vec2 at, float s, float id, float power) {
+  vec2 q = (p - at) / s;
+  vec3 tint = screenColor(cell(vec2(id, 2.0), 7.0));
+  // Light it throws on the wall and the floor.
+  c += tint * power * 0.42 * exp(-length((q - vec2(0.0, -62.0)) / vec2(46.0, 52.0)));
+  float body = max(abs(q.x) - 25.0, max(q.y, -106.0 - q.y));
+  float side = max(abs(q.x) - 25.0 - 3.0 * smoothstep(-60.0, -34.0, q.y), max(q.y, -106.0 - q.y));
+  c = mix(c, hex(0x17181a) * (0.6 + 1.1 * smoothstep(26.0, -26.0, q.x)), smoothstep(0.7, -0.7, side));
+  if (body < 0.0) {
+    float sign = box(q, vec2(0.0, -97.0), vec2(22.0, 6.5));
+    vec3 sc = mix(tint, vec3(1), 0.35) * (0.6 + 0.8 * step(0.45, cell(vec2(floor((q.x + 30.0) / 3.2), id), 19.0)));
+    c = mix(c, sc * power * 1.3, smoothstep(0.8, -0.8, sign));
+    vec2 u = (q - vec2(-18.0, -84.0)) / vec2(36.0, 30.0);
+    if (u.x > 0.0 && u.x < 1.0 && u.y > 0.0 && u.y < 1.0) c = game(u, id, tint) * power * (1.05 - 0.6 * length(u - 0.5));
+    float panel = box(q, vec2(0.0, -45.0), vec2(25.0, 4.0));
+    c = mix(c, hex(0x54555a) * (0.6 + power), smoothstep(0.8, -0.8, panel));
+    c = mix(c, hex(0xf38d4b), step(length(q - vec2(-9.0, -46.0)), 2.0) * 0.9);
+    c = mix(c, hex(0xf5f4ef), step(length(q - vec2(8.0, -46.0)), 1.7) * 0.8);
+    c = mix(c, hex(0x2e2f33), smoothstep(0.7, -0.7, box(q, vec2(0.0, -20.0), vec2(9.0, 8.0))) * 0.9);
+  }
+  return c;
+}
+vec3 person(vec3 c, vec2 p, vec2 at, float s) {
+  vec2 q = (p - at) / s;
+  float d = length(q - vec2(0.0, -79.0)) - 8.0;
+  d = min(d, seg(q, vec2(0.0, -58.0), vec2(0.0, -40.0)) - 11.0);
+  d = min(d, seg(q, vec2(-4.0, -36.0), vec2(-6.0, 0.0)) - 5.0);
+  d = min(d, seg(q, vec2(5.0, -36.0), vec2(6.0, 0.0)) - 5.0);
+  d = min(d, seg(q, vec2(8.0, -60.0), vec2(20.0, -47.0)) - 3.4);
+  return mix(c, hex(0x0a0a0b), smoothstep(1.4, -1.4, d));
+}
+vec3 room(vec2 p, vec2 i, float id) {
+  float mood = cell(i, 23.0);
+  vec3 lamp = lampColor(cell(i, 25.0));
+  float lit = mood < 0.16 ? 0.02 : (mood < 0.44 ? 0.16 : (mood < 0.62 ? 0.42 : 0.95));
+  float deep = 0.35 + 0.65 * p.y / 160.0;
+  vec3 wall = lamp * lit * mix(0.80, 0.22, deep);
+  wall *= 0.86 + 0.2 * fbm(p / 40.0 + id, 27.0);
+  vec2 at = vec2(80.0 + 34.0 * (cell(i, 29.0) - 0.5), 22.0 + 10.0 * cell(i, 31.0));
+  wall += lamp * lit * 1.1 * exp(-length((p - at) / vec2(40.0, 34.0)));
+  float floorY = 141.0;
+  vec3 c = p.y > floorY ? wall * 0.55 + hex(0x1a1410) * lit : wall;
+  // Shelves of spare parts in some rooms.
+  if (mood > 0.62 && cell(i, 33.0) < 0.42) for (int k = 0; k < 3; k++) {
+    float y = 52.0 + 27.0 * float(k); float n = floor(p.x / 9.0);
+    float hi = 6.0 + 14.0 * cell(vec2(n + 40.0 * float(k), id), 35.0);
+    if (p.y < y && p.y > y - hi && cell(vec2(n, id + float(k)), 37.0) > 0.22) c = lamp * lit * (0.06 + 0.24 * cell(vec2(n, id), 39.0));
+    c = mix(c, hex(0x0d0c0b), smoothstep(1.6, 0.6, abs(p.y - y)));
+  }
+  float power = mood < 0.10 ? 0.0 : (mood < 0.62 ? 1.0 : 0.85);
+  float count = cell(i, 41.0);
+  if (mood >= 0.10 && !(mood > 0.62 && cell(i, 33.0) < 0.20)) {
+    if (count < 0.45) c = machine(c, p, vec2(58.0 + 44.0 * cell(i, 43.0), 149.0), 1.14, id, power);
+    else { c = machine(c, p, vec2(44.0, 149.0), 1.06, id, power); c = machine(c, p, vec2(114.0, 149.0), 1.06, id + 0.5 + 40.0, power); }
+  }
+  if (cell(i, 45.0) > 0.70 && mood > 0.2) c = person(c, p, vec2(count < 0.45 ? 34.0 + 92.0 * step(0.5, cell(i, 47.0)) : 80.0, 152.0), 1.16);
+  // The lamp itself.
+  if (lit > 0.3) {
+    c = mix(c, hex(0x0a0a0a), smoothstep(1.2, 0.2, abs(p.x - at.x)) * step(p.y, at.y));
+    float shade = max(abs(p.x - at.x) - 5.0 - (p.y - at.y + 5.0) * 0.7, abs(p.y - at.y) - 5.0);
+    c = mix(c, hex(0x141414), smoothstep(0.8, -0.8, shade));
+    c += lamp * 2.2 * smoothstep(5.0, 2.0, length((p - at - vec2(0.0, 7.0)) / vec2(1.5, 0.6)));
+  }
+  return c;
+}
+vec3 scene(vec2 p) {
+  vec2 i = floor(p / W), q = p - i * W;
+  float id = i.x + i.y * 8.0;
+  float frame = box(q, vec2(80.0), vec2(67.0));
+  // The wall: dark brick with a little of the street's light on it.
+  vec2 b = vec2(p.x + 17.0 * step(0.5, fract(p.y / 28.0)), p.y) / vec2(34.0, 14.0);
+  vec2 f = fract(b); float joint = smoothstep(0.0, 0.05, min(f.x, 1.0 - f.x)) * smoothstep(0.0, 0.12, min(f.y, 1.0 - f.y));
+  vec3 wall = mix(hex(0x1d1c1c), hex(0x35302c), cell(floor(b), 51.0)) * (0.55 + 0.45 * joint) * (0.5 + 0.8 * fbm(p / 190.0, 53.0));
+  vec3 c = wall;
+  // Light spills out on the reveal of each window.
+  float mood = cell(i, 23.0);
+  c += lampColor(cell(i, 25.0)) * (mood > 0.62 ? 0.16 : 0.02) * exp(-max(frame, 0.0) / 5.0);
+  if (frame < 0.0) {
+    c = room(q, i, id);
+    // Panes: two bars across, one down; a cold reflection in the dark ones.
+    float bars = min(abs(q.x - 80.0), abs(q.y - 62.0));
+    c = mix(c, hex(0x121212), smoothstep(2.6, 1.8, bars));
+    float sky = smoothstep(0.42, 0.75, fbm(p / 130.0 + vec2(0.0, 0.5 * fbm(p / 40.0, 57.0)), 55.0)) * (1.0 - q.y / 200.0);
+    c += hex(0x9fb4c4) * 0.06 * sky;
+    c = mix(c, hex(0x0f0f10), smoothstep(-5.0, -3.6, frame));
+  } else {
+    c = mix(c, hex(0x4c4844) * (0.55 + 0.9 * step(0.62, mood)), smoothstep(1.0, 0.0, box(q, vec2(80.0, 151.0), vec2(74.0, 3.4))));
+  }
+  return c * 1.12;
+}
+</script>
+<script>draw({ samples: 3, grain: 0.13 });</script>
+</body>

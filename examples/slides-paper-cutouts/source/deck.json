@@ -1,0 +1,20 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-12-26T00:00:00Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "[[Untitled paper deck::The Lighthouse That Walked]]",
+  "order": ["cover", "contents", "summary", "bands", "cast", "section", "picture", "timeline", "arc", "banner", "split", "quote", "chart", "table", "pieces", "close"],
+  "cover": "cover",
+  "sections": {
+    "open": { "description": "[[What this deck is about::A book, and who is in it]]", "start": "cover" },
+    "body": { "description": "[[The story, step by step::The long walk]]", "start": "section" },
+    "end": { "description": "[[What you make of it::What Room 12 thought]]", "start": "quote" }
+  },
+  "faces": {
+    "ojuju": { "family": "Ojuju", "href": "https://fonts.googleapis.com/css2?family=Ojuju:wght@700&display=swap" },
+    "familjen-grotesk": { "family": "Familjen Grotesk", "href": "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap" }
+  },
+  "designSystems": [],
+  "previews": ["cover", "picture", "section", "cast", "banner", "bands"]
+}

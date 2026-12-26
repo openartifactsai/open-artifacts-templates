@@ -1,0 +1,55 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-26T00:00:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "Untitled grid deck",
+  "order": [
+    "cover",
+    "contents",
+    "section",
+    "statement",
+    "pair",
+    "tall",
+    "wide",
+    "columns",
+    "steps",
+    "gallery",
+    "specs",
+    "table",
+    "cards",
+    "figures",
+    "team",
+    "close"
+  ],
+  "cover": "cover",
+  "sections": {
+    "open": {
+      "description": "What this deck is about",
+      "start": "cover"
+    },
+    "body": {
+      "description": "The plan and its parts",
+      "start": "columns"
+    },
+    "end": {
+      "description": "Costs, results, people",
+      "start": "table"
+    }
+  },
+  "faces": {
+    "inter-tight": {
+      "family": "Inter Tight",
+      "href": "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..700&display=swap"
+    }
+  },
+  "designSystems": []
+}

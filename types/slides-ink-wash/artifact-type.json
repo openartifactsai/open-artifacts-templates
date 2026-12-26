@@ -1,0 +1,166 @@
+{
+  "slug": "slides-ink-wash",
+  "uid": "0d0fa7f6-52f5-47cc-8f91-ae3f1486253c",
+  "name": "Ink wash",
+  "title": "Ink wash: quiet slides painted in ink on rice paper",
+  "version": "1.0.0",
+  "description": "A calm slide deck on warm rice paper: black ink, grey washes, one vermilion sun, a clear old-style serif and a great deal of empty paper. It begins with sixteen layouts and eighteen ink paintings, among them mountains in mist, a brush circle around a figure, a timeline along one stroke, a route and a hanging scroll. Works best with an image model, such as GPT Image or Nano Banana: one built into your agent's app, or a source you set up in Settings → Models. With one, the agent paints your own subject in the same ink: single studies and full landscapes. Without one, the paintings it comes with still make a finished deck. Every word, table and chart stays editable; present it, or export PDF, PowerPoint or HTML.",
+  "summary": "Give your notes or a document; get a quiet deck in ink and one red, with paintings of your own subject.",
+  "artifactTitle": "Untitled ink deck",
+  "icon": {
+    "file": "icon.svg"
+  },
+  "skill": "SKILL.md",
+  "media": [
+    "image"
+  ],
+  "intents": [
+    "ink wash slides",
+    "sumi-e presentation",
+    "brush painting deck",
+    "calm minimalist slides",
+    "travel story slides",
+    "水墨风 PPT",
+    "中国风幻灯片",
+    "国风 PPT"
+  ],
+  "when": "The person wants a calm, spacious deck that tells a story: a journey, a place, a craft, tea or food, nature, a history or a reflective talk, or asks for ink wash or brush-painted slides. Not for dense reports, busy product pitches or many charts.",
+  "base": "slides",
+  "inputs": [
+    {
+      "id": "material",
+      "label": "What it is about",
+      "type": "source",
+      "required": true,
+      "placeholder": "Notes, a document, a web address or a file",
+      "help": "The words and the subjects of the paintings come from here."
+    },
+    {
+      "id": "length",
+      "label": "Slides",
+      "type": "select",
+      "options": [
+        "6",
+        "10",
+        "16"
+      ],
+      "help": "Auto picks by how much there is to tell."
+    },
+    {
+      "id": "paintings",
+      "label": "What to paint",
+      "type": "select",
+      "options": [
+        "Mountains and water",
+        "Plants and birds",
+        "Things from my subject"
+      ],
+      "help": "Auto follows the material. New paintings need an image model, such as GPT Image or Nano Banana."
+    }
+  ],
+  "templates": [
+    {
+      "id": "story",
+      "name": "Tell it quietly",
+      "prompt": "Make an ink wash deck{{#length}} of about {{length}} slides{{/length}} from {{material}}, one idea to a slide with plenty of empty paper{{#paintings}}, and paint this: {{paintings}}{{/paintings}}."
+    },
+    {
+      "id": "journey",
+      "name": "Tell it as a journey",
+      "prompt": "Make an ink wash deck{{#length}} of about {{length}} slides{{/length}} that tells {{material}} as a journey: where it begins, the stops along the way with their dates or distances, the hard part, and where it arrives{{#paintings}}. Paint this: {{paintings}}{{/paintings}}."
+    }
+  ],
+  "gallery": {
+    "title": "Slides in ink, with one red sun",
+    "summary": "Rice paper, brush and ink, a quiet serif and room to breathe, with paintings made for your subject.",
+    "category": "presentations",
+    "tags": [
+      "slides",
+      "ink wash",
+      "calm",
+      "generated pictures"
+    ],
+    "preview": [
+      "preview/01.webp",
+      "preview/03.webp",
+      "preview/07.webp",
+      "preview/11.webp",
+      "preview/06.webp",
+      "preview/12.webp"
+    ],
+    "pages": [
+      "preview/01.webp",
+      "preview/02.webp",
+      "preview/03.webp",
+      "preview/04.webp",
+      "preview/05.webp",
+      "preview/06.webp",
+      "preview/07.webp",
+      "preview/08.webp",
+      "preview/09.webp",
+      "preview/10.webp",
+      "preview/11.webp",
+      "preview/12.webp",
+      "preview/13.webp",
+      "preview/14.webp",
+      "preview/15.webp",
+      "preview/16.webp"
+    ]
+  },
+  "author": {
+    "name": "Rehan Raihan, adapted by Open Artifacts",
+    "url": "https://www.figma.com/community/file/1537509703391261244"
+  },
+  "license": "CC-BY-4.0",
+  "homepage": "https://github.com/openartifactsai/open-artifacts-templates/tree/main/types/slides-ink-wash",
+  "engines": {
+    "openArtifacts": ">=1"
+  },
+  "i18n": {
+    "zh-CN": {
+      "name": "水墨",
+      "title": "水墨：宣纸上的安静幻灯片",
+      "description": "暖色宣纸，浓淡水墨，一轮朱红的太阳，配上端正的宋体字和大片留白。自带 16 种版式和 18 幅水墨画：云雾里的山、圈住一个数字的墨圆、沿一笔墨痕展开的时间线、一条路线、一幅立轴。需要配合画图模型效果最好，比如 GPT Image 或 Nano Banana：可以是你所用应用自带的，也可以在“设置 → 模型”里配置。有了它，agent 会用同样的笔墨画你要讲的东西，小到一枝一石，大到整页山水。不能画图也没关系，自带的画本身就能撑起一套完整的幻灯片。文字、表格和图表都能直接改，可以放映，也能导出 PDF、PowerPoint 或 HTML。",
+      "summary": "给几条笔记或一份文档，得到一套安静的水墨幻灯片，画的就是你要讲的东西。",
+      "artifactTitle": "未命名的水墨幻灯片",
+      "gallery": {
+        "title": "一纸水墨，一点朱红",
+        "summary": "宣纸、笔墨、端正的宋体和大片留白，画面可以按你的内容来画。",
+        "tags": [
+          "幻灯片",
+          "水墨",
+          "国风",
+          "AI 画图"
+        ]
+      },
+      "inputs": {
+        "material": {
+          "label": "讲什么",
+          "placeholder": "笔记、文档、网址或文件",
+          "help": "文字和画的题材都来自这里。"
+        },
+        "length": {
+          "label": "页数",
+          "help": "默认按内容多少来定。"
+        },
+        "paintings": {
+          "label": "画什么",
+          "help": "默认跟着内容走。要画新的，需要配合画图模型，比如 GPT Image 或 Nano Banana。",
+          "options": {
+            "Mountains and water": "山水",
+            "Plants and birds": "花鸟草木",
+            "Things from my subject": "我要讲的东西"
+          }
+        }
+      },
+      "templates": {
+        "story": {
+          "name": "安静地讲一件事"
+        },
+        "journey": {
+          "name": "当成一段路来讲"
+        }
+      }
+    }
+  }
+}

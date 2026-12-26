@@ -1,0 +1,55 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-26T00:00:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "Q3 Harvest",
+  "order": [
+    "cover",
+    "contents",
+    "idea",
+    "section",
+    "overview",
+    "fan",
+    "ring",
+    "line",
+    "share",
+    "weekly",
+    "band",
+    "scores",
+    "next",
+    "gallery",
+    "questions",
+    "close"
+  ],
+  "cover": "cover",
+  "sections": {
+    "open": {
+      "description": "The quarter and how we score",
+      "start": "cover"
+    },
+    "body": {
+      "description": "Three objectives, six key results",
+      "start": "section"
+    },
+    "end": {
+      "description": "Next quarter",
+      "start": "next"
+    }
+  },
+  "faces": {
+    "space-grotesk": {
+      "family": "Space Grotesk",
+      "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"
+    }
+  },
+  "designSystems": []
+}

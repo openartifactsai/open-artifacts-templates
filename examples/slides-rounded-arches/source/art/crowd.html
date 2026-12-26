@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>People crossing a bright hall, blurred by their own movement, in grey tones</title>
+<body data-w="1920" data-h="640" style="margin:0;background:#ddd">
+<script src="gl.js"></script>
+<script type="x-shader" id="art">
+// A walker of 1.75 m, feet at the origin, y upwards, going to the right; ph is where in the step he is.
+float walker(vec2 q, float ph, float s1, float s2) {
+  float a = sin(ph) * 0.42, b = -a, ka = 0.35 * max(cos(ph), 0.0), kb = 0.35 * max(-cos(ph), 0.0); vec2 hip = vec2(0.0, 0.92 + 0.02 * cos(2.0 * ph));
+  vec2 k1 = hip + 0.44 * vec2(sin(a), -cos(a)), f1 = k1 + 0.46 * vec2(sin(a - ka), -cos(a - ka)), k2 = hip + 0.44 * vec2(sin(b), -cos(b)), f2 = k2 + 0.46 * vec2(sin(b - kb), -cos(b - kb));
+  float d = min(min(seg(q, hip, k1) - 0.088, seg(q, k1, f1) - 0.066), min(seg(q, hip, k2) - 0.088, seg(q, k2, f2) - 0.066)); d = min(d, min(seg(q, f1, f1 + vec2(0.16, -0.01)) - 0.045, seg(q, f2, f2 + vec2(0.16, -0.01)) - 0.045));
+  float coat = mix(0.80, 0.48, s1); vec2 sh = vec2(0.05, 1.43); float t = sat((q.y - coat) / (sh.y - coat)); d = min(d, max(seg(q, vec2(0.0, coat + 0.10), sh) - mix(0.205, 0.150, t), coat - q.y));
+  vec2 e1 = sh + 0.30 * vec2(sin(b * 0.9), -cos(b * 0.9)), h1 = e1 + 0.27 * vec2(sin(b * 0.9 + 0.5), -cos(b * 0.9 + 0.5)); d = min(d, min(seg(q, sh, e1) - 0.060, seg(q, e1, h1) - 0.048));
+  if (s2 > 0.62) d = min(d, box(q, h1 + vec2(0.0, -0.20), vec2(0.17, 0.12)) - 0.02); if (s2 < 0.22) d = min(d, box(q, vec2(-0.165, 1.22), vec2(0.03, 0.11)) - 0.075);
+  d = min(d, length((q - vec2(0.09, 1.645)) * vec2(1.12, 0.92)) - 0.100); d = min(d, seg(q, vec2(0.06, 1.45), vec2(0.08, 1.60)) - 0.055); if (s1 > 0.6) d = min(d, length((q - vec2(0.05, 1.655)) * vec2(1.0, 0.95)) - 0.108);
+  return d;
+}
+float hall(vec2 p) {
+  // A long window behind, then a floor that shines.
+  float y = p.y, floorY = 372.0; float wall = mix(0.80, 0.92, ramp(0.0, 330.0, y)); float px = mod(p.x + 120.0, 330.0); float glass = smoothstep(3.0, 6.0, min(px, 330.0 - px)) * smoothstep(3.0, 6.0, abs(y - 118.0));
+  wall = mix(0.52, wall, glass); wall -= 0.13 * ramp(0.45, 0.80, fbm(p / vec2(260.0, 120.0), 3.0)) * step(y, 330.0); wall = mix(wall, 0.60, smoothstep(330.0, 334.0, y));
+  vec2 m = vec2(p.x, floorY - (y - floorY) * 0.92); float rpx = mod(m.x + 120.0, 330.0); float fl = mix(0.70, 0.95, ramp(floorY, 640.0, y)) - 0.10 * smoothstep(26.0, 6.0, min(rpx, 330.0 - rpx)) * ramp(560.0, 372.0, y);
+  float pers = (y - floorY) + 26.0; float gx = abs(fract((p.x - 960.0) / pers * 0.30) - 0.5), gy = abs(fract(2600.0 / pers) - 0.5); fl -= 0.05 * smoothstep(0.012, 0.0, gx) + 0.05 * smoothstep(0.03, 0.0, gy) * ramp(20.0, 120.0, y - floorY);
+  return mix(wall, fl, smoothstep(floorY - 1.0, floorY + 1.0, y));
+}
+vec3 scene(vec2 p) {
+  float c = hall(p); const float N = 23.0; const float K = 30.0;
+  for (float i = 0.0; i < N; i++) {
+    float r1 = cell(vec2(i, 1.0), 7.0), r2 = cell(vec2(i, 2.0), 7.0), r3 = cell(vec2(i, 3.0), 7.0), r4 = cell(vec2(i, 4.0), 7.0);
+    float z = pow(i / (N - 1.0), 1.5), s = mix(112.0, 262.0, z), foot = mix(396.0, 604.0, z), x = mix(-40.0, 1960.0, fract(i * 0.6180 + 0.31 + 0.05 * r1)), dir = r2 < 0.56 ? 1.0 : -1.0, v = mix(0.16, 0.66, r3 * r3) * (mod(i, 7.0) == 5.0 ? 0.35 : 1.0);
+    vec2 q = (p - vec2(x, foot)) / s; if (abs(q.x) > 1.2 || q.y > 0.95 || q.y < -1.95) continue; q.y = -q.y; q.x *= dir; float a = 0.0, sh = 0.0, jit = cell(floor(p) + i * 17.0, 9.0);
+    for (float k = 0.0; k < K; k++) { float t = (k + jit) / K - 0.5; vec2 w = q - vec2(t * v, 0.0); a += smoothstep(0.006, -0.006, walker(w, r4 * 6.28 + t * v * 4.4, r1, r2)); if (q.y < 0.05) sh += smoothstep(0.05, -0.05, walker(vec2(w.x + 0.02, -w.y * 1.10), r4 * 6.28 + t * v * 4.4, r1, r2)); }
+    a /= K; sh /= K; float tone = mix(0.42, 0.05, sat(z * 1.6)) + 0.10 * r3 * step(0.4, q.y); float lit = 0.16 * ramp(0.0, 0.16, q.x * dir * -1.0 + 0.06); c = mix(c, c * 0.62, 0.55 * sh * ramp(-0.9, 0.0, q.y)); c *= 1.0 - 0.34 * exp(-dot((q - vec2(0.02, 0.0)) / vec2(0.34, 0.035), (q - vec2(0.02, 0.0)) / vec2(0.34, 0.035))); c = mix(c, tone + lit * (1.0 - z * 0.5), a);
+  }
+  return vec3(pow(c, 2.0));
+}
+</script>
+<script>draw({ samples: 2, grain: 0.13, tile: 128 });</script>
+</body>

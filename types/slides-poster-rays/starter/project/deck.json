@@ -1,0 +1,58 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-26T00:00:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "Untitled rays deck",
+  "order": [
+    "cover",
+    "contents",
+    "about",
+    "chapter",
+    "picture",
+    "three",
+    "scenes",
+    "claim",
+    "shares",
+    "hours",
+    "story",
+    "statement",
+    "chart",
+    "table",
+    "close"
+  ],
+  "cover": "cover",
+  "sections": {
+    "open": {
+      "description": "What this deck is about",
+      "start": "cover"
+    },
+    "body": {
+      "description": "The main part",
+      "start": "chapter"
+    },
+    "end": {
+      "description": "What follows",
+      "start": "chart"
+    }
+  },
+  "faces": {
+    "bricolage-grotesque": {
+      "family": "Bricolage Grotesque",
+      "href": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@48,75,800&display=swap"
+    },
+    "familjen-grotesk": {
+      "family": "Familjen Grotesk",
+      "href": "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap"
+    }
+  },
+  "designSystems": []
+}
