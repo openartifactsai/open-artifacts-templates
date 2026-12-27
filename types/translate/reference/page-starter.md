@@ -75,8 +75,15 @@ external `https://` image, font and media URLs.
 
 - Segment `s1` is the title (`h1` on both sides). Update `<title>` to the translated title and rewrite
   `<meta name="description">` to summarize the article and state that this is its translation.
-- `<p class="credit" id="credit">` sits right under `s1` in the target language: original title (linked to its URL),
-  author, publication date, source language and level (when refined).
+- `<p class="credit" id="credit">` sits right under `s1` in the target language, with what `reference/fetching-urls.md`
+  section 5 collected: the original's title as written (linked to its URL), site, author (linked to the profile),
+  publication date, source language and level (when refined). Leave out a part the source does not give.
+- **The cover** is the first segment after the credit line: a `.seg.media` with the local file (`media/cover.jpg`), once,
+  also when the page names it only in its `og:image` or `twitter:image`.
+- **`<head>`:** fill in the starter's `alternate` link (the original's address and language) and its JSON-LD block, whose
+  `translationOfWork` holds the original's own title, summary, author, site, date, address and cover; delete the fields the
+  source does not give. With a cover, name it right after `<title>` as the page's card picture: `<link
+  rel="artifact-thumbnail" href="media/cover.jpg">`, a PNG or JPEG of at most 1 MB.
 - `<p class="pair" id="pair">` in the sticky bar shows the language pair (`English → 简体中文`).
 - **Collapsible outline (`#toc`):** when the article has 3+ `h2` segments, the reader automatically shows the outline
   button in the sticky bar (`#toc-label`, localize to `目录` / `Outline`), synced with the active view's language.
@@ -86,6 +93,7 @@ external `https://` image, font and media URLs.
 - The sticky bar's three links (`#translation`, `#original`, `#side-by-side`) switch views and keep the view in the URL
   hash. Localize their labels (`译文` / `原文` / `对照` or `Translation` / `Original` / `Side by side`).
 - Set `data-default-view` on `<body>` to `side-by-side` when `bilingual` is true, else `translation`.
+- The original is always in this page, whatever `keep_original` says: it is one of the three views.
 - Narrow screens automatically stack `.o` above `.t` in side-by-side mode.
 - Leave the starter's `<script>` intact (apart from localized labels): it persists the active view across reloads and
   in-page `#s<n>` anchor jumps and renders `glossary.json`.

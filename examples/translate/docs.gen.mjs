@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // The translate template's example doc: a refined English → Simplified Chinese translation as a living doc, with the
-// original's cover and inline figures uploaded (art/, original CC0 illustrations whose labels stay in English),
-// an automatic table of contents, a table, and a separate 术语表 (Glossary) tab. It is made with the docs type's own
-// command line the way an agent following the template writes it. OPEN_ARTIFACTS_REPO is a checkout of
+// original's details and cover at the top, its inline figures uploaded (art/, original CC0 illustrations whose labels stay
+// in English), an automatic table of contents, a table, the whole original (docs.original.md) in a tab of its own, and a
+// separate 术语表 (Glossary) tab. It is made with the docs type's own command line the way an agent following the template
+// writes it. OPEN_ARTIFACTS_REPO is a checkout of
 // openartifactsai/open-artifacts built with `npm run build -- --only cli` (default: ./platform, as CI checks it out).
 // It rewrites ./docs.
 import { execFileSync } from 'node:child_process';
@@ -32,7 +33,9 @@ try {
 
   const markdown = `# 追逐北极光：一份野外观测指南
 
-原文：[Chasing the Northern Lights: A Field Guide](${source}) · 作者：Open Artifacts 示例工坊（虚构示例，CC0） · 2026 年 12 月 20 日 · 由英文翻译（精翻） · 术语对照见 <?oa block glossaryTab?>
+> **原文**：[Chasing the Northern Lights: A Field Guide](${source}) · Open Artifacts 模板示例\\
+> **作者**：Open Artifacts Example Workshop（虚构示例，CC0） · **发布**：2026 年 12 月 20 日\\
+> **译文**：由英文翻译（精翻） · 原文全文见 「原文」标签页 · 术语对照见 <?oa block glossaryTab?>
 
 ![极光在雪山与湖面上方舒展，绿色的光幕顶端泛着紫色](blob/${cover})
 
@@ -126,7 +129,27 @@ try {
     ],
   };
 
-  run('create', JSON.stringify(birth));
+  const { created, lids } = JSON.parse(run('create', JSON.stringify(birth)));
+  // The original comes in from its file, then goes second in the list, and the details card links to it.
+  const original = JSON.parse(run('import', join(import.meta.dirname, 'docs.original.md'), '--name', '原文')).tabs[0].id;
+  run('batch', JSON.stringify([
+    {
+      verb: 'update',
+      ref: { object: 'project', id: created.id },
+      payload: { kind: 'patch', patch: [{ op: 'set', path: ['tabs', original, 'order'], value: 'c' }] },
+    },
+    {
+      verb: 'update',
+      ref: { object: 'node', id: lids.f },
+      payload: {
+        ops: [{
+          op: 'replace',
+          target: { kind: 'find', text: '「原文」标签页' },
+          source: { markdown: '<?oa block o?>', blocks: { o: { type: 'mention', ref: `file/${original}` } } },
+        }],
+      },
+    },
+  ]));
   process.stdout.write(run('check'));
   rmSync(destination, { recursive: true, force: true });
   const keep = (name) => !['history', '.artifact.json', '.gitignore'].includes(basename(name)) && !basename(name).endsWith('.log');

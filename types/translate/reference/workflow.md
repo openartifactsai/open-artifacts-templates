@@ -19,8 +19,10 @@ Before translating, verify you have **100% of the source** and its media:
   reached the author's true closing paragraph and collected every cover and inline image URL.
 - **Long files (`.md`, `.txt`, `.docx`, `.pdf`):** Read through the final page/line in chunks; never summarize or skip
   late sections silently.
-- **Metadata:** Capture exact original title, author name (and handle/profile URL if shown), publication date and
-  canonical URL for the credit line.
+- **The source's details:** title, summary, author and profile link, site, dates, address, language and cover image
+  (`og:image` / `twitter:image` when the page does not show one), collected as `reference/fetching-urls.md` section 5 says.
+- **The original's text** (`keep_original`, on by default): keep what you fetched as a file. It goes into the artifact from
+  that file, never retyped.
 
 ## Analysis (`normal` and `refined`)
 
@@ -139,9 +141,14 @@ Read the draft side by side against the original, paragraph by paragraph. Log is
 - **Every mode and level:**
   - [ ] Read on its own, every paragraph, heading, caption and UI label sounds first written in the target language, and
         nothing in the original was added to, dropped, softened or made more certain.
+  - [ ] The original's title, author, site, date, address and cover are there, each one the source gives and none made up;
+        the cover shows once.
+  - [ ] The whole original came along, unless `keep_original` is off: from the title to the author's last paragraph, in its
+        own words.
 - **Mode 1 — Living Doc (`docs`):**
-  - [ ] Tab 1 renamed in target language (never `Tab 1`); `术语表` / `Glossary` tab present (`normal`/`refined`) with
-        `display.tabsLocation: "left"`.
+  - [ ] Tab 1 renamed in target language (never `Tab 1`); `原文` / `Original` tab second (unless `keep_original` is off or
+        the doc is bilingual) and linked from the details card; `术语表` / `Glossary` tab present (`normal`/`refined`);
+        `display.tabsLocation: "left"` with two tabs or more.
   - [ ] Cover image and all substantive inline figures downloaded and uploaded as `blob/<id>` in exact reading order;
         every video plays in place, or shows its still with a link.
   - [ ] Automatic `toc` block included for long articles (4+ `##` sections).
@@ -153,6 +160,8 @@ Read the draft side by side against the original, paragraph by paragraph. Log is
   - [ ] Starter reader replaced completely; built from `_agent/capture/source.html` and `assets/css/` with
         `locale-overrides.css` (target font fallbacks appended *after* original families, slim attribution bar, and
         sticky TOC / wide-element collision avoidance) and `glossary.json`.
+  - [ ] The original's text can be shown and hidden (or stands at the end) without moving a demo or stopping its script;
+        `<head>` names the source and the cover, and no longer has the original's `canonical` or `og:url`.
   - [ ] All RSC `$<hex>` references resolved and all unrendered interactive widget media mirrored locally; zero
         requests to the original host.
   - [ ] Every original CSS animation, hover state, scroll trigger, `<canvas>`/`<svg>` motion, `<audio>`/`<video>` and
@@ -165,6 +174,7 @@ Read the draft side by side against the original, paragraph by paragraph. Log is
         on the top view + each major interactive widget confirms real state changes (`clicks` / `hovers`), live motion
         (`after_ms` → `motion.changed === true`), zero `problems`, and zero sidebar occlusion.
 - **Mode 3 — Three-view Reader (`page`):**
+  - [ ] Credit line, cover, `alternate` link and JSON-LD filled in, with no placeholder left.
   - [ ] All article images stored locally (`media/`) and loaded cleanly; wide figures/code use `.seg.media` / `.seg.code`.
   - [ ] All three views (`translation`, `original`, `side-by-side`), outline (`#toc`), dark scheme and `glossary.json`
         verified via `snapshot`.

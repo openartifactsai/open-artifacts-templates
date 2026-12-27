@@ -76,10 +76,10 @@ request (`https://...`) for images, fonts, stylesheets, scripts and media.
 
 1. **Keep every captured stylesheet** (`<link rel="stylesheet" href="assets/css/...">`) in its original order, plus any
    in-body `<style>` blocks that define component or chart CSS variables (common in Next.js/RSC pages).
-2. **Trim only site-wide chrome**: remove the original site's top navigation bar, mega-footer, cookie banner, login
+2. **Trim only site-wide chrome**: remove the original site's top navigation bar, footer links, cookie banner, login
    prompt, newsletter sign-up form, social share buttons and tracking scripts (`capture` mirrors these too: delete the
-   analytics files from `assets/js/` with their tags). Keep the article's hero, interactive figures, TOC, body content
-   and author section intact.
+   analytics files from `assets/js/` with their tags). Keep the article's hero, interactive figures, TOC, body content,
+   author section and copyright line intact.
 3. **Load one small override stylesheet last** (e.g. `<link rel="stylesheet" href="locale-overrides.css">`):
    - **Append target-language font fallbacks *after* the original font families** — never replace the original family:
      ```css
@@ -90,15 +90,43 @@ request (`https://...`) for images, fonts, stylesheets, scripts and media.
      This keeps Latin headings, numbers, brand names and code in the original web font while giving CJK or other
      target-script glyphs crisp native typography.
    - **Style a slim, non-intrusive top attribution bar** (`.oa-translation-bar`):
-     - State clearly that this is a translated edition, name the source publication & date, note preserved animations
-       and demos, and link to the original URL (`target="_blank" rel="noopener noreferrer"`).
-     - Example (Chinese): `中文编译版 · 原文发表于 OpenAI 工程博客（2026 年 12 月 18 日）· 完整保留交互演示与实时动效` + `查看英文原文 ↗`.
+     - State clearly that this is a translated edition, name the original's title, author, publication and date (what
+       `reference/fetching-urls.md` section 5 collected), and link to the original URL (`target="_blank"
+       rel="noopener noreferrer"`). On a narrow screen the title and the link stay; the rest may hide.
+     - Example (Chinese): `中文译版 · 原文 The Tide Machine ↗ · Ada Example · Example Workshop · 2026 年 12 月 18 日`,
+       then the buttons (`原文对照`, `术语表`). The rest of the credit (source language, level, the template) goes in a
+       line at the foot of the page.
      - Match the page's light/dark theme tokens and offset sticky headers/TOCs cleanly if needed so nothing overlaps.
    - **Fix only real text-fit breaks & sticky collision**: if a translated button, badge, sticky TOC entry or SVG label
      clips or wraps awkwardly, add the smallest targeted rule — never restyle working sections. Whenever you unlock
      captured `inert` / `invisible` / `clip-path` states on a sticky sidebar or desktop TOC rail, **also check wide
      interactive blocks** (`.toc-collision-target`, full-width players, wide charts) and add `z-index` + scroll
      collision-collapse logic so the sidebar never covers Play buttons, scrubbers or tabs.
+
+4. **Rewrite the `<head>` for the translation.** The captured one still says that this is the original page. Where the
+   page type's own advice on the head differs, this list decides:
+   - Translate `<title>`, `description`, `og:title`, `og:description` and their `twitter:` twins. Point `og:image` and
+     `twitter:image` at the local cover. Remove what says whose page it is and when it came out (`canonical`, `og:url`,
+     `og:site_name`, `article:*`, `twitter:site`, feed links): this page is not the one at that address, and the block
+     below keeps those facts.
+   - **The cover** (`og:image`, else `twitter:image`) goes into `assets/img/`. **Download it yourself**: `capture` leaves
+     it out without naming it in `left_out`, and leaves its dead address in the `<head>`. When the page itself does not
+     show it, do not add it to the layout: it is the picture of the page's card. Name it right after `<title>`, since
+     only the first 8 KB are read: `<link rel="artifact-thumbnail" href="assets/img/cover.jpg">`, a PNG or JPEG of at
+     most 1 MB (convert or shrink another).
+   - **Keep the source's details where a program can read them:** the original's address as `<link rel="alternate"
+     hreflang="en" href="https://…">`, and one block with what the source gives, in its own words, in place of the page's
+     own JSON-LD:
+     ```html
+     <script type="application/ld+json">
+     { "@context": "https://schema.org", "@type": "Article", "inLanguage": "zh-CN", "headline": "<translated title>",
+       "translationOfWork": {
+         "@type": "Article", "inLanguage": "en", "headline": "<original title>", "description": "<its own summary>",
+         "author": { "@type": "Person", "name": "<author>", "url": "<profile>" },
+         "publisher": { "@type": "Organization", "name": "<site>" },
+         "datePublished": "2026-12-18", "url": "<original address>", "image": "assets/img/cover.jpg" } }
+     </script>
+     ```
 
 ## 3. Preserve original animations and interactive demos
 
@@ -130,7 +158,9 @@ or the original bundle already gives exact constants and behavior).
 `snapshot` works on the copy only. For the original, use your browser tool, or one short headless Chrome script that
 goes through the inventory (click, key, slider end, scroll, wait) and writes down what each step gave: numbers shown,
 classes, slider ranges, whether the drawing changed. Give it the address as an argument and keep it: run on the finished
-copy, the same script shows at once what differs.
+copy, the same script shows at once what differs. The artifact's own address shows the page inside frames, where a plain
+script does not see it: serve the folder instead (`python3 -m http.server --bind 127.0.0.1 <port>` in `<root>`), run the
+script on that, and stop the server.
 
 **Bring each part over by the first of these that works:**
 
@@ -161,7 +191,9 @@ animated or interactive part according to how the original actually drives it:
 ### Pattern 2: Standalone self-contained scripts
 
 - Plain scripts or self-contained bundles that make no calls to the site's backend can be kept beside `index.html` and
-  re-enabled (changing `type="text/plain"` back to their `data-captured-type`), with user-facing strings translated.
+  re-enabled (changing `type="text/plain"` back to their `data-captured-type`, or taking the attribute off when that is
+  empty), with user-facing strings translated. Change nothing else in them: the motion hygiene of Pattern 3 is for the
+  code you write or port.
 - **Empty what they fill before they run again.** `source.html` is the page after its scripts ran, so the menus,
   thumbnails and sliders they built are in it already; run on top of those, they build everything twice or attach their
   handlers to nothing. Compare with the HTML the server sends (`curl`), and put each container back as it is there.
@@ -203,7 +235,7 @@ the framework runtime, and do **not** guess widget behavior from screenshots:
      unit toggle (`°F / °C`), slider, scaler, calculator, carousel, metronome/step player, or live simulator with the
      original's exact math and data.
    - **SVG / `<canvas>` / WebGL procedural animations:** port the exact drawing loop with `requestAnimationFrame`.
-4. **Apply motion hygiene to every animation:**
+4. **Apply motion hygiene to every animation you write or port:**
    - **Reset scroll-triggered end states:** scrolling during capture played on-scroll animations, so `source.html` often
      holds their completed state. Reset those elements to their initial state and trigger them via
      `IntersectionObserver` as the reader scrolls them into view.
@@ -246,33 +278,52 @@ Never leave half-translated demos. Audit and translate all of these:
   `data-summary` attributes, translate batches in parallel against `glossary.json`, validate 100% ID coverage and exact
   placeholder balance, and reassemble into the untouched DOM wrapper.
 
-## 4. Glossary and optional bilingual mode on a faithful web page
+## 4. The glossary and the original's text
 
 - **Glossary (`glossary.json`):** Always write `glossary.json` beside `index.html` using the standard schema
   (`{ "from", "to", "terms": [{ "source", "target", "note" }] }`). For `normal` and `refined` levels, you may add a
   subtle `术语表` / `Glossary` button in `.oa-translation-bar` that toggles a lightweight `<dialog>` or drawer reading
   `glossary.json`, leaving the original page body untouched.
-- **Bilingual mode (`bilingual: true`):** Never split a custom-designed web page into two side-by-side columns — that
-  destroys its layout and animations. Instead:
-  1. Keep the original layout intact in the target language by default.
-  2. Attach each prose paragraph/heading's original text cleanly (e.g. a hidden `<span class="oa-orig" lang="en">`
-     sibling or `data-orig` attribute with a subtle reveal block) — never inside delicate SVG/canvas/button chrome.
-  3. Add a single unobtrusive toggle button in `.oa-translation-bar` (e.g. `原文对照` / `Show original`) that toggles
-     `body.dataset.showOriginal = "true"` (and lets a click on a paragraph toggle its own original) so readers can
-     check the source wording one click away while animations and widgets stay untouched.
+
+### The original's text (`keep_original`, on by default)
+
+The reader can get at the whole original without leaving the page. How is yours to decide, from what the page is:
+
+| The page | Offer the original as |
+| --- | --- |
+| Mostly prose, with figures and demos between (the usual case) | **Under each passage**, shown and hidden by one button in the bar (`原文对照` / `Show original`), hidden at first |
+| A tight layout that a second text would push apart: a data story, cards, full-screen scenes | **In place**: one button that swaps the text (`原文` / `译文`) |
+| Few passages, most words inside the widgets | **At the end**: a closed `<details>` with the original's text in reading order |
+
+- **Whole, and never typed out.** Every heading, paragraph, list, quotation, table and caption of the article, with its
+  links and emphasis, taken from the captured HTML by a script: the blocks you extracted to translate are exactly these.
+  Words inside SVG, canvas and controls stay translated in every form.
+- **The layout and the demos do not notice.** Never two columns, and nothing inside SVG, canvas or button chrome. For the
+  first two forms put the original beside its translation as an element of its own (`<p class="oa-orig" lang="en">`, a
+  `<span>` inside a heading or a cell) and show one or the other with a class on `<body>`; do not rewrite `innerHTML`,
+  which drops the listeners the page's scripts hold. Keep the reader on the same passage when the button is pressed, and
+  say its state with `aria-pressed`.
+- **In this page, not in a second one**, so the reader compares the two without losing their place: a link to another
+  HTML file of the artifact opens where the translation was, with nothing around it that leads back. Over about 100 KB,
+  keep the originals in `original.json` beside the page (block id → HTML) and load it at the first press.
+- **`bilingual: true`** is the first form, open from the start, with the button to hide it.
+- **`keep_original` off** (and `bilingual` off): no original text and no button. The bar still names the source and links
+  to it.
 
 ## 5. Verify cleanly without wasted screenshot sweeps (`snapshot`)
 
 Keep verification lightweight and targeted — use zero-cost static checks first and focus `snapshot` only where visual
 rendering, motion or layout collision actually needs eyes:
 
-1. **Zero-cost static checks first:** Confirm 100% block & attribute translation coverage, exact inline placeholder
-   balance, zero unresolved RSC `$<hex>` refs, valid JSON data files, and zero asset URLs or fetches pointing at the
-   original host.
+1. **Zero-cost static checks first:** Confirm 100% block & attribute translation coverage, every block's original
+   present once when the original's text comes along, a `<head>` that names the source and no longer claims its address,
+   exact inline placeholder balance, zero unresolved RSC `$<hex>` refs, valid JSON data files, and zero asset URLs or
+   fetches pointing at the original host.
 2. **Targeted `snapshot` checks (no full-page sweeps by default):**
    - For pages with `<canvas>`, animations, or interactive widgets: run focused `snapshot` calls on the top view and
-     **each major inventoried interactive widget** (`scroll: "<selector>"`, exercising real state transitions with
-     `clicks` / `hovers`, and verifying live motion with `after_ms: 1200` → `motion.changed === true`).
+     **each major inventoried interactive widget** (`scroll: "<selector>"`): one call that exercises its state
+     transitions with `clicks` / `hovers`, and another without them that verifies live motion with `after_ms: 1200` →
+     `motion.changed === true` (a click may have paused it).
    - Only run `compare_capture: true` or `screens: true` when reference screenshots were explicitly captured or the
      person asks for a full visual diff (when pairs drift in length, compare section by section via `scroll`).
    - For plain text-and-image pages without canvas or custom JS demos, static checks alone (or a single top-screen

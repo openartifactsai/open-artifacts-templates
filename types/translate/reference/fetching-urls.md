@@ -1,8 +1,8 @@
 # Getting the whole source from a URL
 
 Read this whenever `source` is a web address, before translating a word. The goal is **all** of the source: every
-paragraph in order, every substantive image URL, every meaningful link, and the credit-line metadata (title, author and
-handle, publication date, canonical URL). A summary, a teaser or the first screen is not the source.
+paragraph in order, every substantive image URL, every meaningful link, and what the page says about itself (title,
+author, site, dates, address, cover: section 5). A summary, a teaser or the first screen is not the source.
 
 **Mode 2 (Faithful Web Page)** also needs the rendered page and its files: capture it as `reference/web-page-fidelity.md`
 says. This guide still gives you its text to check the capture against, and it decides X links outright: **an X post,
@@ -54,8 +54,8 @@ a single post is often one link in a thread.
      `thumbnail_url` for a still); `media.external` for an embedded video elsewhere.
    - `quote`: a quoted post, rendered as a blockquote with its author and link and translated with the rest. `poll`
      choices are translated; `card` / link previews become a plain link.
-   - `created_at`, `url`, `author.name`, `author.screen_name` for the credit line (the thread's first post's date and
-     link).
+   - `created_at`, `url`, `author.name`, `author.screen_name` for the source's details (section 5): the thread's first
+     post's date and link. A thread has no title of its own, and no cover: its pictures stay under their posts.
    - Leave out `community_note` unless the person asks, and never use `translation` or the `lang` parameter: that is
      X's machine translation, not yours.
 5. **X Articles** (long-form posts with a title and a cover): the post's `status.article` holds `title`,
@@ -72,7 +72,7 @@ a single post is often one link in a thread.
    services rarely get past X's sign-in shell.
 
 **Laying out an X source.** Doc: the thread's first line (or the Article's title) translated as the title; credit line
-with author, `@handle` linked to the profile, date and a link to the first post; then one paragraph group per post, in
+with author, `@handle` linked to the profile, date and a link to the first post; an Article's cover under it; then one paragraph group per post, in
 order, separated by `---` (number them `1/`, `2/` only when the author did), each post's pictures right under its text,
 quoted posts as blockquotes. Reader page: one `.seg` per post paragraph, pictures as `.seg.media`.
 
@@ -99,7 +99,7 @@ rung unchanged; note which rung worked for the handover.
   fetch tool. **A fetch tool that answers with a model's summary instead of the page is not the source:** ask it for the
   complete text verbatim, or use a raw fetch, and check the length.
 - Find the article in the HTML: `<article>` or `<main>`; JSON-LD (`articleBody`, `headline`, `author`,
-  `datePublished`); `og:title`, `og:image`, `article:published_time`; `<link rel="canonical">`. Many framework pages
+  `datePublished`); the page's own details in `<head>` (section 5). Many framework pages
   (Next.js `__NEXT_DATA__`, Nuxt `__NUXT__`) carry the whole article as JSON in the page even when the visible HTML is
   an empty shell.
 - Turning the HTML into Markdown locally (Defuddle's CLI, `npx -y defuddle parse page.html --md`, or any readability
@@ -132,7 +132,7 @@ When the page needs the person's sign-in (a subscription, X, a members-only post
 
 Quick and free for public pages; they also cope with many script-drawn pages. Never for the private URLs of section 0.
 They extract differently, so when one comes back thin, try another before giving up on this rung (one kept a title
-picture another dropped, in testing).
+picture another dropped, in testing). They drop most of the page's `<head>`: read its details separately (section 5).
 
 | Service | Call | Notes |
 | --- | --- | --- |
@@ -163,7 +163,7 @@ An HTTP 200, exit code 0 or a non-empty answer is not success. Check:
 - **A paywall or preview is partial.** Tell the person what is missing; translate the part only if they say so, and
   label it as a part in the credit line.
 
-## 4. Pictures and metadata
+## 4. Pictures
 
 - Keep every substantive picture in reading order with its alt text and caption; skip avatars, icons, tracking pixels
   and share buttons. Take a sharp file, not the heaviest one: the `srcset` candidate (or `?w=` size, `?name=large` on X)
@@ -171,10 +171,41 @@ An HTTP 200, exit code 0 or a non-empty answer is not success. Check:
   such as a map or a dense chart.
 - Download each into your scratch folder and check it is an image (`file` says PNG, JPEG, WebP, GIF), not an HTML error
   page. A host that refuses hotlinks usually wants the page's own URL as `Referer` (WeChat wants none).
-- Credit-line metadata: title; author's name with handle or profile link; publication date (`article:published_time`,
-  JSON-LD `datePublished`, X `created_at`); canonical URL; source language.
 
-## 5. Say how you got it
+## 5. What the page says about itself
+
+The translation keeps the source's details at every level and in every form, whether or not the original's text comes
+along. Collect them once, right after the text, and write them down in your notes:
+
+| Keep | Where it is: the first that answers wins |
+| --- | --- |
+| Title, as written | The article's own `h1`; `og:title`; JSON-LD `headline`; `<title>` without the site's name |
+| Subtitle or summary | The line under the title on the page; `og:description`, `twitter:description`, `<meta name="description">` |
+| Author, with a profile link or handle | The byline and its link; JSON-LD `author`; `<meta name="author">`, `article:author`, `twitter:creator` |
+| Site or publication | `og:site_name`; JSON-LD `publisher`; the domain |
+| Published, and updated when it differs | The date on the page; `article:published_time`, `article:modified_time`; JSON-LD `datePublished`, `dateModified` |
+| Address | `<link rel="canonical">` when it is the same article; `og:url`; the cleaned URL |
+| Language | `<html lang>`, `og:locale`; the text itself when they disagree |
+| Cover | The picture the page shows with its title; `og:image` (`og:image:secure_url`); `twitter:image` (`twitter:image:src`); JSON-LD `image`. Its words: `og:image:alt` |
+
+- **Read the raw `<head>` whatever route gave you the text.** Hosted Markdown services, readability tools and `innerText`
+  leave most of these out, the cover first: `curl` the page once more and take the `<meta>` tags (either `property=` or
+  `name=`), or read them in the browser you have open. A private URL is read only the way section 0 allows.
+- **Clean each value:** decode HTML entities (`&amp;` in an image address breaks it), resolve a relative address against
+  the page, cut the site's name off the title.
+- **The cover is downloaded, never linked**, and checked like any picture (section 4). Docs takes PNG, JPEG, GIF and
+  WebP: convert an AVIF.
+  - The same picture is often the first one in the article, at another size or crop: show it once, as the cover, in its
+    larger version.
+  - A picture the site puts on every page (its logo, a default card) is not this article's cover: leave it out. When
+    unsure, look at the `og:image` of another article there. A cover of its own that has little to do with the text is
+    still its cover.
+- **A file or pasted text** has details too: front matter, the title page, a Word file's title and author, a link the
+  person gave with it. A PDF's own title and author fields are often wrong: trust its first page.
+- **Leave out what the source does not say.** Never guess an author or a date, and never pass the day you fetched the
+  page off as the day it was published.
+
+## 6. Say how you got it
 
 At handover, one line on the route when it was not a plain fetch or something is missing: "fetched through the
 FxTwitter API: a 41-post thread, translated from its first post", "direct fetch returned a Cloudflare page; read

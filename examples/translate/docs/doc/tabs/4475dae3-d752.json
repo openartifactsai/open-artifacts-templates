@@ -1,54 +1,120 @@
 {
-  "rev": 2,
+  "rev": 3,
   "blocks": [
     {
-      "id": "i6l7i28kq5m.2",
+      "id": "qaak0t4gxj7.2",
       "type": "paragraph",
       "attrs": {
         "heading": 1
       },
       "inline": [
         {
-          "id": "i6l7i28kq5m.3",
+          "id": "qaak0t4gxj7.3",
           "text": "追逐北极光：一份野外观测指南"
         }
       ]
     },
     {
-      "id": "i6l7i28kq5m.17",
-      "type": "paragraph",
-      "inline": [
+      "id": "qaak0t4gxj7.17",
+      "type": "blockquote",
+      "children": [
         {
-          "id": "i6l7i28kq5m.18",
-          "text": "原文："
-        },
-        {
-          "id": "i6l7i28kq5m.21",
-          "text": "Chasing the Northern Lights: A Field Guide",
-          "marks": {
-            "link": "https://github.com/openartifactsai/open-artifacts-templates/tree/main/examples/translate"
-          }
-        },
-        {
-          "id": "i6l7i28kq5m.63",
-          "text": " · 作者：Open Artifacts 示例工坊（虚构示例，CC0） · 2026 年 12 月 20 日 · 由英文翻译（精翻） · 术语对照见 "
-        },
-        {
-          "id": "i6l7i28kq5m.138",
-          "atom": "mention",
-          "attrs": {
-            "principal": null,
-            "ref": "file/5f982a54-484a"
-          }
+          "id": "qaak0t4gxj7.18",
+          "type": "paragraph",
+          "inline": [
+            {
+              "id": "qaak0t4gxj7.19",
+              "text": "原文",
+              "marks": {
+                "bold": true
+              }
+            },
+            {
+              "id": "qaak0t4gxj7.21",
+              "text": "："
+            },
+            {
+              "id": "qaak0t4gxj7.22",
+              "text": "Chasing the Northern Lights: A Field Guide",
+              "marks": {
+                "link": "https://github.com/openartifactsai/open-artifacts-templates/tree/main/examples/translate"
+              }
+            },
+            {
+              "id": "qaak0t4gxj7.64",
+              "text": " · Open Artifacts 模板示例"
+            },
+            {
+              "id": "qaak0t4gxj7.86",
+              "atom": "hardBreak"
+            },
+            {
+              "id": "qaak0t4gxj7.87",
+              "text": "作者",
+              "marks": {
+                "bold": true
+              }
+            },
+            {
+              "id": "qaak0t4gxj7.89",
+              "text": "：Open Artifacts Example Workshop（虚构示例，CC0） · "
+            },
+            {
+              "id": "qaak0t4gxj7.134",
+              "text": "发布",
+              "marks": {
+                "bold": true
+              }
+            },
+            {
+              "id": "qaak0t4gxj7.136",
+              "text": "：2026 年 12 月 20 日"
+            },
+            {
+              "id": "qaak0t4gxj7.153",
+              "atom": "hardBreak"
+            },
+            {
+              "id": "qaak0t4gxj7.154",
+              "text": "译文",
+              "marks": {
+                "bold": true
+              }
+            },
+            {
+              "id": "qaak0t4gxj7.156",
+              "text": "：由英文翻译（精翻） · 原文全文见 "
+            },
+            {
+              "id": "qaak0t4gxj7.6045",
+              "atom": "mention",
+              "attrs": {
+                "principal": null,
+                "ref": "file/86bcc7b9-8a27"
+              }
+            },
+            {
+              "id": "qaak0t4gxj7.182",
+              "text": " · 术语对照见 "
+            },
+            {
+              "id": "qaak0t4gxj7.191",
+              "atom": "mention",
+              "attrs": {
+                "principal": null,
+                "ref": "file/88b368c2-3163"
+              }
+            }
+          ]
         }
       ]
     },
     {
-      "id": "i6l7i28kq5m.139",
+      "id": "qaak0t4gxj7.192",
       "type": "paragraph",
       "inline": [
         {
-          "id": "i6l7i28kq5m.140",
+          "id": "qaak0t4gxj7.193",
           "atom": "media",
           "attrs": {
             "blob": "blob/a99d0915f726242901932ec55a9ea984",
@@ -59,11 +125,11 @@
       ]
     },
     {
-      "id": "i6l7i28kq5m.141",
+      "id": "qaak0t4gxj7.194",
       "type": "paragraph",
       "inline": [
         {
-          "id": "i6l7i28kq5m.142",
+          "id": "qaak0t4gxj7.195",
           "text": "北纬 69° 附近一个无月的夜晚：绿色光幕从山脊上方升起，顶部泛出淡紫。（原文配图）",
           "marks": {
             "italic": true
@@ -72,7 +138,7 @@
       ]
     },
     {
-      "id": "i6l7i28kq5m.184",
+      "id": "qaak0t4gxj7.237",
       "type": "codeBlock",
       "attrs": {
         "language": "toc"
@@ -80,77 +146,77 @@
       "inline": []
     },
     {
-      "id": "i6l7i28kq5m.185",
+      "id": "qaak0t4gxj7.238",
       "type": "paragraph",
       "inline": [
         {
-          "id": "i6l7i28kq5m.186",
+          "id": "qaak0t4gxj7.239",
           "text": "第一次见到极光的人，几乎都会说同一句话：它会动。照片里那道静止的绿色光带，在真实的夜空里像窗帘一样起伏、折叠、忽明忽暗，有时几秒钟就从地平线一路铺到头顶。这份指南讲三件事：光从哪里来，为什么大多是绿色，以及怎样提高你看到它的机会。"
         }
       ]
     },
     {
-      "id": "i6l7i28kq5m.301",
+      "id": "qaak0t4gxj7.354",
       "type": "paragraph",
       "attrs": {
         "heading": 2
       },
       "inline": [
         {
-          "id": "i6l7i28kq5m.302",
+          "id": "qaak0t4gxj7.355",
           "text": "光从哪里来"
         }
       ]
     },
     {
-      "id": "i6l7i28kq5m.307",
+      "id": "qaak0t4gxj7.360",
       "type": "paragraph",
       "inline": [
         {
-          "id": "i6l7i28kq5m.308",
+          "id": "qaak0t4gxj7.361",
           "text": "太阳一刻不停地向外吹出带电粒子，这股粒子流叫作"
         },
         {
-          "id": "i6l7i28kq5m.331",
+          "id": "qaak0t4gxj7.384",
           "text": "太阳风",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "i6l7i28kq5m.334",
+          "id": "qaak0t4gxj7.387",
           "text": "（solar wind），速度大约每秒 400 公里。地球的磁场像一面盾牌，把绝大部分粒子挡在外面，在向阳一侧压出一道"
         },
         {
-          "id": "i6l7i28kq5m.393",
+          "id": "qaak0t4gxj7.446",
           "text": "弓形激波",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "i6l7i28kq5m.397",
+          "id": "qaak0t4gxj7.450",
           "text": "（bow shock），在背阳一侧拖出一条长长的"
         },
         {
-          "id": "i6l7i28kq5m.421",
+          "id": "qaak0t4gxj7.474",
           "text": "磁尾",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "i6l7i28kq5m.423",
+          "id": "qaak0t4gxj7.476",
           "text": "（magnetotail）。"
         }
       ]
     },
     {
-      "id": "i6l7i28kq5m.437",
+      "id": "qaak0t4gxj7.490",
       "type": "paragraph",
       "inline": [
         {
-          "id": "i6l7i28kq5m.438",
+          "id": "qaak0t4gxj7.491",
           "atom": "media",
           "attrs": {
             "blob": "blob/0a071306cdd73c4282325ec205f581aa",
@@ -161,11 +227,11 @@
       ]
     },
     {
-      "id": "i6l7i28kq5m.439",
+      "id": "qaak0t4gxj7.492",
       "type": "paragraph",
       "inline": [
         {
-          "id": "i6l7i28kq5m.440",
+          "id": "qaak0t4gxj7.493",
           "text": "图 1　太阳风、磁层与极光卵的关系示意。图中标注保留英文原文：Solar wind＝太阳风，Bow shock＝弓形激波，Magnetosphere＝磁层，Auroral oval＝极光卵。",
           "marks": {
             "italic": true
@@ -174,55 +240,55 @@
       ]
     },
     {
-      "id": "i6l7i28kq5m.535",
+      "id": "qaak0t4gxj7.588",
       "type": "paragraph",
       "inline": [
         {
-          "id": "i6l7i28kq5m.536",
+          "id": "qaak0t4gxj7.589",
           "text": "一部分粒子会沿着磁力线滑向两极，在离地 100 到 300 公里的高空撞上大气里的氧原子和氮分子。被撞“激发”的原子回到平静状态时，会把多出来的能量以光的形式放出来。成千上万次这样的碰撞，就是你看到的极光。它们集中在环绕磁极的一圈带状区域里，这圈区域叫作"
         },
         {
-          "id": "i6l7i28kq5m.663",
+          "id": "qaak0t4gxj7.716",
           "text": "极光卵",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "i6l7i28kq5m.666",
+          "id": "qaak0t4gxj7.719",
           "text": "（auroral oval）。"
         }
       ]
     },
     {
-      "id": "i6l7i28kq5m.681",
+      "id": "qaak0t4gxj7.734",
       "type": "paragraph",
       "attrs": {
         "heading": 2
       },
       "inline": [
         {
-          "id": "i6l7i28kq5m.682",
+          "id": "qaak0t4gxj7.735",
           "text": "为什么大多是绿色"
         }
       ]
     },
     {
-      "id": "i6l7i28kq5m.690",
+      "id": "qaak0t4gxj7.743",
       "type": "paragraph",
       "inline": [
         {
-          "id": "i6l7i28kq5m.691",
+          "id": "qaak0t4gxj7.744",
           "text": "颜色取决于被撞的是哪种气体、在什么高度："
         }
       ]
     },
     {
-      "id": "i6l7i28kq5m.711",
+      "id": "qaak0t4gxj7.764",
       "type": "paragraph",
       "inline": [
         {
-          "id": "i6l7i28kq5m.712",
+          "id": "qaak0t4gxj7.765",
           "atom": "media",
           "attrs": {
             "blob": "blob/acaafd04c670b8224ed746b4689bc881",
@@ -233,11 +299,11 @@
       ]
     },
     {
-      "id": "i6l7i28kq5m.713",
+      "id": "qaak0t4gxj7.766",
       "type": "paragraph",
       "inline": [
         {
-          "id": "i6l7i28kq5m.714",
+          "id": "qaak0t4gxj7.767",
           "text": "图 2　极光颜色随高度的分层。高处稀薄的氧发红光，100–200 公里的氧发绿光，100 公里以下的氮在光幕底边镶出一道紫边。（原文配图）",
           "marks": {
             "italic": true
@@ -246,91 +312,91 @@
       ]
     },
     {
-      "id": "i6l7i28kq5m.783",
+      "id": "qaak0t4gxj7.836",
       "type": "paragraph",
       "inline": [
         {
-          "id": "i6l7i28kq5m.784",
+          "id": "qaak0t4gxj7.837",
           "text": "绿色最常见，是因为 100 到 200 公里这一层的氧原子最多，人眼又恰好对绿光最敏感。红色的极光出现在更高、更稀薄的地方，只有在强烈的地磁暴里才明显。如果你在光幕底边看到一道快速闪动的紫红色花边，那是氮在发光，说明这阵极光相当活跃。"
         }
       ]
     },
     {
-      "id": "i6l7i28kq5m.901",
+      "id": "qaak0t4gxj7.954",
       "type": "paragraph",
       "attrs": {
         "heading": 2
       },
       "inline": [
         {
-          "id": "i6l7i28kq5m.902",
+          "id": "qaak0t4gxj7.955",
           "text": "什么时候、去哪里看"
         }
       ]
     },
     {
-      "id": "i6l7i28kq5m.911",
+      "id": "qaak0t4gxj7.964",
       "type": "paragraph",
       "inline": [
         {
-          "id": "i6l7i28kq5m.912",
+          "id": "qaak0t4gxj7.965",
           "text": "极光一年四季都在发生，但只有天足够黑才看得见。高纬度地区的夏天几乎没有黑夜，所以"
         },
         {
-          "id": "i6l7i28kq5m.952",
+          "id": "qaak0t4gxj7.1005",
           "text": "九月到次年三月",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "i6l7i28kq5m.959",
+          "id": "qaak0t4gxj7.1012",
           "text": "是观测季。时间上，当地午夜前后一两个小时最值得等待。"
         }
       ]
     },
     {
-      "id": "i6l7i28kq5m.985",
+      "id": "qaak0t4gxj7.1038",
       "type": "paragraph",
       "inline": [
         {
-          "id": "i6l7i28kq5m.986",
+          "id": "qaak0t4gxj7.1039",
           "text": "比季节更重要的，是当晚的地磁活动强度。气象服务常用 "
         },
         {
-          "id": "i6l7i28kq5m.1012",
+          "id": "qaak0t4gxj7.1065",
           "text": "Kp 指数",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "i6l7i28kq5m.1017",
+          "id": "qaak0t4gxj7.1070",
           "text": "（0 到 9）来表示它，数字越大，极光卵就越往低纬度扩展："
         }
       ]
     },
     {
-      "id": "i6l7i28kq5m.1046",
+      "id": "qaak0t4gxj7.1099",
       "type": "table",
       "children": [
         {
-          "id": "i6l7i28kq5m.1047",
+          "id": "qaak0t4gxj7.1100",
           "type": "tableRow",
           "children": [
             {
-              "id": "i6l7i28kq5m.1048",
+              "id": "qaak0t4gxj7.1101",
               "type": "cell",
               "attrs": {
                 "header": true
               },
               "children": [
                 {
-                  "id": "i6l7i28kq5m.1049",
+                  "id": "qaak0t4gxj7.1102",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "i6l7i28kq5m.1050",
+                      "id": "qaak0t4gxj7.1103",
                       "text": "Kp 指数"
                     }
                   ]
@@ -338,18 +404,18 @@
               ]
             },
             {
-              "id": "i6l7i28kq5m.1055",
+              "id": "qaak0t4gxj7.1108",
               "type": "cell",
               "attrs": {
                 "header": true
               },
               "children": [
                 {
-                  "id": "i6l7i28kq5m.1056",
+                  "id": "qaak0t4gxj7.1109",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "i6l7i28kq5m.1057",
+                      "id": "qaak0t4gxj7.1110",
                       "text": "极光卵大致扩展到（地磁纬度）"
                     }
                   ]
@@ -357,18 +423,18 @@
               ]
             },
             {
-              "id": "i6l7i28kq5m.1071",
+              "id": "qaak0t4gxj7.1124",
               "type": "cell",
               "attrs": {
                 "header": true
               },
               "children": [
                 {
-                  "id": "i6l7i28kq5m.1072",
+                  "id": "qaak0t4gxj7.1125",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "i6l7i28kq5m.1073",
+                      "id": "qaak0t4gxj7.1126",
                       "text": "能看到极光的地方（举例）"
                     }
                   ]
@@ -378,19 +444,19 @@
           ]
         },
         {
-          "id": "i6l7i28kq5m.1085",
+          "id": "qaak0t4gxj7.1138",
           "type": "tableRow",
           "children": [
             {
-              "id": "i6l7i28kq5m.1086",
+              "id": "qaak0t4gxj7.1139",
               "type": "cell",
               "children": [
                 {
-                  "id": "i6l7i28kq5m.1087",
+                  "id": "qaak0t4gxj7.1140",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "i6l7i28kq5m.1088",
+                      "id": "qaak0t4gxj7.1141",
                       "text": "0–2"
                     }
                   ]
@@ -398,15 +464,15 @@
               ]
             },
             {
-              "id": "i6l7i28kq5m.1091",
+              "id": "qaak0t4gxj7.1144",
               "type": "cell",
               "children": [
                 {
-                  "id": "i6l7i28kq5m.1092",
+                  "id": "qaak0t4gxj7.1145",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "i6l7i28kq5m.1093",
+                      "id": "qaak0t4gxj7.1146",
                       "text": "约 66°–62°"
                     }
                   ]
@@ -414,15 +480,15 @@
               ]
             },
             {
-              "id": "i6l7i28kq5m.1102",
+              "id": "qaak0t4gxj7.1155",
               "type": "cell",
               "children": [
                 {
-                  "id": "i6l7i28kq5m.1103",
+                  "id": "qaak0t4gxj7.1156",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "i6l7i28kq5m.1104",
+                      "id": "qaak0t4gxj7.1157",
                       "text": "北极圈内的小镇，抬头就在天顶附近"
                     }
                   ]
@@ -432,19 +498,19 @@
           ]
         },
         {
-          "id": "i6l7i28kq5m.1120",
+          "id": "qaak0t4gxj7.1173",
           "type": "tableRow",
           "children": [
             {
-              "id": "i6l7i28kq5m.1121",
+              "id": "qaak0t4gxj7.1174",
               "type": "cell",
               "children": [
                 {
-                  "id": "i6l7i28kq5m.1122",
+                  "id": "qaak0t4gxj7.1175",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "i6l7i28kq5m.1123",
+                      "id": "qaak0t4gxj7.1176",
                       "text": "3–4"
                     }
                   ]
@@ -452,15 +518,15 @@
               ]
             },
             {
-              "id": "i6l7i28kq5m.1126",
+              "id": "qaak0t4gxj7.1179",
               "type": "cell",
               "children": [
                 {
-                  "id": "i6l7i28kq5m.1127",
+                  "id": "qaak0t4gxj7.1180",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "i6l7i28kq5m.1128",
+                      "id": "qaak0t4gxj7.1181",
                       "text": "约 60°–58°"
                     }
                   ]
@@ -468,15 +534,15 @@
               ]
             },
             {
-              "id": "i6l7i28kq5m.1137",
+              "id": "qaak0t4gxj7.1190",
               "type": "cell",
               "children": [
                 {
-                  "id": "i6l7i28kq5m.1138",
+                  "id": "qaak0t4gxj7.1191",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "i6l7i28kq5m.1139",
+                      "id": "qaak0t4gxj7.1192",
                       "text": "北欧、阿拉斯加和加拿大北部的大部分地区"
                     }
                   ]
@@ -486,19 +552,19 @@
           ]
         },
         {
-          "id": "i6l7i28kq5m.1158",
+          "id": "qaak0t4gxj7.1211",
           "type": "tableRow",
           "children": [
             {
-              "id": "i6l7i28kq5m.1159",
+              "id": "qaak0t4gxj7.1212",
               "type": "cell",
               "children": [
                 {
-                  "id": "i6l7i28kq5m.1160",
+                  "id": "qaak0t4gxj7.1213",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "i6l7i28kq5m.1161",
+                      "id": "qaak0t4gxj7.1214",
                       "text": "5–6"
                     }
                   ]
@@ -506,15 +572,15 @@
               ]
             },
             {
-              "id": "i6l7i28kq5m.1164",
+              "id": "qaak0t4gxj7.1217",
               "type": "cell",
               "children": [
                 {
-                  "id": "i6l7i28kq5m.1165",
+                  "id": "qaak0t4gxj7.1218",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "i6l7i28kq5m.1166",
+                      "id": "qaak0t4gxj7.1219",
                       "text": "约 56°–54°"
                     }
                   ]
@@ -522,15 +588,15 @@
               ]
             },
             {
-              "id": "i6l7i28kq5m.1175",
+              "id": "qaak0t4gxj7.1228",
               "type": "cell",
               "children": [
                 {
-                  "id": "i6l7i28kq5m.1176",
+                  "id": "qaak0t4gxj7.1229",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "i6l7i28kq5m.1177",
+                      "id": "qaak0t4gxj7.1230",
                       "text": "苏格兰、波罗的海沿岸、加拿大南部，常低悬在北方天空"
                     }
                   ]
@@ -540,19 +606,19 @@
           ]
         },
         {
-          "id": "i6l7i28kq5m.1202",
+          "id": "qaak0t4gxj7.1255",
           "type": "tableRow",
           "children": [
             {
-              "id": "i6l7i28kq5m.1203",
+              "id": "qaak0t4gxj7.1256",
               "type": "cell",
               "children": [
                 {
-                  "id": "i6l7i28kq5m.1204",
+                  "id": "qaak0t4gxj7.1257",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "i6l7i28kq5m.1205",
+                      "id": "qaak0t4gxj7.1258",
                       "text": "7 以上"
                     }
                   ]
@@ -560,15 +626,15 @@
               ]
             },
             {
-              "id": "i6l7i28kq5m.1209",
+              "id": "qaak0t4gxj7.1262",
               "type": "cell",
               "children": [
                 {
-                  "id": "i6l7i28kq5m.1210",
+                  "id": "qaak0t4gxj7.1263",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "i6l7i28kq5m.1211",
+                      "id": "qaak0t4gxj7.1264",
                       "text": "约 52° 及更低"
                     }
                   ]
@@ -576,15 +642,15 @@
               ]
             },
             {
-              "id": "i6l7i28kq5m.1220",
+              "id": "qaak0t4gxj7.1273",
               "type": "cell",
               "children": [
                 {
-                  "id": "i6l7i28kq5m.1221",
+                  "id": "qaak0t4gxj7.1274",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "i6l7i28kq5m.1222",
+                      "id": "qaak0t4gxj7.1275",
                       "text": "中欧、美国北部，强磁暴时还会更往南"
                     }
                   ]
@@ -596,62 +662,62 @@
       ]
     },
     {
-      "id": "i6l7i28kq5m.1239",
+      "id": "qaak0t4gxj7.1292",
       "type": "paragraph",
       "inline": [
         {
-          "id": "i6l7i28kq5m.1240",
+          "id": "qaak0t4gxj7.1293",
           "text": "晴朗比什么都重要：Kp 指数再高，一层云就能把一切挡住。出发前先看云图，再看 Kp 预报。"
         }
       ]
     },
     {
-      "id": "i6l7i28kq5m.1285",
+      "id": "qaak0t4gxj7.1338",
       "type": "paragraph",
       "attrs": {
         "heading": 2
       },
       "inline": [
         {
-          "id": "i6l7i28kq5m.1286",
+          "id": "qaak0t4gxj7.1339",
           "text": "怎样把它拍下来"
         }
       ]
     },
     {
-      "id": "i6l7i28kq5m.1293",
+      "id": "qaak0t4gxj7.1346",
       "type": "paragraph",
       "inline": [
         {
-          "id": "i6l7i28kq5m.1294",
+          "id": "qaak0t4gxj7.1347",
           "text": "手机和相机都能拍到极光，关键是让传感器多“看”一会儿："
         }
       ]
     },
     {
-      "id": "i6l7i28kq5m.1321",
+      "id": "qaak0t4gxj7.1374",
       "type": "list",
       "attrs": {
         "kind": "ordered"
       },
       "children": [
         {
-          "id": "i6l7i28kq5m.1322",
+          "id": "qaak0t4gxj7.1375",
           "type": "listItem",
           "children": [
             {
-              "id": "i6l7i28kq5m.1323",
+              "id": "qaak0t4gxj7.1376",
               "type": "paragraph",
               "inline": [
                 {
-                  "id": "i6l7i28kq5m.1324",
+                  "id": "qaak0t4gxj7.1377",
                   "text": "固定住相机。",
                   "marks": {
                     "bold": true
                   }
                 },
                 {
-                  "id": "i6l7i28kq5m.1330",
+                  "id": "qaak0t4gxj7.1383",
                   "text": " 用三脚架，或者把手机稳稳靠在石头、车顶上。"
                 }
               ]
@@ -659,22 +725,22 @@
           ]
         },
         {
-          "id": "i6l7i28kq5m.1352",
+          "id": "qaak0t4gxj7.1405",
           "type": "listItem",
           "children": [
             {
-              "id": "i6l7i28kq5m.1353",
+              "id": "qaak0t4gxj7.1406",
               "type": "paragraph",
               "inline": [
                 {
-                  "id": "i6l7i28kq5m.1354",
+                  "id": "qaak0t4gxj7.1407",
                   "text": "把曝光拉长。",
                   "marks": {
                     "bold": true
                   }
                 },
                 {
-                  "id": "i6l7i28kq5m.1360",
+                  "id": "qaak0t4gxj7.1413",
                   "text": " 从 2 到 8 秒开始试；极光移动得快，就缩短曝光，免得光幕糊成一片。"
                 }
               ]
@@ -682,22 +748,22 @@
           ]
         },
         {
-          "id": "i6l7i28kq5m.1396",
+          "id": "qaak0t4gxj7.1449",
           "type": "listItem",
           "children": [
             {
-              "id": "i6l7i28kq5m.1397",
+              "id": "qaak0t4gxj7.1450",
               "type": "paragraph",
               "inline": [
                 {
-                  "id": "i6l7i28kq5m.1398",
+                  "id": "qaak0t4gxj7.1451",
                   "text": "提高感光度。",
                   "marks": {
                     "bold": true
                   }
                 },
                 {
-                  "id": "i6l7i28kq5m.1404",
+                  "id": "qaak0t4gxj7.1457",
                   "text": " ISO 1600 到 3200 是不错的起点，再根据画面亮度调整。"
                 }
               ]
@@ -705,22 +771,22 @@
           ]
         },
         {
-          "id": "i6l7i28kq5m.1438",
+          "id": "qaak0t4gxj7.1491",
           "type": "listItem",
           "children": [
             {
-              "id": "i6l7i28kq5m.1439",
+              "id": "qaak0t4gxj7.1492",
               "type": "paragraph",
               "inline": [
                 {
-                  "id": "i6l7i28kq5m.1440",
+                  "id": "qaak0t4gxj7.1493",
                   "text": "对焦到无穷远。",
                   "marks": {
                     "bold": true
                   }
                 },
                 {
-                  "id": "i6l7i28kq5m.1447",
+                  "id": "qaak0t4gxj7.1500",
                   "text": " 先对准远处的灯光或一颗亮星手动对焦，然后不要再碰对焦环。"
                 }
               ]
@@ -730,24 +796,24 @@
       ]
     },
     {
-      "id": "i6l7i28kq5m.1476",
+      "id": "qaak0t4gxj7.1529",
       "type": "paragraph",
       "attrs": {
         "heading": 2
       },
       "inline": [
         {
-          "id": "i6l7i28kq5m.1477",
+          "id": "qaak0t4gxj7.1530",
           "text": "最后一条建议"
         }
       ]
     },
     {
-      "id": "i6l7i28kq5m.1483",
+      "id": "qaak0t4gxj7.1536",
       "type": "paragraph",
       "inline": [
         {
-          "id": "i6l7i28kq5m.1484",
+          "id": "qaak0t4gxj7.1537",
           "text": "别只盯着取景器。极光最动人的部分，是它在整片天空里流动的样子，那是任何照片都装不下的。拍几张就够了，然后抬起头来看。"
         }
       ]

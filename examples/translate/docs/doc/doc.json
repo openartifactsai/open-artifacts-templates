@@ -1,21 +1,26 @@
 {
   "format": "open-artifacts-docs",
   "version": 1,
-  "id": "c4b3c9c9-8f77-41fe-bcc5-2f331e632c93",
+  "id": "15387c42-96f5-414f-94da-5784e715c890",
   "name": "追逐北极光：一份野外观测指南",
-  "created": "2026-12-20T18:45:58.230Z",
-  "updated": "2026-12-20T18:45:58.248Z",
-  "head": 6,
+  "created": "2026-12-27T21:04:25.706Z",
+  "updated": "2026-12-27T21:04:26.167Z",
+  "head": 9,
   "tabs": {
-    "1988ab0c-c091": {
+    "4475dae3-d752": {
       "name": "译文",
       "order": "V",
-      "node": "4f0963f3-7048"
+      "node": "834a4f82-82a9"
     },
-    "5f982a54-484a": {
+    "88b368c2-3163": {
       "name": "术语表",
       "order": "k",
-      "node": "3a3f6905-dce1"
+      "node": "517d647a-6ae7"
+    },
+    "86bcc7b9-8a27": {
+      "name": "原文",
+      "order": "c",
+      "node": "2ac302e0-1ed3"
     }
   },
   "enums": {},

@@ -4,29 +4,34 @@ Use this guide whenever translating into a **Docs** artifact (`base: "docs"`, th
 Substack/blog posts, essays, papers, reports, pasted text and uploaded files).
 
 There is no starter file for `docs`: create the doc with the `docs` type's `create` call (skeleton first with `pending`
-blocks, then fill section by section so the person watches it take shape).
+blocks, then fill section by section so the person watches it take shape). A doc the start form made is blank, and
+`create` fills it.
 
-## 1. Multi-tab & single-tab birth skeleton
+## 1. Tabs and the birth skeleton
 
-Always follow these three structural rules on Docs translations:
+| Tab | Holds | When |
+| --- | --- | --- |
+| `译文` / `Translation` | The translation, first in the doc | Always |
+| `原文` / `Original` | The whole original, untouched (section 5) | `keep_original` is on (the default) and `bilingual` is off |
+| `术语表` / `Glossary` | The glossary | `normal` and `refined` |
 
-1. **Never leave `"Tab 1"`:** Always rename the first tab (`$lid:f`) to its localized name (`译文` in Simplified
-   Chinese, `Translation` in English, etc.) — even in single-tab `quick` translations.
-2. **Dedicated Glossary tab (`normal` and `refined`):** Put the glossary in a second tab (`术语表` / `Glossary`) and
-   set `["display", "tabsLocation"]` to `"left"` so the tab sidebar is immediately visible.
+Always follow these structural rules, with every tab name in the target language:
+
+1. **Never leave `"Tab 1"`:** rename the first tab (`$lid:f`), also when it is the only one.
+2. **Two tabs or more:** set `["display", "tabsLocation"]` to `"left"` so the tab sidebar is immediately visible.
 3. **Automatic Table of Contents on long articles:** Whenever the source has **4 or more `##` sections**, place an
-   empty fenced ` ```toc ``` ` block right below the cover image (or credit line when there is no cover image). Docs
-   generates and maintains clickable section jumps automatically — never write a manual bullet list of headings.
+   empty fenced ` ```toc ``` ` block right below the cover image (or the details card when there is no cover image).
+   Docs generates and maintains clickable section jumps automatically — never write a manual bullet list of headings.
 
-Example multi-tab birth skeleton (Simplified Chinese — localize every label and tab name to the target language `to`):
+Example birth skeleton (Simplified Chinese — localize every label and tab name to the target language `to`). The
+original's tab is not in it: `import` makes that one from a file, right after the birth (section 5).
 
 ```json
 {
-  "name": "2027 年 AI 十倍加速",
+  "name": "追逐北极光：一份野外观测指南",
   "doc": {
-    "markdown": "# 2027 年 AI 十倍加速\n\n原文：[AI 10X acceleration in 2027](https://example.com/post) · 作者：Elad Gil（[@eladgil](https://x.com/eladgil)） · 发布日期：<?oa block pubdate?> · 由英文翻译（精翻） · 术语对照见 <?oa block glossaryTab?>\n\n<?oa block cover?>\n\n```toc\n```\n\n<?oa block intro?>\n\n## 第一节标题\n\n<?oa block s1?>\n\n## 第二节标题\n\n<?oa block s2?>",
+    "markdown": "# 追逐北极光：一份野外观测指南\n\n> **原文**：[Chasing the Northern Lights: A Field Guide](https://example.com/aurora) · Example Workshop\n>\n> **作者**：[Ada Example](https://example.com/ada) · **发布**：2026 年 12 月 20 日\n>\n> **译文**：由英文翻译（精翻） · 原文全文见 「原文」标签页 · 术语对照见 <?oa block glossaryTab?>\n\n<?oa block cover?>\n\n```toc\n```\n\n<?oa block intro?>\n\n## 第一节标题\n\n<?oa block s1?>\n\n## 第二节标题\n\n<?oa block s2?>",
     "blocks": {
-      "pubdate": { "type": "date", "value": "2026-12-17" },
       "glossaryTab": { "type": "mention", "ref": "file/$lid:g" },
       "cover": { "type": "pending", "intent": "Uploaded cover image from the original article (remove if none)" },
       "intro": { "type": "pending", "intent": "Opening paragraphs preserving inline links" },
@@ -41,7 +46,7 @@ Example multi-tab birth skeleton (Simplified Chinese — localize every label an
       "object": "node",
       "payload": {
         "parent": { "object": "file", "id": "$lid:g" },
-        "markdown": "## 术语表\n\n| 原文 | 译文 | 说明 |\n| --- | --- | --- |\n| recursive self-improvement (RSI) | 递归自我改进（RSI） | 每一代模型越来越多地参与下一代模型的构建 |"
+        "markdown": "## 术语表\n\n| 原文 | 译文 | 说明 |\n| --- | --- | --- |\n| solar wind | 太阳风 | 太阳持续吹出的带电粒子流 |"
       }
     },
     {
@@ -59,22 +64,48 @@ Example multi-tab birth skeleton (Simplified Chinese — localize every label an
 }
 ```
 
-For a single-tab `quick` translation with no glossary tab, still include the `tabs/$lid:f/name` patch (`译文` /
-`Translation`) in `batch` (leaving `tabsLocation` unset until a second tab exists).
+For a `quick` translation with no glossary tab, leave out the glossary's members and its mention, and keep the
+`tabs/$lid:f/name` patch (`译文` / `Translation`); set `tabsLocation` only when the original's tab comes too.
 
-## 2. Preserving cover images, inline figures and videos (do not drop visuals)
+## 2. The source's details and cover at the top
+
+Every translation opens with what `reference/fetching-urls.md` section 5 collected, in this order, whether or not the
+original has a tab:
+
+1. The translated title (`#`).
+2. **The details card:** a blockquote with a short paragraph for each of these, an empty `>` line between them (a `\`
+   at a line's end is easily escaped once too often and then shows), labels in the target language:
+   - **Original:** its title as written, not translated, linked to its address; then the site or publication. A file or
+     pasted text that names no address has no link: write the title as plain text, and never put in an address you were
+     not given.
+   - **Author:** the name, linked to the profile or followed by the handle. **Published:** the date in words with its
+     year, as the target language writes it (a `date` chip leaves this year's out and follows each reader's settings);
+     add the updated date when it differs.
+   - **Translation:** source language and level (into Chinese: `快翻`, `普通`, `精翻`); where the whole original is (a
+     `mention` chip of its tab); where the glossary is.
+   - **Summary:** the page's own summary, translated, only when it says something neither the subtitle nor the opening
+     paragraph does.
+   - The template's credit, when your instructions ask for one, is the card's last line.
+
+   Leave out a part the source does not give, label and all; never write "unknown".
+3. The article's own subtitle, translated, as a paragraph in italics.
+4. **The cover** (section 3), its caption or credit under it when the original has one. A cover that comes only from
+   `og:image` or `twitter:image` goes here too: it is the picture the author chose for the article.
+
+## 3. Preserving cover images, inline figures and videos (do not drop visuals)
 
 Web articles, X Articles and Substack posts frequently carry a cover image and inline charts, screenshots or diagrams
 that are essential to the argument:
 
-1. **Collect every substantive image URL** from the source in exact reading order (cover image + inline figures,
-   skipping tiny UI icons, avatars and tracking pixels).
+1. **Collect every substantive image URL** from the source in exact reading order (the cover, which may be named only in
+   the page's `<head>`, + inline figures, skipping tiny UI icons, avatars and tracking pixels).
 2. **Download locally into a scratch folder** and verify each file is a real image (`.png`, `.jpg`, `.webp`, `.gif` —
    never an HTML error page saved with an image extension).
 3. **Upload each image into the doc** using the Docs `upload` action:
    `Artifact {action: "call", url: "<url>", name: "upload", args: {file: "<absolute path>"}}`.
 4. **Embed in exact original reading order** using `![<descriptive alt in target language>](blob/<id>)`:
-   - Put the **cover image** right under the title & credit line (and above the `toc` block when a TOC is present).
+   - Put the **cover image** right under the details card (and above the `toc` block when a TOC is present), once: not
+     again where the article itself starts with the same picture.
    - Keep every **inline chart, screenshot or diagram** at the exact paragraph boundary where it appeared in the
      original. Translate its caption (if the original has one) as the `<figcaption>` of a `<figure>` holding the picture
      (docs `SKILL.md`), and keep any source attribution link (e.g. `[图表来源](https://...)`).
@@ -93,10 +124,10 @@ that are essential to the argument:
    - **A page that is mostly a video:** the player first, then the translation of all the text the page carries with it:
      description, chapters, and the transcript when the page gives one.
 
-## 3. Preserving links, hierarchy and formatting
+## 4. Preserving links, hierarchy and formatting
 
 - **Hyperlinks:** Keep every meaningful inline hyperlink from the original anchored to the matching translated phrase
-  (e.g. `[一年感觉像是正常周期里的两三年](https://...)`). Resolve relative links (`/blog/...`) to full `https://` URLs.
+  (e.g. `[一年感觉像是正常周期里的两三年](https://...)`). Resolve relative links (`/blog/...`) to full addresses.
 - **Headings & hierarchy:** Keep the original heading levels (`##`, `###`) faithful so the automatic `toc` mirrors the
   author's outline.
 - **Lists, bold lead-ins & emphasis:** Preserve numbered lists, bullet lists, bold lead-ins (`1. **认知鸿沟：** ...`),
@@ -104,23 +135,68 @@ that are essential to the argument:
 - **Tables & code:** Translate table headers and prose cells in place; keep code blocks, CLI commands and identifiers
   untranslated (comments inside code may be translated).
 
-## 4. Monolingual vs. bilingual layout in Docs
+## 5. The original: a tab of its own, or paragraph by paragraph
 
-- **Default (`bilingual: false`):** Clean, publication-grade single-language reading flow in the target language. Use
-  brief first-appearance parenthetical originals only for unfamiliar, newly coined or ambiguous terms
-  (`多智能体集群（agentic swarms）`, `零日漏洞（zero-day，指尚未公开且无补丁的漏洞）`).
-- **Bilingual (`bilingual: true`):**
-  - Default bilingual format: each original paragraph sits first as a blockquote (`> Original paragraph.`), followed
-    immediately by its translation as a normal paragraph, pair after pair.
-  - Headings are translated with the original heading in parentheses:
-    `## 两类微生物，一个罐子（Two kinds of microbes, one jar）`.
-  - Images, tables and code blocks are **not** duplicated: show the uploaded image once (with bilingual caption if
-    helpful), translate table cells in place (append the original table only when asked), and keep code once.
-  - **Optional tab-separated bilingual:** If the person explicitly asks to keep the full original in its own tab rather
-    than alternating quotes, create three tabs (`译文` / `原文` / `术语表`) with `mention` chip cross-links and
-    `tabsLocation: "left"`.
+| `bilingual` | `keep_original` | The translation's tab | The original |
+| --- | --- | --- | --- |
+| off | on (the default) | The target language only | Whole, in a tab of its own |
+| off | off | The target language only | Left out: the details card links to it |
+| on | either | Each original paragraph above its translation | Already there, so no tab for it (make one as well only when the person asks for both) |
 
-## 5. Sourcing JS-rendered articles (X Articles, Substack, blogs) and files
+In a translation without the pairs, use brief first-appearance parenthetical originals only for unfamiliar, newly coined
+or ambiguous terms (`多智能体集群（agentic swarms）`, `零日漏洞（zero-day，指尚未公开且无补丁的漏洞）`).
+
+### The `原文` / `Original` tab
+
+It is the source as you fetched it, for looking up a passage: complete, in its own language, with its own pictures.
+**Put it in from a file, never by typing it out:** retyping a long text costs as much as translating it, and slips in
+mistakes and gaps nobody notices.
+
+1. **Write `original.md`** in your scratch folder with a tool: the Markdown the fetch gave you, `npx -y defuddle parse
+   page.html --md` on the saved HTML, or a few lines of script over an API's JSON. It starts with `# <the original
+   title>`, the byline as printed and the cover, and ends with the author's last paragraph. Keep headings, links,
+   captions, tables, code and footnotes. Leave out what the translation leaves out (menus, related stories, comments,
+   sign-up boxes). With 4 or more `##` sections, put a ` ```toc ``` ` block under the cover here too.
+2. **Pictures and videos:** upload each file once (section 3) and write `![<its alt text>](blob/<id>)` in both tabs. A
+   picture can also be a path relative to `original.md`; a video cannot. An address on the web stays only a link.
+3. **Import it** right after the birth, so the person can read the original while the translation fills in:
+   `Artifact {action: "call", url: "<url>", name: "import", args: {file: "<absolute path>/original.md", name: "原文"}}`.
+   It answers with the new tab's id, and `notes` says what did not come across: mend that (`images` counts only pictures
+   read from files, so `blob/<id>` ones give 0). Pasted text goes into a file first.
+   When the source is itself a `.docx`, `.pdf`, `.md` or `.txt` file, import that very file, also from `sources/`.
+   When your own tools cannot open it, the import comes first and the translation after it: `SKILL.md`, A file only
+   `import` can read.
+4. **Move it next to the translation and link to it**, in one `batch` (`args: {call: <this object>}`; a bare list is
+   refused there). `order` is any key that sorts between those of the first tab and the glossary (`read` lists them; `V`
+   and `k` in a new doc). Without a glossary, leave the first member out:
+
+   ```json
+   { "batch": [
+     { "verb": "update", "ref": { "object": "project", "id": "<doc id>" }, "payload": { "kind": "patch", "patch": [
+       { "op": "set", "path": ["tabs", "<original tab id>", "order"], "value": "c" }] } },
+     { "verb": "update", "ref": { "object": "node", "id": "<translation tab id>" }, "payload": { "ops": [
+       { "op": "replace", "target": { "kind": "find", "text": "「原文」标签页" },
+         "source": { "markdown": "<?oa block o?>", "blocks": { "o": { "type": "mention", "ref": "file/<original tab id>" } } } }] } }
+   ] }
+   ```
+
+- **Nothing in it is yours** but the `toc` block and, when the page names its cover only in `<head>`, that cover: no
+  translation, no correction, no note, no highlight, no template credit, and no later edit, except to put back something
+  the fetch missed. When only part of the source could be had, say so in the details card.
+- **Too long for one tab** (over 2 MB of text or 20,000 blocks): split it at the source's own parts, as subtabs of an
+  `原文` tab.
+
+### Paragraph by paragraph (`bilingual`)
+
+- Each original paragraph sits first as a blockquote (`> Original paragraph.`), followed immediately by its translation
+  as a normal paragraph, pair after pair.
+- Headings are translated with the original heading in parentheses:
+  `## 两类微生物，一个罐子（Two kinds of microbes, one jar）`.
+- Images, tables and code blocks are **not** duplicated: show the uploaded image once (with bilingual caption if
+  helpful), translate table cells in place (append the original table only when asked), and keep code once.
+- The details card says so in place of the link to the original's tab (`原文与译文逐段对照`).
+
+## 6. Sourcing JS-rendered articles (X Articles, Substack, blogs) and files
 
 - **X posts, threads and Articles (`x.com/<user>/status/...`, `x.com/i/article/...`):** Plain HTTP fetches return a
   sign-in shell. Use the FxTwitter API (`api.fxtwitter.com/2/thread/<id>`): it gives the whole thread from its first
@@ -136,9 +212,10 @@ that are essential to the argument:
   immediately, then replace each `pending` block section by section with `update` so progress streams cleanly into the
   live editor.
 - **Uploaded files (`.md`, `.txt`, `.docx`, `.pdf`):** Read the full file in chunks if needed so nothing near the end
-  is missed. Keep section structure, tables and figure references intact.
+  is missed; one your tools cannot open is read from its imported tab (section 5). Keep section structure, tables and
+  figure references intact.
 
-## 6. Final Docs verification
+## 7. Final Docs verification
 
 Before handing over:
 
@@ -146,3 +223,7 @@ Before handing over:
 2. Confirm no `pending` blocks remain, Tab 1 is renamed (not `Tab 1`), `tabsLocation` is `"left"` when 2+ tabs exist,
    and every uploaded `blob/<id>` image renders in the right section.
 3. Confirm all original inline links survived and the Glossary tab matches every term used in the translation.
+4. Confirm the details card names the original's title, author, site, date and address (each one the source gives), and
+   that the cover is there once.
+5. With an original's tab: it sits second, runs from the title to the author's last paragraph, has the same pictures and
+   number of sections as the translation, and the card's chip opens it.

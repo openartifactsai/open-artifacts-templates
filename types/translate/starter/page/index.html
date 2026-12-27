@@ -5,6 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Untitled translation</title>
 <meta name="description" content="A translation shown three ways: the original, the translation, and the two side by side, paragraph by paragraph, with the glossary of terms it uses underneath. A bilingual reader for an article or a post, where each paragraph can be commented on.">
+<link rel="alternate" hreflang="en" href="https://example.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "inLanguage": "zh-CN",
+  "headline": "译文标题",
+  "translationOfWork": {
+    "@type": "Article",
+    "inLanguage": "en",
+    "headline": "The title of the original",
+    "description": "[原文摘要]",
+    "author": { "@type": "Person", "name": "[作者]", "url": "https://example.com/author" },
+    "publisher": { "@type": "Organization", "name": "[网站]" },
+    "datePublished": "[YYYY-MM-DD]",
+    "url": "https://example.com/",
+    "image": "[media/cover.jpg]"
+  }
+}
+</script>
 <style>
   :root {
     color-scheme: light dark;
@@ -220,7 +240,7 @@
       <h1 class="o" id="s1-o" lang="en">The title of the original</h1>
       <h1 class="t" id="s1-t">译文标题</h1>
     </div>
-    <p class="credit" id="credit">原文：<a href="https://example.com/">The title of the original</a>，作者 [作者]，[日期]。由英文翻译。</p>
+    <p class="credit" id="credit">原文：<a href="https://example.com/">The title of the original</a>，[网站]。作者：<a href="https://example.com/author">[作者]</a>，发布于 [日期]。由英文翻译。</p>
 
     <div class="seg" id="s2">
       <p class="o" id="s2-o" lang="en">Each paragraph of the original is one segment. Its original and its translation sit together, so the three views stay aligned and a comment lands on the right paragraph.</p>
