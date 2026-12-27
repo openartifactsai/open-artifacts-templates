@@ -3,7 +3,7 @@
   "uid": "09fd3861-9edc-464d-98a1-280061ac64ac",
   "name": "Gradient petals",
   "title": "Gradient petals: slides of tilted ovals in grainy coral, lilac and lemon",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A bouncy slide deck on cream and one strong blue: big tilted ovals run into one another like drops, sprayed from coral through lilac to lemon, and roll in from the edges and corners. Heavy condensed titles, short friendly text, and bright studio pictures cut to the same oval. Sixteen layouts, among them six parts under a drape, three figures on petals, a climb of five steps, a poster, a chart and a table. Every word and chart stays editable, and each oval takes a picture of your own. Adapted from a template made by Figma, whose licence for it is still being confirmed: get Figma's permission yourself before you use it.",
   "summary": "Give notes, a plan or a web address; get a lively deck of gradient petals, big titles and pictures in tilted ovals.",
   "artifactTitle": "Untitled petal deck",
@@ -31,7 +31,7 @@
       "label": "What it is about",
       "type": "source",
       "required": true,
-      "placeholder": "Notes, a plan, a document, a web address or a file",
+      "placeholder": "Paste notes, a plan or a web address, or add files: PDF, Word, pictures…",
       "help": "The words come from here, and your own pictures if it holds any."
     },
     {
@@ -50,12 +50,12 @@
     {
       "id": "announce",
       "name": "Announce an event",
-      "prompt": "Make a gradient petals deck{{#length}} of about {{length}} slides{{/length}} that announces the event in {{material}}: what it is, what is new, the programme, a few figures and how to come."
+      "prompt": "Make a gradient petals deck{{#length}} of about {{length}} slides{{/length}} that announces the event in the material at the end: what it is, what is new, the programme, a few figures and how to come.\n\n<material>\n{{material}}\n</material>"
     },
     {
       "id": "kickoff",
       "name": "Kick off a project",
-      "prompt": "Make a gradient petals deck{{#length}} of about {{length}} slides{{/length}} that gets people excited about {{material}}: why, what we do first, the steps, the figures and the rules of the game."
+      "prompt": "Make a gradient petals deck{{#length}} of about {{length}} slides{{/length}} that gets people excited about the project at the end: why, what we do first, the steps, the figures and the rules of the game.\n\n<material>\n{{material}}\n</material>"
     }
   ],
   "gallery": {
@@ -124,7 +124,7 @@
       "inputs": {
         "material": {
           "label": "讲什么",
-          "placeholder": "笔记、方案、文档、网址或文件",
+          "placeholder": "粘贴笔记、方案或网址，也可以添加文件：PDF、Word、图片等",
           "help": "文字来自这里；里面有你自己的图片也会用上。"
         },
         "length": {

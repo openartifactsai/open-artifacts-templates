@@ -3,7 +3,7 @@
   "uid": "1786b0a4-f936-42ea-9908-00557f0dc0ef",
   "name": "Lime shapes",
   "title": "Lime shapes: a talk or workshop deck of big plain shapes that count, measure and point",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "A slide deck for talks and workshops: warm stone pages, charcoal DM Sans, sharp lime and periwinkle, and big plain shapes that stand on a thin rule. Each shape has a job: checkers count minutes, a half ring is a gauge, stairs are the steps, a slice of a disc is the time left for an exercise. It begins with sixteen layouts, among them an agenda, a speaker, a question to the room, an exercise, a wall of ideas, a chart, a table and takeaways, in three colour themes you can switch at any time. No pictures needed, and every word and shape stays editable; present it, or export PDF, PowerPoint or HTML.",
   "summary": "Give your topic and notes; get a lively talk or workshop deck built from big plain shapes, in one of three colour themes.",
   "artifactTitle": "Untitled talk",
@@ -28,7 +28,7 @@
       "label": "The topic and your notes",
       "type": "source",
       "required": true,
-      "placeholder": "An outline, notes, an article, a web address or a file",
+      "placeholder": "Paste a topic, an outline, an article or a web address, or add a file: PDF, Word…",
       "help": "Say who will be in the room and how long you have."
     },
     {
@@ -47,12 +47,12 @@
     {
       "id": "workshop",
       "name": "A workshop",
-      "prompt": "Make a lime shapes deck for a workshop on {{material}}: who leads it, the agenda with its minutes, a question to the room, the main points, an exercise with its time, a place for the room's ideas, and what to take home.{{#theme}} Colours: {{theme}}.{{/theme}}"
+      "prompt": "Make a lime shapes deck for a workshop on the topic at the end: who leads it, the agenda with its minutes, a question to the room, the main points, an exercise with its time, a place for the room's ideas, and what to take home.{{#theme}} Colours: {{theme}}.{{/theme}}\n\n<material>\n{{material}}\n</material>"
     },
     {
       "id": "talk",
       "name": "A talk",
-      "prompt": "Make a lime shapes deck for a talk on {{material}}: open with a question, show the finding in a chart or a gauge, give three points, a before and after, one line worth quoting, and three takeaways.{{#theme}} Colours: {{theme}}.{{/theme}}"
+      "prompt": "Make a lime shapes deck for a talk on the topic at the end: open with a question, show the finding in a chart or a gauge, give three points, a before and after, one line worth quoting, and three takeaways.{{#theme}} Colours: {{theme}}.{{/theme}}\n\n<material>\n{{material}}\n</material>"
     }
   ],
   "gallery": {
@@ -121,7 +121,7 @@
       "inputs": {
         "material": {
           "label": "主题和笔记",
-          "placeholder": "提纲、笔记、文章、网址或文件",
+          "placeholder": "粘贴主题、提纲、文章或网址，也可以添加文件：PDF、Word 等",
           "help": "顺便说说听众是谁、一共有多长时间。"
         },
         "theme": {

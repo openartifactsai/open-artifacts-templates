@@ -37,6 +37,13 @@ Every multilingual template's `SKILL.md` (and writing/translation reference) MUS
 - **`SKILL.md` says how to judge each one** (length, look, depth, mode), so that Auto is a decision and not a guess.
 - **Don't ask during the work either.** Ask only for what nobody but the person knows and nothing can be made without. Otherwise settle it, go on, and say in one line at handover what you assumed and that it can be changed.
 
+### 5. The Material Comes Last, and All of It Is Read
+
+- **Start prompts say what to do and the options first, the material last**, in tags named by its input: `… from the material at the end: ….\n\n<material>\n{{material}}\n</material>`. Pasted text is then never taken for instructions. An optional second one goes in its own `{{#id}}…{{/id}}` with its own tags.
+- **The placeholder of a `source` names all three ways in:** paste a web address, paste the text, add a file (name the usual kinds, such as PDF and Word).
+- **`SKILL.md` says how to read files**, since cheap models read little else: they are in `<root>/sources/`, not in the agent's working folder; a PDF or a Word file the agent's tools cannot open is read with the type's script (`cli.mjs import` into a temporary folder, then `read --markdown`). Copy the paragraph from another template.
+- **Keep what a published source says about itself** (title, author, site, date, address, and its cover where the result has a place for one). Leave out what it does not say, and never make up a link.
+
 ## Repository Workflow & Checks
 
 - **Commit at the end of every turn:** When a turn has changed files in this repository, run the checks below and commit that turn's work before handing back. Stage only the files that belong to it, and mention any other uncommitted changes you find instead of committing them.

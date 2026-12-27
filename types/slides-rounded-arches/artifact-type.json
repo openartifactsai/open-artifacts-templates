@@ -3,7 +3,7 @@
   "uid": "1be75615-f1f4-4853-ad57-d0275e1cd7e3",
   "name": "Rounded arches",
   "title": "Rounded arches: pictures seen through quarter circles",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A slide deck for places and the people in them: photographs in one blue or grey tone, seen through patterns of quarter circles and arches, on pale sky blue, stone and sage, with wide bold headings in navy. It begins with fourteen layouts: a cover, contents, a chapter under an aerial view, columns, a crowd, figures as arches, a share out of ten, two arched pictures, a quote, a line chart, steps that grow, a table and a close. Any photo turns into the deck's tone by itself. Words, tables and charts stay editable; present it, or export PDF, PowerPoint or HTML. Adapted from a template made by Figma, whose licence for it is still being confirmed: get Figma's permission yourself before you use it.",
   "summary": "Give your notes or a plan; get a calm blue deck whose pictures are seen through arches.",
   "artifactTitle": "Untitled arches deck",
@@ -32,7 +32,7 @@
       "label": "What it is about",
       "type": "source",
       "required": true,
-      "placeholder": "Notes, a plan, a web address or a file",
+      "placeholder": "Paste notes, a plan or a web address, or add a file: PDF, Word, CSV…",
       "help": "Every word and figure in the deck comes from here."
     },
     {
@@ -51,12 +51,12 @@
     {
       "id": "plan",
       "name": "A plan for a place",
-      "prompt": "Make a rounded arches deck{{#length}} of about {{length}} slides{{/length}} from {{material}}: the place today, what was counted, what will change, in which order, what it costs and what we ask for."
+      "prompt": "Make a rounded arches deck{{#length}} of about {{length}} slides{{/length}} from the material at the end: the place today, what was counted, what will change, in which order, what it costs and what we ask for.\n\n<material>\n{{material}}\n</material>"
     },
     {
       "id": "results",
       "name": "What a study found",
-      "prompt": "Make a rounded arches deck{{#length}} of about {{length}} slides{{/length}} that presents the findings in {{material}}: how it was done, the three figures that matter, one voice and what follows from it."
+      "prompt": "Make a rounded arches deck{{#length}} of about {{length}} slides{{/length}} that presents the findings in the material at the end: how it was done, the three figures that matter, one voice and what follows from it.\n\n<material>\n{{material}}\n</material>"
     }
   ],
   "gallery": {
@@ -123,7 +123,7 @@
       "inputs": {
         "material": {
           "label": "讲什么",
-          "placeholder": "笔记、计划、网址或文件",
+          "placeholder": "粘贴笔记、计划或网址，也可以添加文件：PDF、Word、CSV 等",
           "help": "幻灯片里的文字和数字都来自这里。"
         },
         "length": {

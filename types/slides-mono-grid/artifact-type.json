@@ -3,7 +3,7 @@
   "uid": "123c05f6-e29d-4e08-8b8b-feeb3375cae1",
   "name": "Mono grid",
   "title": "Mono grid: a black-and-white deck on a strict grid",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A slide deck in black, white and three greys on a strict grid of eight columns and eight rows, with one large tight grotesk and square picture modules. It begins with sixteen layouts: a cover, contents, a section opener, a statement, picture pages, a dense table, number cards, eight steps, a team and a close. The pictures it comes with are architecture in raking light, drawn by code; your own photos take their place, or the agent makes new ones in the same look when an image model is set up. Every word stays editable; present it, or export PDF, PowerPoint or HTML.",
   "summary": "Give a plan, a review or a body of work; get a calm black-and-white deck where every edge sits on one grid.",
   "artifactTitle": "Untitled grid deck",
@@ -32,7 +32,7 @@
       "label": "What it is about",
       "type": "source",
       "required": true,
-      "placeholder": "Notes, a document, a web address or a file",
+      "placeholder": "Paste notes, a plan or a web address, or add files: PDF, Word, photos…",
       "help": "The words and figures come from here. Add your photos too, if you have them."
     },
     {
@@ -51,12 +51,12 @@
     {
       "id": "plan",
       "name": "A plan to be approved",
-      "prompt": "Make a mono grid deck{{#length}} of about {{length}} slides{{/length}} from {{material}}: the idea in one sentence, what is there now, what we would do, what it costs, and what we ask for."
+      "prompt": "Make a mono grid deck{{#length}} of about {{length}} slides{{/length}} from the material at the end: the idea in one sentence, what is there now, what we would do, what it costs, and what we ask for.\n\n<material>\n{{material}}\n</material>"
     },
     {
       "id": "review",
       "name": "A project or studio review",
-      "prompt": "Make a mono grid deck{{#length}} of about {{length}} slides{{/length}} that presents the work in {{material}}: one project or theme to a part, pictures first, with the facts in short lists and one table."
+      "prompt": "Make a mono grid deck{{#length}} of about {{length}} slides{{/length}} that presents the work in the material at the end: one project or theme to a part, pictures first, with the facts in short lists and one table.\n\n<material>\n{{material}}\n</material>"
     }
   ],
   "gallery": {
@@ -125,7 +125,7 @@
       "inputs": {
         "material": {
           "label": "要讲的内容",
-          "placeholder": "笔记、文档、网址或文件",
+          "placeholder": "粘贴笔记、方案或网址，也可以添加文件：PDF、Word、照片等",
           "help": "文字和数字都从这里来；有照片的话也一起给。"
         },
         "length": {

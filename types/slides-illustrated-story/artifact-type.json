@@ -3,7 +3,7 @@
   "uid": "c33749d0-e7eb-458b-a30c-b601ec08f616",
   "name": "Illustrated story",
   "title": "Illustrated story: slides with drawings made for your subject",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A slide deck of flat colour fields, round bold type and one family of drawings standing in them. It begins with fourteen layouts and seventeen ink drawings. Works best with an image model, such as GPT Image or Nano Banana: one built into your agent's app, or a source you set up in Settings → Models. With one, the agent draws new ones for your subject in one consistent style: cut-outs on a transparent or matched background, and full background scenes. Without one, the drawings it comes with still make a finished deck. Every word and chart stays editable; present it, or export PDF, PowerPoint or HTML.",
   "summary": "Give your notes or a document; get a friendly deck whose drawings are made for your subject and share one style.",
   "artifactTitle": "Untitled illustrated deck",
@@ -31,7 +31,7 @@
       "label": "What it is about",
       "type": "source",
       "required": true,
-      "placeholder": "Notes, a document, a web address or a file",
+      "placeholder": "Paste notes, a story or a web address, or add a file: PDF, Word, Markdown…",
       "help": "The words and the subjects of the drawings come from here."
     },
     {
@@ -62,12 +62,12 @@
     {
       "id": "story",
       "name": "Tell it with drawings",
-      "prompt": "Make an illustrated deck{{#length}} of about {{length}} slides{{/length}} from {{material}}, with drawings made for its subject{{#drawings}} in this style: {{drawings}}{{/drawings}}."
+      "prompt": "Make an illustrated deck{{#length}} of about {{length}} slides{{/length}} from the material at the end, with drawings made for its subject{{#drawings}} in this style: {{drawings}}{{/drawings}}.\n\n<material>\n{{material}}\n</material>"
     },
     {
       "id": "explain",
       "name": "Explain it to newcomers",
-      "prompt": "Make an illustrated deck{{#length}} of about {{length}} slides{{/length}} that explains {{material}} to someone who has never heard of it, one idea and one drawing to a slide{{#drawings}}, drawn in this style: {{drawings}}{{/drawings}}."
+      "prompt": "Make an illustrated deck{{#length}} of about {{length}} slides{{/length}} that explains the subject at the end to someone who has never heard of it, one idea and one drawing to a slide{{#drawings}}, drawn in this style: {{drawings}}{{/drawings}}.\n\n<material>\n{{material}}\n</material>"
     }
   ],
   "gallery": {
@@ -134,7 +134,7 @@
       "inputs": {
         "material": {
           "label": "讲什么",
-          "placeholder": "笔记、文档、网址或文件",
+          "placeholder": "粘贴笔记、故事或网址，也可以添加文件：PDF、Word、Markdown 等",
           "help": "文字和插画的主题都来自这里。"
         },
         "length": {

@@ -3,7 +3,7 @@
   "uid": "28c3805c-c937-42ad-aea0-0710125538a6",
   "name": "OKR report",
   "title": "OKR report: a warm quarter review with editable charts",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A slide deck that reports a quarter's objectives and key results, on cream paper with vermilion, brick, maroon and amber: big circles, white cards with a dark line, and figures so large that the slide's edge cuts them. It begins with sixteen layouts: a cover, contents, an overview, a ring, a fan, a line that stands on a band, doughnuts, weekly columns, a scored table, next quarter and a close. Eleven of its charts are native, so you change them by typing numbers. Every word stays editable; present it, or export PDF, PowerPoint or HTML.",
   "summary": "Give the quarter's goals and figures; get a warm deck of charts that says what was reached and what comes next.",
   "artifactTitle": "Untitled OKR report",
@@ -32,7 +32,7 @@
       "label": "Goals and results",
       "type": "source",
       "required": true,
-      "placeholder": "An OKR sheet, a table, notes, a web address or a file",
+      "placeholder": "Paste the OKRs, a table or a web address, or add a file: CSV, Excel, PDF, Word…",
       "help": "Start, target and result of each key result, and any series over time. The figures on the slides come from here."
     },
     {
@@ -57,12 +57,12 @@
     {
       "id": "quarter",
       "name": "A quarter's OKRs",
-      "prompt": "Make an OKR report deck{{#length}} of about {{length}} slides{{/length}} from {{material}}{{#period}} for {{period}}{{/period}}: how we score, the objectives at a glance, one slide for each key result that matters, the full table, and next quarter."
+      "prompt": "Make an OKR report deck{{#length}} of about {{length}} slides{{/length}} from the material at the end{{#period}} for {{period}}{{/period}}: how we score, the objectives at a glance, one slide for each key result that matters, the full table, and next quarter.\n\n<material>\n{{material}}\n</material>"
     },
     {
       "id": "metrics",
       "name": "A KPI review",
-      "prompt": "Make an OKR report deck{{#length}} of about {{length}} slides{{/length}} that reviews the figures in {{material}}{{#period}} for {{period}}{{/period}}: what moved, by how much and why, with a chart for each, and what we do about it."
+      "prompt": "Make an OKR report deck{{#length}} of about {{length}} slides{{/length}} that reviews the figures in the material at the end{{#period}} for {{period}}{{/period}}: what moved, by how much and why, with a chart for each, and what we do about it.\n\n<material>\n{{material}}\n</material>"
     }
   ],
   "gallery": {
@@ -131,7 +131,7 @@
       "inputs": {
         "material": {
           "label": "目标和结果",
-          "placeholder": "OKR 表格、数据表、笔记、网址或文件",
+          "placeholder": "粘贴 OKR、数据表或网址，也可以添加文件：CSV、Excel、PDF、Word 等",
           "help": "每个关键结果的起点、目标和实际值，有随时间变化的数据也一起给。幻灯片上的数字都从这里来。"
         },
         "period": {

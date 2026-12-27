@@ -3,7 +3,7 @@
   "uid": "59a1ddeb-54af-4e39-aafd-af0558c74629",
   "name": "Clay hands",
   "title": "Clay hands: a cheerful pitch where toy hands point, hold and count",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A slide deck in white, grey, black, sunny yellow and soft pink, with bold Inter titles and glossy clay hands on long bendy arms. They come in from the edges and do something with each slide: hold up the phone, count the steps, frame the figure, point at the tallest column, lift the table by its edge, wave goodbye. It begins with fifteen layouts and twenty-one see-through 3D pictures. Works best with an image model, such as GPT Image or Nano Banana: one built into your agent's app, or a source you set up in Settings → Models. With one, the agent makes the objects and gestures of your subject in the same clay. Every word, chart and table stays editable, the phone's screen included; present it, or export PDF, PowerPoint or HTML.",
   "summary": "Give your idea or your notes; get a playful pitch deck in which clay hands hold, point at and count what matters.",
   "artifactTitle": "Untitled clay hands deck",
@@ -31,7 +31,7 @@
       "label": "Your idea",
       "type": "source",
       "required": true,
-      "placeholder": "Notes, a document, a web address or a file",
+      "placeholder": "Paste notes or a web address, or add a file: PDF, Word, Markdown…",
       "help": "The words, the figures and the things the hands hold come from here."
     },
     {
@@ -50,17 +50,17 @@
     {
       "id": "pitch",
       "name": "Pitch an app or a startup",
-      "prompt": "Make a clay hands pitch deck{{#length}} of about {{length}} slides{{/length}} from {{material}}: the problem, the answer, how it works, who it is for, the proof, the money and what we ask for."
+      "prompt": "Make a clay hands pitch deck{{#length}} of about {{length}} slides{{/length}} from the material at the end: the problem, the answer, how it works, who it is for, the proof, the money and what we ask for.\n\n<material>\n{{material}}\n</material>"
     },
     {
       "id": "howto",
       "name": "Show how something works",
-      "prompt": "Make a clay hands deck{{#length}} of about {{length}} slides{{/length}} that shows newcomers how {{material}} works, one step and one gesture to a slide."
+      "prompt": "Make a clay hands deck{{#length}} of about {{length}} slides{{/length}} that shows newcomers how the thing described at the end works, one step and one gesture to a slide.\n\n<material>\n{{material}}\n</material>"
     },
     {
       "id": "launch",
       "name": "Introduce a club, a class or a project",
-      "prompt": "Make a clay hands deck{{#length}} of about {{length}} slides{{/length}} that introduces {{material}}: what it is, what people do there, when it starts and how to join."
+      "prompt": "Make a clay hands deck{{#length}} of about {{length}} slides{{/length}} that introduces what is described at the end: what it is, what people do there, when it starts and how to join.\n\n<material>\n{{material}}\n</material>"
     }
   ],
   "gallery": {
@@ -128,7 +128,7 @@
       "inputs": {
         "material": {
           "label": "你的想法",
-          "placeholder": "笔记、文档、网址或文件",
+          "placeholder": "粘贴笔记或网址，也可以添加文件：PDF、Word、Markdown 等",
           "help": "文字、数字，还有小手里拿的东西，都来自这里。"
         },
         "length": {

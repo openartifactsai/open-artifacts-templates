@@ -3,7 +3,7 @@
   "uid": "e27d7774-d7e3-485e-80d2-9bd95d70166d",
   "name": "Gradient brief",
   "title": "Gradient brief: a black deck lit by grainy gradients",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A slide deck for creative briefs, brand work and project proposals: pure black, huge tight white type, and wide panels of grainy coloured light. It begins with sixteen layouts (section covers, giant numerals, a ticket or page on a gradient, a moodboard, a budget, cards that add up, a stepped timeline, a chart) and ten pictures drawn for it: folds of peach and cobalt, magenta blooms, lit forms. An image model can make new ones in the same look. Every word stays editable; present it, or export PDF, PowerPoint or HTML.",
   "summary": "Give a project and its facts; get a black deck with giant type, glowing gradients, a budget and a timeline.",
   "artifactTitle": "Untitled brief",
@@ -31,7 +31,7 @@
       "label": "The project",
       "type": "source",
       "required": true,
-      "placeholder": "Notes, a client email, a document, a web address or a file",
+      "placeholder": "Paste notes, a client email or a web address, or add a file: PDF, Word, Markdown…",
       "help": "Goals, audience, what gets made, money and dates."
     },
     {
@@ -50,12 +50,12 @@
     {
       "id": "brief",
       "name": "A creative brief",
-      "prompt": "Make a gradient brief deck from {{material}}: what the project is, its goals, who it is for, what gets made, references, budget and timeline.{{#pictures}} Pictures: {{pictures}}.{{/pictures}}"
+      "prompt": "Make a gradient brief deck from the material at the end: what the project is, its goals, who it is for, what gets made, references, budget and timeline.{{#pictures}} Pictures: {{pictures}}.{{/pictures}}\n\n<material>\n{{material}}\n</material>"
     },
     {
       "id": "proposal",
       "name": "A design proposal",
-      "prompt": "Make a gradient brief deck that proposes our work to a client, from {{material}}: what we understood, what we will make, how it will feel, what it costs and when it is done.{{#pictures}} Pictures: {{pictures}}.{{/pictures}}"
+      "prompt": "Make a gradient brief deck that proposes our work to a client, from the material at the end: what we understood, what we will make, how it will feel, what it costs and when it is done.{{#pictures}} Pictures: {{pictures}}.{{/pictures}}\n\n<material>\n{{material}}\n</material>"
     }
   ],
   "gallery": {
@@ -124,7 +124,7 @@
       "inputs": {
         "material": {
           "label": "项目资料",
-          "placeholder": "笔记、客户邮件、文档、网址或文件",
+          "placeholder": "粘贴笔记、客户邮件或网址，也可以添加文件：PDF、Word、Markdown 等",
           "help": "目标、受众、要做什么、预算和时间。"
         },
         "pictures": {

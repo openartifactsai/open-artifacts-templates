@@ -3,7 +3,7 @@
   "uid": "7f6e24ff-355a-43ba-8e54-0483b891c4e4",
   "name": "Scrapbook",
   "title": "Scrapbook: torn papers, instant photos, pressed plants and handwriting",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "A slide deck that looks like a book somebody made at a kitchen table: kraft, cream and faded blue papers in torn layers, washi tape, paper clips, instant photos, pressed plants, stamps, tickets and handwriting. It begins with sixteen layouts (cover, index cards, letter, one large photo, a pair, a map, a page of pressed plants, a film strip, tickets on a twine, a recipe, before and after, a ledger, figures on stamps, quote, six photos, last page) and says which to use when. Works best with an image model, such as GPT Image or Nano Banana: one built into your agent's app, or a source you set up in Settings → Models. With one, the agent makes photographs in one faded film look and cut-outs of your own subject; your own photos always come first. Without one, the papers, plants and twenty photographs it comes with, all drawn by code, still make a finished deck. Every word stays editable; present it, or export PDF, PowerPoint or HTML.",
   "summary": "Hand over photos, dates and a few stories; get a scrapbook of slides with torn papers, tape and handwriting, ready to show.",
   "artifactTitle": "Untitled scrapbook",
@@ -32,7 +32,7 @@
       "label": "What goes in",
       "type": "source",
       "required": true,
-      "placeholder": "Photos, dates, notes, a diary, a list of places",
+      "placeholder": "Paste dates, notes, a diary or a list of places, or add files: photos, PDF, Word…",
       "help": "Your own photos come first; words and dates in the book come from here."
     },
     {
@@ -57,17 +57,17 @@
     {
       "id": "trip",
       "name": "A trip",
-      "prompt": "Make a Scrapbook deck{{#length}} of about {{length}} slides{{/length}} about a trip, from {{material}}{{#occasion}}, for {{occasion}}{{/occasion}}: why we went, the route, the days in order, what we saw and ate, and what we took home. Use my photos wherever there are any."
+      "prompt": "Make a Scrapbook deck{{#length}} of about {{length}} slides{{/length}} about a trip, from the material at the end{{#occasion}}, for {{occasion}}{{/occasion}}: why we went, the route, the days in order, what we saw and ate, and what we took home. Use my photos wherever there are any.\n\n<material>\n{{material}}\n</material>"
     },
     {
       "id": "story",
       "name": "A person or a year",
-      "prompt": "Make a Scrapbook deck{{#length}} of about {{length}} slides{{/length}} from {{material}}{{#occasion}}, for {{occasion}}{{/occasion}}: find the thread, one thing to a page, with their own words quoted, a few figures, and one large photo that deserves a page of its own."
+      "prompt": "Make a Scrapbook deck{{#length}} of about {{length}} slides{{/length}} from the material at the end{{#occasion}}, for {{occasion}}{{/occasion}}: find the thread, one thing to a page, with their own words quoted, a few figures, and one large photo that deserves a page of its own.\n\n<material>\n{{material}}\n</material>"
     },
     {
       "id": "shop",
       "name": "A small shop's story",
-      "prompt": "Make a Scrapbook deck{{#length}} of about {{length}} slides{{/length}} that tells how something small is made and by whom, from {{material}}{{#occasion}}, for {{occasion}}{{/occasion}}: where it began, how it is made, before and after, the figures, and what comes next."
+      "prompt": "Make a Scrapbook deck{{#length}} of about {{length}} slides{{/length}} that tells how something small is made and by whom, from the material at the end{{#occasion}}, for {{occasion}}{{/occasion}}: where it began, how it is made, before and after, the figures, and what comes next.\n\n<material>\n{{material}}\n</material>"
     }
   ],
   "gallery": {
@@ -138,7 +138,7 @@
       "inputs": {
         "material": {
           "label": "放进去的东西",
-          "placeholder": "照片、日期、笔记、日记、去过的地方",
+          "placeholder": "粘贴日期、笔记、日记或去过的地方，也可以添加文件：照片、PDF、Word 等",
           "help": "优先用你自己的照片，册子里的文字和日期也都来自这里。"
         },
         "occasion": {

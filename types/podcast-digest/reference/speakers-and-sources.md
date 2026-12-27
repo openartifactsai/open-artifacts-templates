@@ -15,16 +15,17 @@ track), plus full episode metadata (`title`, `channel`/show, `upload_date`, `dur
 
 | Tier | Method | Best for | Notes |
 | --- | --- | --- | --- |
-| **0** | **User-provided file / text** (`.srt`, `.vtt`, `.txt`, `.md`) | Files dropped on the start form (`sources/`) or pasted | Clean rolling YouTube `.vtt` duplicates before reading |
+| **0** | **User-provided file / text** (`.srt`, `.vtt`, `.txt`, `.md`, `.pdf`, `.docx`) | Files dropped on the start form (`sources/`) or pasted | Clean rolling YouTube `.vtt` duplicates before reading |
 | **1** | **Official web transcript / show website** | Major podcasts, keynotes, interviews (Lex Fridman, Dwarkesh, Acquired, Huberman, Lenny, TED, Substack, Notion/Feishu) | **Highest accuracy** (edited prose, speaker turns, clean terms). Check both `description` links and web search |
 | **2** | **Podcast RSS `<podcast:transcript>`** | Podcast RSS feeds & Apple Podcasts URLs | Official `.vtt`/`.srt`/`.json`/`.txt` tag; also exposes `<enclosure>` audio URL if absent |
 | **3** | **Platform native captions** | YouTube (`yt-dlp --dump-json` `json3`, zero-dep InnerTube `ANDROID`/`IOS`, or `baoyu-youtube-transcript`), Bilibili (with cookies), Vimeo, Loom | Fast (1–5s). Prefer **manual original-language** over ASR; prefer `json3` over rolling `.vtt` |
 | **4** | **Logged-in browser UI / web archive rescue** | YouTube `429` / `LOGIN_REQUIRED` / age- or member-gated videos; Bilibili `AI 字幕`; disabled-caption rescues | Uses the user's existing browser session (`Show transcript`) or public transcript archives |
 | **5** | **Audio-only ASR fallback** | `Transcripts disabled`, hardcoded burned-in subtitles, Xiaoyuzhou (小宇宙), audio podcasts, local files | Download **audio-only** (`bestaudio`, never full video) → BaoCut / local Whisper / configured cloud ASR |
 
-### 1.1 Pasted text or attached file (`.srt`, `.vtt`, `.txt`, `.md`)
+### 1.1 Pasted text or attached file (`.srt`, `.vtt`, `.txt`, `.md`, `.pdf`, `.docx`)
 
-- Read the complete text or file (in chunks if long; files dropped on the start form live under `sources/`).
+- Read the complete text or file (in chunks if long; files added on the start form are in `<root>/sources/`). A PDF or a Word file your
+  tools cannot open: `SKILL.md`, "A file only `import` can read".
 - Preserve exact cue timestamps (`HH:MM:SS`) for chapter anchors, quotation footnotes and screenshot selection.
 - **Deduplicate raw YouTube `.vtt` files before reading:** YouTube auto-caption `.vtt` files repeat every line across
   2–3 rolling cues and embed inline `<00:00:01.200><c>` tags (~8× bloat). Strip tags and skip consecutive identical

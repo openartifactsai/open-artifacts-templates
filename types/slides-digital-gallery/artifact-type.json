@@ -3,7 +3,7 @@
   "uid": "ff8dbf50-22b6-4828-8d28-819818f36b98",
   "name": "Digital gallery",
   "title": "Digital gallery: a pale, airy deck built around rendered art",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "A slide deck for showing visual work: an exhibition, a portfolio, a studio or a season programme. Near-white pages with a breath of blush and sky, hairlines, page numbers and light titles set in stepped lines around large rendered pictures: a ruffled shell, silk, a rope knot, spheres, glass, water at dusk. It begins with sixteen layouts, among them a picture wall, two rooms, a quote, an opening day, arcs, a chart and ticket prices, and twenty pictures drawn for it. An image model can make new ones in the same look. Every word stays editable; present it, or export PDF, PowerPoint or HTML.",
   "summary": "Give your works, names and dates; get a pale, airy deck where large rendered pictures do the talking.",
   "artifactTitle": "Untitled programme",
@@ -31,7 +31,7 @@
       "label": "The show or the work",
       "type": "source",
       "required": true,
-      "placeholder": "Notes, a press text, a folder of pictures, a web address or a file",
+      "placeholder": "Paste notes, a press text or a web address, or add files: pictures, PDF, Word…",
       "help": "Works, makers, places, dates and prices, as far as you have them."
     },
     {
@@ -50,12 +50,12 @@
     {
       "id": "programme",
       "name": "An exhibition programme",
-      "prompt": "Make a digital gallery deck that presents the exhibition in {{material}}: what it is about, the works and their rooms, who made them, the opening day, and tickets.{{#pictures}} Pictures: {{pictures}}.{{/pictures}}"
+      "prompt": "Make a digital gallery deck that presents the exhibition in the material at the end: what it is about, the works and their rooms, who made them, the opening day, and tickets.{{#pictures}} Pictures: {{pictures}}.{{/pictures}}\n\n<material>\n{{material}}\n</material>"
     },
     {
       "id": "portfolio",
       "name": "A portfolio",
-      "prompt": "Make a digital gallery deck that shows the work in {{material}} to a client or a jury: who we are, one work seen closely, a wall of the others, what people said, and how to reach us.{{#pictures}} Pictures: {{pictures}}.{{/pictures}}"
+      "prompt": "Make a digital gallery deck that shows the work in the material at the end to a client or a jury: who we are, one work seen closely, a wall of the others, what people said, and how to reach us.{{#pictures}} Pictures: {{pictures}}.{{/pictures}}\n\n<material>\n{{material}}\n</material>"
     }
   ],
   "gallery": {
@@ -124,7 +124,7 @@
       "inputs": {
         "material": {
           "label": "展览或作品资料",
-          "placeholder": "笔记、新闻稿、图片文件夹、网址或文件",
+          "placeholder": "粘贴笔记、新闻稿或网址，也可以添加文件：图片、PDF、Word 等",
           "help": "作品、作者、地点、日期、票价，有多少给多少。"
         },
         "pictures": {

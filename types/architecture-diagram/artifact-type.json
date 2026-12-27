@@ -3,7 +3,7 @@
   "uid": "9274fbd3-11a9-46b3-824e-05a16f52c276",
   "name": "Architecture diagram",
   "title": "Architecture diagrams: cloud, microservices, data, AI and networks",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Draws a software or infrastructure architecture diagram from a description, a code repository, a design document or a picture of an old diagram. It models the system first (components, connections, where each runs, the question the diagram answers), then picks one of eight layouts (layered, pipeline, hub, nested cloud boundaries, event-driven, network topology, sequence, before and after) and one of six styles (clean, dark, cloud, C4, sketch, mono), and draws it with 212 original icons for generic components, network devices, AWS, Google Cloud, Azure and Kubernetes, labelled arrows, numbered steps and a legend. Made on a whiteboard to edit and comment on together (the default), on a design canvas for a polished picture to export as PNG, SVG or PDF, or as an interactive page where readers trace connections and step through the flow.",
   "summary": "Describe a system, point at a repository or upload an old diagram; get a clean architecture diagram with icons, labelled arrows, numbered steps and a legend, on a whiteboard, a canvas or a page.",
   "artifactTitle": "Untitled architecture",
@@ -33,11 +33,11 @@
   "base": ["whiteboard", "design", "page"],
   "inputs": [
     {
-      "id": "system",
+      "id": "material",
       "label": "What to draw",
       "type": "source",
       "required": true,
-      "placeholder": "Describe the system, or give a repository, a design doc, a web address or a picture of a diagram",
+      "placeholder": "Describe the system, paste a repository's or a page's address, or add a file: a design doc, PDF, an old diagram…",
       "help": "Components, connections and places come only from here. A picture of an old diagram is redrawn with every box and line it shows."
     },
     {
@@ -67,31 +67,31 @@
       "id": "editable",
       "name": "Draw it on a whiteboard to edit together",
       "base": "whiteboard",
-      "prompt": "Draw an architecture diagram of {{system}} on a whiteboard{{#kind}} (kind: {{kind}}){{/kind}}{{#style}} (style: {{style}}){{/style}}{{#detail}} (detail: {{detail}}){{/detail}}: one card per component with its icon, boundaries for where each runs, every arrow labelled with what travels along it, the main flow numbered, and a legend. Tell me what you assumed and what is still open."
+      "prompt": "Draw an architecture diagram of the system at the end on a whiteboard{{#kind}} (kind: {{kind}}){{/kind}}{{#style}} (style: {{style}}){{/style}}{{#detail}} (detail: {{detail}}){{/detail}}: one card per component with its icon, boundaries for where each runs, every arrow labelled with what travels along it, the main flow numbered, and a legend. Tell me what you assumed and what is still open.\n\n<material>\n{{material}}\n</material>"
     },
     {
       "id": "polished",
       "name": "A polished diagram for docs and slides",
       "base": "design",
-      "prompt": "Draw a polished architecture diagram of {{system}} on a design canvas{{#kind}} (kind: {{kind}}){{/kind}}{{#style}} (style: {{style}}){{/style}}{{#detail}} (detail: {{detail}}){{/detail}}, ready to export as PNG, SVG or PDF for a document or a slide: icons, labelled arrows, numbered steps with a short step list, and a legend."
+      "prompt": "Draw a polished architecture diagram of the system at the end on a design canvas{{#kind}} (kind: {{kind}}){{/kind}}{{#style}} (style: {{style}}){{/style}}{{#detail}} (detail: {{detail}}){{/detail}}, ready to export as PNG, SVG or PDF for a document or a slide: icons, labelled arrows, numbered steps with a short step list, and a legend.\n\n<material>\n{{material}}\n</material>"
     },
     {
       "id": "explainer",
       "name": "An interactive explainer page",
       "base": "page",
-      "prompt": "Make an interactive page that explains the architecture of {{system}}{{#kind}} (kind: {{kind}}){{/kind}}{{#style}} (style: {{style}}){{/style}}{{#detail}} (detail: {{detail}}){{/detail}}: the diagram with icons and labelled arrows, hover a component to trace its connections, step through the main flow, and short cards on the key parts and decisions."
+      "prompt": "Make an interactive page that explains the architecture of the system at the end{{#kind}} (kind: {{kind}}){{/kind}}{{#style}} (style: {{style}}){{/style}}{{#detail}} (detail: {{detail}}){{/detail}}: the diagram with icons and labelled arrows, hover a component to trace its connections, step through the main flow, and short cards on the key parts and decisions.\n\n<material>\n{{material}}\n</material>"
     },
     {
       "id": "redraw",
       "name": "Redraw a diagram from a picture or a sketch",
       "base": "whiteboard",
-      "prompt": "Redraw the diagram in {{system}} as an editable architecture diagram on a whiteboard{{#style}} (style: {{style}}){{/style}}, keeping every component, connection and label it shows; mark anything unreadable as a question instead of guessing."
+      "prompt": "Redraw the diagram given at the end as an editable architecture diagram on a whiteboard{{#style}} (style: {{style}}){{/style}}, keeping every component, connection and label it shows; mark anything unreadable as a question instead of guessing.\n\n<material>\n{{material}}\n</material>"
     },
     {
       "id": "compare",
       "name": "Compare the current and the proposed architecture",
       "base": "whiteboard",
-      "prompt": "Draw {{system}} as two architectures side by side on the same skeleton, the current one and the proposed one{{#style}} (style: {{style}}){{/style}}{{#detail}} (detail: {{detail}}){{/detail}}: highlight what the proposal adds, fade what it removes, and say under each what changes and why."
+      "prompt": "Draw the system at the end as two architectures side by side on the same skeleton, the current one and the proposed one{{#style}} (style: {{style}}){{/style}}{{#detail}} (detail: {{detail}}){{/detail}}: highlight what the proposal adds, fade what it removes, and say under each what changes and why.\n\n<material>\n{{material}}\n</material>"
     }
   ],
   "gallery": {
@@ -118,9 +118,9 @@
         "tags": ["架构图", "系统设计", "云架构", "AWS", "微服务", "网络拓扑", "图解"]
       },
       "inputs": {
-        "system": {
+        "material": {
           "label": "要画什么",
-          "placeholder": "描述这个系统，或者给代码仓库、设计文档、网址，或一张旧架构图",
+          "placeholder": "描述这个系统，粘贴代码仓库或网页地址，也可以添加文件：设计文档、PDF、旧架构图等",
           "help": "组件、连线和部署位置都只取自这里。给的是旧图时，图上每个框和每条线都会重画出来。"
         },
         "kind": {

@@ -78,4 +78,5 @@ like a crisp mini-essay, not a sparse bullet slide:
 When handing over the canvas, include a ready-to-paste caption:
 - **Title** (≤ 20 Chinese characters, distinct from the Page 01 cover headline, clear reader payoff)
 - **Body** (3–5 short lines: what illusion the material punctures, what these cards cover, why to bookmark)
+- **Source** (one line: the title, the author, guest or show, and the link when you were given one; never a made-up link)
 - **Tags** (4–6 specific tags matched to the medium, e.g. `#深度拆书 #思考快与慢 #决策思维` or `#播客精读 #AI工程 #智能体架构`)

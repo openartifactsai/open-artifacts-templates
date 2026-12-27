@@ -13,6 +13,25 @@ A book somebody made at a kitchen table: real-looking paper, one thing stuck dow
 (above this section) say how a deck is stored, checked and shown; this section says what this template begins with, which page to use when, and what
 keeps it a scrapbook instead of a pile.
 
+## The material
+
+- **The start form puts it at the end of the request:** a web address, the text itself, or files. Files are on
+  disk, not in your working folder: `<root>/sources/<file>`, where `<root>` is the artifact's folder as adopting or creating it
+  answered. Open them there (`Artifact read` shows text files only) and read each to its end.
+- **A PDF or a Word file your tools cannot open, the type's script can.** It is `scripts/cli.mjs` in the folder named under
+  "Running the type's commands here". `node <that folder>/scripts/cli.mjs import <a new temporary folder> "<full path of the
+  file>"` prints the id of the tab it made; `node <that folder>/scripts/cli.mjs read <the temporary folder> <tab id> --markdown`
+  prints the text. Without a shell, make a doc with `Artifact {action: "publish", type_url: "open-artifacts://type/docs", title:
+  "Reading copy", open: "never"}`, `Artifact {action: "call", url, name: "import", args: {file: "<full path>"}}`, then `name: "read"`,
+  `args: {call: {"ref": {"object": "node", "id": "<tab id>"}, "payload": {"kind": "markdown"}}}`, and last `Artifact {action:
+  "delete", url}` on that doc.
+  Never say that a PDF cannot be read before you tried this. Only a scan has no text (`pdf_no_text`): look at its pages as
+  pictures, or ask for another copy.
+- **When somebody published it** (an article, a paper, a report), note its title, author, site, date and address as you read. One
+  small line on the last slide, just above the design's credit, names them in the deck's language ("Source: …"), linked when
+  there is an address. Leave out what it does not say. A file has no link, and you never make one up. The person's own notes
+  need no such line.
+
 ## Flow
 
 1. **Collect what they have:** photographs above all, then dates, names, places, quotations, tickets, a recipe, a list. A scrapbook of
@@ -91,6 +110,7 @@ keeps it a scrapbook instead of a pile.
 
 ## Before you finish
 
+- [ ] The whole material was read, its files too. A published source is named on the last slide, with no detail or link it does not give.
 - [ ] No prompt of the starter is left: search the slides for "What it", "Its name", "Its caption", "page 0", "0:00" and "Stop 1"; the pages on `contents` are the right ones.
 - [ ] The person knows whether pictures were made, by what, and which drawings of the starter are still there.
 - [ ] Every photo is of their subject and has an `alt` that says what it shows; made pictures share one film look.

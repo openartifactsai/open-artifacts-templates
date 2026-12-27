@@ -3,7 +3,7 @@
   "uid": "a798de98-0604-4f67-b29b-c6b6f9acdced",
   "name": "Soft tubes",
   "title": "Soft tubes: calm pastel slides with huge, smooth 3D shapes",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A slide deck in white and pale lilac, with fields that run from pink to periwinkle, deep violet Manrope and one very large, silky 3D tube to a slide: a knot, a spring, a snail, a chain, a wave that carries your dates. It begins with fifteen quiet layouts, twenty-two see-through pictures and three palettes. Works best with an image model, such as GPT Image or Nano Banana: one built into your agent's app, or a source you set up in Settings → Models. With one, the agent makes new shapes for your subject, or the whole set in your brand's colours. Every word, chart and table stays editable; present it, or export PDF, PowerPoint or HTML.",
   "summary": "Give your notes or a document; get a calm, airy deck of few words, with a new soft 3D shape on every slide.",
   "artifactTitle": "Untitled soft tubes deck",
@@ -31,7 +31,7 @@
       "label": "What it is about",
       "type": "source",
       "required": true,
-      "placeholder": "Notes, a document, a web address or a file",
+      "placeholder": "Paste notes, findings or a web address, or add a file: PDF, Word, Markdown…",
       "help": "The words and the figures come from here."
     },
     {
@@ -62,17 +62,17 @@
     {
       "id": "talk",
       "name": "Tell it calmly",
-      "prompt": "Make a soft tubes deck{{#length}} of about {{length}} slides{{/length}} from {{material}}, one thought to a slide and few words{{#colors}}, in these colours: {{colors}}{{/colors}}."
+      "prompt": "Make a soft tubes deck{{#length}} of about {{length}} slides{{/length}} from the material at the end, one thought to a slide and few words{{#colors}}, in these colours: {{colors}}{{/colors}}.\n\n<material>\n{{material}}\n</material>"
     },
     {
       "id": "findings",
       "name": "Present findings",
-      "prompt": "Make a soft tubes deck{{#length}} of about {{length}} slides{{/length}} that presents the findings in {{material}}: the question, what was done, the one figure to remember, the chart, the voices and what comes next{{#colors}}, in these colours: {{colors}}{{/colors}}."
+      "prompt": "Make a soft tubes deck{{#length}} of about {{length}} slides{{/length}} that presents the findings in the material at the end: the question, what was done, the one figure to remember, the chart, the voices and what comes next{{#colors}}, in these colours: {{colors}}{{/colors}}.\n\n<material>\n{{material}}\n</material>"
     },
     {
       "id": "studio",
       "name": "Show a studio's or a brand's year",
-      "prompt": "Make a soft tubes deck{{#length}} of about {{length}} slides{{/length}} about the past year and the next one, from {{material}}{{#colors}}, in these colours: {{colors}}{{/colors}}."
+      "prompt": "Make a soft tubes deck{{#length}} of about {{length}} slides{{/length}} about the past year and the next one, from the material at the end{{#colors}}, in these colours: {{colors}}{{/colors}}.\n\n<material>\n{{material}}\n</material>"
     }
   ],
   "gallery": {
@@ -140,7 +140,7 @@
       "inputs": {
         "material": {
           "label": "讲什么",
-          "placeholder": "笔记、文档、网址或文件",
+          "placeholder": "粘贴笔记、调研结果或网址，也可以添加文件：PDF、Word、Markdown 等",
           "help": "文字和数字都来自这里。"
         },
         "length": {

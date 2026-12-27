@@ -3,7 +3,7 @@
   "uid": "0d0fa7f6-52f5-47cc-8f91-ae3f1486253c",
   "name": "Ink wash",
   "title": "Ink wash: quiet slides painted in ink on rice paper",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A calm slide deck on warm rice paper: black ink, grey washes, one vermilion sun, a clear old-style serif and a great deal of empty paper. It begins with sixteen layouts and eighteen ink paintings, among them mountains in mist, a brush circle around a figure, a timeline along one stroke, a route and a hanging scroll. Works best with an image model, such as GPT Image or Nano Banana: one built into your agent's app, or a source you set up in Settings → Models. With one, the agent paints your own subject in the same ink: single studies and full landscapes. Without one, the paintings it comes with still make a finished deck. Every word, table and chart stays editable; present it, or export PDF, PowerPoint or HTML.",
   "summary": "Give your notes or a document; get a quiet deck in ink and one red, with paintings of your own subject.",
   "artifactTitle": "Untitled ink deck",
@@ -32,7 +32,7 @@
       "label": "What it is about",
       "type": "source",
       "required": true,
-      "placeholder": "Notes, a document, a web address or a file",
+      "placeholder": "Paste notes, a text or a web address, or add a file: PDF, Word, Markdown…",
       "help": "The words and the subjects of the paintings come from here."
     },
     {
@@ -62,12 +62,12 @@
     {
       "id": "story",
       "name": "Tell it quietly",
-      "prompt": "Make an ink wash deck{{#length}} of about {{length}} slides{{/length}} from {{material}}, one idea to a slide with plenty of empty paper{{#paintings}}, and paint this: {{paintings}}{{/paintings}}."
+      "prompt": "Make an ink wash deck{{#length}} of about {{length}} slides{{/length}} from the material at the end, one idea to a slide with plenty of empty paper{{#paintings}}, and paint this: {{paintings}}{{/paintings}}.\n\n<material>\n{{material}}\n</material>"
     },
     {
       "id": "journey",
       "name": "Tell it as a journey",
-      "prompt": "Make an ink wash deck{{#length}} of about {{length}} slides{{/length}} that tells {{material}} as a journey: where it begins, the stops along the way with their dates or distances, the hard part, and where it arrives{{#paintings}}. Paint this: {{paintings}}{{/paintings}}."
+      "prompt": "Make an ink wash deck{{#length}} of about {{length}} slides{{/length}} that tells the material at the end as a journey: where it begins, the stops along the way with their dates or distances, the hard part, and where it arrives{{#paintings}}. Paint this: {{paintings}}{{/paintings}}.\n\n<material>\n{{material}}\n</material>"
     }
   ],
   "gallery": {
@@ -136,7 +136,7 @@
       "inputs": {
         "material": {
           "label": "讲什么",
-          "placeholder": "笔记、文档、网址或文件",
+          "placeholder": "粘贴笔记、文章或网址，也可以添加文件：PDF、Word、Markdown 等",
           "help": "文字和画的题材都来自这里。"
         },
         "length": {

@@ -38,6 +38,24 @@ what they typed into it is. When the source material is in a different language 
 spoken narration, on-screen labels, the title and the post text from scratch in the target language's natural oral
 rhythm. Facts, numbers, names and how sure the source is do not change.
 
+What you are given to explain:
+
+- **The start form puts it at the end of the request:** a web address, the text itself, or files. Files are on
+  disk, not in your working folder: `<root>/sources/<file>`, where `<root>` is the artifact's folder as adopting or creating it
+  answered. Open them there (`Artifact read` shows text files only) and read each to its end.
+- **A PDF or a Word file your tools cannot open, the type's script can.** It is `scripts/cli.mjs` in the folder named under
+  "Running the type's commands here". `node <that folder>/scripts/cli.mjs import <a new temporary folder> "<full path of the
+  file>"` prints the id of the tab it made; `node <that folder>/scripts/cli.mjs read <the temporary folder> <tab id> --markdown`
+  prints the text. Without a shell, make a doc with `Artifact {action: "publish", type_url: "open-artifacts://type/docs", title:
+  "Reading copy", open: "never"}`, `Artifact {action: "call", url, name: "import", args: {file: "<full path>"}}`, then `name: "read"`,
+  `args: {call: {"ref": {"object": "node", "id": "<tab id>"}, "payload": {"kind": "markdown"}}}`, and last `Artifact {action:
+  "delete", url}` on that doc.
+  Never say that a PDF cannot be read before you tried this. Only a scan has no text (`pdf_no_text`): look at its pages as
+  pictures, or ask for another copy.
+- **When somebody published it** (an article, a paper, a report), note its title, author, site, date and address as you read: the
+  label beside its claims and the post's Sources come from these notes. Leave out what it does not say. A file has no link, and you
+  never make one up.
+
 ## The voice
 
 **This film speaks. The person asked for a voice by choosing this template,** so the rule in motion's
@@ -97,7 +115,9 @@ Read `reference/tellings.md`, `reference/looks.md`, `reference/spoken-script.md`
 before step 3, with motion's `voice.md`, `explainer.md` and the six its step 2 begins with (`rough-cut.md`,
 `finalize.md`, `paint.md`, `motion.md`, `film-api.md`, `look.md`), and its `sound.md` before step 8. What its
 `questions.md`, `drawing.md` and `direction.md` decide is decided here: skip them. Its `their-work.md` is for a file or
-a picture they gave; the rest, only when a scene needs it.
+a picture they gave; the rest, only when a scene needs it. This template's own files are read with
+`Artifact {action: "read", type_url: "open-artifacts://type/explainer-video", path: "reference/<file>"}`, motion's with `type_url:
+"open-artifacts://type/motion"`.
 
 ## Style
 
@@ -162,4 +182,5 @@ Go through this once with the stills in front of you:
 - [ ] The reveal has its silence. The last scene is held for 3 seconds or more, with nobody speaking.
 - [ ] `modules/narration.js` has a line for every spoken scene; the clips' seconds, the word table and the scenes'
   lengths agree.
+- [ ] The whole source was read, its files too, and Sources gives no detail or link that the source does not.
 - [ ] The close says who recorded the voice, or that there is none yet and how to add one.

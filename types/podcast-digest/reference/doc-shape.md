@@ -3,6 +3,9 @@
 There is no starter file: create the doc with the `docs` type's `create` call (skeleton first with `pending` blocks,
 then fill section by section).
 
+**When you read the transcript with `import`, the doc exists already and `create` is refused (`exists`):** make the same tabs with
+one `batch` that also deletes the source tab. `SKILL.md`, "A file only `import` can read", has it ready to copy.
+
 ## Multi-tab birth skeleton (`both` mode)
 
 When creating a multi-tab doc (`Highlights` + `Transcript`, optionally + `People & terms`), create the tabs in the
@@ -15,7 +18,7 @@ Example (Simplified Chinese output — localize every tab name and label to the 
 {
   "name": "Cursor CEO 深度访谈：超越代码、超级智能体与产品品位",
   "doc": {
-    "markdown": "# Cursor CEO 深度访谈：超越代码、超级智能体与产品品位\n\n![Cursor CEO: Going Beyond Code](https://www.youtube.com/watch?v=oOylEw3tPQ8)\n\n> **原视频**：[Cursor CEO: Going Beyond Code（YouTube · 37:29）](https://www.youtube.com/watch?v=oOylEw3tPQ8) · 发布于 <?oa block pubdate?>\\\n> **嘉宾与主持**：Michael Truell（Cursor / Anysphere 联合创始人兼 CEO）｜主持：Garry Tan（Y Combinator CEO）\\\n> **章节直达**：[00:00 开场](https://www.youtube.com/watch?v=oOylEw3tPQ8&t=0s) · [03:40 Vibe Coding 隐忧](https://www.youtube.com/watch?v=oOylEw3tPQ8&t=220s) · [09:40 为何品位依然重要](https://www.youtube.com/watch?v=oOylEw3tPQ8&t=580s) · [13:30 创业起点与放弃 CAD](https://www.youtube.com/watch?v=oOylEw3tPQ8&t=810s) · [31:00 早期招聘与护城河](https://www.youtube.com/watch?v=oOylEw3tPQ8&t=1860s)\\\n> **导读说明**：本标签页为精华摘要；完整分章节对话实录见 <?oa block transcriptTab?>，人物与术语对照见 <?oa block glossaryTab?>。原视频为英文，本文以简体中文撰写。\n\n<?oa block opening?>\n\n<?oa block h1?>\n\n<?oa block h2?>\n\n<?oa block h3?>\n\n<?oa block closing?>",
+    "markdown": "# Cursor CEO 深度访谈：超越代码、超级智能体与产品品位\n\n![Cursor CEO: Going Beyond Code](https://www.youtube.com/watch?v=oOylEw3tPQ8)\n\n> **原视频**：[Cursor CEO: Going Beyond Code（YouTube · 37:29）](https://www.youtube.com/watch?v=oOylEw3tPQ8) · 发布于 <?oa block pubdate?>\n>\n> **嘉宾与主持**：Michael Truell（Cursor / Anysphere 联合创始人兼 CEO）｜主持：Garry Tan（Y Combinator CEO）\n>\n> **章节直达**：[00:00 开场](https://www.youtube.com/watch?v=oOylEw3tPQ8&t=0s) · [03:40 Vibe Coding 隐忧](https://www.youtube.com/watch?v=oOylEw3tPQ8&t=220s) · [09:40 为何品位依然重要](https://www.youtube.com/watch?v=oOylEw3tPQ8&t=580s) · [13:30 创业起点与放弃 CAD](https://www.youtube.com/watch?v=oOylEw3tPQ8&t=810s) · [31:00 早期招聘与护城河](https://www.youtube.com/watch?v=oOylEw3tPQ8&t=1860s)\n>\n> **导读说明**：本标签页为精华摘要；完整分章节对话实录见 <?oa block transcriptTab?>，人物与术语对照见 <?oa block glossaryTab?>。原视频为英文，本文以简体中文撰写。\n\n<?oa block opening?>\n\n<?oa block h1?>\n\n<?oa block h2?>\n\n<?oa block h3?>\n\n<?oa block closing?>",
     "blocks": {
       "pubdate": { "type": "date", "value": "2025-05-14" },
       "transcriptTab": { "type": "mention", "ref": "file/$lid:transcript" },
@@ -34,7 +37,7 @@ Example (Simplified Chinese output — localize every tab name and label to the 
       "object": "node",
       "payload": {
         "parent": { "object": "file", "id": "$lid:transcript" },
-        "markdown": "# Cursor CEO 深度访谈实录：从放弃 CAD 到重塑软件工程\n\n![Cursor CEO: Going Beyond Code](https://www.youtube.com/watch?v=oOylEw3tPQ8)\n\n> **原视频**：[Cursor CEO: Going Beyond Code（YouTube · 37:29）](https://www.youtube.com/watch?v=oOylEw3tPQ8) · 发布于 <?oa block tdate?>\\\n> **对话嘉宾**：Garry Tan（Y Combinator 总裁兼 CEO，主持）× Michael Truell（Anysphere / Cursor 联合创始人兼 CEO）\\\n> **阅读说明**：按主题章节与发言人精编的完整实录（译自英文原声），保留一手细节与表达张力，剔除口语冗余与转写错漏；要点提炼见 <?oa block digestTab?>。\n\n<?oa block tintro?>\n\n```toc\n```\n\n<?oa block c1?>\n\n<?oa block c2?>\n\n<?oa block c3?>\n\n<?oa block c4?>",
+        "markdown": "# Cursor CEO 深度访谈实录：从放弃 CAD 到重塑软件工程\n\n![Cursor CEO: Going Beyond Code](https://www.youtube.com/watch?v=oOylEw3tPQ8)\n\n> **原视频**：[Cursor CEO: Going Beyond Code（YouTube · 37:29）](https://www.youtube.com/watch?v=oOylEw3tPQ8) · 发布于 <?oa block tdate?>\n>\n> **对话嘉宾**：Garry Tan（Y Combinator 总裁兼 CEO，主持）× Michael Truell（Anysphere / Cursor 联合创始人兼 CEO）\n>\n> **阅读说明**：按主题章节与发言人精编的完整实录（译自英文原声），保留一手细节与表达张力，剔除口语冗余与转写错漏；要点提炼见 <?oa block digestTab?>。\n\n<?oa block tintro?>\n\n```toc\n```\n\n<?oa block c1?>\n\n<?oa block c2?>\n\n<?oa block c3?>\n\n<?oa block c4?>",
         "blocks": {
           "tdate": { "type": "date", "value": "2025-05-14" },
           "digestTab": { "type": "mention", "ref": "file/$lid:f" },
@@ -73,8 +76,8 @@ Example (Simplified Chinese output — localize every tab name and label to the 
 }
 ```
 
-> **Note on line breaks inside blockquotes:** Use a trailing backslash (`\`) at the end of lines inside the metadata
-> blockquote so each metadata field sits cleanly on its own compact line rather than sprawling into separate boxes.
+> **Note on lines inside the card:** Give each field of the metadata card a paragraph of its own, with an empty `>` line between
+> them (`\n>\n> ` in JSON): they stay one card. Don't end lines with a backslash: one too many shows as a stray `\` in the doc.
 >
 > **Tab naming:** Always rename the first tab (`$lid:f`) to its real localized name (`精华摘要` / `精编文稿` or
 > `Highlights` / `Transcript`) — even in single-tab mode — rather than leaving bare `Tab 1`. Turn on
@@ -95,8 +98,12 @@ Example (Simplified Chinese output — localize every tab name and label to the 
    - Place `![<Original Video Title>](https://www.youtube.com/watch?v=<ID>)` directly under the H1 on its own line.
    - Docs renders an inline playable YouTube player automatically — **never clip or re-encode the video**.
    - If the source is a non-YouTube URL or an uploaded `.srt`/transcript file with no YouTube URL, omit the video
-     embed and put the episode link (if any) in the metadata card.
-3. **Opening metadata card** (one compact blockquote right below the video):
+     embed and put the episode link (if any) in the metadata card. A file or pasted text has no link: name the show and
+     the episode as plain text, and never make an address up.
+   - **An episode page without a video keeps its cover:** the page's `og:image` or `twitter:image`, else the feed's
+     `<itunes:image>` (the episode's before the show's). Download it, look at it, `upload` it and put it once, right under the
+     metadata card, with the show's name in its alt text: `![Cover of <show>](blob/<id>)`. Leave out a site's logo or default card.
+3. **Opening metadata card** (one compact blockquote right below the video, or below the title when there is none):
    - **Highlights tab metadata card (keep compact: 3–4 lines):** Show/episode link + duration + `date` chip, verified speakers, and a 1-line reading note with `mention` chip links to companion tabs. Keeping Tab 1's metadata card tight brings the opening paragraph right above the fold. Put the full clickable chapter-jump bar (`&t=Xs`) on the **Transcript** tab (or include only 4–5 core jumps when `digest` is the sole tab).
 - **Transcript tab metadata card:** Source link + duration + `date` chip, speakers, 4–7 clickable `&t=<seconds>s` chapter jump links, and a 1-line reading note with cross-tab `mention` chip back to `Highlights`.
 4. **Automatic Table of Contents** (on the Structured Transcript tab, and on any long tab with 4+ sections):

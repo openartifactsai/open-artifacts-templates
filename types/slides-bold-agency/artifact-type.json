@@ -3,7 +3,7 @@
   "uid": "e7e6aa63-0b6e-4e8b-bab7-1bf55daaa1ff",
   "name": "Bold agency",
   "title": "Bold agency: a loud pitch deck in giant capitals and four bright colours",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A pitch deck for studios, small brands and events that would rather be remembered than polite: giant condensed capitals on violet, orange, lime and white, words stuck on at an angle, framed pictures with a bite taken out for the title, and big-number cards. It begins with sixteen layouts (cover, about, services, a featured project, impact, process, team, growth, prices, awards, a one-sentence slide, contact) and says which to use when. Comes with toy-like still lifes, and with prompts for making your own in the same look. Every word stays editable; present it, or export PDF, PowerPoint or HTML.",
   "summary": "Tell it who you are and what you did; get a loud, colourful pitch deck with stickers, big numbers and pictures to match.",
   "artifactTitle": "Untitled pitch deck",
@@ -31,7 +31,7 @@
       "label": "Who you are and what you did",
       "type": "source",
       "required": true,
-      "placeholder": "Notes, a website, an old deck or a file",
+      "placeholder": "Paste notes or your website's address, or add a file: PDF, Word, an old deck…",
       "help": "Every name, figure and price in the deck comes from here."
     },
     {
@@ -56,12 +56,12 @@
     {
       "id": "pitch",
       "name": "Pitch to a client",
-      "prompt": "Make a Bold agency pitch deck{{#length}} of about {{length}} slides{{/length}} from {{material}}{{#audience}}, for {{audience}}{{/audience}}: who we are, one job shown well, what came of it, how it goes and what it costs."
+      "prompt": "Make a Bold agency pitch deck{{#length}} of about {{length}} slides{{/length}} from the material at the end{{#audience}}, for {{audience}}{{/audience}}: who we are, one job shown well, what came of it, how it goes and what it costs.\n\n<material>\n{{material}}\n</material>"
     },
     {
       "id": "intro",
       "name": "Introduce a team or a brand",
-      "prompt": "Make a Bold agency deck{{#length}} of about {{length}} slides{{/length}} that introduces us, from {{material}}{{#audience}}, for {{audience}}{{/audience}}: what we do, who we are, what we are proud of, and one sentence people will remember."
+      "prompt": "Make a Bold agency deck{{#length}} of about {{length}} slides{{/length}} that introduces us, from the material at the end{{#audience}}, for {{audience}}{{/audience}}: what we do, who we are, what we are proud of, and one sentence people will remember.\n\n<material>\n{{material}}\n</material>"
     }
   ],
   "gallery": {
@@ -130,7 +130,7 @@
       "inputs": {
         "material": {
           "label": "你们是谁，做过什么",
-          "placeholder": "笔记、网站、旧的幻灯片或文件",
+          "placeholder": "粘贴笔记或你们的网址，也可以添加文件：PDF、Word、旧的幻灯片等",
           "help": "幻灯片里的名字、数字和价格都来自这里。"
         },
         "audience": {

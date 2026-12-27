@@ -3,7 +3,7 @@
   "uid": "e6293b38-bb46-4ffc-a79f-996081549cc2",
   "name": "Blue proposal",
   "title": "Blue proposal: discs, frosted glass and one bright blue",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A slide deck for a proposal in one bright blue, pale blue and white, with a disc that disappears behind frosted glass. It begins with sixteen layouts in the order a proposal is read: a cover, contents, where things stand, a chart, the idea in one sentence, the plan with pictures, a section drawing, four figures, a timeline, costs, a quote, the team, three decisions and a close. The pictures and portraits it comes with are drawn by code; your own take their place, or the agent makes new ones in the same blue when an image model is set up. Every word stays editable; present it, or export PDF, PowerPoint or HTML.",
   "summary": "Give your notes on a project; get a clear blue proposal that ends in the decisions you need.",
   "artifactTitle": "Untitled proposal",
@@ -32,7 +32,7 @@
       "label": "What you propose",
       "type": "source",
       "required": true,
-      "placeholder": "Notes, a brief, a document, a web address or a file",
+      "placeholder": "Paste notes, a brief or a web address, or add files: PDF, Word, photos…",
       "help": "The idea, the plan, the costs and the people come from here. Add your photos too, if you have them."
     },
     {
@@ -57,12 +57,12 @@
     {
       "id": "project",
       "name": "A project proposal",
-      "prompt": "Make a blue proposal deck{{#length}} of about {{length}} slides{{/length}} from {{material}}{{#reader}}, written for {{reader}}{{/reader}}: where things stand, the idea in one sentence, the plan, when, how much, who does it, and the decisions we ask for."
+      "prompt": "Make a blue proposal deck{{#length}} of about {{length}} slides{{/length}} from the material at the end{{#reader}}, written for {{reader}}{{/reader}}: where things stand, the idea in one sentence, the plan, when, how much, who does it, and the decisions we ask for.\n\n<material>\n{{material}}\n</material>"
     },
     {
       "id": "business",
       "name": "A business or company proposal",
-      "prompt": "Make a blue proposal deck{{#length}} of about {{length}} slides{{/length}} that presents the company and its offer in {{material}}{{#reader}} to {{reader}}{{/reader}}: the need, what we offer, four figures that prove it, a customer's words, the price and the next step."
+      "prompt": "Make a blue proposal deck{{#length}} of about {{length}} slides{{/length}} that presents the company and its offer in the material at the end{{#reader}} to {{reader}}{{/reader}}: the need, what we offer, four figures that prove it, a customer's words, the price and the next step.\n\n<material>\n{{material}}\n</material>"
     }
   ],
   "gallery": {
@@ -131,7 +131,7 @@
       "inputs": {
         "material": {
           "label": "要提的方案",
-          "placeholder": "笔记、需求说明、文档、网址或文件",
+          "placeholder": "粘贴笔记、需求说明或网址，也可以添加文件：PDF、Word、照片等",
           "help": "想法、计划、费用和人员都从这里来；有照片的话也一起给。"
         },
         "reader": {

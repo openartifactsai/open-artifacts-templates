@@ -3,7 +3,7 @@
   "uid": "d497b193-55a9-46d6-9c77-c234f149fa85",
   "name": "Paper cut-outs",
   "title": "Paper cut-outs: slides made of cut and torn coloured paper",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A slide deck cut from paper: warm white and five coloured sheets, scissor-cut stars, zigzags, flowers and arrows with real edges and shadows, torn bands, and a wide, odd display face set slightly askew. Sixteen layouts, among them a story arc, a timeline on pins, torn halves and a banner, and thirty-six cut-outs to reuse. Works best with an image model, such as GPT Image or Nano Banana: one built into your agent's app, or a source you set up in Settings → Models. With one, the agent cuts new paper objects for your subject; without one, the cut-outs it comes with make a finished deck. Every word and chart stays editable. Adapted from a template made by Figma, whose licence for it is still being confirmed: get Figma's permission yourself before you use it.",
   "summary": "Give a book, a lesson or a story; get a playful deck of cut and torn paper, with cut-outs made for your subject.",
   "artifactTitle": "Untitled paper deck",
@@ -31,7 +31,7 @@
       "label": "What it is about",
       "type": "source",
       "required": true,
-      "placeholder": "A book, notes, a document, a web address or a file",
+      "placeholder": "Name a book, paste notes or a web address, or add a file: PDF, Word, Markdown…",
       "help": "The words, and the subjects of the cut-outs, come from here."
     },
     {
@@ -60,12 +60,12 @@
     {
       "id": "story",
       "name": "Tell a story",
-      "prompt": "Make a paper cut-out deck{{#length}} of about {{length}} slides{{/length}} that tells the story in {{material}}: how it begins, what goes wrong, the turn and the end.{{#cutouts}} Cut-outs: {{cutouts}}.{{/cutouts}}"
+      "prompt": "Make a paper cut-out deck{{#length}} of about {{length}} slides{{/length}} that tells the story in the material at the end: how it begins, what goes wrong, the turn and the end.{{#cutouts}} Cut-outs: {{cutouts}}.{{/cutouts}}\n\n<material>\n{{material}}\n</material>"
     },
     {
       "id": "report",
       "name": "Report on a book",
-      "prompt": "Make a book report as a paper cut-out deck{{#length}} of about {{length}} slides{{/length}} from {{material}}: who is in it, how the story climbs, a line worth quoting and what we thought.{{#cutouts}} Cut-outs: {{cutouts}}.{{/cutouts}}"
+      "prompt": "Make a book report as a paper cut-out deck{{#length}} of about {{length}} slides{{/length}} from the material at the end: who is in it, how the story climbs, a line worth quoting and what we thought.{{#cutouts}} Cut-outs: {{cutouts}}.{{/cutouts}}\n\n<material>\n{{material}}\n</material>"
     }
   ],
   "gallery": {
@@ -134,7 +134,7 @@
       "inputs": {
         "material": {
           "label": "讲什么",
-          "placeholder": "一本书、笔记、文档、网址或文件",
+          "placeholder": "写书名，粘贴笔记或网址，也可以添加文件：PDF、Word、Markdown 等",
           "help": "文字和剪纸的主题都来自这里。"
         },
         "length": {

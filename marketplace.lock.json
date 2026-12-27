@@ -323,7 +323,7 @@
       "slug": "xhs-book-cards",
       "uid": "06b397de-6b33-4aee-a95d-4d1050789029",
       "name": "Knowledge & book cards for Xiaohongshu",
-      "version": "2.7.0",
+      "version": "2.8.0",
       "description": "Bookmark-worthy Xiaohongshu (RED) or X editorial cards (1080 × 1440) from a book, podcast, longform essay, paper, or report on a design canvas—card count, layout pacing, and palette matched automatically to the material or pinned by hand. Backed by 10 curated switchable palettes (1-click Tweaks panel switching across 5 editorial papers + vintage broadsheet, Swiss red-black, matcha journal, modern cobalt, and dark obsidian gold) and 10 classic Xiaohongshu layout templates arranged cleanly on the…",
       "base": [
         "design"
@@ -388,14 +388,14 @@
           "label": "Book, podcast, article or topic",
           "type": "source",
           "required": true,
-          "placeholder": "A title (Thinking, Fast and Slow), a web address, pasted text, or a file",
+          "placeholder": "Name a book (Thinking, Fast and Slow), paste a web address or the text, or add a file: PDF, Word…",
           "help": "What to break down. A title is enough, and so is a link, a transcript or your notes: the title and author for the folio are read from it."
         },
         {
           "id": "material",
           "label": "More material or your notes",
           "type": "source",
-          "placeholder": "Transcript, highlights, notes, chapters, a web address or a file",
+          "placeholder": "Paste a transcript, highlights, notes or a web address, or add files: PDF, Word, screenshots…",
           "help": "Anything to go with it (transcript, highlights, PDF, notes, or URL). With a title alone, the guide draws on well-established ideas and uses paraphrase instead of verbatim quotes."
         },
         {
@@ -445,17 +445,17 @@
         {
           "id": "book-cards",
           "name": "Break a book down into Xiaohongshu reading cards",
-          "prompt": "Make a Xiaohongshu editorial guide breaking down {{book}}{{#count}} ({{count}} cards){{/count}}{{#material}}, drawing on {{material}}{{/material}}{{#layout}}, layout: {{layout}}{{/layout}}{{#style}}, palette: {{style}}{{/style}}. Think from first principles about the source's own architecture, pick and adapt the best layouts from the 10 built-in templates, keep 1-click palette switching enabled on every card, draw bespoke conceptual diagrams, and verify every 1080×1440 card."
+          "prompt": "Make a Xiaohongshu editorial guide breaking down the book at the end{{#count}} ({{count}} cards){{/count}}{{#material}}, drawing on the material after it{{/material}}{{#layout}}, layout: {{layout}}{{/layout}}{{#style}}, palette: {{style}}{{/style}}. Think from first principles about the source's own architecture, pick and adapt the best layouts from the 10 built-in templates, keep 1-click palette switching enabled on every card, draw bespoke conceptual diagrams, and verify every 1080×1440 card.\n\n<book>\n{{book}}\n</book>{{#material}}\n\n<material>\n{{material}}\n</material>{{/material}}"
         },
         {
           "id": "source-to-cards",
           "name": "Turn a podcast, essay or report into Xiaohongshu cards",
-          "prompt": "Turn {{book}}{{#material}} ({{material}}){{/material}} into a Xiaohongshu knowledge carousel{{#count}} ({{count}} cards){{/count}}{{#layout}}, layout: {{layout}}{{/layout}}{{#style}}, palette: {{style}}{{/style}}. Extract first-principles mental models, vivid real cases, bespoke diagrams, and a closing self-check—never generic bullet summaries."
+          "prompt": "Turn the source at the end{{#material}}, with the material after it,{{/material}} into a Xiaohongshu knowledge carousel{{#count}} ({{count}} cards){{/count}}{{#layout}}, layout: {{layout}}{{/layout}}{{#style}}, palette: {{style}}{{/style}}. Extract first-principles mental models, vivid real cases, bespoke diagrams, and a closing self-check—never generic bullet summaries.\n\n<book>\n{{book}}\n</book>{{#material}}\n\n<material>\n{{material}}\n</material>{{/material}}"
         },
         {
           "id": "notes-to-cards",
           "name": "Turn my notes into Xiaohongshu cards",
-          "prompt": "Turn my notes on {{book}}{{#material}} ({{material}}){{/material}} into a Xiaohongshu editorial guide{{#count}} ({{count}} cards){{/count}}{{#layout}}, layout: {{layout}}{{/layout}}{{#style}}, palette: {{style}}{{/style}}, preserving my insights and quoting only what my notes quote."
+          "prompt": "Turn my notes at the end into a Xiaohongshu editorial guide{{#count}} ({{count}} cards){{/count}}{{#layout}}, layout: {{layout}}{{/layout}}{{#style}}, palette: {{style}}{{/style}}, preserving my insights and quoting only what my notes quote.\n\n<book>\n{{book}}\n</book>{{#material}}\n\n<material>\n{{material}}\n</material>{{/material}}"
         }
       ],
       "capabilities": [],
@@ -480,12 +480,12 @@
           "inputs": {
             "book": {
               "label": "书名、播客、长文或主题",
-              "placeholder": "标题（如《思考，快与慢》）、网址、直接粘贴文字，或拖入文件",
+              "placeholder": "写书名（如《思考，快与慢》），粘贴网址或整段文字，也可以添加文件：PDF、Word 等",
               "help": "要精读拆解的内容。只写标题就行，给链接、逐字稿或笔记也行：页脚里的标题和作者会从中读出来。"
             },
             "material": {
               "label": "补充素材或你的笔记",
-              "placeholder": "播客逐字稿、划线、读书笔记、章节文本、网址或文件",
+              "placeholder": "粘贴逐字稿、划线、笔记或网址，也可以添加文件：PDF、Word、截图等",
               "help": "可选。只有标题时，依据该书或该主题公认的核心思想用自己的话重构，不虚构原话引文。"
             },
             "count": {
@@ -541,13 +541,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 16484,
-          "sha256": "6f72238cd1763e439b66c1109abe56f876ebdd1fbf422ab1f7ece678e378e0a2"
+          "size": 18423,
+          "sha256": "7498d4f72d1b0525856fc9b2bfab8a1cdd84a0e12fbb6d317205ca365c590cfd"
         },
         {
           "path": "artifact-type.json",
-          "size": 10818,
-          "sha256": "bad18664cb7df88aabcd7026fc28de24035c48f414c1ffc0d9fb2cd7f13156b3"
+          "size": 11214,
+          "sha256": "799b310dca3c5912a8b9e3e1f4dd9eba587b673770bdd79c430836fc14b20453"
         },
         {
           "path": "icon.svg",
@@ -606,8 +606,8 @@
         },
         {
           "path": "reference/writing.md",
-          "size": 6857,
-          "sha256": "1c3f53ae3b145695687f75edd9afb3e639b23659eb2ccfc89990f4473b443251"
+          "size": 6979,
+          "sha256": "c4b5983ac993b4a8d4afa2bf73faf00ea637c0b599f257c17a57b82854d0cabe"
         },
         {
           "path": "starter/project/Main.dc.html",
@@ -670,7 +670,7 @@
           "sha256": "5ac10e64a4c6a8594cdd5007673a7ce9df448ae5058bbfc5c2b00a839146793c"
         }
       ],
-      "digest": "5eea65830d16866f1e187db442433e46eb0b07cc026bcd854d363c095473c981"
+      "digest": "8e778e5fc7909d5f8f1c6fa39dfa690f276d62b9717f7669d6baab1188c72391"
     },
     {
       "ref": {
@@ -679,7 +679,7 @@
       "slug": "podcast-digest",
       "uid": "ecf4de6f-d372-43b0-95f8-0b57cb1f3f0f",
       "name": "Podcast digest & transcript",
-      "version": "2.7.0",
+      "version": "2.8.0",
       "description": "Turn a podcast, interview, lecture or panel (YouTube/episode URL, .srt/.vtt subtitle or transcript) into a multi-tab doc in your preferred language. Choose a Highlights Digest, a chaptered Structured Transcript with inferred speaker names, or both in separate Docs tabs (plus People & terms). Opens with an embedded YouTube player (no video clipping), an episode metadata card with clickable chapter jumps, and curated visuals: video screenshots, interactive charts, editable SVG diagrams, and optio…",
       "base": [
         "docs"
@@ -746,8 +746,8 @@
           "label": "Video URL, subtitle or transcript",
           "type": "source",
           "required": true,
-          "placeholder": "Paste a YouTube/podcast URL, transcript text, or attach .srt / .vtt / .txt / .md",
-          "help": "Accepts a YouTube or episode URL, pasted transcript, or subtitle/transcript file (.srt, .vtt, .txt, .md)."
+          "placeholder": "Paste a YouTube or episode address, or the transcript itself, or add a file: .srt, .vtt, PDF, Word…",
+          "help": "A YouTube or episode address, a pasted transcript, or a subtitle or transcript file (.srt, .vtt, .txt, .md, PDF, Word)."
         },
         {
           "id": "language",
@@ -802,17 +802,17 @@
         {
           "id": "both",
           "name": "Highlights digest + structured transcript (multi-tab)",
-          "prompt": "Create a multi-tab podcast doc from {{source}} in {{language}}{{#visuals}} (visuals: {{visuals}}){{/visuals}}{{#depth}} (digest depth: {{depth}}){{/depth}}: Tab 1 is a Highlights Digest leading with what matters most; Tab 2 is a full chaptered, speaker-attributed Structured Transcript (with YouTube video embed, opening metadata card, {{#transcript_intro}}a 3–5 paragraph opening overview leading into the full transcript, {{/transcript_intro}}clickable chapter jumps, and curated visuals); add a People & terms tab when deep or when helpful."
+          "prompt": "Create a multi-tab podcast doc from the recording at the end, in {{language}}{{#visuals}} (visuals: {{visuals}}){{/visuals}}{{#depth}} (digest depth: {{depth}}){{/depth}}: Tab 1 is a Highlights Digest leading with what matters most; Tab 2 is a full chaptered, speaker-attributed Structured Transcript (with YouTube video embed, an opening card with the show, title, speakers, date and link, {{#transcript_intro}}a 3–5 paragraph opening overview leading into the full transcript, {{/transcript_intro}}clickable chapter jumps, and curated visuals); add a People & terms tab when deep or when helpful.\n\n<source>\n{{source}}\n</source>"
         },
         {
           "id": "transcript",
           "name": "Structured transcript (speakers & chapters)",
-          "prompt": "Turn {{source}} into a chaptered, speaker-attributed Structured Transcript in {{language}}{{#visuals}} (visuals: {{visuals}}){{/visuals}}: embed the YouTube video at the top when available, open with a video metadata block and clickable chapter timestamps, {{#transcript_intro}}add a 3–5 paragraph opening overview summarizing background and key takeaways before the chapters, {{/transcript_intro}}infer and verify speaker names, preserve narrative voice and concrete details while cleaning filler/ASR errors, and place curated screenshots and explanatory diagrams inline."
+          "prompt": "Turn the recording at the end into a chaptered, speaker-attributed Structured Transcript in {{language}}{{#visuals}} (visuals: {{visuals}}){{/visuals}}: embed the YouTube video at the top when available, open with a card of the show, title, speakers, date and link, and clickable chapter timestamps, {{#transcript_intro}}add a 3–5 paragraph opening overview summarizing background and key takeaways before the chapters, {{/transcript_intro}}infer and verify speaker names, preserve narrative voice and concrete details while cleaning filler/ASR errors, and place curated screenshots and explanatory diagrams inline.\n\n<source>\n{{source}}\n</source>"
         },
         {
           "id": "digest",
           "name": "Highlights digest only",
-          "prompt": "Write a{{#depth}} {{depth}}{{/depth}} Highlights Digest of {{source}} in {{language}}{{#visuals}} (visuals: {{visuals}}){{/visuals}}: embed the YouTube video when available, open with video metadata and the takeaways most worth keeping, attribute every claim to its speaker, add supporting screenshots or charts/diagrams where helpful, and credit the show."
+          "prompt": "Write a{{#depth}} {{depth}}{{/depth}} Highlights Digest of the recording at the end, in {{language}}{{#visuals}} (visuals: {{visuals}}){{/visuals}}: embed the YouTube video when available, open with a card of the show, title, speakers, date and link, then the takeaways most worth keeping, attribute every claim to its speaker, add supporting screenshots or charts/diagrams where helpful, and credit the show.\n\n<source>\n{{source}}\n</source>"
         }
       ],
       "capabilities": [],
@@ -838,8 +838,8 @@
           "inputs": {
             "source": {
               "label": "视频链接、字幕或逐字稿",
-              "placeholder": "粘贴 YouTube/播客链接、逐字稿正文，或拖入 .srt / .vtt / .txt / .md 文件",
-              "help": "支持 YouTube 或播客链接、直接粘贴逐字稿，或上传 .srt、.vtt、.txt、.md 文件。"
+              "placeholder": "粘贴 YouTube 或播客网址，或整段逐字稿，也可以添加文件：.srt、.vtt、PDF、Word 等",
+              "help": "支持 YouTube 或播客网址、直接粘贴逐字稿，或添加字幕和逐字稿文件（.srt、.vtt、.txt、.md、PDF、Word）。"
             },
             "language": {
               "label": "输出语言",
@@ -896,13 +896,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 20594,
-          "sha256": "86ef6db3a15b7282a5efecd8f4a118a344a2ac928f0b518c57fb8369cccd1121"
+          "size": 24389,
+          "sha256": "4008e18814bdad2a36e3f62cd4fcb61e8f8497627b5ae864b6f9971187cb26d9"
         },
         {
           "path": "artifact-type.json",
-          "size": 10208,
-          "sha256": "a62e56f15820666f9ef67aea555d689bbcf9b06c6614613117c91f7c73a488d1"
+          "size": 10551,
+          "sha256": "5e563da48bb6f1f8c63b62d22154cf327fe6b6780ac054bd4e3919711f2c505c"
         },
         {
           "path": "icon.svg",
@@ -946,8 +946,8 @@
         },
         {
           "path": "reference/doc-shape.md",
-          "size": 13144,
-          "sha256": "7949a7abea45786bcc22adc81f11b35db4fa87ca778429966a0440af67549c4f"
+          "size": 13947,
+          "sha256": "c11d88052be80ef7d68c8aebea450ea8e02a1c1b0594b79106342c4408d71b3d"
         },
         {
           "path": "reference/highlights.md",
@@ -956,8 +956,8 @@
         },
         {
           "path": "reference/speakers-and-sources.md",
-          "size": 26314,
-          "sha256": "03874c2f683ce670734e80b032ddcd4ba66a009ac1e6bca72add2c15bab92819"
+          "size": 26441,
+          "sha256": "992a44da0523b58b9f94a2e935d1252cecd9b7a9075e1d4163068c20d1decbd8"
         },
         {
           "path": "reference/transcript-editing.md",
@@ -970,7 +970,7 @@
           "sha256": "d84afb621672cc4d8d89702e446ad98138b34b44b0503f78e566f8ab1399b33f"
         }
       ],
-      "digest": "0209b00f9de9a708e39c2e267d0b866b78c00476061d77e33cbd38f4026dda8e"
+      "digest": "c86df4a98e43eae8248d2809b27907acae7482874d894dfe09b2195a12cf5f75"
     },
     {
       "ref": {
@@ -979,7 +979,7 @@
       "slug": "architecture-diagram",
       "uid": "9274fbd3-11a9-46b3-824e-05a16f52c276",
       "name": "Architecture diagram",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "description": "Draws a software or infrastructure architecture diagram from a description, a code repository, a design document or a picture of an old diagram. It models the system first (components, connections, where each runs, the question the diagram answers), then picks one of eight layouts (layered, pipeline, hub, nested cloud boundaries, event-driven, network topology, sequence, before and after) and one of six styles (clean, dark, cloud, C4, sketch, mono), and draws it with 212 original icons for gene…",
       "base": [
         "whiteboard",
@@ -1040,11 +1040,11 @@
       "icon": "icon.svg",
       "inputs": [
         {
-          "id": "system",
+          "id": "material",
           "label": "What to draw",
           "type": "source",
           "required": true,
-          "placeholder": "Describe the system, or give a repository, a design doc, a web address or a picture of a diagram",
+          "placeholder": "Describe the system, paste a repository's or a page's address, or add a file: a design doc, PDF, an old diagram…",
           "help": "Components, connections and places come only from here. A picture of an old diagram is redrawn with every box and line it shows."
         },
         {
@@ -1091,31 +1091,31 @@
         {
           "id": "editable",
           "name": "Draw it on a whiteboard to edit together",
-          "prompt": "Draw an architecture diagram of {{system}} on a whiteboard{{#kind}} (kind: {{kind}}){{/kind}}{{#style}} (style: {{style}}){{/style}}{{#detail}} (detail: {{detail}}){{/detail}}: one card per component with its icon, boundaries for where each runs, every arrow labelled with what travels along it, the main flow numbered, and a legend. Tell me what you assumed and what is still open.",
+          "prompt": "Draw an architecture diagram of the system at the end on a whiteboard{{#kind}} (kind: {{kind}}){{/kind}}{{#style}} (style: {{style}}){{/style}}{{#detail}} (detail: {{detail}}){{/detail}}: one card per component with its icon, boundaries for where each runs, every arrow labelled with what travels along it, the main flow numbered, and a legend. Tell me what you assumed and what is still open.\n\n<material>\n{{material}}\n</material>",
           "base": "whiteboard"
         },
         {
           "id": "polished",
           "name": "A polished diagram for docs and slides",
-          "prompt": "Draw a polished architecture diagram of {{system}} on a design canvas{{#kind}} (kind: {{kind}}){{/kind}}{{#style}} (style: {{style}}){{/style}}{{#detail}} (detail: {{detail}}){{/detail}}, ready to export as PNG, SVG or PDF for a document or a slide: icons, labelled arrows, numbered steps with a short step list, and a legend.",
+          "prompt": "Draw a polished architecture diagram of the system at the end on a design canvas{{#kind}} (kind: {{kind}}){{/kind}}{{#style}} (style: {{style}}){{/style}}{{#detail}} (detail: {{detail}}){{/detail}}, ready to export as PNG, SVG or PDF for a document or a slide: icons, labelled arrows, numbered steps with a short step list, and a legend.\n\n<material>\n{{material}}\n</material>",
           "base": "design"
         },
         {
           "id": "explainer",
           "name": "An interactive explainer page",
-          "prompt": "Make an interactive page that explains the architecture of {{system}}{{#kind}} (kind: {{kind}}){{/kind}}{{#style}} (style: {{style}}){{/style}}{{#detail}} (detail: {{detail}}){{/detail}}: the diagram with icons and labelled arrows, hover a component to trace its connections, step through the main flow, and short cards on the key parts and decisions.",
+          "prompt": "Make an interactive page that explains the architecture of the system at the end{{#kind}} (kind: {{kind}}){{/kind}}{{#style}} (style: {{style}}){{/style}}{{#detail}} (detail: {{detail}}){{/detail}}: the diagram with icons and labelled arrows, hover a component to trace its connections, step through the main flow, and short cards on the key parts and decisions.\n\n<material>\n{{material}}\n</material>",
           "base": "page"
         },
         {
           "id": "redraw",
           "name": "Redraw a diagram from a picture or a sketch",
-          "prompt": "Redraw the diagram in {{system}} as an editable architecture diagram on a whiteboard{{#style}} (style: {{style}}){{/style}}, keeping every component, connection and label it shows; mark anything unreadable as a question instead of guessing.",
+          "prompt": "Redraw the diagram given at the end as an editable architecture diagram on a whiteboard{{#style}} (style: {{style}}){{/style}}, keeping every component, connection and label it shows; mark anything unreadable as a question instead of guessing.\n\n<material>\n{{material}}\n</material>",
           "base": "whiteboard"
         },
         {
           "id": "compare",
           "name": "Compare the current and the proposed architecture",
-          "prompt": "Draw {{system}} as two architectures side by side on the same skeleton, the current one and the proposed one{{#style}} (style: {{style}}){{/style}}{{#detail}} (detail: {{detail}}){{/detail}}: highlight what the proposal adds, fade what it removes, and say under each what changes and why.",
+          "prompt": "Draw the system at the end as two architectures side by side on the same skeleton, the current one and the proposed one{{#style}} (style: {{style}}){{/style}}{{#detail}} (detail: {{detail}}){{/detail}}: highlight what the proposal adds, fade what it removes, and say under each what changes and why.\n\n<material>\n{{material}}\n</material>",
           "base": "whiteboard"
         }
       ],
@@ -1141,9 +1141,9 @@
             ]
           },
           "inputs": {
-            "system": {
+            "material": {
               "label": "要画什么",
-              "placeholder": "描述这个系统，或者给代码仓库、设计文档、网址，或一张旧架构图",
+              "placeholder": "描述这个系统，粘贴代码仓库或网页地址，也可以添加文件：设计文档、PDF、旧架构图等",
               "help": "组件、连线和部署位置都只取自这里。给的是旧图时，图上每个框和每条线都会重画出来。"
             },
             "kind": {
@@ -1202,13 +1202,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 14114,
-          "sha256": "15c9b4b07943a87c5a8ea8ce49679c72b3055d88d851ebb1795cd6b6ded1073b"
+          "size": 15711,
+          "sha256": "b7ab33f1ccc2dd19dcfd471e421f203db2c36d0a8f4348f417fb2bc7b6a9972a"
         },
         {
           "path": "artifact-type.json",
-          "size": 10746,
-          "sha256": "59d102298e1874d5020597d9b71109bdd6ad7995b3b88f885203961c23d32374"
+          "size": 11047,
+          "sha256": "3d3244de95c4016344324016c846a5195a69db42c4e6c171695606fb1f6593f2"
         },
         {
           "path": "icon.svg",
@@ -1391,7 +1391,7 @@
           "sha256": "5d2d1bc1a1119e8d294c8e4eb32d529348991c1f543e17af8fea31e610c4facb"
         }
       ],
-      "digest": "561af3d50bf6452232e6dece038dd85d63b57c031b1f8e349a8a1e348b625fb3"
+      "digest": "ca3997b5d20e7ff78fa7f94693cca1202af5132093537b99b402620407234a48"
     },
     {
       "ref": {
@@ -1400,7 +1400,7 @@
       "slug": "explainer-video",
       "uid": "06204dc1-4f50-4f70-bf8e-6e1ce31202c1",
       "name": "Explainer video",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "description": "Makes a narrated explainer video of 30 seconds to two minutes that answers one question about a concept, an article, a paper or a piece of news. It collects the facts with their sources, writes a script for the ear, records the voice-over first with the speech source set up in Settings, then draws scenes whose actions land on the spoken words, with captions, a quiet score and a cover frame. Seven ways to tell it (how it works, a wrong idea, a journey, side by side, news or a paper, a trend, an …",
       "base": [
         "motion"
@@ -1463,7 +1463,7 @@
           "label": "What to explain",
           "type": "source",
           "required": true,
-          "placeholder": "A question or a concept, or an article, a paper, a web address or a file",
+          "placeholder": "Ask a question, name a concept, paste an article or a web address, or add a file: PDF, Word…",
           "help": "One question makes one film. Facts and figures come from here and from first-hand sources, which are listed at the end."
         },
         {
@@ -1510,27 +1510,27 @@
         {
           "id": "concept",
           "name": "Explain how something works",
-          "prompt": "Make a narrated explainer video on {{topic}}{{#look}}, look: {{look}}{{/look}}{{#format}}, format: {{format}}{{/format}}{{#voice}}, voice: {{voice}}{{/voice}}: one question, one subject that acts it out, the voice-over recorded first and every action landing on its word. Give me the sources and the text to post with it."
+          "prompt": "Make a narrated explainer video on the topic at the end{{#look}}, look: {{look}}{{/look}}{{#format}}, format: {{format}}{{/format}}{{#voice}}, voice: {{voice}}{{/voice}}: one question, one subject that acts it out, the voice-over recorded first and every action landing on its word. Give me the sources and the text to post with it.\n\n<topic>\n{{topic}}\n</topic>"
         },
         {
           "id": "news",
           "name": "Explain an article, a paper or the news",
-          "prompt": "Make a narrated explainer video from {{topic}}{{#look}}, look: {{look}}{{/look}}{{#format}}, format: {{format}}{{/format}}{{#voice}}, voice: {{voice}}{{/voice}}: what happened or was found, why, how sure we are and what it changes, in your own words, with the source's name beside its claims. Give me the sources and the text to post with it."
+          "prompt": "Make a narrated explainer video from the article, paper or news at the end{{#look}}, look: {{look}}{{/look}}{{#format}}, format: {{format}}{{/format}}{{#voice}}, voice: {{voice}}{{/voice}}: what happened or was found, why, how sure we are and what it changes, in your own words, with the source's name beside its claims. Give me the sources and the text to post with it.\n\n<topic>\n{{topic}}\n</topic>"
         },
         {
           "id": "short",
           "name": "A 30-second vertical short for a phone",
-          "prompt": "Make a vertical (9:16) narrated explainer short of about 30 seconds on {{topic}}{{#look}}, look: {{look}}{{/look}}{{#voice}}, voice: {{voice}}{{/voice}}: the odd result first, one mechanism, one last line worth repeating, laid out for a phone. Give me the sources and the text to post with it."
+          "prompt": "Make a vertical (9:16) narrated explainer short of about 30 seconds on the topic at the end{{#look}}, look: {{look}}{{/look}}{{#voice}}, voice: {{voice}}{{/voice}}: the odd result first, one mechanism, one last line worth repeating, laid out for a phone. Give me the sources and the text to post with it.\n\n<topic>\n{{topic}}\n</topic>"
         },
         {
           "id": "wrong-idea",
           "name": "Correct a common wrong idea",
-          "prompt": "Make a narrated explainer video on something people get wrong about {{topic}}{{#look}}, look: {{look}}{{/look}}{{#format}}, format: {{format}}{{/format}}{{#voice}}, voice: {{voice}}{{/voice}}: show the belief fairly, the one fact it can't explain, and what really happens on the same drawing. Give me the sources and the text to post with it."
+          "prompt": "Make a narrated explainer video on something people get wrong about the topic at the end{{#look}}, look: {{look}}{{/look}}{{#format}}, format: {{format}}{{/format}}{{#voice}}, voice: {{voice}}{{/voice}}: show the belief fairly, the one fact it can't explain, and what really happens on the same drawing. Give me the sources and the text to post with it.\n\n<topic>\n{{topic}}\n</topic>"
         },
         {
           "id": "numbers",
           "name": "Explain a trend or a set of numbers",
-          "prompt": "Make a narrated explainer video on the numbers in {{topic}}{{#look}}, look: {{look}}{{/look}}{{#format}}, format: {{format}}{{/format}}{{#voice}}, voice: {{voice}}{{/voice}}: one chart that grows with the voice, a pause to guess, why it bends, and where the viewer stands on it. Give me the sources and the text to post with it."
+          "prompt": "Make a narrated explainer video on the numbers at the end{{#look}}, look: {{look}}{{/look}}{{#format}}, format: {{format}}{{/format}}{{#voice}}, voice: {{voice}}{{/voice}}: one chart that grows with the voice, a pause to guess, why it bends, and where the viewer stands on it. Give me the sources and the text to post with it.\n\n<topic>\n{{topic}}\n</topic>"
         }
       ],
       "capabilities": [],
@@ -1557,7 +1557,7 @@
           "inputs": {
             "topic": {
               "label": "要讲什么",
-              "placeholder": "一个问题或概念，也可以是文章、论文、网址或文件",
+              "placeholder": "写一个问题或概念，粘贴文章或网址，也可以添加文件：PDF、Word 等",
               "help": "一个问题做一支片子。事实和数字取自这里和第一手来源，最后会列出出处。"
             },
             "look": {
@@ -1616,13 +1616,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 13616,
-          "sha256": "fba6bc52aee84b64c6c544de9a2b98fd7c74ee0b055eba37b87550fd766a8237"
+          "size": 15538,
+          "sha256": "a1ef4a35ef54ed56c6cd4d2c8d9917a1ac53d67ab2eacbf1d37ee9c758c26cf1"
         },
         {
           "path": "artifact-type.json",
-          "size": 10906,
-          "sha256": "737d14b19f9ffce568eb23c230d2ad1e3183329b24643fa8784d836b9d77d242"
+          "size": 11167,
+          "sha256": "72f6687200135277a1488f47cf1d0d3cbe503e9771e929aaa32df7e6bec6fb08"
         },
         {
           "path": "icon.svg",
@@ -1680,7 +1680,7 @@
           "sha256": "909ccf41b7e496d00be8f2ec3105096f452104cd96f78ad412a5f2f29667387b"
         }
       ],
-      "digest": "33435a40fc8266b8a9455e383ff20ea30eb87612e068ffb7c5d59052b33c6adf"
+      "digest": "455d1cd546aaee278774cb04e0ba865c01bbee37621bc1361e8fafc89d4fe167"
     },
     {
       "ref": {
@@ -1689,7 +1689,7 @@
       "slug": "slides-swiss-numbers",
       "uid": "45eb8c98-4924-4533-85ef-92402ef95941",
       "name": "Swiss numbers",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "A slide deck for results, reviews and survey findings in a Swiss poster style: near-white paper, black Inter, one red, and figures so large that they are the picture. It begins with fourteen layouts (one hero figure, pairs, a split, bars, columns, circles, a ledger, a close) and says which to use when. Bars, columns and circles are drawn to scale from the figures. Every word stays editable; present it, or export PDF, PowerPoint or HTML.",
       "base": [
         "slides"
@@ -1754,7 +1754,7 @@
           "label": "Your figures",
           "type": "source",
           "required": true,
-          "placeholder": "A report, a table, notes, a web address or a file",
+          "placeholder": "Paste figures, a report or a web address, or add a file: CSV, Excel, PDF, Word…",
           "help": "Every figure in the deck comes from here."
         },
         {
@@ -1773,12 +1773,12 @@
         {
           "id": "story",
           "name": "A data story in a few big figures",
-          "prompt": "Make a Swiss numbers deck{{#length}} of about {{length}} slides{{/length}} from {{material}}: one figure to remember, the few that explain it, and the decision they ask for."
+          "prompt": "Make a Swiss numbers deck{{#length}} of about {{length}} slides{{/length}} from the material at the end: one figure to remember, the few that explain it, and the decision they ask for.\n\n<material>\n{{material}}\n</material>"
         },
         {
           "id": "review",
           "name": "A year in numbers",
-          "prompt": "Make a year-in-numbers deck{{#length}} of about {{length}} slides{{/length}} from {{material}}: what grew, what fell, what it cost and what comes next, one idea to a slide."
+          "prompt": "Make a year-in-numbers deck{{#length}} of about {{length}} slides{{/length}} from the material at the end: what grew, what fell, what it cost and what comes next, one idea to a slide.\n\n<material>\n{{material}}\n</material>"
         }
       ],
       "capabilities": [],
@@ -1802,7 +1802,7 @@
           "inputs": {
             "material": {
               "label": "你的数据",
-              "placeholder": "报告、表格、笔记、网址或文件",
+              "placeholder": "粘贴数据、报告或网址，也可以添加文件：CSV、Excel、PDF、Word 等",
               "help": "幻灯片里的每个数字都来自这里。"
             },
             "length": {
@@ -1823,13 +1823,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 7568,
-          "sha256": "41fb8b360ffa175a46080e325d8e96b1257c856f6e0d2d5e307ae941397c6644"
+          "size": 9419,
+          "sha256": "c15b1aa5acca6f7173497637700e962f8baad9a6ddbe94f3ee796fe8432b33aa"
         },
         {
           "path": "artifact-type.json",
-          "size": 5179,
-          "sha256": "ef86b1283bf8e73f9df845bc889014ef854ff5f7ff7967d9cc6c43d71b6619cb"
+          "size": 5358,
+          "sha256": "2ec857fcec2d59988f92fa3932755a3b0069f7d75d2e731926d8a3a8fbea73f7"
         },
         {
           "path": "icon.svg",
@@ -1987,7 +1987,7 @@
           "sha256": "39777a132f9e8f6e8842428dec821d22dbf75c75acde87c18619b9cabd47e947"
         }
       ],
-      "digest": "c14563c51d53359b9630178638e45a116c25a25860c461ab6150a8d29d641828"
+      "digest": "065baf76393cfc0ff219fe0702983275e857ccb7df64e4866289b8c31d3cd386"
     },
     {
       "ref": {
@@ -1996,7 +1996,7 @@
       "slug": "slides-illustrated-story",
       "uid": "c33749d0-e7eb-458b-a30c-b601ec08f616",
       "name": "Illustrated story",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "A slide deck of flat colour fields, round bold type and one family of drawings standing in them. It begins with fourteen layouts and seventeen ink drawings. Works best with an image model, such as GPT Image or Nano Banana: one built into your agent's app, or a source you set up in Settings → Models. With one, the agent draws new ones for your subject in one consistent style: cut-outs on a transparent or matched background, and full background scenes. Without one, the drawings it comes with stil…",
       "base": [
         "slides"
@@ -2061,7 +2061,7 @@
           "label": "What it is about",
           "type": "source",
           "required": true,
-          "placeholder": "Notes, a document, a web address or a file",
+          "placeholder": "Paste notes, a story or a web address, or add a file: PDF, Word, Markdown…",
           "help": "The words and the subjects of the drawings come from here."
         },
         {
@@ -2092,12 +2092,12 @@
         {
           "id": "story",
           "name": "Tell it with drawings",
-          "prompt": "Make an illustrated deck{{#length}} of about {{length}} slides{{/length}} from {{material}}, with drawings made for its subject{{#drawings}} in this style: {{drawings}}{{/drawings}}."
+          "prompt": "Make an illustrated deck{{#length}} of about {{length}} slides{{/length}} from the material at the end, with drawings made for its subject{{#drawings}} in this style: {{drawings}}{{/drawings}}.\n\n<material>\n{{material}}\n</material>"
         },
         {
           "id": "explain",
           "name": "Explain it to newcomers",
-          "prompt": "Make an illustrated deck{{#length}} of about {{length}} slides{{/length}} that explains {{material}} to someone who has never heard of it, one idea and one drawing to a slide{{#drawings}}, drawn in this style: {{drawings}}{{/drawings}}."
+          "prompt": "Make an illustrated deck{{#length}} of about {{length}} slides{{/length}} that explains the subject at the end to someone who has never heard of it, one idea and one drawing to a slide{{#drawings}}, drawn in this style: {{drawings}}{{/drawings}}.\n\n<material>\n{{material}}\n</material>"
         }
       ],
       "capabilities": [],
@@ -2121,7 +2121,7 @@
           "inputs": {
             "material": {
               "label": "讲什么",
-              "placeholder": "笔记、文档、网址或文件",
+              "placeholder": "粘贴笔记、故事或网址，也可以添加文件：PDF、Word、Markdown 等",
               "help": "文字和插画的主题都来自这里。"
             },
             "length": {
@@ -2152,13 +2152,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 7614,
-          "sha256": "75b8b9c17a91cfb09126d557e04795c651b27d384beff92f8d26bceba9ccc777"
+          "size": 9465,
+          "sha256": "2724adf113a12d6d8b8907c4c0dbeb8a5f6ded56d18118a3c0e26a3a2d9da46f"
         },
         {
           "path": "artifact-type.json",
-          "size": 6399,
-          "sha256": "da0e60e315e1035a7f0214fd8553dfdd3a7e1ec65bc24f66b0c4296cb61e16b1"
+          "size": 6585,
+          "sha256": "850b685c27485107ed234705771971ed1504d7f849b434f28380adf9c6586854"
         },
         {
           "path": "icon.svg",
@@ -2411,7 +2411,7 @@
           "sha256": "741f805c8726b98a35d1e002ec6a627a87e49b0a97d45d5f8a3795e9ee0e5397"
         }
       ],
-      "digest": "3caed5f2676627efd7f4cef5d285a6f02e86a62769fe154b057e8196470ac0fa"
+      "digest": "9aabc3fea679018fbb9e31bb10debadc1ef89bd6440cb840b2769ddc637300ab"
     },
     {
       "ref": {
@@ -2420,7 +2420,7 @@
       "slug": "slides-gradient-brief",
       "uid": "e27d7774-d7e3-485e-80d2-9bd95d70166d",
       "name": "Gradient brief",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "A slide deck for creative briefs, brand work and project proposals: pure black, huge tight white type, and wide panels of grainy coloured light. It begins with sixteen layouts (section covers, giant numerals, a ticket or page on a gradient, a moodboard, a budget, cards that add up, a stepped timeline, a chart) and ten pictures drawn for it: folds of peach and cobalt, magenta blooms, lit forms. An image model can make new ones in the same look. Every word stays editable; present it, or export PD…",
       "base": [
         "slides"
@@ -2487,7 +2487,7 @@
           "label": "The project",
           "type": "source",
           "required": true,
-          "placeholder": "Notes, a client email, a document, a web address or a file",
+          "placeholder": "Paste notes, a client email or a web address, or add a file: PDF, Word, Markdown…",
           "help": "Goals, audience, what gets made, money and dates."
         },
         {
@@ -2506,12 +2506,12 @@
         {
           "id": "brief",
           "name": "A creative brief",
-          "prompt": "Make a gradient brief deck from {{material}}: what the project is, its goals, who it is for, what gets made, references, budget and timeline.{{#pictures}} Pictures: {{pictures}}.{{/pictures}}"
+          "prompt": "Make a gradient brief deck from the material at the end: what the project is, its goals, who it is for, what gets made, references, budget and timeline.{{#pictures}} Pictures: {{pictures}}.{{/pictures}}\n\n<material>\n{{material}}\n</material>"
         },
         {
           "id": "proposal",
           "name": "A design proposal",
-          "prompt": "Make a gradient brief deck that proposes our work to a client, from {{material}}: what we understood, what we will make, how it will feel, what it costs and when it is done.{{#pictures}} Pictures: {{pictures}}.{{/pictures}}"
+          "prompt": "Make a gradient brief deck that proposes our work to a client, from the material at the end: what we understood, what we will make, how it will feel, what it costs and when it is done.{{#pictures}} Pictures: {{pictures}}.{{/pictures}}\n\n<material>\n{{material}}\n</material>"
         }
       ],
       "capabilities": [],
@@ -2535,7 +2535,7 @@
           "inputs": {
             "material": {
               "label": "项目资料",
-              "placeholder": "笔记、客户邮件、文档、网址或文件",
+              "placeholder": "粘贴笔记、客户邮件或网址，也可以添加文件：PDF、Word、Markdown 等",
               "help": "目标、受众、要做什么、预算和时间。"
             },
             "pictures": {
@@ -2561,13 +2561,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 7837,
-          "sha256": "6380b657a828c722e477d5620e2c03abe43edae5c399ea6e9889b7bf2ae8c2fe"
+          "size": 9688,
+          "sha256": "ba950be6e152e85ddff376c471160c722627c45f3ce0b77a248f00fe6c481463"
         },
         {
           "path": "artifact-type.json",
-          "size": 5806,
-          "sha256": "d719a5c3fd62f88c280d09eac480ff725183af68482953c8c3cb59d645517052"
+          "size": 5975,
+          "sha256": "405b6152304100d86c360acb6aab838f1771c595c7d5f7e8e0f4549d12bc0e48"
         },
         {
           "path": "icon.svg",
@@ -2800,7 +2800,7 @@
           "sha256": "839a5c268297d3aa7a4115ed5f68639de7620c1e99607b4e129614751ef6f115"
         }
       ],
-      "digest": "3cdf9f6d9a936a27e95f29a0eec7fa52844fe23a2e75bca0864fa30ccefc482d"
+      "digest": "f359fac532eeaf788cc90a1839e199e2f67e0278475d2e5e4f87395ec76bbf74"
     },
     {
       "ref": {
@@ -2809,7 +2809,7 @@
       "slug": "slides-neon-glow",
       "uid": "5107a4c6-42ee-47e5-a320-0e5487f33079",
       "name": "Neon glow",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "A slide deck for launching or pitching an app or a digital product: black, thin white Inter, sea-green and blue light bleeding in from the corners, and hairline cards in neon yellow, mint, violet and pink. It begins with sixteen layouts: an upright phone, a tilted phone, a laptop and a browser whose screens are real shapes and text you can edit, a wide picture, progress cards, a line chart, a results grid, two price cards and a month-by-month plan. Every word stays editable; present it, or expo…",
       "base": [
         "slides"
@@ -2876,7 +2876,7 @@
           "label": "The product",
           "type": "source",
           "required": true,
-          "placeholder": "Notes, a product page, a document, a web address or a file",
+          "placeholder": "Paste notes or the product page's address, or add files: PDF, Word, screenshots…",
           "help": "What it does, for whom, what the numbers say, what it costs and when it comes."
         },
         {
@@ -2895,12 +2895,12 @@
         {
           "id": "launch",
           "name": "A product launch",
-          "prompt": "Make a neon glow deck that launches the product in {{material}}: the promise, what it does, its screens, what the first users did, what it costs and when it opens.{{#screens}} Screens: {{screens}}.{{/screens}}"
+          "prompt": "Make a neon glow deck that launches the product in the material at the end: the promise, what it does, its screens, what the first users did, what it costs and when it opens.{{#screens}} Screens: {{screens}}.{{/screens}}\n\n<material>\n{{material}}\n</material>"
         },
         {
           "id": "pitch",
           "name": "A software pitch",
-          "prompt": "Make a neon glow deck that pitches the software in {{material}} to an investor or a buyer: the problem, the product on its screens, growth, how it earns money, and the plan.{{#screens}} Screens: {{screens}}.{{/screens}}"
+          "prompt": "Make a neon glow deck that pitches the software in the material at the end to an investor or a buyer: the problem, the product on its screens, growth, how it earns money, and the plan.{{#screens}} Screens: {{screens}}.{{/screens}}\n\n<material>\n{{material}}\n</material>"
         }
       ],
       "capabilities": [],
@@ -2924,7 +2924,7 @@
           "inputs": {
             "material": {
               "label": "产品资料",
-              "placeholder": "笔记、产品页、文档、网址或文件",
+              "placeholder": "粘贴笔记或产品页网址，也可以添加文件：PDF、Word、截图等",
               "help": "它做什么、给谁用、数据怎么说、多少钱、什么时候上线。"
             },
             "screens": {
@@ -2950,13 +2950,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 8213,
-          "sha256": "34901980bd9f0eabea2a4e32d1eb9596f05cbaa1b13f4c06703fa8c0a2cf2030"
+          "size": 10064,
+          "sha256": "17e66ecc51c1e70570e899a88e5a690bb4de0cea487c200223c5f3bd79d20778"
         },
         {
           "path": "artifact-type.json",
-          "size": 5822,
-          "sha256": "d62de3d1356321bcf19138809fb8822a66edf54d195438dc98f38746c4da9a44"
+          "size": 5984,
+          "sha256": "735a66e1e1eb5ec050fa5414448962f51fe54bcd98aff34ceb83e08a0d88aa25"
         },
         {
           "path": "icon.svg",
@@ -3189,7 +3189,7 @@
           "sha256": "0a7556e8599148b4356fdefa4f4e036c36d22843e3048c89a19cafd2a15d7780"
         }
       ],
-      "digest": "a823244145be19c7d74daafbe0fe52e5fa68d5ed0793d6f132311a53309a3210"
+      "digest": "e5f54d8eb73183fd9d6fd5649e95eced1491f22aa95be98c445a50b802d39390"
     },
     {
       "ref": {
@@ -3198,7 +3198,7 @@
       "slug": "slides-digital-gallery",
       "uid": "ff8dbf50-22b6-4828-8d28-819818f36b98",
       "name": "Digital gallery",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "description": "A slide deck for showing visual work: an exhibition, a portfolio, a studio or a season programme. Near-white pages with a breath of blush and sky, hairlines, page numbers and light titles set in stepped lines around large rendered pictures: a ruffled shell, silk, a rope knot, spheres, glass, water at dusk. It begins with sixteen layouts, among them a picture wall, two rooms, a quote, an opening day, arcs, a chart and ticket prices, and twenty pictures drawn for it. An image model can make new o…",
       "base": [
         "slides"
@@ -3265,7 +3265,7 @@
           "label": "The show or the work",
           "type": "source",
           "required": true,
-          "placeholder": "Notes, a press text, a folder of pictures, a web address or a file",
+          "placeholder": "Paste notes, a press text or a web address, or add files: pictures, PDF, Word…",
           "help": "Works, makers, places, dates and prices, as far as you have them."
         },
         {
@@ -3284,12 +3284,12 @@
         {
           "id": "programme",
           "name": "An exhibition programme",
-          "prompt": "Make a digital gallery deck that presents the exhibition in {{material}}: what it is about, the works and their rooms, who made them, the opening day, and tickets.{{#pictures}} Pictures: {{pictures}}.{{/pictures}}"
+          "prompt": "Make a digital gallery deck that presents the exhibition in the material at the end: what it is about, the works and their rooms, who made them, the opening day, and tickets.{{#pictures}} Pictures: {{pictures}}.{{/pictures}}\n\n<material>\n{{material}}\n</material>"
         },
         {
           "id": "portfolio",
           "name": "A portfolio",
-          "prompt": "Make a digital gallery deck that shows the work in {{material}} to a client or a jury: who we are, one work seen closely, a wall of the others, what people said, and how to reach us.{{#pictures}} Pictures: {{pictures}}.{{/pictures}}"
+          "prompt": "Make a digital gallery deck that shows the work in the material at the end to a client or a jury: who we are, one work seen closely, a wall of the others, what people said, and how to reach us.{{#pictures}} Pictures: {{pictures}}.{{/pictures}}\n\n<material>\n{{material}}\n</material>"
         }
       ],
       "capabilities": [],
@@ -3313,7 +3313,7 @@
           "inputs": {
             "material": {
               "label": "展览或作品资料",
-              "placeholder": "笔记、新闻稿、图片文件夹、网址或文件",
+              "placeholder": "粘贴笔记、新闻稿或网址，也可以添加文件：图片、PDF、Word 等",
               "help": "作品、作者、地点、日期、票价，有多少给多少。"
             },
             "pictures": {
@@ -3339,13 +3339,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 8548,
-          "sha256": "6749abcf65368e7786ee2ad30651823002a9c200499331618da500589b7752fe"
+          "size": 10399,
+          "sha256": "dc8a05fcd723b107e05ebb49c2c0af2aa8599f87f96b879e68d53b4b94b2e9ea"
         },
         {
           "path": "artifact-type.json",
-          "size": 6201,
-          "sha256": "c6eca597a15ed2129b00817288ebb56fdf4353a7813713ba22aa6defea85bc70"
+          "size": 6348,
+          "sha256": "f5647e6e199e40701c925d2bc5681618e84996fc510ef36ed6294cff649e33f5"
         },
         {
           "path": "icon.svg",
@@ -3628,7 +3628,7 @@
           "sha256": "624bacc34db55b57d4324d88bab4ae960dfd24e1ae09f4fd1f2505a2b0b67f03"
         }
       ],
-      "digest": "e3686a97680c70a943e11e29fe1c42838134af8d256dab19f563a26cca77288a"
+      "digest": "673d20ca56a16cd4e0b6782510b8fee84f8dcc0913a33f53a7b46882b648ccf8"
     },
     {
       "ref": {
@@ -3637,7 +3637,7 @@
       "slug": "slides-bold-agency",
       "uid": "e7e6aa63-0b6e-4e8b-bab7-1bf55daaa1ff",
       "name": "Bold agency",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "A pitch deck for studios, small brands and events that would rather be remembered than polite: giant condensed capitals on violet, orange, lime and white, words stuck on at an angle, framed pictures with a bite taken out for the title, and big-number cards. It begins with sixteen layouts (cover, about, services, a featured project, impact, process, team, growth, prices, awards, a one-sentence slide, contact) and says which to use when. Comes with toy-like still lifes, and with prompts for makin…",
       "base": [
         "slides"
@@ -3704,7 +3704,7 @@
           "label": "Who you are and what you did",
           "type": "source",
           "required": true,
-          "placeholder": "Notes, a website, an old deck or a file",
+          "placeholder": "Paste notes or your website's address, or add a file: PDF, Word, an old deck…",
           "help": "Every name, figure and price in the deck comes from here."
         },
         {
@@ -3729,12 +3729,12 @@
         {
           "id": "pitch",
           "name": "Pitch to a client",
-          "prompt": "Make a Bold agency pitch deck{{#length}} of about {{length}} slides{{/length}} from {{material}}{{#audience}}, for {{audience}}{{/audience}}: who we are, one job shown well, what came of it, how it goes and what it costs."
+          "prompt": "Make a Bold agency pitch deck{{#length}} of about {{length}} slides{{/length}} from the material at the end{{#audience}}, for {{audience}}{{/audience}}: who we are, one job shown well, what came of it, how it goes and what it costs.\n\n<material>\n{{material}}\n</material>"
         },
         {
           "id": "intro",
           "name": "Introduce a team or a brand",
-          "prompt": "Make a Bold agency deck{{#length}} of about {{length}} slides{{/length}} that introduces us, from {{material}}{{#audience}}, for {{audience}}{{/audience}}: what we do, who we are, what we are proud of, and one sentence people will remember."
+          "prompt": "Make a Bold agency deck{{#length}} of about {{length}} slides{{/length}} that introduces us, from the material at the end{{#audience}}, for {{audience}}{{/audience}}: what we do, who we are, what we are proud of, and one sentence people will remember.\n\n<material>\n{{material}}\n</material>"
         }
       ],
       "capabilities": [],
@@ -3758,7 +3758,7 @@
           "inputs": {
             "material": {
               "label": "你们是谁，做过什么",
-              "placeholder": "笔记、网站、旧的幻灯片或文件",
+              "placeholder": "粘贴笔记或你们的网址，也可以添加文件：PDF、Word、旧的幻灯片等",
               "help": "幻灯片里的名字、数字和价格都来自这里。"
             },
             "audience": {
@@ -3783,13 +3783,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 7927,
-          "sha256": "b32346da2a792fd1af2dfa244056794504fccd89de2c788c1b05988a2f217e96"
+          "size": 9778,
+          "sha256": "2c05d1b73d12cf9e93868cd8adfaaca558052ad944b6f9f59800818e77046502"
         },
         {
           "path": "artifact-type.json",
-          "size": 6010,
-          "sha256": "448f506fa59c88e10383d42aa6a670596c2a4fdc247eb564f9ca82ea3b959358"
+          "size": 6200,
+          "sha256": "34942036021b444e2b4839425315c7ec4c6b6699647790acd8418df12755723b"
         },
         {
           "path": "icon.svg",
@@ -4017,7 +4017,7 @@
           "sha256": "35e999b0c370b156bf6dd7fc39ab1d5882d7ae87c6b9ba01cde92c498dd261d9"
         }
       ],
-      "digest": "fe475abb72711586759e13b6f5fe36e509d73c3d53fe672d1788bce4dca51b5e"
+      "digest": "51ef98f11a0552a5f8d8e4ae20a40edb719d572d8ebfc5bd2056f64c394c7da8"
     },
     {
       "ref": {
@@ -4026,7 +4026,7 @@
       "slug": "slides-pastel-editorial",
       "uid": "b64a486a-5f6b-4cc5-ad8a-7b5896a6bb1f",
       "name": "Pastel editorial",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "A report, lookbook or brand deck that people leaf through for pleasure: flat pages of lilac, butter, pink, ochre and pistachio, thin black rules, light capitals, and sunlit pictures in rounded frames with a hard black shadow. It begins with sixteen layouts (cover, contents, chapter openers, the year in one sentence, a ranking, principles, a quotation, growth, a cut-up total, a chart, team, plans, close) and says which to use when. Comes with twelve surreal still lifes, and with prompts for maki…",
       "base": [
         "slides"
@@ -4093,7 +4093,7 @@
           "label": "What it is about",
           "type": "source",
           "required": true,
-          "placeholder": "Notes, figures, last year's report or a link",
+          "placeholder": "Paste notes, figures or a web address, or add a file: last year's report, PDF, Word…",
           "help": "Every name, figure and quotation in the deck comes from here."
         },
         {
@@ -4118,12 +4118,12 @@
         {
           "id": "year",
           "name": "Yearly report",
-          "prompt": "Make a Pastel editorial yearly report{{#length}} of about {{length}} slides{{/length}} from {{material}}{{#audience}}, for {{audience}}{{/audience}}: three or four chapters, the year in one sentence, the figures that matter drawn to scale, and what is next."
+          "prompt": "Make a Pastel editorial yearly report{{#length}} of about {{length}} slides{{/length}} from the material at the end{{#audience}}, for {{audience}}{{/audience}}: three or four chapters, the year in one sentence, the figures that matter drawn to scale, and what is next.\n\n<material>\n{{material}}\n</material>"
         },
         {
           "id": "brand",
           "name": "Brand or lookbook",
-          "prompt": "Make a Pastel editorial deck{{#length}} of about {{length}} slides{{/length}} that presents a brand or a collection, from {{material}}{{#audience}}, for {{audience}}{{/audience}}: what it is, what it holds to, three things to look at, and who is behind it."
+          "prompt": "Make a Pastel editorial deck{{#length}} of about {{length}} slides{{/length}} that presents a brand or a collection, from the material at the end{{#audience}}, for {{audience}}{{/audience}}: what it is, what it holds to, three things to look at, and who is behind it.\n\n<material>\n{{material}}\n</material>"
         }
       ],
       "capabilities": [],
@@ -4147,7 +4147,7 @@
           "inputs": {
             "material": {
               "label": "写什么",
-              "placeholder": "笔记、数据、去年的报告或链接",
+              "placeholder": "粘贴笔记、数据或网址，也可以添加文件：去年的报告、PDF、Word 等",
               "help": "幻灯片里的名字、数字和引语都来自这里。"
             },
             "audience": {
@@ -4172,13 +4172,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 7928,
-          "sha256": "ab7aab5c692567f25c27f8f1eefc9420a0589f51cd391dc1389215117c7ec68f"
+          "size": 9779,
+          "sha256": "ddd534b91385473e15623ee0b4a63d9376d888a3bcaa8c84a7618ae450c44412"
         },
         {
           "path": "artifact-type.json",
-          "size": 6138,
-          "sha256": "6560d8c1984cad90ba347f40aae589faed2e4db373684f24b74ffcc173ee6f7a"
+          "size": 6331,
+          "sha256": "ae14a56213ffd0ab8c4bb31f5a2c6815b39d0ced571ee9648ad6db4ed443e8af"
         },
         {
           "path": "icon.svg",
@@ -4421,7 +4421,7 @@
           "sha256": "a06bb22ad14695e5e5f21864f2f47bf9bb4047df83174da735aea5c00d97c1b2"
         }
       ],
-      "digest": "fe5c067ee2721af8532b81dd3e855804a1e7b2c69652dd60297724f2fd4c346d"
+      "digest": "af2bb1e262c86c75ac541c503c3e48ccbe73d8114014de60a187a8e161054395"
     },
     {
       "ref": {
@@ -4430,7 +4430,7 @@
       "slug": "slides-soft-brand",
       "uid": "a35a4b57-d793-41d7-be3a-a68206b5e86a",
       "name": "Soft brand",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "description": "A brand guide or a gentle presentation for brands that would rather be calm than clever: warm paper, large pebbles in olive, apricot, clay and sand, wide soft headings, and quiet still lifes in the light of one window. It begins with sixteen layouts (cover, contents, story, principles, the mark, colour chips, colour shares, type specimens, a words table, picture rules, range, a line of time, a map, a Venn, close) and says which to use when. Comes with seven still lifes, and with prompts for mak…",
       "base": [
         "slides"
@@ -4497,7 +4497,7 @@
           "label": "Your brand",
           "type": "source",
           "required": true,
-          "placeholder": "Name, logo, colours, texts, a website or an old guide",
+          "placeholder": "Paste the name, colours, texts or a web address, or add files: logo, old guide, PDF…",
           "help": "Rules, names and colours in the guide come from here."
         },
         {
@@ -4522,12 +4522,12 @@
         {
           "id": "guide",
           "name": "Brand guide",
-          "prompt": "Make a Soft brand guide{{#length}} of about {{length}} slides{{/length}} from {{material}}{{#audience}}, for {{audience}}{{/audience}}: what the brand is, what it keeps to, the mark, the colours and how much of each, the typefaces, how it writes and what it photographs. Mark what is only a proposal."
+          "prompt": "Make a Soft brand guide{{#length}} of about {{length}} slides{{/length}} from the material at the end{{#audience}}, for {{audience}}{{/audience}}: what the brand is, what it keeps to, the mark, the colours and how much of each, the typefaces, how it writes and what it photographs. Mark what is only a proposal.\n\n<material>\n{{material}}\n</material>"
         },
         {
           "id": "introduction",
           "name": "Introduce a brand",
-          "prompt": "Make a Soft brand presentation{{#length}} of about {{length}} slides{{/length}} that introduces a brand, from {{material}}{{#audience}}, for {{audience}}{{/audience}}: the idea behind it, three principles, what it makes, and what sets it apart."
+          "prompt": "Make a Soft brand presentation{{#length}} of about {{length}} slides{{/length}} that introduces a brand, from the material at the end{{#audience}}, for {{audience}}{{/audience}}: the idea behind it, three principles, what it makes, and what sets it apart.\n\n<material>\n{{material}}\n</material>"
         }
       ],
       "capabilities": [],
@@ -4551,7 +4551,7 @@
           "inputs": {
             "material": {
               "label": "你的品牌",
-              "placeholder": "名字、标志、颜色、文案、网站或旧的手册",
+              "placeholder": "粘贴名字、颜色、文案或网址，也可以添加文件：标志、旧的手册、PDF 等",
               "help": "指南里的规则、名字和颜色都来自这里。"
             },
             "audience": {
@@ -4576,13 +4576,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 8295,
-          "sha256": "c9239cae3d571feb67bc8c05fccb954e2f5127d58aff6f274f72d34b1e3e10a8"
+          "size": 10146,
+          "sha256": "e0ecbae32ce9e7f34b41d67f28d9446957a76bb7aff98b97b8aecd98bc12f4ac"
         },
         {
           "path": "artifact-type.json",
-          "size": 6009,
-          "sha256": "0f292bceaeeb41724c82bade47081353b6331a9d29cb759213106bbf4e8fdb96"
+          "size": 6186,
+          "sha256": "9bee0e89841449637e270d4395cba6e44df44b2f2a4edd3c534ccbdc9f6935af"
         },
         {
           "path": "icon.svg",
@@ -4800,7 +4800,7 @@
           "sha256": "3dc0e91201083cdc920eaf07505bf7237f7da81355322728fd2220e001c65a4e"
         }
       ],
-      "digest": "8af9a2fced11bd9d1a3e847141e90fb58c29fb049c790f4a176d595f699db599"
+      "digest": "24aa111a9fe6a0ed787ab934ae3e7b551006b8a184a4a7278f512fc1bbf24dcf"
     },
     {
       "ref": {
@@ -4809,7 +4809,7 @@
       "slug": "slides-mono-grid",
       "uid": "123c05f6-e29d-4e08-8b8b-feeb3375cae1",
       "name": "Mono grid",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "A slide deck in black, white and three greys on a strict grid of eight columns and eight rows, with one large tight grotesk and square picture modules. It begins with sixteen layouts: a cover, contents, a section opener, a statement, picture pages, a dense table, number cards, eight steps, a team and a close. The pictures it comes with are architecture in raking light, drawn by code; your own photos take their place, or the agent makes new ones in the same look when an image model is set up. Ev…",
       "base": [
         "slides"
@@ -4877,7 +4877,7 @@
           "label": "What it is about",
           "type": "source",
           "required": true,
-          "placeholder": "Notes, a document, a web address or a file",
+          "placeholder": "Paste notes, a plan or a web address, or add files: PDF, Word, photos…",
           "help": "The words and figures come from here. Add your photos too, if you have them."
         },
         {
@@ -4896,12 +4896,12 @@
         {
           "id": "plan",
           "name": "A plan to be approved",
-          "prompt": "Make a mono grid deck{{#length}} of about {{length}} slides{{/length}} from {{material}}: the idea in one sentence, what is there now, what we would do, what it costs, and what we ask for."
+          "prompt": "Make a mono grid deck{{#length}} of about {{length}} slides{{/length}} from the material at the end: the idea in one sentence, what is there now, what we would do, what it costs, and what we ask for.\n\n<material>\n{{material}}\n</material>"
         },
         {
           "id": "review",
           "name": "A project or studio review",
-          "prompt": "Make a mono grid deck{{#length}} of about {{length}} slides{{/length}} that presents the work in {{material}}: one project or theme to a part, pictures first, with the facts in short lists and one table."
+          "prompt": "Make a mono grid deck{{#length}} of about {{length}} slides{{/length}} that presents the work in the material at the end: one project or theme to a part, pictures first, with the facts in short lists and one table.\n\n<material>\n{{material}}\n</material>"
         }
       ],
       "capabilities": [],
@@ -4925,7 +4925,7 @@
           "inputs": {
             "material": {
               "label": "要讲的内容",
-              "placeholder": "笔记、文档、网址或文件",
+              "placeholder": "粘贴笔记、方案或网址，也可以添加文件：PDF、Word、照片等",
               "help": "文字和数字都从这里来；有照片的话也一起给。"
             },
             "length": {
@@ -4946,13 +4946,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 7348,
-          "sha256": "d2ccbcd7d8e905b4afb993324647aad6733608d3536551f491a6ca85379afc84"
+          "size": 9199,
+          "sha256": "5354c2da6068d9b543e36f9b1418f696f6afccae2cf681158f002ed2e1951000"
         },
         {
           "path": "artifact-type.json",
-          "size": 5616,
-          "sha256": "dcae3d8b8f0072aeecb564a58c62a5418c4e7236715ad889c2258dea95930cc4"
+          "size": 5796,
+          "sha256": "1b5bba052d489679401e0f0b89c5a0f4cf38a6a3938ec3348959368cff877bc5"
         },
         {
           "path": "icon.svg",
@@ -5235,7 +5235,7 @@
           "sha256": "26a97fb483386767654300ace9589146eae1de40a69bd4be34b752fbc0ae6656"
         }
       ],
-      "digest": "e8b26ca1100cfb5115be55489e70b05d13f5d38f6172c4934d868485c86e4e71"
+      "digest": "30d2ba3131e86e603e9dd49cfc88cbcf35d6e29fb969356d661f4b53681918e7"
     },
     {
       "ref": {
@@ -5244,7 +5244,7 @@
       "slug": "slides-okr-report",
       "uid": "28c3805c-c937-42ad-aea0-0710125538a6",
       "name": "OKR report",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "A slide deck that reports a quarter's objectives and key results, on cream paper with vermilion, brick, maroon and amber: big circles, white cards with a dark line, and figures so large that the slide's edge cuts them. It begins with sixteen layouts: a cover, contents, an overview, a ring, a fan, a line that stands on a band, doughnuts, weekly columns, a scored table, next quarter and a close. Eleven of its charts are native, so you change them by typing numbers. Every word stays editable; pres…",
       "base": [
         "slides"
@@ -5312,7 +5312,7 @@
           "label": "Goals and results",
           "type": "source",
           "required": true,
-          "placeholder": "An OKR sheet, a table, notes, a web address or a file",
+          "placeholder": "Paste the OKRs, a table or a web address, or add a file: CSV, Excel, PDF, Word…",
           "help": "Start, target and result of each key result, and any series over time. The figures on the slides come from here."
         },
         {
@@ -5337,12 +5337,12 @@
         {
           "id": "quarter",
           "name": "A quarter's OKRs",
-          "prompt": "Make an OKR report deck{{#length}} of about {{length}} slides{{/length}} from {{material}}{{#period}} for {{period}}{{/period}}: how we score, the objectives at a glance, one slide for each key result that matters, the full table, and next quarter."
+          "prompt": "Make an OKR report deck{{#length}} of about {{length}} slides{{/length}} from the material at the end{{#period}} for {{period}}{{/period}}: how we score, the objectives at a glance, one slide for each key result that matters, the full table, and next quarter.\n\n<material>\n{{material}}\n</material>"
         },
         {
           "id": "metrics",
           "name": "A KPI review",
-          "prompt": "Make an OKR report deck{{#length}} of about {{length}} slides{{/length}} that reviews the figures in {{material}}{{#period}} for {{period}}{{/period}}: what moved, by how much and why, with a chart for each, and what we do about it."
+          "prompt": "Make an OKR report deck{{#length}} of about {{length}} slides{{/length}} that reviews the figures in the material at the end{{#period}} for {{period}}{{/period}}: what moved, by how much and why, with a chart for each, and what we do about it.\n\n<material>\n{{material}}\n</material>"
         }
       ],
       "capabilities": [],
@@ -5366,7 +5366,7 @@
           "inputs": {
             "material": {
               "label": "目标和结果",
-              "placeholder": "OKR 表格、数据表、笔记、网址或文件",
+              "placeholder": "粘贴 OKR、数据表或网址，也可以添加文件：CSV、Excel、PDF、Word 等",
               "help": "每个关键结果的起点、目标和实际值，有随时间变化的数据也一起给。幻灯片上的数字都从这里来。"
             },
             "period": {
@@ -5391,13 +5391,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 7747,
-          "sha256": "0d309d239c4f1811762c970c5400dfd8edd7974dd7edf212137a356e683d988e"
+          "size": 9598,
+          "sha256": "6ad094e5d76a464a2d0c6521eb15f61e7005798c8948d9496eec2aaed7bfdf0b"
         },
         {
           "path": "artifact-type.json",
-          "size": 5970,
-          "sha256": "e6a9e83e65496f12df48d03e1792718fd00445d8947943ad11ea4e9630c29fac"
+          "size": 6139,
+          "sha256": "14a4086467a85a93d31d75810c66d4f5c568e06da23cef2861a485c8de0a7656"
         },
         {
           "path": "icon.svg",
@@ -5600,7 +5600,7 @@
           "sha256": "ac140e817cbadb8e9b9d702774cce0f063fad0f471bde692081d5dfd91db947a"
         }
       ],
-      "digest": "3d71b9d4987ffcd65d70ae63b9be865e31ea3161664f9dbed9b61f615e1cb67d"
+      "digest": "e52231731c5cd714394523d689ad95aa201fdece6eb0eb992fe67694d002bd3e"
     },
     {
       "ref": {
@@ -5609,7 +5609,7 @@
       "slug": "slides-blue-proposal",
       "uid": "e6293b38-bb46-4ffc-a79f-996081549cc2",
       "name": "Blue proposal",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "A slide deck for a proposal in one bright blue, pale blue and white, with a disc that disappears behind frosted glass. It begins with sixteen layouts in the order a proposal is read: a cover, contents, where things stand, a chart, the idea in one sentence, the plan with pictures, a section drawing, four figures, a timeline, costs, a quote, the team, three decisions and a close. The pictures and portraits it comes with are drawn by code; your own take their place, or the agent makes new ones in …",
       "base": [
         "slides"
@@ -5677,7 +5677,7 @@
           "label": "What you propose",
           "type": "source",
           "required": true,
-          "placeholder": "Notes, a brief, a document, a web address or a file",
+          "placeholder": "Paste notes, a brief or a web address, or add files: PDF, Word, photos…",
           "help": "The idea, the plan, the costs and the people come from here. Add your photos too, if you have them."
         },
         {
@@ -5702,12 +5702,12 @@
         {
           "id": "project",
           "name": "A project proposal",
-          "prompt": "Make a blue proposal deck{{#length}} of about {{length}} slides{{/length}} from {{material}}{{#reader}}, written for {{reader}}{{/reader}}: where things stand, the idea in one sentence, the plan, when, how much, who does it, and the decisions we ask for."
+          "prompt": "Make a blue proposal deck{{#length}} of about {{length}} slides{{/length}} from the material at the end{{#reader}}, written for {{reader}}{{/reader}}: where things stand, the idea in one sentence, the plan, when, how much, who does it, and the decisions we ask for.\n\n<material>\n{{material}}\n</material>"
         },
         {
           "id": "business",
           "name": "A business or company proposal",
-          "prompt": "Make a blue proposal deck{{#length}} of about {{length}} slides{{/length}} that presents the company and its offer in {{material}}{{#reader}} to {{reader}}{{/reader}}: the need, what we offer, four figures that prove it, a customer's words, the price and the next step."
+          "prompt": "Make a blue proposal deck{{#length}} of about {{length}} slides{{/length}} that presents the company and its offer in the material at the end{{#reader}} to {{reader}}{{/reader}}: the need, what we offer, four figures that prove it, a customer's words, the price and the next step.\n\n<material>\n{{material}}\n</material>"
         }
       ],
       "capabilities": [],
@@ -5731,7 +5731,7 @@
           "inputs": {
             "material": {
               "label": "要提的方案",
-              "placeholder": "笔记、需求说明、文档、网址或文件",
+              "placeholder": "粘贴笔记、需求说明或网址，也可以添加文件：PDF、Word、照片等",
               "help": "想法、计划、费用和人员都从这里来；有照片的话也一起给。"
             },
             "reader": {
@@ -5756,13 +5756,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 7737,
-          "sha256": "1f94e8c892b49add5a434fb55f34dadfdfb20843e7a8994967ddb3cad6ade95c"
+          "size": 9588,
+          "sha256": "2252a8d236b143399360344a46f18df1bdbca41b6a949e45d026d3e600541bc2"
         },
         {
           "path": "artifact-type.json",
-          "size": 6203,
-          "sha256": "8ab079c48eef66c784b03a8f9bd22830966bdcda26d3d7a616f5a571b619902f"
+          "size": 6366,
+          "sha256": "6873dcd1cd41b1a4fe6e5f2452445e3e90930d025cbffc747f5cef8c657776f0"
         },
         {
           "path": "icon.svg",
@@ -6000,7 +6000,7 @@
           "sha256": "01c22a16a4b8fdd182ed389b1b2e1eda0240a8d347d406a750d9f36b01a49196"
         }
       ],
-      "digest": "4f613932b3893fa7836186b515c07fc0b349707016c8290219736691dff19816"
+      "digest": "0cf3bee59e9d74faebc24f461054b105014cd464f100e85e66fb870030719837"
     },
     {
       "ref": {
@@ -6009,7 +6009,7 @@
       "slug": "slides-clay-hands",
       "uid": "59a1ddeb-54af-4e39-aafd-af0558c74629",
       "name": "Clay hands",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "A slide deck in white, grey, black, sunny yellow and soft pink, with bold Inter titles and glossy clay hands on long bendy arms. They come in from the edges and do something with each slide: hold up the phone, count the steps, frame the figure, point at the tallest column, lift the table by its edge, wave goodbye. It begins with fifteen layouts and twenty-one see-through 3D pictures. Works best with an image model, such as GPT Image or Nano Banana: one built into your agent's app, or a source y…",
       "base": [
         "slides"
@@ -6075,7 +6075,7 @@
           "label": "Your idea",
           "type": "source",
           "required": true,
-          "placeholder": "Notes, a document, a web address or a file",
+          "placeholder": "Paste notes or a web address, or add a file: PDF, Word, Markdown…",
           "help": "The words, the figures and the things the hands hold come from here."
         },
         {
@@ -6094,17 +6094,17 @@
         {
           "id": "pitch",
           "name": "Pitch an app or a startup",
-          "prompt": "Make a clay hands pitch deck{{#length}} of about {{length}} slides{{/length}} from {{material}}: the problem, the answer, how it works, who it is for, the proof, the money and what we ask for."
+          "prompt": "Make a clay hands pitch deck{{#length}} of about {{length}} slides{{/length}} from the material at the end: the problem, the answer, how it works, who it is for, the proof, the money and what we ask for.\n\n<material>\n{{material}}\n</material>"
         },
         {
           "id": "howto",
           "name": "Show how something works",
-          "prompt": "Make a clay hands deck{{#length}} of about {{length}} slides{{/length}} that shows newcomers how {{material}} works, one step and one gesture to a slide."
+          "prompt": "Make a clay hands deck{{#length}} of about {{length}} slides{{/length}} that shows newcomers how the thing described at the end works, one step and one gesture to a slide.\n\n<material>\n{{material}}\n</material>"
         },
         {
           "id": "launch",
           "name": "Introduce a club, a class or a project",
-          "prompt": "Make a clay hands deck{{#length}} of about {{length}} slides{{/length}} that introduces {{material}}: what it is, what people do there, when it starts and how to join."
+          "prompt": "Make a clay hands deck{{#length}} of about {{length}} slides{{/length}} that introduces what is described at the end: what it is, what people do there, when it starts and how to join.\n\n<material>\n{{material}}\n</material>"
         }
       ],
       "capabilities": [],
@@ -6128,7 +6128,7 @@
           "inputs": {
             "material": {
               "label": "你的想法",
-              "placeholder": "笔记、文档、网址或文件",
+              "placeholder": "粘贴笔记或网址，也可以添加文件：PDF、Word、Markdown 等",
               "help": "文字、数字，还有小手里拿的东西，都来自这里。"
             },
             "length": {
@@ -6152,13 +6152,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 8966,
-          "sha256": "62437b20871f4699ab0d66b330a940d9779a0e2837118ed089eae5447f792bce"
+          "size": 10817,
+          "sha256": "fc18394d4a59b40a2388eb41ff85a614b0d5e68363350f123cd8f831d28049b7"
         },
         {
           "path": "artifact-type.json",
-          "size": 6234,
-          "sha256": "4962e357634d9ee7d87f73781dff97cbd96fa472fdfb3bbc0cb67d12edf52311"
+          "size": 6467,
+          "sha256": "16a02f42303aad00e43cbd0e85ec12d40b454d02351c9215df74faf386912c2a"
         },
         {
           "path": "icon.svg",
@@ -6436,7 +6436,7 @@
           "sha256": "55888a97f5ba2befdd71bbc46e8423e6ecef3585f7c2838adc54c87f4a54c821"
         }
       ],
-      "digest": "014a5b5dcce8962e88438f8ca7199d5df88de66f266acfddb95c26b0c472ca16"
+      "digest": "ea4b9b4ee5ecbd2828c27ab72ee96c2db267b32320d5102ccf75cb0a4c0e1ae4"
     },
     {
       "ref": {
@@ -6445,7 +6445,7 @@
       "slug": "slides-scrapbook",
       "uid": "7f6e24ff-355a-43ba-8e54-0483b891c4e4",
       "name": "Scrapbook",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "description": "A slide deck that looks like a book somebody made at a kitchen table: kraft, cream and faded blue papers in torn layers, washi tape, paper clips, instant photos, pressed plants, stamps, tickets and handwriting. It begins with sixteen layouts (cover, index cards, letter, one large photo, a pair, a map, a page of pressed plants, a film strip, tickets on a twine, a recipe, before and after, a ledger, figures on stamps, quote, six photos, last page) and says which to use when. Works best with an im…",
       "base": [
         "slides"
@@ -6514,7 +6514,7 @@
           "label": "What goes in",
           "type": "source",
           "required": true,
-          "placeholder": "Photos, dates, notes, a diary, a list of places",
+          "placeholder": "Paste dates, notes, a diary or a list of places, or add files: photos, PDF, Word…",
           "help": "Your own photos come first; words and dates in the book come from here."
         },
         {
@@ -6539,17 +6539,17 @@
         {
           "id": "trip",
           "name": "A trip",
-          "prompt": "Make a Scrapbook deck{{#length}} of about {{length}} slides{{/length}} about a trip, from {{material}}{{#occasion}}, for {{occasion}}{{/occasion}}: why we went, the route, the days in order, what we saw and ate, and what we took home. Use my photos wherever there are any."
+          "prompt": "Make a Scrapbook deck{{#length}} of about {{length}} slides{{/length}} about a trip, from the material at the end{{#occasion}}, for {{occasion}}{{/occasion}}: why we went, the route, the days in order, what we saw and ate, and what we took home. Use my photos wherever there are any.\n\n<material>\n{{material}}\n</material>"
         },
         {
           "id": "story",
           "name": "A person or a year",
-          "prompt": "Make a Scrapbook deck{{#length}} of about {{length}} slides{{/length}} from {{material}}{{#occasion}}, for {{occasion}}{{/occasion}}: find the thread, one thing to a page, with their own words quoted, a few figures, and one large photo that deserves a page of its own."
+          "prompt": "Make a Scrapbook deck{{#length}} of about {{length}} slides{{/length}} from the material at the end{{#occasion}}, for {{occasion}}{{/occasion}}: find the thread, one thing to a page, with their own words quoted, a few figures, and one large photo that deserves a page of its own.\n\n<material>\n{{material}}\n</material>"
         },
         {
           "id": "shop",
           "name": "A small shop's story",
-          "prompt": "Make a Scrapbook deck{{#length}} of about {{length}} slides{{/length}} that tells how something small is made and by whom, from {{material}}{{#occasion}}, for {{occasion}}{{/occasion}}: where it began, how it is made, before and after, the figures, and what comes next."
+          "prompt": "Make a Scrapbook deck{{#length}} of about {{length}} slides{{/length}} that tells how something small is made and by whom, from the material at the end{{#occasion}}, for {{occasion}}{{/occasion}}: where it began, how it is made, before and after, the figures, and what comes next.\n\n<material>\n{{material}}\n</material>"
         }
       ],
       "capabilities": [],
@@ -6574,7 +6574,7 @@
           "inputs": {
             "material": {
               "label": "放进去的东西",
-              "placeholder": "照片、日期、笔记、日记、去过的地方",
+              "placeholder": "粘贴日期、笔记、日记或去过的地方，也可以添加文件：照片、PDF、Word 等",
               "help": "优先用你自己的照片，册子里的文字和日期也都来自这里。"
             },
             "occasion": {
@@ -6602,13 +6602,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 9660,
-          "sha256": "e24ae7a90e52c226b9c64947d57f0d7b7d0dadbe546032a1fff7b12d1f181a35"
+          "size": 11511,
+          "sha256": "a777a151bc26256cae5dd7dd24c3ba937fede6b05ad9a9042a6f4b85bb32cfbc"
         },
         {
           "path": "artifact-type.json",
-          "size": 7334,
-          "sha256": "b9ed95ae9be259e6b015267f2e2754feee69b5dee2c4c1ddee039803702bcd7a"
+          "size": 7573,
+          "sha256": "d4c907bed8ea849d4afd0810321df4cb85de8e781c4a9a77f44dcdb1b6f74e6a"
         },
         {
           "path": "icon.svg",
@@ -7116,7 +7116,7 @@
           "sha256": "6c473095da8c447e02a93f29c423882e1b1cc33b74a0b41be0f157b0fcb292b2"
         }
       ],
-      "digest": "5b0659c77edff4414b43e20dd4d81585a2ba4a20adbcfb18d2c955a508dfe84a"
+      "digest": "99db69aa319c46c17a65be1d58722506e9b6e191f3e20bb5bc050de4eb01f727"
     },
     {
       "ref": {
@@ -7125,7 +7125,7 @@
       "slug": "slides-soft-tubes",
       "uid": "a798de98-0604-4f67-b29b-c6b6f9acdced",
       "name": "Soft tubes",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "A slide deck in white and pale lilac, with fields that run from pink to periwinkle, deep violet Manrope and one very large, silky 3D tube to a slide: a knot, a spring, a snail, a chain, a wave that carries your dates. It begins with fifteen quiet layouts, twenty-two see-through pictures and three palettes. Works best with an image model, such as GPT Image or Nano Banana: one built into your agent's app, or a source you set up in Settings → Models. With one, the agent makes new shapes for your s…",
       "base": [
         "slides"
@@ -7191,7 +7191,7 @@
           "label": "What it is about",
           "type": "source",
           "required": true,
-          "placeholder": "Notes, a document, a web address or a file",
+          "placeholder": "Paste notes, findings or a web address, or add a file: PDF, Word, Markdown…",
           "help": "The words and the figures come from here."
         },
         {
@@ -7222,17 +7222,17 @@
         {
           "id": "talk",
           "name": "Tell it calmly",
-          "prompt": "Make a soft tubes deck{{#length}} of about {{length}} slides{{/length}} from {{material}}, one thought to a slide and few words{{#colors}}, in these colours: {{colors}}{{/colors}}."
+          "prompt": "Make a soft tubes deck{{#length}} of about {{length}} slides{{/length}} from the material at the end, one thought to a slide and few words{{#colors}}, in these colours: {{colors}}{{/colors}}.\n\n<material>\n{{material}}\n</material>"
         },
         {
           "id": "findings",
           "name": "Present findings",
-          "prompt": "Make a soft tubes deck{{#length}} of about {{length}} slides{{/length}} that presents the findings in {{material}}: the question, what was done, the one figure to remember, the chart, the voices and what comes next{{#colors}}, in these colours: {{colors}}{{/colors}}."
+          "prompt": "Make a soft tubes deck{{#length}} of about {{length}} slides{{/length}} that presents the findings in the material at the end: the question, what was done, the one figure to remember, the chart, the voices and what comes next{{#colors}}, in these colours: {{colors}}{{/colors}}.\n\n<material>\n{{material}}\n</material>"
         },
         {
           "id": "studio",
           "name": "Show a studio's or a brand's year",
-          "prompt": "Make a soft tubes deck{{#length}} of about {{length}} slides{{/length}} about the past year and the next one, from {{material}}{{#colors}}, in these colours: {{colors}}{{/colors}}."
+          "prompt": "Make a soft tubes deck{{#length}} of about {{length}} slides{{/length}} about the past year and the next one, from the material at the end{{#colors}}, in these colours: {{colors}}{{/colors}}.\n\n<material>\n{{material}}\n</material>"
         }
       ],
       "capabilities": [],
@@ -7256,7 +7256,7 @@
           "inputs": {
             "material": {
               "label": "讲什么",
-              "placeholder": "笔记、文档、网址或文件",
+              "placeholder": "粘贴笔记、调研结果或网址，也可以添加文件：PDF、Word、Markdown 等",
               "help": "文字和数字都来自这里。"
             },
             "length": {
@@ -7290,13 +7290,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 9215,
-          "sha256": "f4a9f60dd1b19599e85fc5f565c4a8a4b504c5da7a3b6386c1d89e6f091b7c47"
+          "size": 11066,
+          "sha256": "d66ae2edd7da86e116636a122e93abf9616623ab9f5c96490b3738eebf180246"
         },
         {
           "path": "artifact-type.json",
-          "size": 6849,
-          "sha256": "2c2cef63b5ab3306fa69d229785c7acaa99c296af807c391961fefca7d54e1dd"
+          "size": 7095,
+          "sha256": "234ba14e628ad1375af6eab0e8b9b4fba76f325f377043843c56e535f7bcd75c"
         },
         {
           "path": "icon.svg",
@@ -7579,7 +7579,7 @@
           "sha256": "b0fb3d8716b0fe31d9ecfdbb985d5d89b3da235fe7ba6e6dcd17fbae2e610c5a"
         }
       ],
-      "digest": "be15e658be4dbdb58db704fdec10a5c78bef0ca9cb7e36d4aa02d947a7b80153"
+      "digest": "ea7efc452db7e00fa1fde3ec852cdd35453d248e314ae39852fc17de561639f1"
     },
     {
       "ref": {
@@ -7588,7 +7588,7 @@
       "slug": "slides-ink-wash",
       "uid": "0d0fa7f6-52f5-47cc-8f91-ae3f1486253c",
       "name": "Ink wash",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "A calm slide deck on warm rice paper: black ink, grey washes, one vermilion sun, a clear old-style serif and a great deal of empty paper. It begins with sixteen layouts and eighteen ink paintings, among them mountains in mist, a brush circle around a figure, a timeline along one stroke, a route and a hanging scroll. Works best with an image model, such as GPT Image or Nano Banana: one built into your agent's app, or a source you set up in Settings → Models. With one, the agent paints your own s…",
       "base": [
         "slides"
@@ -7656,7 +7656,7 @@
           "label": "What it is about",
           "type": "source",
           "required": true,
-          "placeholder": "Notes, a document, a web address or a file",
+          "placeholder": "Paste notes, a text or a web address, or add a file: PDF, Word, Markdown…",
           "help": "The words and the subjects of the paintings come from here."
         },
         {
@@ -7686,12 +7686,12 @@
         {
           "id": "story",
           "name": "Tell it quietly",
-          "prompt": "Make an ink wash deck{{#length}} of about {{length}} slides{{/length}} from {{material}}, one idea to a slide with plenty of empty paper{{#paintings}}, and paint this: {{paintings}}{{/paintings}}."
+          "prompt": "Make an ink wash deck{{#length}} of about {{length}} slides{{/length}} from the material at the end, one idea to a slide with plenty of empty paper{{#paintings}}, and paint this: {{paintings}}{{/paintings}}.\n\n<material>\n{{material}}\n</material>"
         },
         {
           "id": "journey",
           "name": "Tell it as a journey",
-          "prompt": "Make an ink wash deck{{#length}} of about {{length}} slides{{/length}} that tells {{material}} as a journey: where it begins, the stops along the way with their dates or distances, the hard part, and where it arrives{{#paintings}}. Paint this: {{paintings}}{{/paintings}}."
+          "prompt": "Make an ink wash deck{{#length}} of about {{length}} slides{{/length}} that tells the material at the end as a journey: where it begins, the stops along the way with their dates or distances, the hard part, and where it arrives{{#paintings}}. Paint this: {{paintings}}{{/paintings}}.\n\n<material>\n{{material}}\n</material>"
         }
       ],
       "capabilities": [],
@@ -7715,7 +7715,7 @@
           "inputs": {
             "material": {
               "label": "讲什么",
-              "placeholder": "笔记、文档、网址或文件",
+              "placeholder": "粘贴笔记、文章或网址，也可以添加文件：PDF、Word、Markdown 等",
               "help": "文字和画的题材都来自这里。"
             },
             "length": {
@@ -7745,13 +7745,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 8541,
-          "sha256": "1de5bc058d8671e94108531e715feabd1f64f0c43808b55080b6a98a85fea89e"
+          "size": 10392,
+          "sha256": "3052ae85e3984d327130573c60f09c50f17e6f5c72fcc43a847092c40a404280"
         },
         {
           "path": "artifact-type.json",
-          "size": 6591,
-          "sha256": "6a2fb46cee8857d7eeefb6a2f1ff3a1a7b0c13de89b000924781b67447df748d"
+          "size": 6777,
+          "sha256": "6ac9f845d9692bae66c89031ca7c5faf35aeb6b905bc830737c480822a3a4170"
         },
         {
           "path": "icon.svg",
@@ -8029,7 +8029,7 @@
           "sha256": "40d2ca4e56da9b5a6f34f181037eebb2b13e3fabbfbcb80eaced6e658d65c387"
         }
       ],
-      "digest": "49e7f91b94f1d9edd47785400a1ec30c7f3f41486d1a213ca8902f9bb9f0dcba"
+      "digest": "d1650722f790e4220999aab4d6397b6293283e2277dd90b62528ca48dfacb196"
     },
     {
       "ref": {
@@ -8038,7 +8038,7 @@
       "slug": "slides-lime-shapes",
       "uid": "1786b0a4-f936-42ea-9908-00557f0dc0ef",
       "name": "Lime shapes",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "description": "A slide deck for talks and workshops: warm stone pages, charcoal DM Sans, sharp lime and periwinkle, and big plain shapes that stand on a thin rule. Each shape has a job: checkers count minutes, a half ring is a gauge, stairs are the steps, a slice of a disc is the time left for an exercise. It begins with sixteen layouts, among them an agenda, a speaker, a question to the room, an exercise, a wall of ideas, a chart, a table and takeaways, in three colour themes you can switch at any time. No p…",
       "base": [
         "slides"
@@ -8105,7 +8105,7 @@
           "label": "The topic and your notes",
           "type": "source",
           "required": true,
-          "placeholder": "An outline, notes, an article, a web address or a file",
+          "placeholder": "Paste a topic, an outline, an article or a web address, or add a file: PDF, Word…",
           "help": "Say who will be in the room and how long you have."
         },
         {
@@ -8124,12 +8124,12 @@
         {
           "id": "workshop",
           "name": "A workshop",
-          "prompt": "Make a lime shapes deck for a workshop on {{material}}: who leads it, the agenda with its minutes, a question to the room, the main points, an exercise with its time, a place for the room's ideas, and what to take home.{{#theme}} Colours: {{theme}}.{{/theme}}"
+          "prompt": "Make a lime shapes deck for a workshop on the topic at the end: who leads it, the agenda with its minutes, a question to the room, the main points, an exercise with its time, a place for the room's ideas, and what to take home.{{#theme}} Colours: {{theme}}.{{/theme}}\n\n<material>\n{{material}}\n</material>"
         },
         {
           "id": "talk",
           "name": "A talk",
-          "prompt": "Make a lime shapes deck for a talk on {{material}}: open with a question, show the finding in a chart or a gauge, give three points, a before and after, one line worth quoting, and three takeaways.{{#theme}} Colours: {{theme}}.{{/theme}}"
+          "prompt": "Make a lime shapes deck for a talk on the topic at the end: open with a question, show the finding in a chart or a gauge, give three points, a before and after, one line worth quoting, and three takeaways.{{#theme}} Colours: {{theme}}.{{/theme}}\n\n<material>\n{{material}}\n</material>"
         }
       ],
       "capabilities": [],
@@ -8153,7 +8153,7 @@
           "inputs": {
             "material": {
               "label": "主题和笔记",
-              "placeholder": "提纲、笔记、文章、网址或文件",
+              "placeholder": "粘贴主题、提纲、文章或网址，也可以添加文件：PDF、Word 等",
               "help": "顺便说说听众是谁、一共有多长时间。"
             },
             "theme": {
@@ -8179,13 +8179,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 9962,
-          "sha256": "07bcf9a3daa142feef22890474295c082854e4ce88e2091873c6c177371c8a9e"
+          "size": 11813,
+          "sha256": "a54ec6863490d4c612a92ba5c42a44a736e4b03de1e8e7c68d5620ec886c203b"
         },
         {
           "path": "artifact-type.json",
-          "size": 6108,
-          "sha256": "522241f4d004b2ea73fdf845f694971e6ff7232755c20de7f21ebb8cf7062ef2"
+          "size": 6273,
+          "sha256": "253f1b0c3feab3a22674134983603186c04de68265a6794826c57ef845646f44"
         },
         {
           "path": "icon.svg",
@@ -8363,7 +8363,7 @@
           "sha256": "6c815d181929d9d1e0eaf17692e11325069b9922f17b3c2f65e214ff35ec24e2"
         }
       ],
-      "digest": "ea24b59e6f0850b2b6a2ed9140a45a7872fd2058fed36db0d1d4ff6720f855e2"
+      "digest": "ce5c9002a3c1c48ddd79daea2884dce1f31a0d57ebeacb6e9f7c529c922aac76"
     },
     {
       "ref": {
@@ -8372,7 +8372,7 @@
       "slug": "slides-big-curves",
       "uid": "f47180a1-032a-4fcd-a759-12631c856223",
       "name": "Big curves",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "A slide deck where the picture is a curve: waves, arches, leaves and hills in vermilion, deep green, sky blue and lilac that come in from the edge of an off-white slide, with large light capitals beside them. It begins with sixteen layouts: a cover, contents, a chapter, columns, circular pictures, figures, a timeline, two overlapping circles, a ring, columns to scale, a quote, a table and a close. Words, tables and charts stay editable; present it, or export PDF, PowerPoint or HTML. Adapted fro…",
       "base": [
         "slides"
@@ -8440,7 +8440,7 @@
           "label": "What it is about",
           "type": "source",
           "required": true,
-          "placeholder": "Notes, a report, a web address or a file",
+          "placeholder": "Paste notes, a report or a web address, or add a file: PDF, Word, Markdown…",
           "help": "Every word and figure in the deck comes from here."
         },
         {
@@ -8459,12 +8459,12 @@
         {
           "id": "report",
           "name": "A season or a year, looked back on",
-          "prompt": "Make a big curves deck{{#length}} of about {{length}} slides{{/length}} from {{material}}: what happened in order, the figures that matter, what it cost and what comes next."
+          "prompt": "Make a big curves deck{{#length}} of about {{length}} slides{{/length}} from the material at the end: what happened in order, the figures that matter, what it cost and what comes next.\n\n<material>\n{{material}}\n</material>"
         },
         {
           "id": "talk",
           "name": "A talk about one subject",
-          "prompt": "Make a big curves deck{{#length}} of about {{length}} slides{{/length}} for a talk about {{material}}, one idea to a slide, with round pictures where a picture helps."
+          "prompt": "Make a big curves deck{{#length}} of about {{length}} slides{{/length}} for a talk about the subject at the end, one idea to a slide, with round pictures where a picture helps.\n\n<material>\n{{material}}\n</material>"
         }
       ],
       "capabilities": [],
@@ -8488,7 +8488,7 @@
           "inputs": {
             "material": {
               "label": "讲什么",
-              "placeholder": "笔记、报告、网址或文件",
+              "placeholder": "粘贴笔记、报告或网址，也可以添加文件：PDF、Word、Markdown 等",
               "help": "幻灯片里的文字和数字都来自这里。"
             },
             "length": {
@@ -8509,13 +8509,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 8548,
-          "sha256": "2a360f682c772ff41d2da4771f19cded90e36d8c7daa460ca6fc7d37a8f11aeb"
+          "size": 10399,
+          "sha256": "574f16b2fdd8850858b4d73954d2c57e28791edd4185a38d0b6b0b80907edcda"
         },
         {
           "path": "artifact-type.json",
-          "size": 5660,
-          "sha256": "6f55bf1fcd5dc08c575f9e9fbbd7e4e199fdf16cf0d25fe28ac466c8e0d59ffc"
+          "size": 5849,
+          "sha256": "a24f4ef11bd6c53ef6861d0a6caa271b4fd452649db8998d9fc5ad7b6d37b795"
         },
         {
           "path": "icon.svg",
@@ -8713,7 +8713,7 @@
           "sha256": "d9beedb020d517975ece3aeb584f4c488023486f6206d58231a222bc20f9efb1"
         }
       ],
-      "digest": "901fe5ebdf38958f7841ee7adc12035a36db94e69cbfb77b8533b2eda69af73c"
+      "digest": "e0177ac99941f4d755d60074af19ff13bb1ed4e3fae2f6cc7a1ba42d8a4cd736"
     },
     {
       "ref": {
@@ -8722,7 +8722,7 @@
       "slug": "slides-pixel-blocks",
       "uid": "4ed57c88-d1a3-4370-8ff5-ef46f82b0ff5",
       "name": "Pixel blocks",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "A slide deck built on one grid of large squares: orange, aqua and amber blocks step in from the corners of a warm paper slide, with bold narrow headings, monospace figures and dotted rules. It begins with fifteen layouts: a cover, contents, a chapter, a day by the hour, columns, a picture with a stepped outline, a claim, columns made of squares, large figures, a staircase of numbers, a chart, a wide picture, a table and a close. Words, tables and charts stay editable; present it, or export PDF,…",
       "base": [
         "slides"
@@ -8789,7 +8789,7 @@
           "label": "What it is about",
           "type": "source",
           "required": true,
-          "placeholder": "Notes, a plan, a web address or a file",
+          "placeholder": "Paste notes, a plan or a web address, or add a file: PDF, Word, CSV…",
           "help": "Every word and figure in the deck comes from here."
         },
         {
@@ -8808,17 +8808,17 @@
         {
           "id": "plan",
           "name": "A plan and what it asks for",
-          "prompt": "Make a pixel blocks deck{{#length}} of about {{length}} slides{{/length}} from {{material}}: what it is, where it stands in figures, what happens when, what it costs and what we ask for."
+          "prompt": "Make a pixel blocks deck{{#length}} of about {{length}} slides{{/length}} from the material at the end: what it is, where it stands in figures, what happens when, what it costs and what we ask for.\n\n<material>\n{{material}}\n</material>"
         },
         {
           "id": "numbers",
           "name": "A year in figures",
-          "prompt": "Make a pixel blocks deck{{#length}} of about {{length}} slides{{/length}} that shows the figures in {{material}}: one measure built out of squares, one that climbs, three to remember and what they mean."
+          "prompt": "Make a pixel blocks deck{{#length}} of about {{length}} slides{{/length}} that shows the figures in the material at the end: one measure built out of squares, one that climbs, three to remember and what they mean.\n\n<material>\n{{material}}\n</material>"
         },
         {
           "id": "event",
           "name": "An event and its programme",
-          "prompt": "Make a pixel blocks deck{{#length}} of about {{length}} slides{{/length}} that presents the event in {{material}}: what it is, the day by the hour, who takes part and how to join."
+          "prompt": "Make a pixel blocks deck{{#length}} of about {{length}} slides{{/length}} that presents the event in the material at the end: what it is, the day by the hour, who takes part and how to join.\n\n<material>\n{{material}}\n</material>"
         }
       ],
       "capabilities": [],
@@ -8842,7 +8842,7 @@
           "inputs": {
             "material": {
               "label": "讲什么",
-              "placeholder": "笔记、计划、网址或文件",
+              "placeholder": "粘贴笔记、计划或网址，也可以添加文件：PDF、Word、CSV 等",
               "help": "幻灯片里的文字和数字都来自这里。"
             },
             "length": {
@@ -8866,13 +8866,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 8484,
-          "sha256": "20d52d692c68bdaa903e492e4de340d65de71a3c8b4ec3715d9e5b8fc8592040"
+          "size": 10335,
+          "sha256": "6760de9d02b569911636d618d58d461a6824a45ef52909548a6ec7f770617258"
         },
         {
           "path": "artifact-type.json",
-          "size": 6078,
-          "sha256": "33ab3185c065386a755cfab40696e48c1898bd8a0010becb3b34fd80f3e1644f"
+          "size": 6310,
+          "sha256": "81e5dd241902431d19a962ea1ebc7dbba6705bbbbde7d3ff3928fdef98ebbe42"
         },
         {
           "path": "icon.svg",
@@ -9055,7 +9055,7 @@
           "sha256": "deb993b6bc405832de8b8ad929a1444f5be7922dfb31be269c8f595978d830ec"
         }
       ],
-      "digest": "e750b709b9f96880c7f261a1ddfaf6411a8d171379d01695f161701a4c6acb0a"
+      "digest": "401ca2c7d596f5b5a88e6cf1b7009003fa0a263f4f8bd79153e03e7e79b679f0"
     },
     {
       "ref": {
@@ -9064,7 +9064,7 @@
       "slug": "slides-poster-rays",
       "uid": "3bed0e58-d85b-4402-a1ae-b22cd76cff46",
       "name": "Poster rays",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "A slide deck that looks like a set of printed posters: khaki-grey paper, signal orange and black, every slide inside a thin frame that hairlines split into cells, with heavy condensed capitals, panels of rays and diagonal lines, and quiet cinematic pictures. It begins with fifteen layouts: a cover, contents, a chapter, a full picture, three columns, three pictures, a claim, large percentages, columns by the hour, a story, a statement, a chart, a table and a close. Words, tables and charts stay …",
       "base": [
         "slides"
@@ -9131,7 +9131,7 @@
           "label": "What it is about",
           "type": "source",
           "required": true,
-          "placeholder": "Notes, a plan, a web address or a file",
+          "placeholder": "Paste notes, a plan or a web address, or add a file: PDF, Word, Markdown…",
           "help": "Every word and figure in the deck comes from here."
         },
         {
@@ -9150,12 +9150,12 @@
         {
           "id": "appeal",
           "name": "A plan and an appeal",
-          "prompt": "Make a poster rays deck{{#length}} of about {{length}} slides{{/length}} from {{material}}: who we are, what we do, who it reaches in figures, what it costs, what happens when and what we ask for."
+          "prompt": "Make a poster rays deck{{#length}} of about {{length}} slides{{/length}} from the material at the end: who we are, what we do, who it reaches in figures, what it costs, what happens when and what we ask for.\n\n<material>\n{{material}}\n</material>"
         },
         {
           "id": "story",
           "name": "A story told in pictures",
-          "prompt": "Make a poster rays deck{{#length}} of about {{length}} slides{{/length}} that tells the story in {{material}} with a few large pictures, short captions and one sentence to remember."
+          "prompt": "Make a poster rays deck{{#length}} of about {{length}} slides{{/length}} that tells the story in the material at the end with a few large pictures, short captions and one sentence to remember.\n\n<material>\n{{material}}\n</material>"
         }
       ],
       "capabilities": [],
@@ -9179,7 +9179,7 @@
           "inputs": {
             "material": {
               "label": "讲什么",
-              "placeholder": "笔记、计划、网址或文件",
+              "placeholder": "粘贴笔记、计划或网址，也可以添加文件：PDF、Word、Markdown 等",
               "help": "幻灯片里的文字和数字都来自这里。"
             },
             "length": {
@@ -9200,13 +9200,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 8461,
-          "sha256": "19d2fca8fd732ff469cfdec879d6b10e35fdc646fae6d68a36e3a50cd37231a4"
+          "size": 10312,
+          "sha256": "714e265a643a9088552ca618acfe5c4b370c0f79235cc8c2cfa990f4be7571c1"
         },
         {
           "path": "artifact-type.json",
-          "size": 5778,
-          "sha256": "4dc00536648a9f460349fcf6d6da63659ed9c363ab99a3e65dfb171526b72f17"
+          "size": 5968,
+          "sha256": "34f3c067bbf5caecf58665c2efe28e3db9f5e77f006386ce93b0b06f963c0d53"
         },
         {
           "path": "icon.svg",
@@ -9409,7 +9409,7 @@
           "sha256": "f5faf6f713a09441bd6e2638dd7eef4466c96cf66370fa626e8efb39b04b7da3"
         }
       ],
-      "digest": "621b7cb7f31167a43d1d99f3035bcfe8c5a514da1322fbbd6fd6036e9e76f3eb"
+      "digest": "325ec738f1aa18d46186f95968e796c83c5a0ee75cc1b043fedc7c7e4485f3d7"
     },
     {
       "ref": {
@@ -9418,7 +9418,7 @@
       "slug": "slides-rounded-arches",
       "uid": "1be75615-f1f4-4853-ad57-d0275e1cd7e3",
       "name": "Rounded arches",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "A slide deck for places and the people in them: photographs in one blue or grey tone, seen through patterns of quarter circles and arches, on pale sky blue, stone and sage, with wide bold headings in navy. It begins with fourteen layouts: a cover, contents, a chapter under an aerial view, columns, a crowd, figures as arches, a share out of ten, two arched pictures, a quote, a line chart, steps that grow, a table and a close. Any photo turns into the deck's tone by itself. Words, tables and char…",
       "base": [
         "slides"
@@ -9484,7 +9484,7 @@
           "label": "What it is about",
           "type": "source",
           "required": true,
-          "placeholder": "Notes, a plan, a web address or a file",
+          "placeholder": "Paste notes, a plan or a web address, or add a file: PDF, Word, CSV…",
           "help": "Every word and figure in the deck comes from here."
         },
         {
@@ -9503,12 +9503,12 @@
         {
           "id": "plan",
           "name": "A plan for a place",
-          "prompt": "Make a rounded arches deck{{#length}} of about {{length}} slides{{/length}} from {{material}}: the place today, what was counted, what will change, in which order, what it costs and what we ask for."
+          "prompt": "Make a rounded arches deck{{#length}} of about {{length}} slides{{/length}} from the material at the end: the place today, what was counted, what will change, in which order, what it costs and what we ask for.\n\n<material>\n{{material}}\n</material>"
         },
         {
           "id": "results",
           "name": "What a study found",
-          "prompt": "Make a rounded arches deck{{#length}} of about {{length}} slides{{/length}} that presents the findings in {{material}}: how it was done, the three figures that matter, one voice and what follows from it."
+          "prompt": "Make a rounded arches deck{{#length}} of about {{length}} slides{{/length}} that presents the findings in the material at the end: how it was done, the three figures that matter, one voice and what follows from it.\n\n<material>\n{{material}}\n</material>"
         }
       ],
       "capabilities": [],
@@ -9532,7 +9532,7 @@
           "inputs": {
             "material": {
               "label": "讲什么",
-              "placeholder": "笔记、计划、网址或文件",
+              "placeholder": "粘贴笔记、计划或网址，也可以添加文件：PDF、Word、CSV 等",
               "help": "幻灯片里的文字和数字都来自这里。"
             },
             "length": {
@@ -9553,13 +9553,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 9003,
-          "sha256": "2af4b18826c8c92c28ea790aa2cbff7943298e3268edd04e39768f1ae3fa203c"
+          "size": 10854,
+          "sha256": "9885f9a6f559cd83920f3d4dd190303b00519d92b6093239e7436ac8742a5119"
         },
         {
           "path": "artifact-type.json",
-          "size": 5835,
-          "sha256": "f131c24c02b58be454b2044d5cf033b9a466cd1451815fff15851cded50fe6fc"
+          "size": 6015,
+          "sha256": "0cb4023c947bd0d35ea561900a3a89d397052f8deee24581df4256b4904675fd"
         },
         {
           "path": "icon.svg",
@@ -9752,7 +9752,7 @@
           "sha256": "a27f6476251a431d4bee025faaf69b024f00012b0f3e12399ff585146a39ba48"
         }
       ],
-      "digest": "b1e339fc936c9072e89522a6b7da4583ec7b1104bdb0ea7f175c30f438d1c347"
+      "digest": "b488a7dee0d34556a13505f1aaeb7b74a90c8787c389a29d482a5972b7b7c2ac"
     },
     {
       "ref": {
@@ -9761,7 +9761,7 @@
       "slug": "slides-blurred-garden",
       "uid": "8d2a70e8-a120-46b4-8b60-8dff7b4531f6",
       "name": "Blurred garden",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "A quiet, painterly slide deck: fields of green, blue and rust as a moving camera leaves them, white flowers drawn over them in one line or in thick dry chalk, and cream pages whose panels end in clouds and scallops. Light sans titles with a narrow typewriter serif. Sixteen layouts, among them an agenda, three framed pictures, the hours of a day, one large number, a comparison, a walk with stops, a chart and a table. Every word and chart stays editable, and each panel takes a picture of your own…",
       "base": [
         "slides"
@@ -9828,7 +9828,7 @@
           "label": "What it is about",
           "type": "source",
           "required": true,
-          "placeholder": "Notes, a plan, a document, a web address or a file",
+          "placeholder": "Paste notes, a plan or a web address, or add files: PDF, Word, pictures…",
           "help": "The words come from here, and your own pictures if it holds any."
         },
         {
@@ -9847,12 +9847,12 @@
         {
           "id": "present",
           "name": "Present a plan",
-          "prompt": "Make a blurred garden deck{{#length}} of about {{length}} slides{{/length}} from {{material}}: what it is, why now, what happens and what we ask for."
+          "prompt": "Make a blurred garden deck{{#length}} of about {{length}} slides{{/length}} from the material at the end: what it is, why now, what happens and what we ask for.\n\n<material>\n{{material}}\n</material>"
         },
         {
           "id": "event",
           "name": "Invite people to an event",
-          "prompt": "Make a blurred garden deck{{#length}} of about {{length}} slides{{/length}} that invites people to the event in {{material}}: what they will see, hour by hour, the programme and how to come."
+          "prompt": "Make a blurred garden deck{{#length}} of about {{length}} slides{{/length}} that invites people to the event in the material at the end: what they will see, hour by hour, the programme and how to come.\n\n<material>\n{{material}}\n</material>"
         }
       ],
       "capabilities": [],
@@ -9876,7 +9876,7 @@
           "inputs": {
             "material": {
               "label": "讲什么",
-              "placeholder": "笔记、方案、文档、网址或文件",
+              "placeholder": "粘贴笔记、方案或网址，也可以添加文件：PDF、Word、图片等",
               "help": "文字来自这里；里面有你自己的图片也会用上。"
             },
             "length": {
@@ -9897,13 +9897,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 7945,
-          "sha256": "24518cf2bdc758f34db0810100c70508bd123b890a0b784aa1d691e216bfc12e"
+          "size": 9796,
+          "sha256": "07e548843586985bd0f0f0d031ae0d7c3fa732930bf91abe919cab4e938c31de"
         },
         {
           "path": "artifact-type.json",
-          "size": 5731,
-          "sha256": "7f37ac964e811b0a39f669297bf2f209e83c13e87f289b8f120fc29d3361463a"
+          "size": 5896,
+          "sha256": "16304e3fd91b53cccf748e51e5c21599983b89ffd18bb679447a7e3caf6a0ec2"
         },
         {
           "path": "icon.svg",
@@ -10191,7 +10191,7 @@
           "sha256": "ec4489b415f7a219efeb48c2332a795a049567f4438ea59d37f6b3c18cc217dc"
         }
       ],
-      "digest": "a3169eee2b93dc646a30503f00f6f37bc0bb65595ead45c49f2886d2e8404e6b"
+      "digest": "ba523bb961a4d996decfd205ab6d3698a946a74c8a659b19995c5181b7058f25"
     },
     {
       "ref": {
@@ -10200,7 +10200,7 @@
       "slug": "slides-gradient-petals",
       "uid": "09fd3861-9edc-464d-98a1-280061ac64ac",
       "name": "Gradient petals",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "A bouncy slide deck on cream and one strong blue: big tilted ovals run into one another like drops, sprayed from coral through lilac to lemon, and roll in from the edges and corners. Heavy condensed titles, short friendly text, and bright studio pictures cut to the same oval. Sixteen layouts, among them six parts under a drape, three figures on petals, a climb of five steps, a poster, a chart and a table. Every word and chart stays editable, and each oval takes a picture of your own. Adapted fr…",
       "base": [
         "slides"
@@ -10267,7 +10267,7 @@
           "label": "What it is about",
           "type": "source",
           "required": true,
-          "placeholder": "Notes, a plan, a document, a web address or a file",
+          "placeholder": "Paste notes, a plan or a web address, or add files: PDF, Word, pictures…",
           "help": "The words come from here, and your own pictures if it holds any."
         },
         {
@@ -10286,12 +10286,12 @@
         {
           "id": "announce",
           "name": "Announce an event",
-          "prompt": "Make a gradient petals deck{{#length}} of about {{length}} slides{{/length}} that announces the event in {{material}}: what it is, what is new, the programme, a few figures and how to come."
+          "prompt": "Make a gradient petals deck{{#length}} of about {{length}} slides{{/length}} that announces the event in the material at the end: what it is, what is new, the programme, a few figures and how to come.\n\n<material>\n{{material}}\n</material>"
         },
         {
           "id": "kickoff",
           "name": "Kick off a project",
-          "prompt": "Make a gradient petals deck{{#length}} of about {{length}} slides{{/length}} that gets people excited about {{material}}: why, what we do first, the steps, the figures and the rules of the game."
+          "prompt": "Make a gradient petals deck{{#length}} of about {{length}} slides{{/length}} that gets people excited about the project at the end: why, what we do first, the steps, the figures and the rules of the game.\n\n<material>\n{{material}}\n</material>"
         }
       ],
       "capabilities": [],
@@ -10315,7 +10315,7 @@
           "inputs": {
             "material": {
               "label": "讲什么",
-              "placeholder": "笔记、方案、文档、网址或文件",
+              "placeholder": "粘贴笔记、方案或网址，也可以添加文件：PDF、Word、图片等",
               "help": "文字来自这里；里面有你自己的图片也会用上。"
             },
             "length": {
@@ -10336,13 +10336,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 7619,
-          "sha256": "ee8c3d3bd408e1ca6719bcd68a872f24b82e81f499211f11a96186088afabc52"
+          "size": 9470,
+          "sha256": "a3105c482c196c680af51583fed981949079f02304db11c6f36fae2a9cea68da"
         },
         {
           "path": "artifact-type.json",
-          "size": 5873,
-          "sha256": "0ad2ff853da883b0acc93e4f35dbd69d70c7619e39b93a973efeb71637cc5534"
+          "size": 6037,
+          "sha256": "0d37fd013b2e2a90da623cb4b5b16f14a8d900787accaf70ee95ae14e5cabc05"
         },
         {
           "path": "icon.svg",
@@ -10620,7 +10620,7 @@
           "sha256": "c1d3c4688d153889af10db193574aa7f016f027c748ea52a392fb70b35bf2c85"
         }
       ],
-      "digest": "4d27a20e2a055ec0c0141b829917ed73633a1a1bf14ab9313e8054e0752c4ff1"
+      "digest": "832294bc5bde5610969fa4d56d4bb033a52230dd084e28ee73e26e4ec86a23e4"
     },
     {
       "ref": {
@@ -10629,7 +10629,7 @@
       "slug": "slides-paper-cutouts",
       "uid": "d497b193-55a9-46d6-9c77-c234f149fa85",
       "name": "Paper cut-outs",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "A slide deck cut from paper: warm white and five coloured sheets, scissor-cut stars, zigzags, flowers and arrows with real edges and shadows, torn bands, and a wide, odd display face set slightly askew. Sixteen layouts, among them a story arc, a timeline on pins, torn halves and a banner, and thirty-six cut-outs to reuse. Works best with an image model, such as GPT Image or Nano Banana: one built into your agent's app, or a source you set up in Settings → Models. With one, the agent cuts new pa…",
       "base": [
         "slides"
@@ -10696,7 +10696,7 @@
           "label": "What it is about",
           "type": "source",
           "required": true,
-          "placeholder": "A book, notes, a document, a web address or a file",
+          "placeholder": "Name a book, paste notes or a web address, or add a file: PDF, Word, Markdown…",
           "help": "The words, and the subjects of the cut-outs, come from here."
         },
         {
@@ -10725,12 +10725,12 @@
         {
           "id": "story",
           "name": "Tell a story",
-          "prompt": "Make a paper cut-out deck{{#length}} of about {{length}} slides{{/length}} that tells the story in {{material}}: how it begins, what goes wrong, the turn and the end.{{#cutouts}} Cut-outs: {{cutouts}}.{{/cutouts}}"
+          "prompt": "Make a paper cut-out deck{{#length}} of about {{length}} slides{{/length}} that tells the story in the material at the end: how it begins, what goes wrong, the turn and the end.{{#cutouts}} Cut-outs: {{cutouts}}.{{/cutouts}}\n\n<material>\n{{material}}\n</material>"
         },
         {
           "id": "report",
           "name": "Report on a book",
-          "prompt": "Make a book report as a paper cut-out deck{{#length}} of about {{length}} slides{{/length}} from {{material}}: who is in it, how the story climbs, a line worth quoting and what we thought.{{#cutouts}} Cut-outs: {{cutouts}}.{{/cutouts}}"
+          "prompt": "Make a book report as a paper cut-out deck{{#length}} of about {{length}} slides{{/length}} from the material at the end: who is in it, how the story climbs, a line worth quoting and what we thought.{{#cutouts}} Cut-outs: {{cutouts}}.{{/cutouts}}\n\n<material>\n{{material}}\n</material>"
         }
       ],
       "capabilities": [],
@@ -10754,7 +10754,7 @@
           "inputs": {
             "material": {
               "label": "讲什么",
-              "placeholder": "一本书、笔记、文档、网址或文件",
+              "placeholder": "写书名，粘贴笔记或网址，也可以添加文件：PDF、Word、Markdown 等",
               "help": "文字和剪纸的主题都来自这里。"
             },
             "length": {
@@ -10783,13 +10783,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 8300,
-          "sha256": "abaff89a27b28928320417fc6a147e94eb0d1f481362b1afd9a4b14f9a896c6a"
+          "size": 10151,
+          "sha256": "dcb8dacad8c1bfed7a0307f98fd30dfb5b313bbe7df58903664c71b576e4acce"
         },
         {
           "path": "artifact-type.json",
-          "size": 6777,
-          "sha256": "ca7f755d42e2a32cbad7176333777988a93a86c9435c8ed27759cc684ddc71dd"
+          "size": 6951,
+          "sha256": "0f90adc536cbf33018b3bb9802b3fee8405ce0262393cb093ccbbd02055c5352"
         },
         {
           "path": "icon.svg",
@@ -11272,7 +11272,7 @@
           "sha256": "7f4a4a347f3aa57296c4c4883ba3f050bd1317aa8a389535946b53430fb634a2"
         }
       ],
-      "digest": "d968720c292a297f82448b44fe178cb63f125ca60e740241eade164695362f26"
+      "digest": "9504e39710d9c3c50254ae40cf44d322292c9fe84233f1365b98b55c1d4a9d09"
     }
   ]
 }

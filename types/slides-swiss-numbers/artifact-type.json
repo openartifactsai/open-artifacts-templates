@@ -3,7 +3,7 @@
   "uid": "45eb8c98-4924-4533-85ef-92402ef95941",
   "name": "Swiss numbers",
   "title": "Swiss numbers: a data deck where the figure is the picture",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A slide deck for results, reviews and survey findings in a Swiss poster style: near-white paper, black Inter, one red, and figures so large that they are the picture. It begins with fourteen layouts (one hero figure, pairs, a split, bars, columns, circles, a ledger, a close) and says which to use when. Bars, columns and circles are drawn to scale from the figures. Every word stays editable; present it, or export PDF, PowerPoint or HTML.",
   "summary": "Give a report, a spreadsheet or your notes; get a deck of a few giant figures in black and red, drawn to scale.",
   "artifactTitle": "Untitled numbers deck",
@@ -28,7 +28,7 @@
       "label": "Your figures",
       "type": "source",
       "required": true,
-      "placeholder": "A report, a table, notes, a web address or a file",
+      "placeholder": "Paste figures, a report or a web address, or add a file: CSV, Excel, PDF, Word…",
       "help": "Every figure in the deck comes from here."
     },
     {
@@ -47,12 +47,12 @@
     {
       "id": "story",
       "name": "A data story in a few big figures",
-      "prompt": "Make a Swiss numbers deck{{#length}} of about {{length}} slides{{/length}} from {{material}}: one figure to remember, the few that explain it, and the decision they ask for."
+      "prompt": "Make a Swiss numbers deck{{#length}} of about {{length}} slides{{/length}} from the material at the end: one figure to remember, the few that explain it, and the decision they ask for.\n\n<material>\n{{material}}\n</material>"
     },
     {
       "id": "review",
       "name": "A year in numbers",
-      "prompt": "Make a year-in-numbers deck{{#length}} of about {{length}} slides{{/length}} from {{material}}: what grew, what fell, what it cost and what comes next, one idea to a slide."
+      "prompt": "Make a year-in-numbers deck{{#length}} of about {{length}} slides{{/length}} from the material at the end: what grew, what fell, what it cost and what comes next, one idea to a slide.\n\n<material>\n{{material}}\n</material>"
     }
   ],
   "gallery": {
@@ -119,7 +119,7 @@
       "inputs": {
         "material": {
           "label": "你的数据",
-          "placeholder": "报告、表格、笔记、网址或文件",
+          "placeholder": "粘贴数据、报告或网址，也可以添加文件：CSV、Excel、PDF、Word 等",
           "help": "幻灯片里的每个数字都来自这里。"
         },
         "length": {

@@ -3,7 +3,7 @@
   "uid": "3bed0e58-d85b-4402-a1ae-b22cd76cff46",
   "name": "Poster rays",
   "title": "Poster rays: a framed poster deck in signal orange and black",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A slide deck that looks like a set of printed posters: khaki-grey paper, signal orange and black, every slide inside a thin frame that hairlines split into cells, with heavy condensed capitals, panels of rays and diagonal lines, and quiet cinematic pictures. It begins with fifteen layouts: a cover, contents, a chapter, a full picture, three columns, three pictures, a claim, large percentages, columns by the hour, a story, a statement, a chart, a table and a close. Words, tables and charts stay editable; present it, or export PDF, PowerPoint or HTML. Adapted from a template made by Figma, whose licence for it is still being confirmed: get Figma's permission yourself before you use it.",
   "summary": "Give your notes or a plan; get a framed poster deck in signal orange, black and khaki grey.",
   "artifactTitle": "Untitled rays deck",
@@ -32,7 +32,7 @@
       "label": "What it is about",
       "type": "source",
       "required": true,
-      "placeholder": "Notes, a plan, a web address or a file",
+      "placeholder": "Paste notes, a plan or a web address, or add a file: PDF, Word, Markdown…",
       "help": "Every word and figure in the deck comes from here."
     },
     {
@@ -51,12 +51,12 @@
     {
       "id": "appeal",
       "name": "A plan and an appeal",
-      "prompt": "Make a poster rays deck{{#length}} of about {{length}} slides{{/length}} from {{material}}: who we are, what we do, who it reaches in figures, what it costs, what happens when and what we ask for."
+      "prompt": "Make a poster rays deck{{#length}} of about {{length}} slides{{/length}} from the material at the end: who we are, what we do, who it reaches in figures, what it costs, what happens when and what we ask for.\n\n<material>\n{{material}}\n</material>"
     },
     {
       "id": "story",
       "name": "A story told in pictures",
-      "prompt": "Make a poster rays deck{{#length}} of about {{length}} slides{{/length}} that tells the story in {{material}} with a few large pictures, short captions and one sentence to remember."
+      "prompt": "Make a poster rays deck{{#length}} of about {{length}} slides{{/length}} that tells the story in the material at the end with a few large pictures, short captions and one sentence to remember.\n\n<material>\n{{material}}\n</material>"
     }
   ],
   "gallery": {
@@ -124,7 +124,7 @@
       "inputs": {
         "material": {
           "label": "讲什么",
-          "placeholder": "笔记、计划、网址或文件",
+          "placeholder": "粘贴笔记、计划或网址，也可以添加文件：PDF、Word、Markdown 等",
           "help": "幻灯片里的文字和数字都来自这里。"
         },
         "length": {

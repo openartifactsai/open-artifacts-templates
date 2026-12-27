@@ -3,7 +3,7 @@
   "uid": "f47180a1-032a-4fcd-a759-12631c856223",
   "name": "Big curves",
   "title": "Big curves: a deck carried by a few very large flat curves",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A slide deck where the picture is a curve: waves, arches, leaves and hills in vermilion, deep green, sky blue and lilac that come in from the edge of an off-white slide, with large light capitals beside them. It begins with sixteen layouts: a cover, contents, a chapter, columns, circular pictures, figures, a timeline, two overlapping circles, a ring, columns to scale, a quote, a table and a close. Words, tables and charts stay editable; present it, or export PDF, PowerPoint or HTML. Adapted from a template made by Figma, whose licence for it is still being confirmed: get Figma's permission yourself before you use it.",
   "summary": "Give your notes or a report; get a calm, bright deck of light capitals and very large flat curves.",
   "artifactTitle": "Untitled curves deck",
@@ -32,7 +32,7 @@
       "label": "What it is about",
       "type": "source",
       "required": true,
-      "placeholder": "Notes, a report, a web address or a file",
+      "placeholder": "Paste notes, a report or a web address, or add a file: PDF, Word, Markdown…",
       "help": "Every word and figure in the deck comes from here."
     },
     {
@@ -51,12 +51,12 @@
     {
       "id": "report",
       "name": "A season or a year, looked back on",
-      "prompt": "Make a big curves deck{{#length}} of about {{length}} slides{{/length}} from {{material}}: what happened in order, the figures that matter, what it cost and what comes next."
+      "prompt": "Make a big curves deck{{#length}} of about {{length}} slides{{/length}} from the material at the end: what happened in order, the figures that matter, what it cost and what comes next.\n\n<material>\n{{material}}\n</material>"
     },
     {
       "id": "talk",
       "name": "A talk about one subject",
-      "prompt": "Make a big curves deck{{#length}} of about {{length}} slides{{/length}} for a talk about {{material}}, one idea to a slide, with round pictures where a picture helps."
+      "prompt": "Make a big curves deck{{#length}} of about {{length}} slides{{/length}} for a talk about the subject at the end, one idea to a slide, with round pictures where a picture helps.\n\n<material>\n{{material}}\n</material>"
     }
   ],
   "gallery": {
@@ -125,7 +125,7 @@
       "inputs": {
         "material": {
           "label": "讲什么",
-          "placeholder": "笔记、报告、网址或文件",
+          "placeholder": "粘贴笔记、报告或网址，也可以添加文件：PDF、Word、Markdown 等",
           "help": "幻灯片里的文字和数字都来自这里。"
         },
         "length": {

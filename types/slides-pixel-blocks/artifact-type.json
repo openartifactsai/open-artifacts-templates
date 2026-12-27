@@ -3,7 +3,7 @@
   "uid": "4ed57c88-d1a3-4370-8ff5-ef46f82b0ff5",
   "name": "Pixel blocks",
   "title": "Pixel blocks: a deck of large squares that step in from the edges",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A slide deck built on one grid of large squares: orange, aqua and amber blocks step in from the corners of a warm paper slide, with bold narrow headings, monospace figures and dotted rules. It begins with fifteen layouts: a cover, contents, a chapter, a day by the hour, columns, a picture with a stepped outline, a claim, columns made of squares, large figures, a staircase of numbers, a chart, a wide picture, a table and a close. Words, tables and charts stay editable; present it, or export PDF, PowerPoint or HTML. Adapted from a template made by Figma, whose licence for it is still being confirmed: get Figma's permission yourself before you use it.",
   "summary": "Give your notes or a plan; get a playful, strict deck of large squares in orange, aqua and amber.",
   "artifactTitle": "Untitled pixel deck",
@@ -32,7 +32,7 @@
       "label": "What it is about",
       "type": "source",
       "required": true,
-      "placeholder": "Notes, a plan, a web address or a file",
+      "placeholder": "Paste notes, a plan or a web address, or add a file: PDF, Word, CSV…",
       "help": "Every word and figure in the deck comes from here."
     },
     {
@@ -51,17 +51,17 @@
     {
       "id": "plan",
       "name": "A plan and what it asks for",
-      "prompt": "Make a pixel blocks deck{{#length}} of about {{length}} slides{{/length}} from {{material}}: what it is, where it stands in figures, what happens when, what it costs and what we ask for."
+      "prompt": "Make a pixel blocks deck{{#length}} of about {{length}} slides{{/length}} from the material at the end: what it is, where it stands in figures, what happens when, what it costs and what we ask for.\n\n<material>\n{{material}}\n</material>"
     },
     {
       "id": "numbers",
       "name": "A year in figures",
-      "prompt": "Make a pixel blocks deck{{#length}} of about {{length}} slides{{/length}} that shows the figures in {{material}}: one measure built out of squares, one that climbs, three to remember and what they mean."
+      "prompt": "Make a pixel blocks deck{{#length}} of about {{length}} slides{{/length}} that shows the figures in the material at the end: one measure built out of squares, one that climbs, three to remember and what they mean.\n\n<material>\n{{material}}\n</material>"
     },
     {
       "id": "event",
       "name": "An event and its programme",
-      "prompt": "Make a pixel blocks deck{{#length}} of about {{length}} slides{{/length}} that presents the event in {{material}}: what it is, the day by the hour, who takes part and how to join."
+      "prompt": "Make a pixel blocks deck{{#length}} of about {{length}} slides{{/length}} that presents the event in the material at the end: what it is, the day by the hour, who takes part and how to join.\n\n<material>\n{{material}}\n</material>"
     }
   ],
   "gallery": {
@@ -129,7 +129,7 @@
       "inputs": {
         "material": {
           "label": "讲什么",
-          "placeholder": "笔记、计划、网址或文件",
+          "placeholder": "粘贴笔记、计划或网址，也可以添加文件：PDF、Word、CSV 等",
           "help": "幻灯片里的文字和数字都来自这里。"
         },
         "length": {

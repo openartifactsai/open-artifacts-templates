@@ -3,7 +3,7 @@
   "uid": "a35a4b57-d793-41d7-be3a-a68206b5e86a",
   "name": "Soft brand",
   "title": "Soft brand: a calm brand guide in warm paper, pebbles and morning light",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "A brand guide or a gentle presentation for brands that would rather be calm than clever: warm paper, large pebbles in olive, apricot, clay and sand, wide soft headings, and quiet still lifes in the light of one window. It begins with sixteen layouts (cover, contents, story, principles, the mark, colour chips, colour shares, type specimens, a words table, picture rules, range, a line of time, a map, a Venn, close) and says which to use when. Comes with seven still lifes, and with prompts for making your own in the same light. Every word stays editable; present it, or export PDF, PowerPoint or HTML.",
   "summary": "Hand over your brand's name, colours, words and pictures; get a calm guide with rules people can follow, and pictures in one light.",
   "artifactTitle": "Untitled brand guide",
@@ -31,7 +31,7 @@
       "label": "Your brand",
       "type": "source",
       "required": true,
-      "placeholder": "Name, logo, colours, texts, a website or an old guide",
+      "placeholder": "Paste the name, colours, texts or a web address, or add files: logo, old guide, PDF…",
       "help": "Rules, names and colours in the guide come from here."
     },
     {
@@ -56,12 +56,12 @@
     {
       "id": "guide",
       "name": "Brand guide",
-      "prompt": "Make a Soft brand guide{{#length}} of about {{length}} slides{{/length}} from {{material}}{{#audience}}, for {{audience}}{{/audience}}: what the brand is, what it keeps to, the mark, the colours and how much of each, the typefaces, how it writes and what it photographs. Mark what is only a proposal."
+      "prompt": "Make a Soft brand guide{{#length}} of about {{length}} slides{{/length}} from the material at the end{{#audience}}, for {{audience}}{{/audience}}: what the brand is, what it keeps to, the mark, the colours and how much of each, the typefaces, how it writes and what it photographs. Mark what is only a proposal.\n\n<material>\n{{material}}\n</material>"
     },
     {
       "id": "introduction",
       "name": "Introduce a brand",
-      "prompt": "Make a Soft brand presentation{{#length}} of about {{length}} slides{{/length}} that introduces a brand, from {{material}}{{#audience}}, for {{audience}}{{/audience}}: the idea behind it, three principles, what it makes, and what sets it apart."
+      "prompt": "Make a Soft brand presentation{{#length}} of about {{length}} slides{{/length}} that introduces a brand, from the material at the end{{#audience}}, for {{audience}}{{/audience}}: the idea behind it, three principles, what it makes, and what sets it apart.\n\n<material>\n{{material}}\n</material>"
     }
   ],
   "gallery": {
@@ -130,7 +130,7 @@
       "inputs": {
         "material": {
           "label": "你的品牌",
-          "placeholder": "名字、标志、颜色、文案、网站或旧的手册",
+          "placeholder": "粘贴名字、颜色、文案或网址，也可以添加文件：标志、旧的手册、PDF 等",
           "help": "指南里的规则、名字和颜色都来自这里。"
         },
         "audience": {

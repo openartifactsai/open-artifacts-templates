@@ -12,6 +12,25 @@ A brand guide that feels like the thing it describes: quiet, warm, rounded. The 
 deck is stored, checked and shown; this section says what this template begins with, which layout to use when, and what keeps it soft without
 making it faint.
 
+## The material
+
+- **The start form puts it at the end of the request:** a web address, the text itself, or files. Files are on
+  disk, not in your working folder: `<root>/sources/<file>`, where `<root>` is the artifact's folder as adopting or creating it
+  answered. Open them there (`Artifact read` shows text files only) and read each to its end.
+- **A PDF or a Word file your tools cannot open, the type's script can.** It is `scripts/cli.mjs` in the folder named under
+  "Running the type's commands here". `node <that folder>/scripts/cli.mjs import <a new temporary folder> "<full path of the
+  file>"` prints the id of the tab it made; `node <that folder>/scripts/cli.mjs read <the temporary folder> <tab id> --markdown`
+  prints the text. Without a shell, make a doc with `Artifact {action: "publish", type_url: "open-artifacts://type/docs", title:
+  "Reading copy", open: "never"}`, `Artifact {action: "call", url, name: "import", args: {file: "<full path>"}}`, then `name: "read"`,
+  `args: {call: {"ref": {"object": "node", "id": "<tab id>"}, "payload": {"kind": "markdown"}}}`, and last `Artifact {action:
+  "delete", url}` on that doc.
+  Never say that a PDF cannot be read before you tried this. Only a scan has no text (`pdf_no_text`): look at its pages as
+  pictures, or ask for another copy.
+- **When somebody published it** (an article, a paper, a report), note its title, author, site, date and address as you read. One
+  small line on the last slide, just above the design's credit, names them in the deck's language ("Source: …"), linked when
+  there is an address. Leave out what it does not say. A file has no link, and you never make one up. The person's own notes
+  need no such line.
+
 ## Flow
 
 1. **Find out what is already settled:** the name, the mark, the colours, the typefaces, how they write, how they photograph. Use the files they gave,
@@ -86,6 +105,7 @@ making it faint.
 
 ## Before you finish
 
+- [ ] The whole material was read, its files too. A published source is named on the last slide, with no detail or link it does not give.
 - [ ] No prompt of the starter is left: search the slides for "Your brand", "First", "The plain words", "00" and "What this is"; the mark is theirs.
 - [ ] Every colour value on `colours` is the one in the stylesheet, and what is only proposed is called a proposal.
 - [ ] Pebbles that stand for figures match them by area.

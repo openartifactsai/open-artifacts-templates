@@ -74,6 +74,24 @@ Ask only for what is missing, in one round, and use the defaults for the rest:
 | `layout` | auto | Pacing archetype: `auto` (free mix of the 10 layouts), `magazine`, `broadsheet`, `swiss-grid`, or `journal`. |
 | `style` | auto | Palette: `auto`, `navy`, `terracotta`, `forest`, `slate`, `plum`, `kraft`, `swiss`, `matcha`, `cobalt`, or `obsidian`. |
 
+How to read what you are given:
+
+- **The start form puts `book` and `material` at the end of the request:** a title, a web address, the text itself, or files.
+  Files are on disk, not in your working folder: `<root>/sources/<file>`, where `<root>` is the artifact's folder as adopting or
+  creating it answered. Open them there (`Artifact read` shows text files only) and read each to its end.
+- **A PDF or a Word file your tools cannot open, the type's script can.** It is `scripts/cli.mjs` in the folder named under
+  "Running the type's commands here". `node <that folder>/scripts/cli.mjs import <a new temporary folder> "<full path of the
+  file>"` prints the id of the tab it made; `node <that folder>/scripts/cli.mjs read <the temporary folder> <tab id> --markdown`
+  prints the text. Without a shell, make a doc with `Artifact {action: "publish", type_url: "open-artifacts://type/docs", title:
+  "Reading copy", open: "never"}`, `Artifact {action: "call", url, name: "import", args: {file: "<full path>"}}`, then `name: "read"`,
+  `args: {call: {"ref": {"object": "node", "id": "<tab id>"}, "payload": {"kind": "markdown"}}}`, and last `Artifact {action:
+  "delete", url}` on that doc.
+  Never say that a PDF cannot be read before you tried this. Only a scan has no text (`pdf_no_text`): look at its pages as
+  pictures, or ask for another copy.
+- **When somebody published it** (a book, an episode, an essay, a report), note its title, author or guest, publisher or show, date
+  and address as you read: the folio's credit and the post caption's source line come from these notes. Leave out what it does not
+  say, and never make up a link, a publisher or a year.
+
 When no start prompt (`What to make`) is specified, infer from `book` and `material` whether you are breaking down a
 book, distilling a podcast/essay/report, or turning the person's own notes into cards (preserving their insights and
 quoting only what their notes quote).
@@ -159,7 +177,8 @@ A new canvas starts cleanly with three pages in `project/canvas.json` (and every
    - a note that **Share → Export → PNG** (Cards page) exports all finished cards in order as crisp `1080 × 1440`
      images;
    - a ready-to-paste Xiaohongshu post caption (in the reply, not on a card): a punchy title (≤ 20 chars, distinct from
-     the cover headline), 3–5 concise value-driven lines, and 4–6 relevant topic tags.
+     the cover headline), 3–5 concise value-driven lines, one line naming the source (title, author, and its link when you
+     were given one), and 4–6 relevant topic tags.
 
 ## Sources, paraphrase and fair use
 
@@ -176,6 +195,9 @@ A new canvas starts cleanly with three pages in `project/canvas.json` (and every
   vector diagrams (or use images/screenshots explicitly provided by the user via `/_blob/<id>`).
 
 ## Reference
+
+These files are this template's, not the `design` type's: read them with
+`Artifact {action: "read", type_url: "open-artifacts://type/xhs-book-cards", path: "reference/<file>"}`.
 
 | Read | When |
 | --- | --- |

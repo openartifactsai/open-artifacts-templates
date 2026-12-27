@@ -3,7 +3,7 @@
   "uid": "8d2a70e8-a120-46b4-8b60-8dff7b4531f6",
   "name": "Blurred garden",
   "title": "Blurred garden: slides of moving colour and one-line flowers",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A quiet, painterly slide deck: fields of green, blue and rust as a moving camera leaves them, white flowers drawn over them in one line or in thick dry chalk, and cream pages whose panels end in clouds and scallops. Light sans titles with a narrow typewriter serif. Sixteen layouts, among them an agenda, three framed pictures, the hours of a day, one large number, a comparison, a walk with stops, a chart and a table. Every word and chart stays editable, and each panel takes a picture of your own. Adapted from a template made by Figma, whose licence for it is still being confirmed: get Figma's permission yourself before you use it.",
   "summary": "Give notes, a plan or a web address; get an airy deck over blurred garden colours, with flowers drawn in one line.",
   "artifactTitle": "Untitled garden deck",
@@ -31,7 +31,7 @@
       "label": "What it is about",
       "type": "source",
       "required": true,
-      "placeholder": "Notes, a plan, a document, a web address or a file",
+      "placeholder": "Paste notes, a plan or a web address, or add files: PDF, Word, pictures…",
       "help": "The words come from here, and your own pictures if it holds any."
     },
     {
@@ -50,12 +50,12 @@
     {
       "id": "present",
       "name": "Present a plan",
-      "prompt": "Make a blurred garden deck{{#length}} of about {{length}} slides{{/length}} from {{material}}: what it is, why now, what happens and what we ask for."
+      "prompt": "Make a blurred garden deck{{#length}} of about {{length}} slides{{/length}} from the material at the end: what it is, why now, what happens and what we ask for.\n\n<material>\n{{material}}\n</material>"
     },
     {
       "id": "event",
       "name": "Invite people to an event",
-      "prompt": "Make a blurred garden deck{{#length}} of about {{length}} slides{{/length}} that invites people to the event in {{material}}: what they will see, hour by hour, the programme and how to come."
+      "prompt": "Make a blurred garden deck{{#length}} of about {{length}} slides{{/length}} that invites people to the event in the material at the end: what they will see, hour by hour, the programme and how to come.\n\n<material>\n{{material}}\n</material>"
     }
   ],
   "gallery": {
@@ -124,7 +124,7 @@
       "inputs": {
         "material": {
           "label": "讲什么",
-          "placeholder": "笔记、方案、文档、网址或文件",
+          "placeholder": "粘贴笔记、方案或网址，也可以添加文件：PDF、Word、图片等",
           "help": "文字来自这里；里面有你自己的图片也会用上。"
         },
         "length": {
