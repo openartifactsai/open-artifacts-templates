@@ -312,7 +312,7 @@
       "slug": "xhs-book-cards",
       "uid": "06b397de-6b33-4aee-a95d-4d1050789029",
       "name": "Knowledge & book cards for Xiaohongshu",
-      "version": "2.6.0",
+      "version": "2.7.0",
       "description": "Bookmark-worthy Xiaohongshu (RED) or X editorial cards (1080 × 1440) from a book, podcast, longform essay, paper, or report on a design canvas—card count, layout pacing, and palette matched automatically to the material or pinned by hand. Backed by 10 curated switchable palettes (1-click Tweaks panel switching across 5 editorial papers + vintage broadsheet, Swiss red-black, matcha journal, modern cobalt, and dark obsidian gold) and 10 classic Xiaohongshu layout templates arranged cleanly on the…",
       "base": [
         "design"
@@ -375,17 +375,17 @@
         {
           "id": "book",
           "label": "Book, podcast, article or topic",
-          "type": "text",
+          "type": "source",
           "required": true,
-          "placeholder": "e.g. Thinking, Fast and Slow / Lex Fridman #507 / essay title",
-          "help": "What to break down: book title and author, podcast episode and guest, longform essay, paper, or report. Appears in the folio on every card."
+          "placeholder": "A title (Thinking, Fast and Slow), a web address, pasted text, or a file",
+          "help": "What to break down. A title is enough, and so is a link, a transcript or your notes: the title and author for the folio are read from it."
         },
         {
           "id": "material",
-          "label": "Source material or your notes",
+          "label": "More material or your notes",
           "type": "source",
           "placeholder": "Transcript, highlights, notes, chapters, a web address or a file",
-          "help": "Optional source material (transcript, article, PDF, notes, or URL). Without it, the guide draws on well-established ideas and uses paraphrase instead of verbatim quotes."
+          "help": "Anything to go with it (transcript, highlights, PDF, notes, or URL). With a title alone, the guide draws on well-established ideas and uses paraphrase instead of verbatim quotes."
         },
         {
           "id": "count",
@@ -469,13 +469,13 @@
           "inputs": {
             "book": {
               "label": "书名、播客、长文或主题",
-              "placeholder": "例如：《思考，快与慢》丹尼尔·卡尼曼 / 某期深度播客 / 长文标题",
-              "help": "要精读拆解的书、播客访谈、深度长文、论文或研报。标题与作者/嘉宾会呈现在每页页脚中。"
+              "placeholder": "标题（如《思考，快与慢》）、网址、直接粘贴文字，或拖入文件",
+              "help": "要精读拆解的内容。只写标题就行，给链接、逐字稿或笔记也行：页脚里的标题和作者会从中读出来。"
             },
             "material": {
-              "label": "原文素材、逐字稿或你的笔记",
+              "label": "补充素材或你的笔记",
               "placeholder": "播客逐字稿、划线、读书笔记、章节文本、网址或文件",
-              "help": "可选。不提供时依据该书或该主题公认的核心思想用自己的话重构，不虚构原话引文。"
+              "help": "可选。只有标题时，依据该书或该主题公认的核心思想用自己的话重构，不虚构原话引文。"
             },
             "count": {
               "label": "页数",
@@ -530,13 +530,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 16319,
-          "sha256": "3f604f1816d9069d62e2d496ac3dd5acf69d4f0b2decec3f77cac96c8dbb1c82"
+          "size": 16484,
+          "sha256": "6f72238cd1763e439b66c1109abe56f876ebdd1fbf422ab1f7ece678e378e0a2"
         },
         {
           "path": "artifact-type.json",
-          "size": 10797,
-          "sha256": "1242bcecadce4232a65a3c5765396f0280df3f57b246fd4a84c134d79b6bb595"
+          "size": 10818,
+          "sha256": "bad18664cb7df88aabcd7026fc28de24035c48f414c1ffc0d9fb2cd7f13156b3"
         },
         {
           "path": "icon.svg",
@@ -659,7 +659,7 @@
           "sha256": "5ac10e64a4c6a8594cdd5007673a7ce9df448ae5058bbfc5c2b00a839146793c"
         }
       ],
-      "digest": "b84ca4d4c0725d96256f5a6ec95d390ce74a8c0f2f5ea3d2f7ab69e8c4edbd71"
+      "digest": "5eea65830d16866f1e187db442433e46eb0b07cc026bcd854d363c095473c981"
     },
     {
       "ref": {
@@ -3187,7 +3187,7 @@
       "slug": "slides-digital-gallery",
       "uid": "ff8dbf50-22b6-4828-8d28-819818f36b98",
       "name": "Digital gallery",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "A slide deck for showing visual work: an exhibition, a portfolio, a studio or a season programme. Near-white pages with a breath of blush and sky, hairlines, page numbers and light titles set in stepped lines around large rendered pictures: a ruffled shell, silk, a rope knot, spheres, glass, water at dusk. It begins with sixteen layouts, among them a picture wall, two rooms, a quote, an opening day, arcs, a chart and ticket prices, and twenty pictures drawn for it. An image model can make new o…",
       "base": [
         "slides"
@@ -3266,7 +3266,7 @@
             "New renders for this show",
             "Keep the drawn ones"
           ],
-          "help": "New ones need an app or a key that can make images."
+          "help": "Auto uses your own first, then new ones, which need an app or a key that can make images, else the drawn ones."
         }
       ],
       "templates": [
@@ -3307,7 +3307,7 @@
             },
             "pictures": {
               "label": "配图",
-              "help": "画新图需要应用自带画图功能，或配好图像模型的密钥。",
+              "help": "自动：先用你自己的，不够再画新的；画不了就用自带的图。画新图需要应用自带画图功能，或配好图像模型的密钥。",
               "options": {
                 "My own works and photos": "用我自己的作品和照片",
                 "New renders for this show": "为这个展览画新的",
@@ -3328,13 +3328,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 8416,
-          "sha256": "4f65ef80decbb128d780218d3fed6f5f84d31bfdd7be9bebcbd4b441573230ec"
+          "size": 8548,
+          "sha256": "6749abcf65368e7786ee2ad30651823002a9c200499331618da500589b7752fe"
         },
         {
           "path": "artifact-type.json",
-          "size": 6061,
-          "sha256": "48abce537f0b05498057bdfd2f72d39403c1838c0007037ab8dd80c84b11878a"
+          "size": 6201,
+          "sha256": "c6eca597a15ed2129b00817288ebb56fdf4353a7813713ba22aa6defea85bc70"
         },
         {
           "path": "icon.svg",
@@ -3617,7 +3617,7 @@
           "sha256": "624bacc34db55b57d4324d88bab4ae960dfd24e1ae09f4fd1f2505a2b0b67f03"
         }
       ],
-      "digest": "bfcf4cbbcd6bfe9d0d57905224f4000aef761337e81958e981eecae38d7c4b32"
+      "digest": "e3686a97680c70a943e11e29fe1c42838134af8d256dab19f563a26cca77288a"
     },
     {
       "ref": {
@@ -4419,7 +4419,7 @@
       "slug": "slides-soft-brand",
       "uid": "a35a4b57-d793-41d7-be3a-a68206b5e86a",
       "name": "Soft brand",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "A brand guide or a gentle presentation for brands that would rather be calm than clever: warm paper, large pebbles in olive, apricot, clay and sand, wide soft headings, and quiet still lifes in the light of one window. It begins with sixteen layouts (cover, contents, story, principles, the mark, colour chips, colour shares, type specimens, a words table, picture rules, range, a line of time, a map, a Venn, close) and says which to use when. Comes with seven still lifes, and with prompts for mak…",
       "base": [
         "slides"
@@ -4565,13 +4565,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 8191,
-          "sha256": "7d5b105d1ab9c8f81cf5f6325badd4dd85ba0bfff1c7ba9a5188dba06d88b5c9"
+          "size": 8295,
+          "sha256": "c9239cae3d571feb67bc8c05fccb954e2f5127d58aff6f274f72d34b1e3e10a8"
         },
         {
           "path": "artifact-type.json",
           "size": 6009,
-          "sha256": "37f4da2fde0a90c168c3f9b20d601dec2c338961bb67ab3308928c047caf30bb"
+          "sha256": "0f292bceaeeb41724c82bade47081353b6331a9d29cb759213106bbf4e8fdb96"
         },
         {
           "path": "icon.svg",
@@ -4789,7 +4789,7 @@
           "sha256": "3dc0e91201083cdc920eaf07505bf7237f7da81355322728fd2220e001c65a4e"
         }
       ],
-      "digest": "5786339c40ce138930a06725a6725655f034d3c4201a51cdc665415b9692598e"
+      "digest": "8af9a2fced11bd9d1a3e847141e90fb58c29fb049c790f4a176d595f699db599"
     },
     {
       "ref": {
@@ -6434,7 +6434,7 @@
       "slug": "slides-scrapbook",
       "uid": "7f6e24ff-355a-43ba-8e54-0483b891c4e4",
       "name": "Scrapbook",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "A slide deck that looks like a book somebody made at a kitchen table: kraft, cream and faded blue papers in torn layers, washi tape, paper clips, instant photos, pressed plants, stamps, tickets and handwriting. It begins with sixteen layouts (cover, index cards, letter, one large photo, a pair, a map, a page of pressed plants, a film strip, tickets on a twine, a recipe, before and after, a ledger, figures on stamps, quote, six photos, last page) and says which to use when. Works best with an im…",
       "base": [
         "slides"
@@ -6591,13 +6591,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 9521,
-          "sha256": "391fc873496d32a9ab7adcb7297642e1580ae008206000b172601a7a8bd6babd"
+          "size": 9660,
+          "sha256": "e24ae7a90e52c226b9c64947d57f0d7b7d0dadbe546032a1fff7b12d1f181a35"
         },
         {
           "path": "artifact-type.json",
           "size": 7334,
-          "sha256": "e5e301075505dc90a18abb956f5676c4d587b46a745ab7e828459e218af1cddf"
+          "sha256": "b9ed95ae9be259e6b015267f2e2754feee69b5dee2c4c1ddee039803702bcd7a"
         },
         {
           "path": "icon.svg",
@@ -7105,7 +7105,7 @@
           "sha256": "6c473095da8c447e02a93f29c423882e1b1cc33b74a0b41be0f157b0fcb292b2"
         }
       ],
-      "digest": "2103414a48a0314551e2cdd409614a21aae2be51aa6d599956d9e976272592df"
+      "digest": "5b0659c77edff4414b43e20dd4d81585a2ba4a20adbcfb18d2c955a508dfe84a"
     },
     {
       "ref": {
@@ -8027,7 +8027,7 @@
       "slug": "slides-lime-shapes",
       "uid": "1786b0a4-f936-42ea-9908-00557f0dc0ef",
       "name": "Lime shapes",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "A slide deck for talks and workshops: warm stone pages, charcoal DM Sans, sharp lime and periwinkle, and big plain shapes that stand on a thin rule. Each shape has a job: checkers count minutes, a half ring is a gauge, stairs are the steps, a slice of a disc is the time left for an exercise. It begins with sixteen layouts, among them an agenda, a speaker, a question to the room, an exercise, a wall of ideas, a chart, a table and takeaways, in three colour themes you can switch at any time. No p…",
       "base": [
         "slides"
@@ -8106,7 +8106,7 @@
             "Cream, tomato and sky",
             "Ice, light blue and coral"
           ],
-          "help": "One line in the deck changes them all, now or later."
+          "help": "Auto goes by the subject. One line in the deck changes them all, now or later."
         }
       ],
       "templates": [
@@ -8147,7 +8147,7 @@
             },
             "theme": {
               "label": "配色",
-              "help": "整套颜色只由一行决定，以后也能换。",
+              "help": "自动按主题来选。整套颜色只由一行决定，以后也能换。",
               "options": {
                 "Stone, lime and periwinkle": "暖灰、青柠绿、长春花蓝",
                 "Cream, tomato and sky": "奶油白、番茄红、天蓝",
@@ -8168,13 +8168,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 9766,
-          "sha256": "91f775a816a4defb7b9c2c5a850bfb550715f4c9867fe164b99cb5f0af685c81"
+          "size": 9962,
+          "sha256": "07bcf9a3daa142feef22890474295c082854e4ce88e2091873c6c177371c8a9e"
         },
         {
           "path": "artifact-type.json",
-          "size": 6058,
-          "sha256": "e2410e089f976cb9f8da71400cfbe4f2cbfedf58f154296ae0d097c09f290c4b"
+          "size": 6108,
+          "sha256": "522241f4d004b2ea73fdf845f694971e6ff7232755c20de7f21ebb8cf7062ef2"
         },
         {
           "path": "icon.svg",
@@ -8352,7 +8352,7 @@
           "sha256": "6c815d181929d9d1e0eaf17692e11325069b9922f17b3c2f65e214ff35ec24e2"
         }
       ],
-      "digest": "5fa6d97c8af8f32873ed1a252fde94753142205744594e7ae4981c5084d2244a"
+      "digest": "ea24b59e6f0850b2b6a2ed9140a45a7872fd2058fed36db0d1d4ff6720f855e2"
     },
     {
       "ref": {

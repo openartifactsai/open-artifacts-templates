@@ -18,7 +18,8 @@ deck looking like itself.
 
 1. **Lay out the pictures before the words.** List what there is to look at: the person's works first, then what has to be made. The
    strongest picture goes to `statement` or `work`; the next eight fill `gallery`, `rooms` and `question`. With fewer than three
-   pictures of the person's own, ask whether to make new ones or to keep the drawn ones as decoration.
+   pictures of the person's own, and nothing said about pictures, make new ones when you can make images and keep the drawn
+   ones as decoration when you cannot. Don't ask: say in your reply which you did, and that it can be changed.
 2. **Write the labels like a good museum:** what one sees, who made it, when, where it hangs. Two to four short lines. No theory, no
    "explores the boundaries of".
 3. **Choose the layouts** from the table, eight to fourteen. Never two picture-heavy slides with the same picture side by side.

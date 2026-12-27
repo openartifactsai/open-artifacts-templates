@@ -68,8 +68,8 @@ Ask only for what is missing, in one round, and use the defaults for the rest:
 
 | Input | Default | Means |
 | --- | --- | --- |
-| `book` | (required) | Book + author, podcast episode + guest, longform essay, paper, or report title. |
-| `material` | none | Transcript, notes, highlights, chapters, web address, file, or screenshots. |
+| `book` | (required) | Book + author, podcast episode + guest, longform essay, paper, or report title; or the thing itself: a web address, a transcript, notes or a file. Read the title and the author for the folio from it, and do not ask for them. |
+| `material` | none | More to go with it: transcript, notes, highlights, chapters, web address, file, or screenshots. |
 | `count` | auto | Number of cards. When omitted or `auto`, judge how many cards the material truly merits (typically 4–10 cards: e.g. 4–5 for a short essay or focused note, 6 for a standard breakdown, 8–10 for an expansive book, multi-hour podcast, or dense report — never pad thin material or cram dense material). Honor an explicit number whenever the person picks or asks for one. |
 | `layout` | auto | Pacing archetype: `auto` (free mix of the 10 layouts), `magazine`, `broadsheet`, `swiss-grid`, or `journal`. |
 | `style` | auto | Palette: `auto`, `navy`, `terracotta`, `forest`, `slate`, `plum`, `kraft`, `swiss`, `matcha`, `cobalt`, or `obsidian`. |

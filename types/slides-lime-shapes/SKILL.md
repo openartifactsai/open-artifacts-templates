@@ -16,10 +16,11 @@ use when, how to redraw a shape for new numbers, and how to change the colours.
 
 ## Flow
 
-1. **Ask what the room will do.** Who sits there, how long it lasts, and what they should be able to do afterwards. That last answer is
-   the cover's sentence. If the time is unknown, ask: the agenda counts it.
+1. **Work out what the room will do.** Who sits there, how long it lasts, and what they should be able to do afterwards. That last answer
+   is the cover's sentence. What the material does not say, settle yourself and don't ask: 20 minutes for a talk and 60 for a workshop
+   when the time is unknown, as the agenda counts it. Say in your reply what you assumed.
 2. **Write what the speaker will say aloud,** then keep on the slide only what the room must see. Titles have three to seven words.
-3. **Choose the theme** (below) and set it first, so that you see every slide in its colours.
+3. **Choose the theme** by the subject (below), unless the person named one, and set it first, so that you see every slide in its colours.
 4. **Choose the layouts** from the table: eight to twelve for a talk, with `question` near the start; all the working ones for a workshop.
    After two or three pale slides comes a coloured or a dark one.
 5. **Fill the starter, don't redraw it.** The new deck holds the sixteen layouts with prompts in place of words. Rewrite the ones you

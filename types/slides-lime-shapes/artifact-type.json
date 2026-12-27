@@ -3,7 +3,7 @@
   "uid": "1786b0a4-f936-42ea-9908-00557f0dc0ef",
   "name": "Lime shapes",
   "title": "Lime shapes: a talk or workshop deck of big plain shapes that count, measure and point",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A slide deck for talks and workshops: warm stone pages, charcoal DM Sans, sharp lime and periwinkle, and big plain shapes that stand on a thin rule. Each shape has a job: checkers count minutes, a half ring is a gauge, stairs are the steps, a slice of a disc is the time left for an exercise. It begins with sixteen layouts, among them an agenda, a speaker, a question to the room, an exercise, a wall of ideas, a chart, a table and takeaways, in three colour themes you can switch at any time. No pictures needed, and every word and shape stays editable; present it, or export PDF, PowerPoint or HTML.",
   "summary": "Give your topic and notes; get a lively talk or workshop deck built from big plain shapes, in one of three colour themes.",
   "artifactTitle": "Untitled talk",
@@ -40,7 +40,7 @@
         "Cream, tomato and sky",
         "Ice, light blue and coral"
       ],
-      "help": "One line in the deck changes them all, now or later."
+      "help": "Auto goes by the subject. One line in the deck changes them all, now or later."
     }
   ],
   "templates": [
@@ -126,7 +126,7 @@
         },
         "theme": {
           "label": "配色",
-          "help": "整套颜色只由一行决定，以后也能换。",
+          "help": "自动按主题来选。整套颜色只由一行决定，以后也能换。",
           "options": {
             "Stone, lime and periwinkle": "暖灰、青柠绿、长春花蓝",
             "Cream, tomato and sky": "奶油白、番茄红、天蓝",

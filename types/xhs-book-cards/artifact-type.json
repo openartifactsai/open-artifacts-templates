@@ -3,7 +3,7 @@
   "uid": "06b397de-6b33-4aee-a95d-4d1050789029",
   "name": "Knowledge & book cards for Xiaohongshu",
   "title": "Knowledge & book cards for Xiaohongshu (Editorial Studio)",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "description": "Bookmark-worthy Xiaohongshu (RED) or X editorial cards (1080 × 1440) from a book, podcast, longform essay, paper, or report on a design canvas—card count, layout pacing, and palette matched automatically to the material or pinned by hand. Backed by 10 curated switchable palettes (1-click Tweaks panel switching across 5 editorial papers + vintage broadsheet, Swiss red-black, matcha journal, modern cobalt, and dark obsidian gold) and 10 classic Xiaohongshu layout templates arranged cleanly on their own studio pages. Built from first principles with bespoke conceptual diagrams, automated 1080×1440 layout QC, and ready-to-export PNGs.",
   "summary": "Give a book, podcast, article, paper, or your notes; get tailored Xiaohongshu cards with 10 1-click switchable palettes, 10 layout templates, bespoke diagrams and a closing self-check.",
   "artifactTitle": "Untitled editorial field guide",
@@ -37,17 +37,17 @@
     {
       "id": "book",
       "label": "Book, podcast, article or topic",
-      "type": "text",
+      "type": "source",
       "required": true,
-      "placeholder": "e.g. Thinking, Fast and Slow / Lex Fridman #507 / essay title",
-      "help": "What to break down: book title and author, podcast episode and guest, longform essay, paper, or report. Appears in the folio on every card."
+      "placeholder": "A title (Thinking, Fast and Slow), a web address, pasted text, or a file",
+      "help": "What to break down. A title is enough, and so is a link, a transcript or your notes: the title and author for the folio are read from it."
     },
     {
       "id": "material",
-      "label": "Source material or your notes",
+      "label": "More material or your notes",
       "type": "source",
       "placeholder": "Transcript, highlights, notes, chapters, a web address or a file",
-      "help": "Optional source material (transcript, article, PDF, notes, or URL). Without it, the guide draws on well-established ideas and uses paraphrase instead of verbatim quotes."
+      "help": "Anything to go with it (transcript, highlights, PDF, notes, or URL). With a title alone, the guide draws on well-established ideas and uses paraphrase instead of verbatim quotes."
     },
     {
       "id": "count",
@@ -115,13 +115,13 @@
       "inputs": {
         "book": {
           "label": "书名、播客、长文或主题",
-          "placeholder": "例如：《思考，快与慢》丹尼尔·卡尼曼 / 某期深度播客 / 长文标题",
-          "help": "要精读拆解的书、播客访谈、深度长文、论文或研报。标题与作者/嘉宾会呈现在每页页脚中。"
+          "placeholder": "标题（如《思考，快与慢》）、网址、直接粘贴文字，或拖入文件",
+          "help": "要精读拆解的内容。只写标题就行，给链接、逐字稿或笔记也行：页脚里的标题和作者会从中读出来。"
         },
         "material": {
-          "label": "原文素材、逐字稿或你的笔记",
+          "label": "补充素材或你的笔记",
           "placeholder": "播客逐字稿、划线、读书笔记、章节文本、网址或文件",
-          "help": "可选。不提供时依据该书或该主题公认的核心思想用自己的话重构，不虚构原话引文。"
+          "help": "可选。只有标题时，依据该书或该主题公认的核心思想用自己的话重构，不虚构原话引文。"
         },
         "count": {
           "label": "页数",

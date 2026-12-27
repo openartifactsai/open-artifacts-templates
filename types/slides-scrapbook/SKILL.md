@@ -15,8 +15,9 @@ keeps it a scrapbook instead of a pile.
 
 ## Flow
 
-1. **Collect what they have:** photographs above all, then dates, names, places, quotations, tickets, a recipe, a list. Ask for the photographs first; a scrapbook of
-   their own pictures beats anything made for it.
+1. **Collect what they have:** photographs above all, then dates, names, places, quotations, tickets, a recipe, a list. A scrapbook of
+   their own pictures beats anything made for it, so theirs come first. When they gave none, don't stop to ask: go on with step 3, and say in your
+   reply that their photographs can take the place of the ones you made.
 2. **Find the thread and write the titles.** A week, a year, a person, a place. One page, one thing. Six to sixteen pages.
 3. **See whether an image model can be used:** your app's own image tool, or an `image` source in the deck's `media` status. This template is made for one.
    If there is none, tell the person so in a sentence or two before you make the deck: which kind (GPT Image or Nano Banana, for example), where to set it up

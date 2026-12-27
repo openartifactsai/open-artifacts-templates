@@ -3,7 +3,7 @@
   "uid": "7f6e24ff-355a-43ba-8e54-0483b891c4e4",
   "name": "Scrapbook",
   "title": "Scrapbook: torn papers, instant photos, pressed plants and handwriting",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A slide deck that looks like a book somebody made at a kitchen table: kraft, cream and faded blue papers in torn layers, washi tape, paper clips, instant photos, pressed plants, stamps, tickets and handwriting. It begins with sixteen layouts (cover, index cards, letter, one large photo, a pair, a map, a page of pressed plants, a film strip, tickets on a twine, a recipe, before and after, a ledger, figures on stamps, quote, six photos, last page) and says which to use when. Works best with an image model, such as GPT Image or Nano Banana: one built into your agent's app, or a source you set up in Settings → Models. With one, the agent makes photographs in one faded film look and cut-outs of your own subject; your own photos always come first. Without one, the papers, plants and twenty photographs it comes with, all drawn by code, still make a finished deck. Every word stays editable; present it, or export PDF, PowerPoint or HTML.",
   "summary": "Hand over photos, dates and a few stories; get a scrapbook of slides with torn papers, tape and handwriting, ready to show.",
   "artifactTitle": "Untitled scrapbook",

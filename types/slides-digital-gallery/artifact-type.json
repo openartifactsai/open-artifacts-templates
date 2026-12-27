@@ -3,7 +3,7 @@
   "uid": "ff8dbf50-22b6-4828-8d28-819818f36b98",
   "name": "Digital gallery",
   "title": "Digital gallery: a pale, airy deck built around rendered art",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A slide deck for showing visual work: an exhibition, a portfolio, a studio or a season programme. Near-white pages with a breath of blush and sky, hairlines, page numbers and light titles set in stepped lines around large rendered pictures: a ruffled shell, silk, a rope knot, spheres, glass, water at dusk. It begins with sixteen layouts, among them a picture wall, two rooms, a quote, an opening day, arcs, a chart and ticket prices, and twenty pictures drawn for it. An image model can make new ones in the same look. Every word stays editable; present it, or export PDF, PowerPoint or HTML.",
   "summary": "Give your works, names and dates; get a pale, airy deck where large rendered pictures do the talking.",
   "artifactTitle": "Untitled programme",
@@ -43,7 +43,7 @@
         "New renders for this show",
         "Keep the drawn ones"
       ],
-      "help": "New ones need an app or a key that can make images."
+      "help": "Auto uses your own first, then new ones, which need an app or a key that can make images, else the drawn ones."
     }
   ],
   "templates": [
@@ -129,7 +129,7 @@
         },
         "pictures": {
           "label": "配图",
-          "help": "画新图需要应用自带画图功能，或配好图像模型的密钥。",
+          "help": "自动：先用你自己的，不够再画新的；画不了就用自带的图。画新图需要应用自带画图功能，或配好图像模型的密钥。",
           "options": {
             "My own works and photos": "用我自己的作品和照片",
             "New renders for this show": "为这个展览画新的",

@@ -14,8 +14,9 @@ making it faint.
 
 ## Flow
 
-1. **Find out what is already settled:** the name, the mark, the colours, the typefaces, how they write, how they photograph. Ask for the files. A guide
-   writes down decisions; where one is missing, propose it and say on the slide or in your message that it is a proposal.
+1. **Find out what is already settled:** the name, the mark, the colours, the typefaces, how they write, how they photograph. Use the files they gave,
+   and don't wait for the rest. A guide writes down decisions; where one is missing, propose it and say on the slide or in your message that it is a
+   proposal, and which file of theirs (the mark, a typeface) would replace it.
 2. **Pick the slides.** A short guide: `cover`, `story`, `principles`, `mark`, `colours`, `type`, `voice`, `pictures`, `close`. A pitch or a launch in this look: `cover`, `story`,
    `principles`, `range`, `wear` or `scents`, `place`, `close`.
 3. **Fill the starter, don't redraw it.** The new deck holds all sixteen layouts with prompts. Rewrite the slides you keep; delete the files of the others and take
