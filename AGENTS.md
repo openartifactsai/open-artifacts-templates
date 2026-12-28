@@ -19,6 +19,8 @@ Every multilingual template's `SKILL.md` (and writing/translation reference) MUS
 ### 2. Visual Diversity & Low-Text Diagrams
 
 - **Draw diagrams, not boxed tables:** Inline SVG diagrams should convey structure, flow, hierarchy, position or contrast with ultra-short labels (titles <= 8 CJK / 20 Latin chars, short tags <= 10 CJK / 24 Latin chars) — never cram 2–3 full sentences into large rectangular text cards.
+- **Draw once, place it wherever it is needed:** In a doc with several tabs, a drawing belongs to the doc. Embed the same one beside every passage that makes its point, each with its own caption, rather than redrawing it or forbidding it in the second place. The rule below is about two *different* drawings.
+- **Leave room for the words:** a CJK character is as wide as its type is high. Budget label widths by that plus 10%, keep the last baseline 20–24 units from the edge, and stand labels beside lines, not on them.
 - **Vary visual geometry:** When a template places 2+ visuals in one artifact, mix distinct visual archetypes (native data charts/KPI stats, closed-loop flows, topology contrasts, 2×2 quadrants, layered stacks, timelines) instead of repeating the same box layout.
 - **Inspect actual rendered visuals:** Always verify generated charts, diagrams and cards visually at full resolution (per-widget `screenshot` in Docs, `1080 × 1440` renders in Design, stills in Motion) before handing over.
 
@@ -35,6 +37,8 @@ Every multilingual template's `SKILL.md` (and writing/translation reference) MUS
 - **Everything else starts on Auto.** An optional `select` has no `default` and no `"auto"` option. Add one only for a choice people really want to pin down, and say in its `help` what Auto does. A `boolean` is for an extra that is right for nearly everyone as it starts.
 - **The form of the result is the agent's choice too.** Name a `base` only on a start prompt that is about that base. With several bases, list the usual one first and say in `SKILL.md` when another is better (for `docs` and `page`: a doc, unless animation or interaction a doc cannot hold carries the content).
 - **`SKILL.md` says how to judge each one** (length, look, depth, mode), so that Auto is a decision and not a guess.
+- **The language is the person's, not the source's:** an explicit choice, else what they use with you (a known preference, their own words; a prompt copied from the start form is not their words), and the source's own language only when nothing tells.
+- **The person's own writing rules win** in every word a template produces, captions, labels, credits and openings included. Say in `SKILL.md` that examples show structure, not punctuation.
 - **Don't ask during the work either.** Ask only for what nobody but the person knows and nothing can be made without. Otherwise settle it, go on, and say in one line at handover what you assumed and that it can be changed.
 
 ### 5. The Material Comes Last, and All of It Is Read
@@ -43,6 +47,23 @@ Every multilingual template's `SKILL.md` (and writing/translation reference) MUS
 - **The placeholder of a `source` names all three ways in:** paste a web address, paste the text, add a file (name the usual kinds, such as PDF and Word).
 - **`SKILL.md` says how to read files**, since cheap models read little else: they are in `<root>/sources/`, not in the agent's working folder; a PDF or a Word file the agent's tools cannot open is read with the type's script (`cli.mjs import` into a temporary folder, then `read --markdown`). Copy the paragraph from another template.
 - **Keep what a published source says about itself** (title, author, site, date, address, and its cover where the result has a place for one). Leave out what it does not say, and never make up a link.
+
+### 6. Write in the Order Things Depend On, Check in Passes
+
+The order a reader meets things in is seldom the order to write them in. For a template whose result has several parts:
+
+- **Say which part rests on which, and write from the bottom up.** What everything else is drawn from comes first (the full transcript, the outline, the data); summaries, openings and titles come last, from the finished parts. Keep the reading order with placeholders (`pending` blocks in a doc) that say what they wait for, and fill them in at the end.
+- **Say what to look at again when a lower part changes**, during the work and after a comment.
+- **Work in parts that stay thorough.** One pass over a long source comes out evenly condensed. Give the size of a part, and have the source read again right before each.
+- **Measure what the template promises.** Never let "complete" or "all" rest on the agent's impression: give it a call or a count that answers, and say what to do with the answer.
+- **One question per review pass**: whole, drawn right, true, reads well. The last is done without the source in view. Name what each pass looks for.
+- **An interrupted run is still useful.** Working files go to `<root>/_agent/`, which is never shared, and the result says what is still open.
+
+### 7. One Rule, One Home; Code Belongs in the Platform
+
+- **A template carries no scripts.** When its work needs code that must be right every time (reading a file format, measuring, converting), add an action to Open Artifacts and have the template call it. Do not paste a program into a reference file for each agent to copy and adjust. A few lines that draw or compute are fine.
+- **Say what to do when the call is missing** (`unknown_action` on an older Open Artifacts), in one or two sentences.
+- **State each rule once**, in the file read at the step that needs it, and point to it from elsewhere. A rule repeated in four files is changed in three of them.
 
 ## Repository Workflow & Checks
 

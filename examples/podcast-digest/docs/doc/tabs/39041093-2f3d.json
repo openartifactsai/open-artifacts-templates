@@ -2,60 +2,60 @@
   "rev": 2,
   "blocks": [
     {
-      "id": "tmd9n68ol06.13283",
+      "id": "ty4kki4nshj.14439",
       "type": "paragraph",
       "attrs": {
         "heading": 1
       },
       "inline": [
         {
-          "id": "tmd9n68ol06.13284",
+          "id": "ty4kki4nshj.14440",
           "text": "People & terms"
         }
       ]
     },
     {
-      "id": "tmd9n68ol06.13298",
+      "id": "ty4kki4nshj.14454",
       "type": "embed",
       "attrs": {
-        "ref": "node/2f6aeb72-2986-4456-8c7b-485e8d99ecb5",
-        "caption": "Figure 12. Where each of the five chapters starts and how long it runs."
+        "ref": "node/b3469099-25bf-4e24-b40b-2bd6a6640f96",
+        "caption": "Figure 1. Where each of the five chapters starts and how long it runs."
       }
     },
     {
-      "id": "tmd9n68ol06.13299",
+      "id": "ty4kki4nshj.14455",
       "type": "paragraph",
       "attrs": {
         "heading": 2
       },
       "inline": [
         {
-          "id": "tmd9n68ol06.13300",
+          "id": "ty4kki4nshj.14456",
           "text": "Speakers"
         }
       ]
     },
     {
-      "id": "tmd9n68ol06.13308",
+      "id": "ty4kki4nshj.14464",
       "type": "table",
       "children": [
         {
-          "id": "tmd9n68ol06.13309",
+          "id": "ty4kki4nshj.14465",
           "type": "tableRow",
           "children": [
             {
-              "id": "tmd9n68ol06.13310",
+              "id": "ty4kki4nshj.14466",
               "type": "cell",
               "attrs": {
                 "header": true
               },
               "children": [
                 {
-                  "id": "tmd9n68ol06.13311",
+                  "id": "ty4kki4nshj.14467",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "tmd9n68ol06.13312",
+                      "id": "ty4kki4nshj.14468",
                       "text": "Name"
                     }
                   ]
@@ -63,18 +63,18 @@
               ]
             },
             {
-              "id": "tmd9n68ol06.13316",
+              "id": "ty4kki4nshj.14472",
               "type": "cell",
               "attrs": {
                 "header": true
               },
               "children": [
                 {
-                  "id": "tmd9n68ol06.13317",
+                  "id": "ty4kki4nshj.14473",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "tmd9n68ol06.13318",
+                      "id": "ty4kki4nshj.14474",
                       "text": "Who they are"
                     }
                   ]
@@ -82,18 +82,18 @@
               ]
             },
             {
-              "id": "tmd9n68ol06.13330",
+              "id": "ty4kki4nshj.14486",
               "type": "cell",
               "attrs": {
                 "header": true
               },
               "children": [
                 {
-                  "id": "tmd9n68ol06.13331",
+                  "id": "ty4kki4nshj.14487",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "tmd9n68ol06.13332",
+                      "id": "ty4kki4nshj.14488",
                       "text": "Role in this episode"
                     }
                   ]
@@ -103,19 +103,19 @@
           ]
         },
         {
-          "id": "tmd9n68ol06.13352",
+          "id": "ty4kki4nshj.14508",
           "type": "tableRow",
           "children": [
             {
-              "id": "tmd9n68ol06.13353",
+              "id": "ty4kki4nshj.14509",
               "type": "cell",
               "children": [
                 {
-                  "id": "tmd9n68ol06.13354",
+                  "id": "ty4kki4nshj.14510",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "tmd9n68ol06.13355",
+                      "id": "ty4kki4nshj.14511",
                       "text": "Dana Brooks",
                       "marks": {
                         "bold": true
@@ -126,19 +126,19 @@
               ]
             },
             {
-              "id": "tmd9n68ol06.13366",
+              "id": "ty4kki4nshj.14522",
               "type": "cell",
               "children": [
                 {
-                  "id": "tmd9n68ol06.13367",
+                  "id": "ty4kki4nshj.14523",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "tmd9n68ol06.13368",
+                      "id": "ty4kki4nshj.14524",
                       "text": "Host of "
                     },
                     {
-                      "id": "tmd9n68ol06.13376",
+                      "id": "ty4kki4nshj.14532",
                       "text": "The On-Call Hour",
                       "marks": {
                         "italic": true
@@ -149,15 +149,15 @@
               ]
             },
             {
-              "id": "tmd9n68ol06.13392",
+              "id": "ty4kki4nshj.14548",
               "type": "cell",
               "children": [
                 {
-                  "id": "tmd9n68ol06.13393",
+                  "id": "ty4kki4nshj.14549",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "tmd9n68ol06.13394",
+                      "id": "ty4kki4nshj.14550",
                       "text": "Interviewer; probes practical trade-offs, missed incidents, pay, and AI triage"
                     }
                   ]
@@ -167,19 +167,19 @@
           ]
         },
         {
-          "id": "tmd9n68ol06.13472",
+          "id": "ty4kki4nshj.14628",
           "type": "tableRow",
           "children": [
             {
-              "id": "tmd9n68ol06.13473",
+              "id": "ty4kki4nshj.14629",
               "type": "cell",
               "children": [
                 {
-                  "id": "tmd9n68ol06.13474",
+                  "id": "ty4kki4nshj.14630",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "tmd9n68ol06.13475",
+                      "id": "ty4kki4nshj.14631",
                       "text": "Priya Raman",
                       "marks": {
                         "bold": true
@@ -190,15 +190,15 @@
               ]
             },
             {
-              "id": "tmd9n68ol06.13486",
+              "id": "ty4kki4nshj.14642",
               "type": "cell",
               "children": [
                 {
-                  "id": "tmd9n68ol06.13487",
+                  "id": "ty4kki4nshj.14643",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "tmd9n68ol06.13488",
+                      "id": "ty4kki4nshj.14644",
                       "text": "Head of Site Reliability Engineering at a ~120-engineer freight-booking software company"
                     }
                   ]
@@ -206,15 +206,15 @@
               ]
             },
             {
-              "id": "tmd9n68ol06.13576",
+              "id": "ty4kki4nshj.14732",
               "type": "cell",
               "children": [
                 {
-                  "id": "tmd9n68ol06.13577",
+                  "id": "ty4kki4nshj.14733",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "tmd9n68ol06.13578",
+                      "id": "ty4kki4nshj.14734",
                       "text": "Guest; led the 412-page audit, symptom alerts, and Monday handover changes"
                     }
                   ]
@@ -226,39 +226,39 @@
       ]
     },
     {
-      "id": "tmd9n68ol06.13652",
+      "id": "ty4kki4nshj.14808",
       "type": "paragraph",
       "attrs": {
         "heading": 2
       },
       "inline": [
         {
-          "id": "tmd9n68ol06.13653",
+          "id": "ty4kki4nshj.14809",
           "text": "Terms in plain words"
         }
       ]
     },
     {
-      "id": "tmd9n68ol06.13673",
+      "id": "ty4kki4nshj.14829",
       "type": "table",
       "children": [
         {
-          "id": "tmd9n68ol06.13674",
+          "id": "ty4kki4nshj.14830",
           "type": "tableRow",
           "children": [
             {
-              "id": "tmd9n68ol06.13675",
+              "id": "ty4kki4nshj.14831",
               "type": "cell",
               "attrs": {
                 "header": true
               },
               "children": [
                 {
-                  "id": "tmd9n68ol06.13676",
+                  "id": "ty4kki4nshj.14832",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "tmd9n68ol06.13677",
+                      "id": "ty4kki4nshj.14833",
                       "text": "Term"
                     }
                   ]
@@ -266,18 +266,18 @@
               ]
             },
             {
-              "id": "tmd9n68ol06.13681",
+              "id": "ty4kki4nshj.14837",
               "type": "cell",
               "attrs": {
                 "header": true
               },
               "children": [
                 {
-                  "id": "tmd9n68ol06.13682",
+                  "id": "ty4kki4nshj.14838",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "tmd9n68ol06.13683",
+                      "id": "ty4kki4nshj.14839",
                       "text": "Plain-language explanation"
                     }
                   ]
@@ -287,19 +287,19 @@
           ]
         },
         {
-          "id": "tmd9n68ol06.13709",
+          "id": "ty4kki4nshj.14865",
           "type": "tableRow",
           "children": [
             {
-              "id": "tmd9n68ol06.13710",
+              "id": "ty4kki4nshj.14866",
               "type": "cell",
               "children": [
                 {
-                  "id": "tmd9n68ol06.13711",
+                  "id": "ty4kki4nshj.14867",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "tmd9n68ol06.13712",
+                      "id": "ty4kki4nshj.14868",
                       "text": "Error budget",
                       "marks": {
                         "bold": true
@@ -310,15 +310,15 @@
               ]
             },
             {
-              "id": "tmd9n68ol06.13724",
+              "id": "ty4kki4nshj.14880",
               "type": "cell",
               "children": [
                 {
-                  "id": "tmd9n68ol06.13725",
+                  "id": "ty4kki4nshj.14881",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "tmd9n68ol06.13726",
+                      "id": "ty4kki4nshj.14882",
                       "text": "The small share of failures a service is allowed over a rolling window (e.g., 0.5% allowed failure for a 99.5% 30-day target), used to decide when degradation is fast enough to wake a human"
                     }
                   ]
@@ -328,19 +328,19 @@
           ]
         },
         {
-          "id": "tmd9n68ol06.13915",
+          "id": "ty4kki4nshj.15071",
           "type": "tableRow",
           "children": [
             {
-              "id": "tmd9n68ol06.13916",
+              "id": "ty4kki4nshj.15072",
               "type": "cell",
               "children": [
                 {
-                  "id": "tmd9n68ol06.13917",
+                  "id": "ty4kki4nshj.15073",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "tmd9n68ol06.13918",
+                      "id": "ty4kki4nshj.15074",
                       "text": "Symptom vs. cause alert",
                       "marks": {
                         "bold": true
@@ -351,37 +351,37 @@
               ]
             },
             {
-              "id": "tmd9n68ol06.13941",
+              "id": "ty4kki4nshj.15097",
               "type": "cell",
               "children": [
                 {
-                  "id": "tmd9n68ol06.13942",
+                  "id": "ty4kki4nshj.15098",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "tmd9n68ol06.13943",
+                      "id": "ty4kki4nshj.15099",
                       "text": "A "
                     },
                     {
-                      "id": "tmd9n68ol06.13945",
+                      "id": "ty4kki4nshj.15101",
                       "text": "cause",
                       "marks": {
                         "italic": true
                       }
                     },
                     {
-                      "id": "tmd9n68ol06.13950",
+                      "id": "ty4kki4nshj.15106",
                       "text": " alert watches internal health (CPU, disk, queue length); a "
                     },
                     {
-                      "id": "tmd9n68ol06.14010",
+                      "id": "ty4kki4nshj.15166",
                       "text": "symptom",
                       "marks": {
                         "italic": true
                       }
                     },
                     {
-                      "id": "tmd9n68ol06.14017",
+                      "id": "ty4kki4nshj.15173",
                       "text": " alert watches what customers actually experience (searching, booking, receiving confirmations)"
                     }
                   ]
@@ -391,19 +391,19 @@
           ]
         },
         {
-          "id": "tmd9n68ol06.14112",
+          "id": "ty4kki4nshj.15268",
           "type": "tableRow",
           "children": [
             {
-              "id": "tmd9n68ol06.14113",
+              "id": "ty4kki4nshj.15269",
               "type": "cell",
               "children": [
                 {
-                  "id": "tmd9n68ol06.14114",
+                  "id": "ty4kki4nshj.15270",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "tmd9n68ol06.14115",
+                      "id": "ty4kki4nshj.15271",
                       "text": "Monday handover",
                       "marks": {
                         "bold": true
@@ -414,15 +414,15 @@
               ]
             },
             {
-              "id": "tmd9n68ol06.14130",
+              "id": "ty4kki4nshj.15286",
               "type": "cell",
               "children": [
                 {
-                  "id": "tmd9n68ol06.14131",
+                  "id": "ty4kki4nshj.15287",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "tmd9n68ol06.14132",
+                      "id": "ty4kki4nshj.15288",
                       "text": "A 15-minute weekly review where the outgoing on-call engineer reviews every page and holds final veto power over alerts that should not have woken them"
                     }
                   ]
@@ -432,19 +432,19 @@
           ]
         },
         {
-          "id": "tmd9n68ol06.14283",
+          "id": "ty4kki4nshj.15439",
           "type": "tableRow",
           "children": [
             {
-              "id": "tmd9n68ol06.14284",
+              "id": "ty4kki4nshj.15440",
               "type": "cell",
               "children": [
                 {
-                  "id": "tmd9n68ol06.14285",
+                  "id": "ty4kki4nshj.15441",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "tmd9n68ol06.14286",
+                      "id": "ty4kki4nshj.15442",
                       "text": "Demoting an alert",
                       "marks": {
                         "bold": true
@@ -455,15 +455,15 @@
               ]
             },
             {
-              "id": "tmd9n68ol06.14303",
+              "id": "ty4kki4nshj.15459",
               "type": "cell",
               "children": [
                 {
-                  "id": "tmd9n68ol06.14304",
+                  "id": "ty4kki4nshj.15460",
                   "type": "paragraph",
                   "inline": [
                     {
-                      "id": "tmd9n68ol06.14305",
+                      "id": "ty4kki4nshj.15461",
                       "text": "Downgrading a noisy wake-up page into a working-hours ticket or morning report rather than deleting visibility altogether"
                     }
                   ]

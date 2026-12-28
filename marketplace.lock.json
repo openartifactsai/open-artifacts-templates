@@ -679,7 +679,7 @@
       "slug": "podcast-digest",
       "uid": "ecf4de6f-d372-43b0-95f8-0b57cb1f3f0f",
       "name": "Podcast digest & transcript",
-      "version": "2.8.0",
+      "version": "2.9.0",
       "description": "Turn a podcast, interview, lecture or panel (YouTube/episode URL, .srt/.vtt subtitle or transcript) into a multi-tab doc in your preferred language. Choose a Highlights Digest, a chaptered Structured Transcript with inferred speaker names, or both in separate Docs tabs (plus People & terms). Opens with an embedded YouTube player (no video clipping), an episode metadata card with clickable chapter jumps, and curated visuals: video screenshots, interactive charts, editable SVG diagrams, and optio…",
       "base": [
         "docs"
@@ -802,7 +802,7 @@
         {
           "id": "both",
           "name": "Highlights digest + structured transcript (multi-tab)",
-          "prompt": "Create a multi-tab podcast doc from the recording at the end, in {{language}}{{#visuals}} (visuals: {{visuals}}){{/visuals}}{{#depth}} (digest depth: {{depth}}){{/depth}}: Tab 1 is a Highlights Digest leading with what matters most; Tab 2 is a full chaptered, speaker-attributed Structured Transcript (with YouTube video embed, an opening card with the show, title, speakers, date and link, {{#transcript_intro}}a 3–5 paragraph opening overview leading into the full transcript, {{/transcript_intro}}clickable chapter jumps, and curated visuals); add a People & terms tab when deep or when helpful.\n\n<source>\n{{source}}\n</source>"
+          "prompt": "Create a multi-tab podcast doc from the recording at the end, in {{language}}{{#visuals}} (visuals: {{visuals}}){{/visuals}}{{#depth}} (digest depth: {{depth}}){{/depth}}: Tab 1 is a Highlights Digest leading with what matters most; Tab 2 is a full chaptered, speaker-attributed Structured Transcript (with YouTube video embed, an opening card with the show, title, speakers, date and link, {{#transcript_intro}}a 3–5 paragraph opening overview leading into the full transcript, {{/transcript_intro}}clickable chapter jumps, and curated visuals); add a People & terms tab when deep or when helpful. Write the transcript first and the highlights from it, whatever the length of the episode.\n\n<source>\n{{source}}\n</source>"
         },
         {
           "id": "transcript",
@@ -896,13 +896,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 24389,
-          "sha256": "4008e18814bdad2a36e3f62cd4fcb61e8f8497627b5ae864b6f9971187cb26d9"
+          "size": 18119,
+          "sha256": "e7f26d2f3dfd49bd11618a315313b49daf93d4506baec0fa3fb4367c364a2939"
         },
         {
           "path": "artifact-type.json",
-          "size": 10551,
-          "sha256": "5e563da48bb6f1f8c63b62d22154cf327fe6b6780ac054bd4e3919711f2c505c"
+          "size": 10642,
+          "sha256": "a6ec489f8150815a962cc79b8f242f36227411b4babbbfefaf3e504018b923a6"
         },
         {
           "path": "icon.svg",
@@ -926,8 +926,8 @@
         },
         {
           "path": "preview/4.webp",
-          "size": 119448,
-          "sha256": "0e432a94205f21cddeb89e679962b8b0b458b4c2b6e54cffef2f3a33ebb6ac32"
+          "size": 114258,
+          "sha256": "6c36b0ae88f0a0356bd267b67f3453e56c6e13ce308121b6817e206e33c67fec"
         },
         {
           "path": "preview/5.webp",
@@ -941,36 +941,41 @@
         },
         {
           "path": "reference/diagram-forms.md",
-          "size": 23205,
-          "sha256": "a61fa086ff3f237d2fa199eba83c4513dbc63bec34b0665ecb527f31a10cddb7"
+          "size": 24789,
+          "sha256": "8a99ec2f4f183b2e9265050cf78a3b38f7d3847e47f39a92d235bd7ab1399ec9"
         },
         {
           "path": "reference/doc-shape.md",
-          "size": 13947,
-          "sha256": "c11d88052be80ef7d68c8aebea450ea8e02a1c1b0594b79106342c4408d71b3d"
+          "size": 11201,
+          "sha256": "8959957925dff49bebd35a467a62f8f254774bf11a8066bdbec35873c26d449c"
         },
         {
           "path": "reference/highlights.md",
-          "size": 9111,
-          "sha256": "16c26d33e5b9e15a97dc7cf4d486f9c1da07d7e35923eb9207a1391621b9e840"
+          "size": 8427,
+          "sha256": "9dc9428e7460b18056f8a2c0e03e3abf54d2a306e2121211c910d57fe14282cc"
+        },
+        {
+          "path": "reference/review.md",
+          "size": 5531,
+          "sha256": "c98d696d4ccf9519f34e78210f119ab54ecc81c2bdb53cad07bc1ea50e2e1bb3"
         },
         {
           "path": "reference/speakers-and-sources.md",
-          "size": 26441,
-          "sha256": "992a44da0523b58b9f94a2e935d1252cecd9b7a9075e1d4163068c20d1decbd8"
+          "size": 27341,
+          "sha256": "feb106f6d8bfafcd33adc3adfaf430b258a95c2061f036ff49ef037526ba3cda"
         },
         {
           "path": "reference/transcript-editing.md",
-          "size": 10210,
-          "sha256": "c159a37b58372d44ad932c1eeb679e594620f6f485ce9c9a341bddc4fdcd22bf"
+          "size": 9422,
+          "sha256": "e8155b8bee154b1114536fcbb182ca4c8c7b553ea2968b0dc4123c002c6d16ab"
         },
         {
           "path": "reference/visuals-and-media.md",
-          "size": 16332,
-          "sha256": "d84afb621672cc4d8d89702e446ad98138b34b44b0503f78e566f8ab1399b33f"
+          "size": 18233,
+          "sha256": "fe0a4bdf971cc692419667b236af2b8a784975866d4ac5d0ce82af519c60ae98"
         }
       ],
-      "digest": "c86df4a98e43eae8248d2809b27907acae7482874d894dfe09b2195a12cf5f75"
+      "digest": "b3e29a38d4ab6026750b09159225210756a716b5744413ac036f695640974bef"
     },
     {
       "ref": {

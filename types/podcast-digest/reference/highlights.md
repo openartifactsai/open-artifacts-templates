@@ -1,6 +1,17 @@
 # Highlights digest craft
 
-Use this guide when writing the **Highlights Digest** tab (in `digest` mode or as Tab 1 of `both` mode).
+Step 5 of the workflow, for the **Highlights** tab. Readers meet it first; you write it **after** the transcript.
+
+## Write it from the finished transcript
+
+- Read the Transcript tab from start to end before choosing. What matters most is often in a late answer or an objection
+  that the plan of step 2 did not notice.
+- Write each section from the passages it rests on, with their times, and take over their names, numbers and key terms.
+  When a passage turns out wrong or thin while you write, correct the transcript first, then go on.
+- Leave the tab's opening for last (step 6): it shortens the finished sections. A summary written first promises things
+  the sections then have to be bent to.
+- In `digest` mode there is no transcript: the per-chapter notes in `notes.md` take its place. Check every quotation and
+  number against `source.txt`.
 
 ## The reader
 
@@ -9,9 +20,7 @@ outside: they read the news and use mainstream products, but have not studied th
 over-explain what they already know, and do not let unexplained insider terms stop them.
 
 If the person names a specific audience (`"for our engineers"`, `"给投资人看"`), adapt which takeaways come first,
-which terms need explaining and how deeply mechanics are unpacked. If the person has active personal writing-style rules
-or style skills (punctuation, sentence rhythm, tone), let those guide prose style while keeping this template's
-attribution, structure and verification intact.
+which terms need explaining and how deeply mechanics are unpacked.
 
 ## Picking the highlights
 
@@ -26,7 +35,7 @@ Ask: if the reader could remember only **two to four things** from this episode,
 - **Two or three is normal; four is the most.** If every chapter feels equally important, zoom out and identify the
   real spine of the conversation.
 
-## The opening
+## The opening (written last)
 
 Two or three tight paragraphs directly beneath the opening metadata card (no heading), about 150–200 English words
 (~300–450 Chinese characters; `brief`: ~100 words / ~200 Chinese characters):
@@ -69,10 +78,11 @@ One `##` section per highlight, most valuable first:
   say so in one neutral sentence (`"He did not specify how they measure..."`). Never fill in gaps from guesswork.
 - **Plain language for jargon:** Drop unneeded insider terms; paraphrase minor ones; explain essential terms once,
   when they first appear, in words a reader can picture. (In `deep` / multi-tab docs, collect them in `People & terms`.)
-- **Draw the points that have a shape:** Most highlight sections carry one or two drawings, right after the paragraph
-  they show, each in a **different form** (`reference/diagram-forms.md`: tracks, counted grids, arcs, tables and rooms,
-  rivers, the speaker's own object) with only a few words in it, plus at most 1 establishing still. Native Docs charts
-  take real series. A passage without a shape stays prose: never decorate a heading mechanically.
+- **Draw the points that have a shape:** most sections carry one or two drawings, right after the paragraph they show,
+  each in a form of its own (`reference/diagram-forms.md`) with only a few words in it. A real series gets a native Docs
+  chart. When the speaker's own slide says it best, use the slide. A passage without a shape stays prose: never
+  decorate a heading. Each drawing also goes beside its passage in the Transcript tab (`reference/visuals-and-media.md`,
+  One drawing, two places).
 
 ## The ending
 
@@ -80,7 +90,8 @@ Stop cleanly when the last highlight lands — no `"In summary"`, no moralizing 
 
 - Add **`## Also in the episode`** (`## 节目里还聊到`, 3–4 tight sentences) only if genuinely useful points did not
   warrant a full highlight section.
-- End with `---`, the italicized source line, and timed footnotes `[^1]` for direct quotations.
+- End with `---`, the italicized source line, and timed footnotes `[^1]` for direct quotations. Write a quotation's
+  `[^1]` mark and its `[^1]: …` line **in the same `update`**: apart, they do not pair.
 
 ## Length tiers (`depth`)
 
@@ -101,18 +112,4 @@ one line at handover).
 - Bullet-list walls in body prose or generic headings (`Part 1`, `Key takeaways`).
 - Inventing numbers, titles, or facts absent from the transcript and verified background.
 
-## Final checklist (before handover)
-
-- Does the opening alone deliver the 2–4 things worth keeping and why they matter?
-- Do the `##` headings + restrained `**bold**` emphasis lines alone let a skimming reader grasp the core conclusions in 15 seconds?
-- Are 3+ parallel measures/items formatted as crisp bold-lead lists rather than dense "First... Second... Third..." paragraph walls?
-- Is the prose genuinely idiomatic in the target `language` (free of stiff analyst-report jargon, coined compounds, and literal translationese)?
-- Is every claim accurately attributed to the right speaker, with zero ungrounded opinions?
-- Is the **entire** tab (title, metadata, prose, charts, SVG labels, captions, source line, footnotes) in the user's
-  preferred `language`?
-- Are all quotations short, exact, attributed and timed (inline blockquote or footnote), is the source line present, and does Docs `check`
-  pass with zero errors and zero empty/orphaned footnote warnings?
-- Have all uploaded screenshots, generated images, AND individual rendered widgets (`engine: "widget"` screenshot) been visually inspected, in the widget screenshot and on the open page?
-- Does every drawing pass the test in `reference/diagram-forms.md` (it still makes its point with the text deleted), stay
-  within the text budget and use a form no other figure in the tab uses?
-- Does every number, count and degree of certainty in a figure match the transcript, and the paragraph beside it?
+The checks before handover are in `reference/review.md`, one question per pass.

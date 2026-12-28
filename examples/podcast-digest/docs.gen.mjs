@@ -2,7 +2,7 @@
 // The podcast-digest template's example: a 3-tab doc (Highlights + Structured Transcript + People & terms) built from
 // ./transcript.md (a fictional episode), made with the docs type's own command line the way an agent following the
 // template writes it. The episode's video is ./media/trailer.mp4 and the key frames are taken from it
-// (media/render-media.mjs draws and encodes both; all made up for this example). The drawings of the Highlights tab are
+// (media/render-media.mjs draws and encodes both; all made up for this example). The drawings are
 // in ./figures.mjs. OPEN_ARTIFACTS_REPO is a checkout of
 // openartifactsai/open-artifacts built with `npm run build -- --only cli` (default: ./platform, as CI checks it out).
 // It rewrites ./docs.
@@ -97,6 +97,12 @@ ${video}
 > **Chapters:** 00:00 The 412-page audit · 02:01 The three-test paging rule · 03:15 Symptom alerts & error budgets · 05:05 The Monday handover · 06:05 Trade-offs, AI triage & where small teams start\\
 > **Reading note:** Full chaptered speaker transcript cleaned for readability. For value-ordered takeaways, see <?oa block digestTab?>; for bios and terms, see <?oa block glossaryTab?>.
 
+A year ago, on-call at Priya Raman’s company was something people were scared of. She runs site reliability for about 120 engineers at a freight-booking software company, and her team was being paged around 30 times a week. Two engineers told her it was why they were thinking of leaving. Dana Brooks asks how the team got from there to about eight.
+
+It began with a count: of 412 pages in three months, only 83 had needed anyone to act. From that came a rule with three tests, **urgent, actionable and something a customer would notice**, and a weekly 15-minute handover in which **the person who was woken up decides whether the alert stays**. The alerts themselves moved from what machines report to what customers can do, with an allowance for failure that the team agreed with its product managers over six weeks of meetings. It was not free: one demoted alert let an outage through, and a customer reported it first.
+
+The five chapters below follow the conversation in order, from the audit to Raman’s advice for a team of five, with her numbers and Brooks’s follow-up questions kept.
+
 \`\`\`toc
 \`\`\`
 
@@ -104,7 +110,7 @@ ${video}
 
 *Episode timestamps: 00:00 – 02:01*
 
-${frame('frame-studio', 'Illustration: host and guest at their microphones in the studio', 'Figure 7. Key frame (0:06): host Dana Brooks and guest Priya Raman (illustration; the episode is fictional).')}
+${frame('frame-studio', 'Illustration: host and guest at their microphones in the studio', 'Figure 1. Key frame (0:06): host Dana Brooks and guest Priya Raman (illustration; the episode is fictional).')}
 
 **Dana Brooks (Host):** Welcome to *The On-Call Hour*. I’m Dana Brooks. My guest today is Priya Raman, who runs the site reliability team at a freight-booking software company of about 120 engineers. A year ago her team was getting paged around thirty times a week; now it’s about eight. Priya, welcome.
 
@@ -122,7 +128,7 @@ ${frame('frame-studio', 'Illustration: host and guest at their microphones in th
 
 **Priya Raman:** About one in five: 83 of the 412. The rest were things like a disk at 85 percent that would have been fine for another week, a CPU spike during the nightly batch job, or a health check that flapped. Nobody had to do anything. They were information, and we were delivering information at 3 a.m. by waking people up.
 
-${frame('frame-audit', '412 pages labelled by hand; 83 needed a human', 'Figure 8. Key frame (0:10): the 412-page audit, one dot per page.')}
+${frame('frame-audit', '412 pages labelled by hand; 83 needed a human', 'Figure 2. Key frame (0:10): the 412-page audit, one dot per page.')}
 
 ## 2. Demoting noisy alerts with the three-test rule
 
@@ -132,42 +138,49 @@ ${frame('frame-audit', '412 pages labelled by hand; 83 needed a human', 'Figure 
 
 **Priya Raman:** That was the main argument against. So we made a rule with three parts: a page has to be **urgent** (it can’t wait until morning), **actionable** (there is something a human can do), and **customer-visible** (about something a customer would notice). If an alert fails any of the three, it doesn’t page—it becomes a ticket someone looks at during working hours. The disk alert didn’t disappear; it opens a ticket at 85 percent and pages at 97.
 
-${frame('frame-tests', 'A page must pass all three tests: urgent, actionable, customer-visible', 'Figure 9. Key frame (0:14): the three tests every page now has to pass.')}
+${frame('frame-tests', 'A page must pass all three tests: urgent, actionable, customer-visible', 'Figure 3. Key frame (0:14): the three tests every page now has to pass.')}
 
 **Dana Brooks:** So you didn’t delete them, you demoted them.
 
 **Priya Raman:** Most of them, yes. Some we did delete because nobody could explain what they were for—one was watching a server we’d turned off two years earlier.
 
+**Dana Brooks:** Of course it was.
+
 ## 3. Moving from internal causes to customer symptoms and error budgets
 
 *Episode timestamps: 03:15 – 05:05*
 
-**Dana Brooks:** You also changed what you alert on—moving toward symptoms.
+**Dana Brooks:** You also changed what you alert on, I think. You mentioned symptoms.
 
-**Priya Raman:** That was the second big change. Most of our old alerts watched internal causes: CPU, memory, queue length, a lagging database replica. A cause can look bad without any customer noticing, and customers can be hurting without any cause alert firing.
+**Priya Raman:** Yes, that was the second big change. Most of our old alerts were about causes: CPU, memory, queue length, one database replica lagging. The problem is that a cause can be bad without any customer noticing, and customers can be hurting without any of your cause alerts firing.
 
-| Dimension | Old approach (cause-based) | New approach (symptom-based) |
-| --- | --- | --- |
-| **What triggers a page** | CPU spikes, disk at 85%, queue length, replica lag | External checks every minute on search, booking, confirmation |
-| **Alert ownership** | Whoever originally wrote the alert | The outgoing on-call engineer who was actually woken up |
-| **Noise handling** | Delivered at 3 a.m. as wake-up pages | Demoted to working-hours tickets or morning budget reports |
-| **Weekly load** | ~30 pages/week (~6 at night) | ~8 pages/week (~1 at night; 5–6 in typical weeks) |
+So **we moved the pages to symptoms**. The main ones now are: can customers search for a shipment, can they book one, and are the booking confirmations going out? We check each of those from the outside, every minute.
 
-So we moved pages to symptoms. The main ones now are: can customers search for a shipment, can they book one, and are booking confirmations going out? We check each from the outside every minute, with a target—for booking, 99.5 percent of attempts succeeding over a rolling 30 days. That leaves a small allowance for failures called an **error budget**. We page only when we’re burning through that allowance fast enough to exhaust it within a few hours; a short 2 a.m. blip shows up in the morning report instead.
+<?oa block outsideFigure?>
 
-**Dana Brooks:** That sounds like it needs a lot of new tooling.
+**Dana Brooks:** And how do you decide when a symptom is bad enough to page?
 
-**Priya Raman:** Less than you’d think. Our monitoring system already supported it; we just hadn’t used it. The slow part—about six weeks of meetings for the three main flows—was agreeing the targets with product managers. They wanted 100 percent, and we had to explain that 100 percent means paging on every single failed request.
+**Priya Raman:** We set a target for each one. For booking, it’s that 99.5 percent of attempts succeed over a rolling 30 days. That leaves a small allowance for failure; people call it an **error budget**. We page when we’re using up that allowance fast enough that it would be gone in a few hours. A short blip at 2 a.m. that costs a tiny bit of the allowance doesn’t wake anyone; it shows up in the morning report.
+
+<?oa block budgetFigure?>
+
+**Dana Brooks:** That sounds like it needs a lot of tooling.
+
+**Priya Raman:** Less than you’d think. Our monitoring system already supported it; we just hadn’t used it. The hard part wasn’t the tooling, it was agreeing on the targets with the product managers. They wanted 100 percent, and we had to explain that 100 percent means we’d page on every single failed request.
+
+**Dana Brooks:** How long did that take?
+
+**Priya Raman:** About six weeks of meetings for the three main flows.
 
 ## 4. The 15-minute Monday handover
 
 *Episode timestamps: 05:05 – 06:05*
 
-${frame('frame-handover', 'The Monday handover: 15 minutes, and the person who was woken up decides', 'Figure 10. Key frame (0:18): the 15-minute Monday handover.')}
+${frame('frame-handover', 'The Monday handover: 15 minutes, and the person who was woken up decides', 'Figure 6. Key frame (0:18): the 15-minute Monday handover.')}
 
 **Dana Brooks:** The third change you mentioned before recording was the handover.
 
-**Priya Raman:** This is the one I’d recommend to anyone, even if you do nothing else. Every Monday, the person coming off on-call and the person going on spend fifteen minutes together. The outgoing engineer reads every page from their week out loud, and for each one they decide: keep it, fix what caused it, or change the alert. Crucially, **the person who got woken up has the final say**. If they say an alert shouldn’t have woken them, it does not page next week.
+**Priya Raman:** This is the one I’d recommend to anyone, even if you do nothing else. Every Monday, the person coming off on-call and the person going on spend fifteen minutes together. The outgoing person reads every page from their week out loud, and for each one they decide: keep it, fix the thing that caused it, or change the alert. And **the person who got woken up has the final say**. If they say, this alert shouldn’t have woken me, it doesn’t page next week.
 
 **Dana Brooks:** The person who suffered gets to decide.
 
@@ -179,21 +192,25 @@ ${frame('frame-handover', 'The Monday handover: 15 minutes, and the person who w
 
 **Dana Brooks:** Did anything go wrong? Did you miss an incident because an alert was gone?
 
-**Priya Raman:** Once. We demoted an alert on a payment provider’s webhook, and a few weeks later the provider had a Saturday outage we learned about from a customer. That was bad. We added a symptom alert for “payments confirmed in the last 30 minutes,” which would have caught it—so I won’t pretend the transition was free.
+**Priya Raman:** Once. We demoted an alert on a payment provider’s webhook, and a few weeks later the provider had an outage on a Saturday and we found out from a customer. That was bad. We added a symptom alert for “payments confirmed in the last 30 minutes,” and that would have caught it. But I won’t pretend it was free.
 
-**Dana Brooks:** Where are the numbers now, and did on-call pay help?
+**Dana Brooks:** Where are the numbers now?
 
-${frame('frame-result', 'Pages per week: 30 before, 8 now', 'Figure 11. Key frame (0:22): two quarters later, from 30 pages a week to 8.')}
+**Priya Raman:** Two quarters later: from around 30 pages a week to around 8. Night-time pages, between 10 p.m. and 7 a.m., went from about six a week to about one. And the two people who were thinking about leaving are still on the team.
 
-**Priya Raman:** Two quarters later: from around 30 pages a week down to around 8, and night-time pages (10 p.m. to 7 a.m.) dropped from about 6 a week to about 1. Both people who were thinking of leaving are still on the team. We already paid a flat weekly stipend plus comp time after night pages, and that hadn’t fixed anything on its own—and we’re all in one time zone, so follow-the-sun handoffs weren’t an option.
+${frame('frame-result', 'Pages per week: 30 before, 8 now', 'Figure 7. Key frame (0:22): two quarters later, from 30 pages a week to 8.')}
 
-**Dana Brooks:** Everyone asks about AI—are you using a model to triage alerts?
+**Dana Brooks:** Do you pay people for being on call?
 
-**Priya Raman:** We tried two things. We use a model to draft the first incident summary afterwards from the chat channel and timeline, saving roughly half an hour per incident. We also tried letting it decide whether an alert should page someone, and stopped: when it got a call wrong, nobody could explain why, and the whole point of the handover is that a person owns the decision.
+**Priya Raman:** Yes, a flat amount per week, plus time off after a night page. But that was in place before all this, and it didn’t fix anything on its own. And we’re all in one time zone, so handing the nights to an office somewhere else was never an option for us.
 
-**Dana Brooks:** Last question: a five-engineer startup with no SRE team—where do they start?
+**Dana Brooks:** Let me ask about AI, because everyone asks. Are you using a model to triage alerts?
 
-**Priya Raman:** Export your pages, label them with the three questions, and start the Monday handover. You don’t need any new tool for that. Symptom alerts and targets can come later.
+**Priya Raman:** We tried two things. We use a model to write the first draft of the incident summary after the fact, from the chat channel and the timeline. That works well; it saves maybe half an hour per incident. We also tried letting it decide whether an alert should page someone, and we stopped. When it got it wrong, nobody could explain why, and the whole point of the handover is that someone can explain why.
+
+**Dana Brooks:** Last question. A small team listening, five engineers, no SRE team. Where do they start?
+
+**Priya Raman:** Export your pages, label them with the three questions, and start the Monday handover. You don’t need any new tool for that. The symptom alerts and the targets can come later.
 
 **Dana Brooks:** Priya Raman, thank you.
 
@@ -201,7 +218,7 @@ ${frame('frame-result', 'Pages per week: 30 before, 8 now', 'Figure 11. Key fram
 
 ---
 
-*Source: The On-Call Hour, episode 42 (fictional example for the Open Artifacts gallery), host Dana Brooks, guest Priya Raman.*`;
+*Source: The On-Call Hour, episode 42 (fictional example for the Open Artifacts gallery), host Dana Brooks, guest Priya Raman. Edited for reading: fillers and repeats are gone, the rest of the conversation is here.*`;
 
 const glossaryMd = `# People & terms
 
@@ -291,6 +308,13 @@ ${ticks.join('\n')}
 </svg>`;
 })();
 
+// Two of them stand in the Transcript too, beside the words they come from: one drawing, two places, each with the
+// caption and number of its tab.
+const IN_TRANSCRIPT = {
+  outsideFigure: 'Figure 4. What the alerts watched before, and what is checked now (03:15–03:52). The gauge readings are indicative.',
+  budgetFigure: 'Figure 5. The allowance Raman describes at 03:56. The bar at the top is to scale; the curve only shows the idea.',
+};
+
 // The Highlights tab's drawings: block and widget name, the function that draws it, what it shows, its caption.
 const DRAWINGS = [
   ['pagesFigure', pages, 'All 412 pages as a counted grid', 'Figure 1. Three months of pages, one square each. Needed means someone had to act within the hour to protect a customer (01:05–02:01).'],
@@ -348,6 +372,9 @@ const birth = {
           tdate: { type: 'date', value: '2026-12-15' },
           digestTab: { type: 'mention', ref: 'file/$lid:f' },
           glossaryTab: { type: 'mention', ref: 'file/$lid:glossary' },
+          ...Object.fromEntries(
+            Object.entries(IN_TRANSCRIPT).map(([key, caption]) => [key, { type: 'embed', ref: `node/$lid:${key}`, caption }]),
+          ),
         },
       },
     },
@@ -373,7 +400,7 @@ const birth = {
           chapterMap: {
             type: 'embed',
             ref: 'node/$lid:wMap',
-            caption: 'Figure 12. Where each of the five chapters starts and how long it runs.',
+            caption: 'Figure 1. Where each of the five chapters starts and how long it runs.',
           },
         },
       },

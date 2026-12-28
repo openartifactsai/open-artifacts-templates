@@ -9,7 +9,7 @@ are what a normal episode supports; one with few passages that have a shape gets
 | `visuals` option | What to include |
 | --- | --- |
 | **`Minimal (video embed & tables only)`** | Embedded YouTube player at top (when YouTube URL) + Markdown comparison tables where helpful. No frame capture, no widget charts, no AI images. |
-| **`Screenshots + diagrams & charts`** *(auto / default)* | Embedded YouTube player + **video screenshots** (**1–3** establishing/inflection stills for slide-free studio interviews; **all substantive content slides with no arbitrary cap** for slide-heavy lectures, keynotes & screen demos) + **drawn visuals** (editable SVG drawings and native Docs charts): **4–6 in the Highlights tab at `standard` depth** (`brief` 2–3, `deep` 5–8) and **1–3 in the Transcript tab** (2–4 when it is the only tab) + Markdown tables where helpful. |
+| **`Screenshots + diagrams & charts`** *(auto)* | The video + **screenshots** (**1–3** stills for a talk without slides; **every substantive slide, with no cap** for lectures, keynotes and demos) + **drawings and charts**: **4–6 in the Highlights at `standard` depth** (`brief` 2–3, `deep` 5–8), the same ones again beside their passages in the Transcript, and **0–2 more** that only the Transcript needs (2–4 when it is the only tab) + tables where helpful. |
 | **`Screenshots + charts + AI illustrations`** | Everything in default + **1–2 AI-generated editorial infographics or conceptual illustrations** (when an image-generation tool is available in the session). |
 
 > **Graceful degradation (SRT / text-only input):** When the user supplies only a transcript or `.srt` file with no
@@ -30,6 +30,9 @@ links with `&t=<seconds>s` (`[09:40 Why taste still matters](https://www.youtube
 
 ## 2. Capturing curated video screenshots (zero full-video download)
 
+The inventory is made in step 2 of the workflow; the frames of a chapter are captured and looked at **before that
+chapter is written**. No frame comes from the minutes `notes.md` marks as a sponsor's.
+
 > **Permission note for installed templates:** As with transcript fetching, if this template is installed and your
 > session restricts running shell commands from template instructions, tell the user what frame-capture command you
 > want to run before executing it.
@@ -39,7 +42,7 @@ links with `&t=<seconds>s` (`[09:40 Why taste still matters](https://www.youtube
 Before picking timestamps, **scan the entire video fast** to detect every **PPT slide, keynote deck, embedded graphic,
 live UI/code demo, or whiteboard**:
 
-- **Storyboard (`sb1`) global scan (recommended for YouTube URLs):** `meta.json` from `yt-dlp --skip-download --dump-json`
+- **Storyboard (`sb1`) global scan (recommended for YouTube URLs):** `meta.json` (saved in step 1)
   lists storyboard sprite sheets (`formats` entry `sb1`, covering the whole video at ~10-second intervals in ~1–2 MB).
   Download the storyboard sheets (~2 seconds total) and inspect them visually to see every visual cut across a 1–3 hour
   episode — including brief embedded charts or diagrams that blind 3-frame sampling would miss — and locate the exact
@@ -119,12 +122,79 @@ Prioritize by information value:
     </figure>
     ```
     This creates a native Docs `figure` block directly (giving uploaded screenshots and infographics the same refined, muted caption typography as native Docs charts and keeping image + caption locked together across exports). To pair an image and caption already in the tab (or on older Docs runtimes), use the `wrap` op with `{"type": "figure"}`.
-- **Tab 1 vs Tab 2 visual division (`both` mode):** Avoid redundant duplication of drawn diagrams across tabs, while keeping Tab 2 complete for slide decks:
-  - **Tab 1 (`Highlights`):** Favor target-language **SVG drawings** in varied forms (`reference/diagram-forms.md`) and **native Docs charts** for real series, plus at most 1 establishing still or an irreproducible UI/empirical chart from the video.
-  - **Tab 2 (`Transcript`):** For slide-heavy talks, carry the **complete set of full-reveal original slides / screen demos** right beside the paragraphs where each slide is discussed — **do not omit a substantive slide from Tab 2** merely because Tab 1 has an SVG drawing of a related takeaway or featured 1 UI still. For slide-free studio interviews, weave 1–3 well-framed stills evenly across chapters.
 - **Visual pacing rule:** Never cluster all screenshots inside Chapter 1 and leave Chapters 2–4 as a text desert. For **slide-free studio talks**, keep screenshots restrained (at most 1 visual per sub-section; aim for 1 visual anchor every 1–2 major chapters). For **slide-heavy lectures**, follow the deck's real rhythm: place every substantive slide right beside the spoken passage that explains it, even if a dense sub-section walks through 2–3 distinct slides.
 
-## 3. Content-driven native Docs charts, editable SVG diagrams & tables
+## 3. One drawing, two places
+
+A point is drawn **once** and shown wherever it is made: in the highlight that states it, and in the transcript beside the
+words it comes from. A reader of either tab gets the picture, and correcting it corrects both.
+
+One `batch` makes the widget and both embeds (ids from your last read of each tab):
+
+```json
+{
+  "batch": [
+    {
+      "$lid": "v",
+      "verb": "create",
+      "object": "node",
+      "engine": "widget",
+      "payload": {
+        "parent": { "object": "file", "id": "<highlights tab id>" },
+        "title": "<what it shows>",
+        "visual": { "svg": "<svg viewBox='0 0 760 360' aria-label='…'>…</svg>" }
+      }
+    },
+    {
+      "verb": "update",
+      "ref": { "object": "node", "id": "<highlights tab id>" },
+      "payload": {
+        "kind": "ops",
+        "ops": [
+          {
+            "op": "insert",
+            "target": { "kind": "blocks", "ids": ["<the paragraph it shows>"] },
+            "side": "after",
+            "source": {
+              "markdown": "<?oa block g?>",
+              "blocks": { "g": { "type": "embed", "ref": "node/$lid:v", "caption": "图 2：<这张图在要点里说明什么>" } }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "verb": "update",
+      "ref": { "object": "node", "id": "<transcript tab id>" },
+      "payload": {
+        "kind": "ops",
+        "ops": [
+          {
+            "op": "insert",
+            "target": { "kind": "blocks", "ids": ["<the passage it comes from>"] },
+            "side": "after",
+            "source": {
+              "markdown": "<?oa block g?>",
+              "blocks": { "g": { "type": "embed", "ref": "node/$lid:v", "caption": "图 7：<这段对话讲到哪里>（12:40–14:10）" } }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
+```
+
+- **Two captions, two numbers.** Figures are numbered per tab, in reading order. The caption in the Highlights says what
+  the point is worth; the one in the transcript says where in the talk it is.
+- A native chart is placed twice the same way. An uploaded picture is simply written in both (`![alt](blob/<id>)`).
+- **Redraw it in place** (`draft` on the same widget) and both tabs change; then read both captions again.
+- **The speaker's own slide comes first.** When a slide shows the same thing as well, the transcript keeps the slide, and
+  the Highlights use the slide or a drawing with fewer words. Never both, side by side.
+- Repeating **one** drawing in two tabs is right. Two **different** drawings with the same geometry are not.
+- A Highlights tab that is deleted later leaves the drawing in the transcript.
+
+## 4. Native Docs charts, editable SVG diagrams & tables
 
 **Read `reference/diagram-forms.md` first.** It says which form suits which passage, how little text a drawing may carry,
 and gives tested geometry for seven forms. Then read the `docs` type's `reference/charts.md`,
@@ -145,7 +215,7 @@ the user's target `language`.
   which way it goes. No sentences, bullets or numbered points in boxes: they belong in the prose or a table.
 - **Few words in total.** Title, labels and note together stay within about 130 CJK characters or 60 words, and a label
   within 2–8 CJK characters or 1–3 words (the full budget is in `reference/diagram-forms.md`).
-- **A different form every time.** No two visuals in a tab share a geometry. Never two box-and-column diagrams in one doc.
+- **A different form every time.** No two drawings of the doc share a geometry. Never two box-and-column diagrams.
 - **True to the source.** Counts, shares and the speaker's certainty come from the transcript; anything indicative is
   labelled so in the caption.
 - **Strict Docs widget chart label budgets (prevent validation errors & ellipsis!):**
@@ -156,7 +226,7 @@ the user's target `language`.
     context in `caption` (or `note`, not both repeating the title!).
 - **Mandatory per-widget visual inspection (not just top-of-page snapshot!):** Check `outcome: "published"` on the batch response, AND whenever headless Chrome is available, call Docs `read` with `{"engine": "widget", "ref": {"object": "node", "id": "<widget_id>"}, "payload": {"kind": "screenshot"}}` for **each** widget to inspect the actual rendered image. Then look at the open page itself, whose fonts may differ. Redraw immediately if labels clip or touch a line, arrows collide, or a diagram looks text-heavy.
 
-## 4. AI-generated editorial infographics & concept illustrations
+## 5. AI-generated editorial infographics & concept illustrations
 
 Only use this when the user selects **`Screenshots + charts + AI illustrations`** (or explicitly asks for generated
 illustrations/infographics) AND your session has an image-generation tool:

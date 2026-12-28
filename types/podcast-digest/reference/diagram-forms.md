@@ -27,7 +27,8 @@ Go through the planned text paragraph by paragraph and ask what shape its point 
 | Items compared on several named criteria | **Markdown table** | The cells |
 | An opinion, a caveat, a story with none of the above | Nothing. Keep it as prose | |
 
-- **No form twice in one tab.** Two figures of the same geometry read as one figure repeated.
+- **No form twice in the doc.** Two figures of the same geometry read as one figure repeated. (One figure placed in both
+  tabs is one figure: `reference/visuals-and-media.md`, One drawing, two places.)
 - One to three numbers tied to a structure belong inside the drawing. A longer series goes to a native chart, and so do
   two or more before/after pairs with no structure around them.
 - The speaker's own image comes first when there is one. It is what listeners remember.
@@ -55,6 +56,13 @@ move them to the paragraph, never shrink the type. Labels follow the target lang
   reads on a dark theme), 24 units of edge, the title at `x='24' y='38'`.
 - **Type:** the reading column shows 760 units at about 0.88. Title 17, labels 14–16, nothing under 13. A key number
   may be 40–50.
+- **Room for the words.** A CJK character is as wide as the type is high (14 at size 14), a Latin letter a little over
+  half: six characters at 15 are 90 units. Give every label about 10% more than that, since the page's font may be wider.
+  The last line of text has its baseline **24 units or more** from the bottom edge (never under 20), and nothing starts
+  nearer than 16 to a side.
+- **A label stands beside its line, not on it.** Put it 8–12 units off, or 20–40 units away with a short thin leader when
+  the place is crowded. Text over a line, an arc or a gridline is the fault seen most, and CJK, with its even weight,
+  suffers from it most.
 - **Colour has a job, the same one in every figure of the doc.** One main hue in two or three tints for the approach
   the episode argues for (take it from the subject: a brand, a field), slate for the old way and for secondary text, and
   one accent for the single thing to look at in that figure: the break, the risk, or the one still moving. The same
@@ -79,7 +87,8 @@ Grids, rings and arcs are arithmetic. Write them with a few lines of code in a s
 send the SVG strings in one `batch` with their embeds. This helper is enough for every recipe below (Node, no
 packages). Where you cannot run code, write the same shapes by hand with fewer marks. Stay with the static shapes the
 `docs` type's `reference/diagram.md` lists, and compute positions instead of using `transform`, gradients or clipping. To
-look at drafts, put the strings straight into one HTML page.
+look at drafts, put the strings straight into one HTML page. The helper warns when a text comes too near an edge or runs into
+another text; it does not see lines, so look for those yourself.
 
 ```js
 const BG = '#faf9f6', INK = '#1f2a37', SLATE = '#5f6b7a', PALE = '#e6e9ed';
@@ -87,11 +96,17 @@ const MAIN = '#1d5fa8', MID = '#4a90d9', TINT = '#dbe9f8', ACCENT = '#c2410c', W
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/'/g, '&#39;');
 const n = (v) => +(+v).toFixed(1);
 function fig(h, label) {
-  const o = [`<rect x='0' y='0' width='760' height='${h}' rx='12' fill='${BG}'/>`];
+  const o = [`<rect x='0' y='0' width='760' height='${h}' rx='12' fill='${BG}'/>`], put = []; // put: the box of each text
   const f = {
     raw: (s) => o.push(s),
-    text: (x, y, s, id, { size = 14, fill = INK, at = 'start', bold = false } = {}) =>
-      o.push(`<text x='${n(x)}' y='${n(y)}' font-size='${size}' text-anchor='${at}'${bold ? " font-weight='bold'" : ''} fill='${fill}' data-text-id='${id}'>${esc(s)}</text>`),
+    text: (x, y, s, id, { size = 14, fill = INK, at = 'start', bold = false } = {}) => {
+      const w = [...String(s)].reduce((sum, c) => sum + (c > '\u2e7f' ? 1 : /[il.,:'|!() ]/.test(c) ? 0.32 : /[A-ZmwMW%]/.test(c) ? 0.74 : 0.56), 0) * size * 1.05;
+      const x1 = at === 'middle' ? x - w / 2 : at === 'end' ? x - w : x, box = [x1, y - size * 0.86, x1 + w, y + size * 0.2, s];
+      if (box[0] < 14 || box[2] > 746 || box[1] < 10 || y > h - 20) console.warn(`"${s}" is too near the edge`);
+      for (const b of put) if (box[0] < b[2] && b[0] < box[2] && box[1] < b[3] && b[1] < box[3]) console.warn(`"${s}" runs into "${b[4]}"`);
+      put.push(box);
+      o.push(`<text x='${n(x)}' y='${n(y)}' font-size='${size}' text-anchor='${at}'${bold ? " font-weight='bold'" : ''} fill='${fill}' data-text-id='${id}'>${esc(s)}</text>`);
+    },
     dot: (x, y, r, fill, stroke, w = 1.8) =>
       o.push(`<circle cx='${n(x)}' cy='${n(y)}' r='${r}' fill='${fill}'${stroke ? ` stroke='${stroke}' stroke-width='${w}'` : ''}/>`),
     line: (d, stroke, w = 2, { dash, fade } = {}) =>
@@ -133,7 +148,7 @@ the material.
 
 ```js
 function twoTracks() {
-  const f = fig(400, 'The old way loses track after stage two; the new way holds to the end');
+  const f = fig(406, 'The old way loses track after stage two; the new way holds to the end');
   f.text(24, 38, 'Title: what is lost, and what keeps it', 'title', { size: 17, bold: true });
   const X = [170, 300, 430, 560, 690], eye = (x, y) => { f.fill(`M${x - 10} ${y}Q${x} ${y - 10} ${x + 10} ${y}Q${x} ${y + 10} ${x - 10} ${y}Z`, '#ffffff', MAIN); f.dot(x, y, 3.2, MAIN); };
   X.forEach((x, i) => { f.text(x, 84, `Stage ${i + 1}`, `stage-${i}`, { at: 'middle', fill: SLATE }); f.line(`M${x} 96V356`, PALE, 1); });
@@ -311,13 +326,13 @@ function flywheel() {
 
 ## 7. Place, look, fix
 
-1. **Send:** create the widgets and insert their embeds, with captions, in one Docs `batch`. If you have the
+1. **Send:** create the widgets and insert their embeds, with captions, in one Docs `batch`, each drawing in both tabs. If you have the
    `open-artifacts` command, `open-artifacts artifact --file <call.json>` takes the same call from a file, so long SVG
    strings need not be retyped.
 2. **Look at each widget's `screenshot`, then at the open page.** The two may use different fonts: leave about 10%
    spare width around labels, and trust the page.
 3. **Fix what you see.** The usual faults: a label crosses a line, an arc or a gridline (move it, or put a canvas-coloured
-   `rect` behind it); two headings crowd each other; an empty band sits above the drawing (shift it up); an object is not
+   `rect` behind it, or stand it off with a leader); two headings crowd each other; an empty band sits above the drawing (shift it up); an object is not
    recognisable (add its outline); the small print is too small to read.
 4. **Changing a figure later:** redraw the same widget (`draft` with its current `basePub`), so its place and comments
-   stay, and update its caption with `set`.
+   stay in both tabs, and update its captions with `set`.

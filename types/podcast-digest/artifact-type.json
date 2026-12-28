@@ -3,7 +3,7 @@
   "uid": "ecf4de6f-d372-43b0-95f8-0b57cb1f3f0f",
   "name": "Podcast digest & transcript",
   "title": "Podcast digest & structured transcript",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "description": "Turn a podcast, interview, lecture or panel (YouTube/episode URL, .srt/.vtt subtitle or transcript) into a multi-tab doc in your preferred language. Choose a Highlights Digest, a chaptered Structured Transcript with inferred speaker names, or both in separate Docs tabs (plus People & terms). Opens with an embedded YouTube player (no video clipping), an episode metadata card with clickable chapter jumps, and curated visuals: video screenshots, interactive charts, editable SVG diagrams, and optional AI infographics.",
   "summary": "Give a video link, SRT or transcript; get a multi-tab highlights digest and/or chaptered speaker transcript in your preferred language, with video embed, screenshots and charts.",
   "artifactTitle": "Untitled podcast doc",
@@ -92,7 +92,7 @@
     {
       "id": "both",
       "name": "Highlights digest + structured transcript (multi-tab)",
-      "prompt": "Create a multi-tab podcast doc from the recording at the end, in {{language}}{{#visuals}} (visuals: {{visuals}}){{/visuals}}{{#depth}} (digest depth: {{depth}}){{/depth}}: Tab 1 is a Highlights Digest leading with what matters most; Tab 2 is a full chaptered, speaker-attributed Structured Transcript (with YouTube video embed, an opening card with the show, title, speakers, date and link, {{#transcript_intro}}a 3–5 paragraph opening overview leading into the full transcript, {{/transcript_intro}}clickable chapter jumps, and curated visuals); add a People & terms tab when deep or when helpful.\n\n<source>\n{{source}}\n</source>"
+      "prompt": "Create a multi-tab podcast doc from the recording at the end, in {{language}}{{#visuals}} (visuals: {{visuals}}){{/visuals}}{{#depth}} (digest depth: {{depth}}){{/depth}}: Tab 1 is a Highlights Digest leading with what matters most; Tab 2 is a full chaptered, speaker-attributed Structured Transcript (with YouTube video embed, an opening card with the show, title, speakers, date and link, {{#transcript_intro}}a 3–5 paragraph opening overview leading into the full transcript, {{/transcript_intro}}clickable chapter jumps, and curated visuals); add a People & terms tab when deep or when helpful. Write the transcript first and the highlights from it, whatever the length of the episode.\n\n<source>\n{{source}}\n</source>"
     },
     {
       "id": "transcript",

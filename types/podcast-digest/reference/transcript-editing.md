@@ -1,41 +1,56 @@
 # Structured transcript craft
 
-Use this guide when writing the **Structured Transcript** tab (both in `transcript` mode and as Tab 2 of `both` mode).
+Step 4 of the workflow, for the **Transcript** tab in `both` and `transcript` mode. It is written before the highlights,
+because they are written from it.
 
 ## The goal
 
-The reader wants the **complete intellectual record** of the conversation in a form that reads effortlessly like an
-edited feature interview or published lecture transcript — **not** a raw subtitle dump full of `"um, yeah, you know,
-like"` and broken auto-caption sentences, and **not** a thin summary that throws away stories, humor, nuances,
-numbers and back-and-forth exchanges.
+The reader wants the **complete intellectual record** of the conversation in a form that reads like an edited feature
+interview or a published lecture: **not** a subtitle dump full of "um, yeah, you know", and **not** a summary that
+throws away stories, humor, numbers and the back-and-forth. It should feel like the front row, in a fraction of the
+time, with every chapter one click from the original moment.
 
-A great structured transcript makes someone feel like they sat in the front row, while reading in a fraction of the
-time and being able to click any chapter timestamp to watch the original moment.
+## Write in parts, and measure
 
-## Opening overview (lead-in, on by default)
+A long transcript written in one go gets thinner without anyone noticing: over real docs, a 90-minute episode often came
+out no longer than a 40-minute one. So:
 
-Unless `transcript_intro` is explicitly turned off (`false` / `no`), open the Structured Transcript tab directly beneath
-the metadata card and **above** the ` ```toc ``` ` block with **3–5 crisp, idiomatic paragraphs** (no heading):
+1. **10–15 minutes of the source per `update`**: two or three short chapters, or one long one. Never the whole tab.
+2. **Read those lines of `source.txt` again right before writing them**, and go through them turn by turn. Notes and
+   memory keep the claims and lose the rest.
+3. **Keep what goes missing first:** the follow-up question, the objection and how it was answered, the second example,
+   the number inside a story, the "it depends", the aside that shows who they are.
+4. **Measure when the last chapter is in** (`coverage`, `reference/review.md`, Pass 1): it gives the words kept per
+   words said for each chapter. English into Chinese, a fair edit keeps about 1.1 to 1.6 characters a word and never
+   under 0.9; in one language, never under 60% of the words, since only fillers and repeats go.
+5. A chapter it flags is read again beside its source, and what is missing goes back in its place. Never pad.
 
-1. **Background & context (1 paragraph):** Briefly set up who is speaking, the occasion or show, and the core tension or
-   question driving the conversation.
-2. **Condensed key takeaways (1–3 paragraphs):** Distill the main conclusions from the Highlights Digest (or synthesize
-   the episode's 2–4 core takeaways in `transcript`-only mode) with restrained `**bold**` emphasis on the sharpest
-   claims. Keep it tight prose — no tables, bullet dumps, or duplicated figures.
-3. **Transition into the full transcript (1 paragraph):** Briefly explain how the chaptered transcript below is organized
-   (chapter count, runtime, preserved demos/slides/Q&A) and invite the reader into the full record.
+**Condensed on purpose** (the person asked for a short version): say so in the card (`精简实录` / `condensed transcript`)
+and give `coverage` the lower `floor`. Without that word, the tab is taken for the whole conversation.
 
-This makes the Structured Transcript tab immediately self-contained when shared, published, or exported on its own. When
-the user turns `transcript_intro` off, omit these paragraphs and go straight from the metadata card to ` ```toc ``` `
-and Chapter 1.
+## Opening overview (written last, on by default)
+
+Unless `transcript_intro` is turned off, **3–5 short paragraphs** (no heading) stand between the card and the
+` ```toc ``` ` block. Leave them `pending` until the Highlights tab is finished (step 6), then write them **from it**:
+
+1. **Background (1 paragraph):** who speaks, on what occasion, and the question that drives the conversation.
+2. **What it comes to (1–3 paragraphs):** the finished highlights in short, in the same order, names and numbers, with
+   **bold** on the sharpest claims. Nothing here that the Highlights do not say. Prose only: no table, list or figure.
+   In `transcript` mode there are no highlights: read the finished chapters through and take the 2–4 things most worth
+   keeping.
+3. **Into the transcript (1 paragraph):** how the chapters below are organized and what they keep (demos, slides,
+   questions from the room), in the words the measurement allows.
+
+The tab then stands on its own when shared or exported.
 
 ## Fidelity vs. readability
 
 - **Preserve everything of substance:** Every argument, concrete story, anecdote, number, caveat, disagreement, humor
-  beat and Q&A exchange stays in the transcript. **Never silently drop the second half of a long episode.**
+  beat and Q&A exchange stays in the transcript, to the last minute. Only what is not the conversation goes (a sponsor's
+  message, a trailer: `reference/speakers-and-sources.md`, 1.7), and the note at the end says so.
 - **Clean oral friction:** Remove filler words (`um`, `uh`, `like`, `you know`, `就是说`, `然后那个`), false starts,
   word repetitions, stammering and ASR transcription errors (especially mangled names, product names and technical
-  acronyms verified in Step 2).
+  acronyms: `notes.md` has their right form).
 - **Tighten spoken grammar without changing meaning:** Merge broken caption fragments into natural 2–4 sentence
   paragraphs. Preserve the speaker's actual degree of certainty (`I think`, `probably`, `in our experience` stay
   hedged; never inflate tentative remarks into absolutes).
@@ -88,37 +103,16 @@ When the target `language` differs from the episode's spoken language:
 
 ## Weaving visuals into a long transcript
 
-A long text-only transcript fatigues readers — and clustering every image in Chapter 1 leaves the rest of the doc dry.
-Distribute visuals **evenly across the full episode arc** (`reference/visuals-and-media.md`). For slide-free studio
-interviews, aim for roughly one visual anchor every 1–2 major chapters (at most one per sub-section). For slide-heavy
-lectures, keynotes and demos, follow the deck's actual cadence without dropping slides:
+A long tab of text alone tires readers, and all the pictures in Chapter 1 leave the rest dry. Spread them over the whole
+episode, each beside the passage it belongs to (how many, and how to capture them: `reference/visuals-and-media.md`).
 
-- **Video screenshots**: insert right where a speaker shows a slide/demo or enters a major new chapter/panel.
-  - **Slide-heavy talks & screen demos:** capture and place **every substantive content slide** at full reveal right
-    beside the paragraph that discusses it (no arbitrary 4–8 cap and no "1 per sub-section" limit when a sub-section
-    covers multiple slides; skip only decorative section-title dividers and mid-animation transitions).
-  - **Slide-free studio interviews:** 1–3 (at most 4) crisp establishing or inflection stills across the full arc.
-  - Write each `![alt](blob/<id>)` and its concise caption (with clickable `[MM:SS]` link) in one `<figure>` + `<figcaption>` block, numbered sequentially across the tab.
-- **Comparison tables**: when a speaker enumerates 3+ rules, principles, or contrasting modes (e.g., "Four laws of AI
-  product innovation"), a compact Markdown table at the start or end of that chapter gives instant visual structure
-  without altering a single spoken detail.
-- **Editable SVG diagrams & native Docs charts**: place 1–3 (2–4 when this is the only tab) where a picture makes what the
-  speaker just explained easier to grasp. Choose the form from `reference/diagram-forms.md`, keep the words few, and
-  don't repeat a figure or a form from the Highlights tab.
-
-## Transcript quality self-check
-
-Before finishing the Structured Transcript tab, verify:
-
-- Does it cover the **entire episode from opening to closing** (no silent truncation of later chapters or Q&A)?
-- Are **all speakers accurately identified and consistently labeled**, with ASR-garbled names fixed?
-- Does the top have the **embedded YouTube player** (if YouTube URL), **metadata card with clickable `&t=Xs` chapter
-  jumps**, the **3–5 paragraph opening overview** (unless `transcript_intro` was turned off), and **`toc` block**?
-- Is **every single word** (headings, prose, speaker roles, tables, diagrams, captions) in the user's preferred
-  `language`?
-- For a cross-language episode: read on its own, does every turn sound like something the speaker would say in the
-  target language (no sentence still following the source's word order), with every argument, number and hedge kept?
-- Do long monologues break cleanly into readable 2–4 sentence paragraphs with natural pacing and visual anchors?
-- For slide/demo videos: were **all** substantive content slides across the entire talk captured at full reveal, visually
-  inspected, sequentially numbered, and placed right beside their corresponding spoken passages (skipping only decorative
-  dividers and blank transitions)?
+- **Slides and demos**: every substantive one, fully shown, beside the paragraphs that discuss it. Capture a chapter's
+  frames **before** writing the chapter: the slide often holds the exact command, path, number or name behind "this one
+  here", which then goes into the text.
+- **Stills** of a talk without slides: 1–3 over the whole tab, at an opening or a turn.
+- **Drawings and charts** come from step 5: those of the Highlights are embedded here too, beside the passage that makes
+  the point. Add 0–2 of the transcript's own, for a passage with a shape that no highlight covers. Where the speaker
+  shows a good slide of the same thing, the slide is enough.
+- **Comparison tables** for 3+ rules, principles or modes the speaker lists, at the start or end of that chapter,
+  without changing a spoken detail.
+- Each picture and its caption go in one `<figure>`, with a clickable `[MM:SS]`, numbered in reading order.
