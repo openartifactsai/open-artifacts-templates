@@ -679,8 +679,8 @@
       "slug": "podcast-digest",
       "uid": "ecf4de6f-d372-43b0-95f8-0b57cb1f3f0f",
       "name": "Podcast digest & transcript",
-      "version": "2.9.0",
-      "description": "Turn a podcast, interview, lecture or panel (YouTube/episode URL, .srt/.vtt subtitle or transcript) into a multi-tab doc in your preferred language. Choose a Highlights Digest, a chaptered Structured Transcript with inferred speaker names, or both in separate Docs tabs (plus People & terms). Opens with an embedded YouTube player (no video clipping), an episode metadata card with clickable chapter jumps, and curated visuals: video screenshots, interactive charts, editable SVG diagrams, and optio…",
+      "version": "2.10.0",
+      "description": "Turn a podcast, interview, lecture or panel (YouTube/episode URL, .srt/.vtt subtitle or transcript) into a multi-tab doc in your preferred language. Choose a Highlights Digest, a chaptered Structured Transcript with inferred speaker names, or both in separate Docs tabs (plus People & terms). Opens with an embedded YouTube player (no video clipping), an episode metadata card with clickable chapter jumps and a still of the people talking, then curated visuals: video screenshots, interactive chart…",
       "base": [
         "docs"
       ],
@@ -822,7 +822,7 @@
           "name": "播客精华与文稿",
           "title": "播客精华摘要与精编文稿",
           "summary": "给视频链接、SRT 或逐字稿，用你的偏好语言生成多标签页精华摘要与分章节精编文稿，配视频嵌入、关键截图与图表。",
-          "description": "将播客、访谈、演讲或圆桌（YouTube/播客链接、.srt/.vtt 字幕或逐字稿）整理为多标签页文档，并按你的偏好语言生成。支持「精华摘要」「精编文稿（按发言人与章节）」或「双标签页全套（含人物与术语）」。开头直接嵌入 YouTube 原视频（无需剪辑）与带章节时间轴跳转的视频元信息，自动推断并核实发言人，按需配合视频关键截图、数据图表、可编辑架构图，以及生图模型生成的插图或信息图。",
+          "description": "将播客、访谈、演讲或圆桌（YouTube/播客链接、.srt/.vtt 字幕或逐字稿）整理为多标签页文档，并按你的偏好语言生成。支持「精华摘要」「精编文稿（按发言人与章节）」或「双标签页全套（含人物与术语）」。开头直接嵌入 YouTube 原视频（无需剪辑）与带章节时间轴跳转的视频元信息，并用一张截图让读者先看到是谁在对话；自动推断并核实发言人，按需配合视频关键截图、数据图表、可编辑架构图，以及生图模型生成的插图或信息图。",
           "gallery": {
             "title": "把一期播客或访谈整理成图文并茂的精华与精编实录",
             "summary": "支持 YouTube 链接、SRT 字幕或逐字稿：用多标签页同时呈现「精华摘要」与「按发言人分章节的精编文稿」，按你偏好的语言输出，内置原视频嵌入、元信息与章节跳转、视频截图、数据图表与可编辑示意图。",
@@ -896,13 +896,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 18119,
-          "sha256": "e7f26d2f3dfd49bd11618a315313b49daf93d4506baec0fa3fb4367c364a2939"
+          "size": 18352,
+          "sha256": "4116fefcd3556ccd35a2d4c61641b83dd274a3d23a7e63373342a6c9c817ef45"
         },
         {
           "path": "artifact-type.json",
-          "size": 10642,
-          "sha256": "a6ec489f8150815a962cc79b8f242f36227411b4babbbfefaf3e504018b923a6"
+          "size": 10732,
+          "sha256": "24b440a20191dd43b4d1ae34ac78adcd028402522ac049ca0ab2655a81b8e871"
         },
         {
           "path": "icon.svg",
@@ -911,8 +911,8 @@
         },
         {
           "path": "preview/1.webp",
-          "size": 124520,
-          "sha256": "1e49453ae8a44852be8e417d3b5b6ce84ac9b18166826f1e294c026a5b0c6d3c"
+          "size": 89186,
+          "sha256": "c73b6090633d3faca425b3952490143b245632e3c34a5ec53a085c94a7ea8c4e"
         },
         {
           "path": "preview/2.webp",
@@ -926,8 +926,8 @@
         },
         {
           "path": "preview/4.webp",
-          "size": 114258,
-          "sha256": "6c36b0ae88f0a0356bd267b67f3453e56c6e13ce308121b6817e206e33c67fec"
+          "size": 111060,
+          "sha256": "115c2af42397058881a21eec20ee6515c137e012cab6f70b424c33c98b82285b"
         },
         {
           "path": "preview/5.webp",
@@ -946,36 +946,36 @@
         },
         {
           "path": "reference/doc-shape.md",
-          "size": 11201,
-          "sha256": "8959957925dff49bebd35a467a62f8f254774bf11a8066bdbec35873c26d449c"
+          "size": 12273,
+          "sha256": "318be9c434c0ef79ddfa777c68f0a99a93962d2a510b2e6988513c5e1d42f8aa"
         },
         {
           "path": "reference/highlights.md",
-          "size": 8427,
-          "sha256": "9dc9428e7460b18056f8a2c0e03e3abf54d2a306e2121211c910d57fe14282cc"
+          "size": 8423,
+          "sha256": "5920e8ca6a3acdd441ad7f91cdace7f7b412f9b88cdb48ab2d2c3f2961503872"
         },
         {
           "path": "reference/review.md",
-          "size": 5531,
-          "sha256": "c98d696d4ccf9519f34e78210f119ab54ecc81c2bdb53cad07bc1ea50e2e1bb3"
+          "size": 5801,
+          "sha256": "22f15548520d148202a33f71dfa6355529a4896a61309e08dc38072762007a32"
         },
         {
           "path": "reference/speakers-and-sources.md",
-          "size": 27341,
-          "sha256": "feb106f6d8bfafcd33adc3adfaf430b258a95c2061f036ff49ef037526ba3cda"
+          "size": 27412,
+          "sha256": "9745974fca627a1a069bc0c486744acc00e9d684d3dec60dc655a1a079d27c02"
         },
         {
           "path": "reference/transcript-editing.md",
-          "size": 9422,
-          "sha256": "e8155b8bee154b1114536fcbb182ca4c8c7b553ea2968b0dc4123c002c6d16ab"
+          "size": 9491,
+          "sha256": "e8c62c22920cf390b7f60421b02a44df241429b8463b833bfe24b09b1439d28c"
         },
         {
           "path": "reference/visuals-and-media.md",
-          "size": 18233,
-          "sha256": "fe0a4bdf971cc692419667b236af2b8a784975866d4ac5d0ce82af519c60ae98"
+          "size": 20884,
+          "sha256": "f31b74ad78e9c87fbd8d99b7a0ce62a7ec9acb3cd428a937f5593937410d8fff"
         }
       ],
-      "digest": "b3e29a38d4ab6026750b09159225210756a716b5744413ac036f695640974bef"
+      "digest": "42fe3e089de8bca7809372a25441f33951cdf68862493084ec519544f81b3ec2"
     },
     {
       "ref": {

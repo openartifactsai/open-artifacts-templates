@@ -3,8 +3,8 @@
   "uid": "ecf4de6f-d372-43b0-95f8-0b57cb1f3f0f",
   "name": "Podcast digest & transcript",
   "title": "Podcast digest & structured transcript",
-  "version": "2.9.0",
-  "description": "Turn a podcast, interview, lecture or panel (YouTube/episode URL, .srt/.vtt subtitle or transcript) into a multi-tab doc in your preferred language. Choose a Highlights Digest, a chaptered Structured Transcript with inferred speaker names, or both in separate Docs tabs (plus People & terms). Opens with an embedded YouTube player (no video clipping), an episode metadata card with clickable chapter jumps, and curated visuals: video screenshots, interactive charts, editable SVG diagrams, and optional AI infographics.",
+  "version": "2.10.0",
+  "description": "Turn a podcast, interview, lecture or panel (YouTube/episode URL, .srt/.vtt subtitle or transcript) into a multi-tab doc in your preferred language. Choose a Highlights Digest, a chaptered Structured Transcript with inferred speaker names, or both in separate Docs tabs (plus People & terms). Opens with an embedded YouTube player (no video clipping), an episode metadata card with clickable chapter jumps and a still of the people talking, then curated visuals: video screenshots, interactive charts, editable SVG diagrams, and optional AI infographics.",
   "summary": "Give a video link, SRT or transcript; get a multi-tab highlights digest and/or chaptered speaker transcript in your preferred language, with video embed, screenshots and charts.",
   "artifactTitle": "Untitled podcast doc",
   "icon": { "file": "icon.svg" },
@@ -121,7 +121,7 @@
     "zh-CN": {
       "name": "播客精华与文稿",
       "title": "播客精华摘要与精编文稿",
-      "description": "将播客、访谈、演讲或圆桌（YouTube/播客链接、.srt/.vtt 字幕或逐字稿）整理为多标签页文档，并按你的偏好语言生成。支持「精华摘要」「精编文稿（按发言人与章节）」或「双标签页全套（含人物与术语）」。开头直接嵌入 YouTube 原视频（无需剪辑）与带章节时间轴跳转的视频元信息，自动推断并核实发言人，按需配合视频关键截图、数据图表、可编辑架构图，以及生图模型生成的插图或信息图。",
+      "description": "将播客、访谈、演讲或圆桌（YouTube/播客链接、.srt/.vtt 字幕或逐字稿）整理为多标签页文档，并按你的偏好语言生成。支持「精华摘要」「精编文稿（按发言人与章节）」或「双标签页全套（含人物与术语）」。开头直接嵌入 YouTube 原视频（无需剪辑）与带章节时间轴跳转的视频元信息，并用一张截图让读者先看到是谁在对话；自动推断并核实发言人，按需配合视频关键截图、数据图表、可编辑架构图，以及生图模型生成的插图或信息图。",
       "summary": "给视频链接、SRT 或逐字稿，用你的偏好语言生成多标签页精华摘要与分章节精编文稿，配视频嵌入、关键截图与图表。",
       "artifactTitle": "未命名播客文稿",
       "gallery": {

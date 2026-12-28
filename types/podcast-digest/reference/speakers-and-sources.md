@@ -324,7 +324,7 @@ Combine at least **two independent signals** before printing a speaker's name, a
    and first-person ownership of known projects or roles.
 3. **Visual verification (for video URLs):** Check 1–2 early video frames (opening title card, lower-third name tags,
    wide studio shot, or speaker close-ups) — lower-thirds and stage slides often spell out every speaker's exact name
-   and affiliation!
+   and affiliation! Note who sits on which side: the caption of the opening still says it.
 4. **Web verification:** When web search is available, run ~3–5 targeted searches to confirm exact spelling of speaker
    names, titles, companies, products and events mentioned. ASR routinely mangles proper nouns (e.g., `"Michael True"`
    → `Michael Truell`, `"Any sphere"` → `Anysphere`).

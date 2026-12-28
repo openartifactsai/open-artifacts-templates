@@ -7,16 +7,16 @@ one `batch` that also deletes the source tab. `SKILL.md`, "A file only `import` 
 
 ## The skeleton (`both` mode)
 
-One `create`: every tab, the video, the cards and a `pending` block for each section. The titles are **working titles**
-(guest and show). A `pending` block's `intent` is shown on the page, so write it in the doc's language and say **what the
-section waits for**; whoever carries on later reads the order of work from it. Simplified Chinese here; every name and
-label goes into the doc's own language.
+One `create`: every tab, the video, the cards, the opening still and a `pending` block for each section. The titles are
+**working titles** (guest and show). A `pending` block's `intent` is shown on the page, so write it in the doc's language
+and say **what the section waits for**; whoever carries on later reads the order of work from it. Simplified Chinese
+here; every name and label goes into the doc's own language.
 
 ```json
 {
   "name": "Cursor CEO 访谈",
   "doc": {
-    "markdown": "# Cursor CEO 访谈\n\n![Cursor CEO: Going Beyond Code](https://www.youtube.com/watch?v=oOylEw3tPQ8)\n\n> **原视频**：[Cursor CEO: Going Beyond Code（YouTube · 37:29）](https://www.youtube.com/watch?v=oOylEw3tPQ8) · 发布于 <?oa block pubdate?>\n>\n> **嘉宾**：Michael Truell（Cursor 联合创始人兼 CEO）｜主持：Garry Tan（Y Combinator CEO）\n>\n> **阅读说明**：这里是精华摘要，完整对话见 <?oa block transcriptTab?>，人物与术语见 <?oa block glossaryTab?>。原节目为英文。\n\n<?oa block opening?>\n\n<?oa block highlights?>\n\n<?oa block closing?>",
+    "markdown": "# Cursor CEO 访谈\n\n![Cursor CEO: Going Beyond Code](https://www.youtube.com/watch?v=oOylEw3tPQ8)\n\n> **原视频**：[Cursor CEO: Going Beyond Code（YouTube · 37:29）](https://www.youtube.com/watch?v=oOylEw3tPQ8) · 发布于 <?oa block pubdate?>\n>\n> **嘉宾**：Michael Truell（Cursor 联合创始人兼 CEO）｜主持：Garry Tan（Y Combinator CEO）\n>\n> **阅读说明**：这里是精华摘要，完整对话见 <?oa block transcriptTab?>，人物与术语见 <?oa block glossaryTab?>。原节目为英文。\n\n<figure>\n![Garry Tan 与 Michael Truell 在演播室对谈](blob/<id>)\n<figcaption>左起：Garry Tan（主持）、Michael Truell（Cursor CEO）（[01:20](https://www.youtube.com/watch?v=oOylEw3tPQ8&t=80s)）</figcaption>\n</figure>\n\n<?oa block opening?>\n\n<?oa block highlights?>\n\n<?oa block closing?>",
     "blocks": {
       "pubdate": { "type": "date", "value": "2025-05-14" },
       "transcriptTab": { "type": "mention", "ref": "file/$lid:transcript" },
@@ -33,7 +33,7 @@ label goes into the doc's own language.
       "object": "node",
       "payload": {
         "parent": { "object": "file", "id": "$lid:transcript" },
-        "markdown": "# Cursor CEO 访谈文稿\n\n![Cursor CEO: Going Beyond Code](https://www.youtube.com/watch?v=oOylEw3tPQ8)\n\n> **原视频**：[Cursor CEO: Going Beyond Code（YouTube · 37:29）](https://www.youtube.com/watch?v=oOylEw3tPQ8) · 发布于 <?oa block tdate?>\n>\n> **对话**：Garry Tan（主持，Y Combinator CEO）、Michael Truell（Cursor 联合创始人兼 CEO）\n>\n> **章节直达**：正文完成后补上\n>\n> **阅读说明**：按章节和发言人整理，译自英文。要点见 <?oa block digestTab?>。\n\n<?oa block tintro?>\n\n```toc\n```\n\n<?oa block c1?>\n\n<?oa block c2?>\n\n<?oa block c3?>\n\n<?oa block c4?>\n\n<?oa block tclosing?>",
+        "markdown": "# Cursor CEO 访谈文稿\n\n![Cursor CEO: Going Beyond Code](https://www.youtube.com/watch?v=oOylEw3tPQ8)\n\n> **原视频**：[Cursor CEO: Going Beyond Code（YouTube · 37:29）](https://www.youtube.com/watch?v=oOylEw3tPQ8) · 发布于 <?oa block tdate?>\n>\n> **对话**：Garry Tan（主持，Y Combinator CEO）、Michael Truell（Cursor 联合创始人兼 CEO）\n>\n> **章节直达**：正文完成后补上\n>\n> **阅读说明**：按章节和发言人整理，译自英文。要点见 <?oa block digestTab?>。\n\n<figure>\n![Garry Tan 与 Michael Truell 在演播室对谈](blob/<id>)\n<figcaption>左起：Garry Tan（主持）、Michael Truell（Cursor CEO）（[01:20](https://www.youtube.com/watch?v=oOylEw3tPQ8&t=80s)）</figcaption>\n</figure>\n\n<?oa block tintro?>\n\n```toc\n```\n\n<?oa block c1?>\n\n<?oa block c2?>\n\n<?oa block c3?>\n\n<?oa block c4?>\n\n<?oa block tclosing?>",
         "blocks": {
           "tdate": { "type": "date", "value": "2025-05-14" },
           "digestTab": { "type": "mention", "ref": "file/$lid:f" },
@@ -71,12 +71,15 @@ label goes into the doc's own language.
 }
 ```
 
+- **The opening still** (`reference/visuals-and-media.md`, 2) is captured and cropped before this call. `upload` works
+  before the doc exists; it answers `/_blob/<id>`, written here as `blob/<id>`, the same one in both tabs. No frame yet: a
+  `pending` block there ("开场画面：主持人和嘉宾"), filled as soon as you have it. Nobody on screen: leave the figure out.
 - **`transcript` mode** has no Highlights tab: the transcript is the first tab, renamed the same way. **`digest` mode**
   has only the first one, with 4–5 chapter jumps in its card. Leave out a tab's mention with the tab.
 - **Lines of the card:** each field is a paragraph of its own with an empty `>` line between (`\n>\n> ` in JSON). Don't
   end lines with a backslash: one too many shows as a stray `\` in the doc.
 - When the host opens the page only after the first write, this one call is that write: the person sees the card, the
-  video and the plan at once.
+  video, the people and the plan at once.
 
 ## The order of work
 
@@ -145,9 +148,11 @@ No `pending` block and no placeholder is left when you finish (`check` counts th
      `<itunes:image>` (the episode's before the show's). Download it, look at it, `upload` it and put it once, right under
      the card, with the show's name in its alt text: `![Cover of <show>](blob/<id>)`. Leave out a site's logo or default card.
 3. **The card**, one quote block:
-   - *Highlights* (3 lines, so that the opening is on the first screen): episode link, length and date chip; speakers;
+   - *Highlights* (3 lines, so that the people and the opening come soon): episode link, length and date chip; speakers;
      a reading note with mention chips to the other tabs.
    - *Transcript*: the same, and 4–7 chapter jumps with `&t=<seconds>s`.
+4. **The opening still**, right under the card, whenever the video shows the people: who is talking, named from left to
+   right in the caption (`reference/visuals-and-media.md`, 2).
 
 ### Highlights (`精华摘要`)
 

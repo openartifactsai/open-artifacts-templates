@@ -23,7 +23,8 @@ finds before starting the next one.
 
    The number finds a chapter that cannot hold what was said. It does not say that a chapter is good. When the source
    had no times, only the whole is measured: compare chapter by chapter yourself.
-3. **Slides**: every substantive slide of the inventory is in the Transcript tab.
+3. **People and slides**: the opening still is right under the card, in the Highlights and in the Transcript, whenever
+   the video shows the people. Every substantive slide of the inventory is in the Transcript tab.
 4. **Numbers and links**: figures count up in reading order in each tab, each chapter's time and jump link agree, and
    the links between the tabs open the right one.
 
@@ -40,6 +41,8 @@ Look at each figure on its own: the widget's own picture (`read` with `engine: "
 - With all its text deleted, does it still show what is compared, where it breaks or which way it goes?
 - No two drawings with one geometry in the doc. A drawing placed in both tabs is one drawing.
 - A frame: eyes open, no fade, no half-built slide, no sponsor.
+- The opening still: everyone who speaks is in it, large enough to know again, and the caption has the right name on
+  the right side.
 - Its caption says what the picture does not, in the doc's language, with its time.
 
 ## Pass 3. Is it true? (beside the source)

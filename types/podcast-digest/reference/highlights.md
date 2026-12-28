@@ -37,7 +37,7 @@ Ask: if the reader could remember only **two to four things** from this episode,
 
 ## The opening (written last)
 
-Two or three tight paragraphs directly beneath the opening metadata card (no heading), about 150–200 English words
+Two or three tight paragraphs beneath the card and the opening still (no heading), about 150–200 English words
 (~300–450 Chinese characters; `brief`: ~100 words / ~200 Chinese characters):
 
 - Lead with the **most valuable takeaway** and why it touches the reader's work or thinking. A reader who stops after

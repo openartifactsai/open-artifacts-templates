@@ -123,14 +123,16 @@ Write these down in `_agent/episode/notes.md` before the doc takes shape. All la
   ~90 seconds merged; else where the topic turns.
 - **What is not the conversation**: a sponsor's message, a trailer of what comes later, housekeeping, with their times.
   They stay out of both tabs, the counts and the frames, and one line in the doc says so.
-- **What is on screen** (a video, unless `visuals` is `Minimal`): every slide, demo and chart, from the storyboard scan
-  (`reference/visuals-and-media.md`), with the moment each is fully shown.
+- **What is on screen** (a video, unless `visuals` is `Minimal`), from the storyboard scan
+  (`reference/visuals-and-media.md`): **the frame that shows who is talking**, for the top of the tabs, captured now; and
+  every slide, demo and chart, with the moment each is fully shown.
 
 Then read the source to the end once, noting per chapter its points, and the ones that have a shape to draw.
 
 ### 3. Open the doc as a skeleton (`reference/doc-shape.md`)
 
-All tabs, the video, the cards, a **working title**, and one `pending` block per section whose `intent` says what goes
+All tabs, the video, the cards, **the opening still with everyone named** (right under each card: readers see who is
+talking before they read a word), a **working title**, and one `pending` block per section whose `intent` says what goes
 there and **what it waits for** ("Opening: written last, from the finished highlights"). Leave the openings, the final
 titles and the jump links open: they come in step 6. People see the page now and watch it fill, the transcript first.
 
@@ -220,7 +222,7 @@ reading: it goes when your own tabs come in.
 - "Add more screenshots around MM:SS" or "swap this drawing": capture and look at the new frame, or redraw the same
   widget, which changes it in both tabs.
 - "Switch the language to X": rewrite the tabs in X, transcript first, and keep the video, times, pictures and structure.
-- "Add/remove the transcript's opening": insert or remove only the paragraphs between the card and the contents.
+- "Add/remove the transcript's opening": insert or remove only the paragraphs between the opening still and the contents.
 - "Shorter": cut the least valuable highlight first, then tighten; never hollow out the opening.
 
 ## Reference files
@@ -234,6 +236,6 @@ These files are this template's, not the `docs` type's. Read each when you reach
 | `reference/doc-shape.md` | 3, 6 | The skeleton to copy, what each tab holds and in which order, filling in what waited |
 | `reference/transcript-editing.md` | 4 | Fidelity, writing in parts, measuring, chapters, speaker turns, the opening |
 | `reference/highlights.md` | 5 | Choosing the highlights, sections, opening and ending, lengths |
-| `reference/visuals-and-media.md` | 2, 4, 5 | How many visuals, capturing slides and stills, one drawing in two places, charts, AI illustrations |
+| `reference/visuals-and-media.md` | 2, 4, 5 | How many visuals, the opening still, capturing slides and stills, one drawing in two places, charts, AI illustrations |
 | `reference/diagram-forms.md` | 5 | Which form suits which passage, text budget, a drawing helper and seven tested recipes |
 | `reference/review.md` | 7 | The passes, what each looks for, and what to look at again after a change |

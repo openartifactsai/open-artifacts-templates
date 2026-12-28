@@ -30,8 +30,9 @@ and give `coverage` the lower `floor`. Without that word, the tab is taken for t
 
 ## Opening overview (written last, on by default)
 
-Unless `transcript_intro` is turned off, **3–5 short paragraphs** (no heading) stand between the card and the
-` ```toc ``` ` block. Leave them `pending` until the Highlights tab is finished (step 6), then write them **from it**:
+Unless `transcript_intro` is turned off, **3–5 short paragraphs** (no heading) stand between the opening still (the card,
+when there is none) and the ` ```toc ``` ` block. Leave them `pending` until the Highlights tab is finished (step 6),
+then write them **from it**:
 
 1. **Background (1 paragraph):** who speaks, on what occasion, and the question that drives the conversation.
 2. **What it comes to (1–3 paragraphs):** the finished highlights in short, in the same order, names and numbers, with
@@ -109,7 +110,7 @@ episode, each beside the passage it belongs to (how many, and how to capture the
 - **Slides and demos**: every substantive one, fully shown, beside the paragraphs that discuss it. Capture a chapter's
   frames **before** writing the chapter: the slide often holds the exact command, path, number or name behind "this one
   here", which then goes into the text.
-- **Stills** of a talk without slides: 1–3 over the whole tab, at an opening or a turn.
+- **Stills** of a talk without slides: the opening still is under the card already; 0–2 more, at a turn of the talk.
 - **Drawings and charts** come from step 5: those of the Highlights are embedded here too, beside the passage that makes
   the point. Add 0–2 of the transcript's own, for a passage with a shape that no highlight covers. Where the speaker
   shows a good slide of the same thing, the slide is enough.

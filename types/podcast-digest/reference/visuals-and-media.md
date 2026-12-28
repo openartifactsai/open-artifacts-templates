@@ -9,7 +9,7 @@ are what a normal episode supports; one with few passages that have a shape gets
 | `visuals` option | What to include |
 | --- | --- |
 | **`Minimal (video embed & tables only)`** | Embedded YouTube player at top (when YouTube URL) + Markdown comparison tables where helpful. No frame capture, no widget charts, no AI images. |
-| **`Screenshots + diagrams & charts`** *(auto)* | The video + **screenshots** (**1–3** stills for a talk without slides; **every substantive slide, with no cap** for lectures, keynotes and demos) + **drawings and charts**: **4–6 in the Highlights at `standard` depth** (`brief` 2–3, `deep` 5–8), the same ones again beside their passages in the Transcript, and **0–2 more** that only the Transcript needs (2–4 when it is the only tab) + tables where helpful. |
+| **`Screenshots + diagrams & charts`** *(auto)* | The video + **screenshots** (the **opening still** of the people under every card; then **0–2** more for a talk without slides; **every substantive slide, with no cap** for lectures, keynotes and demos) + **drawings and charts**: **4–6 in the Highlights at `standard` depth** (`brief` 2–3, `deep` 5–8), the same ones again beside their passages in the Transcript, and **0–2 more** that only the Transcript needs (2–4 when it is the only tab) + tables where helpful. |
 | **`Screenshots + charts + AI illustrations`** | Everything in default + **1–2 AI-generated editorial infographics or conceptual illustrations** (when an image-generation tool is available in the session). |
 
 > **Graceful degradation (SRT / text-only input):** When the user supplies only a transcript or `.srt` file with no
@@ -36,6 +36,35 @@ chapter is written**. No frame comes from the minutes `notes.md` marks as a spon
 > **Permission note for installed templates:** As with transcript fetching, if this template is installed and your
 > session restricts running shell commands from template instructions, tell the user what frame-capture command you
 > want to run before executing it.
+
+### The opening still: who is talking
+
+**The people are the first picture under the card, before the first sentence**, in the Highlights and in the Transcript,
+whenever the video shows them. The poster of the embedded video does not do this: it is often one face, or a headline.
+
+- **Choose it in step 2**, from the storyboard scan below, and put it in with the first write (`reference/doc-shape.md`,
+  The skeleton): the page has faces from the start.
+- **What it shows**, the first of these that exists:
+  1. everyone who speaks in one frame: the wide shot, the split screen of a remote call, the panel on stage;
+  2. when no frame has everyone, a close-up of each, side by side in one picture;
+  3. for a talk by one person, the speaker on stage, not the title slide.
+- **Faces a reader would know again.** People are small in a wide shot, so crop it to them, to about 2:1: a head is at
+  least an eighth of the picture's height, and sponsors' logos in the corners are gone. Crop the file before you upload
+  it; the skeleton then needs no second call:
+  ```bash
+  # A wide shot, cropped to the people (width:height:x:y in the frame's pixels; keep it at least 1000 wide)
+  ffmpeg -y -loglevel error -i frame_80.jpg -vf 'crop=1080:560:420:470' -q:v 2 opening.jpg
+  # Two close-ups side by side (a square from the middle of each; crop=ih:ih:<x>:0 for someone off centre)
+  ffmpeg -y -loglevel error -i host.jpg -i guest.jpg -filter_complex \
+    '[0]crop=ih:ih,scale=720:720[a];[1]crop=ih:ih,scale=720:720[b];[a][b]hstack' -q:v 2 opening.jpg
+  ```
+- **The caption says who is who**, from left to right with their roles, and the time (two close-ups: both times):
+  `左起：Garry Tan（主持）、Michael Truell（Cursor CEO）（[01:20](…&t=80s)）`. Who sits where takes two signals that agree
+  (`reference/speakers-and-sources.md`, 2); when they do not, name the people without sides. It has **no figure
+  number**: counting starts with the first picture in the text.
+- **One upload, once in each tab.** It counts as one of the 1–3 stills, and the first chapter does not show it again.
+- **None** when nobody is ever on screen (audio over a cover, a screen recording), with `Minimal`, and for text. Never
+  put in a portrait from the web or a generated one instead. When the frames could not be fetched, say so at handover.
 
 ### Which moments to capture (always capture PPT/slides when present!)
 
@@ -70,10 +99,9 @@ Prioritize by information value:
      `"look at this"`, `"here on the slide"`, `"these two on the right"`, `"看右边"`, `"let me demo"`), read the
      captured slide frame with your image tool and recover the exact commands, file paths, prompts, labels, or table
      entries into the doc prose/tables right beside the screenshot so readers can copy-paste and verify them directly.
-2. **Establishing & speaker-grounding stills (for studio/stage podcasts without slides):**
-   - 1 crisp wide/two-shot showing the host and guest(s) in the studio or on stage (great near the opening or first major chapter).
-   - 1–2 well-framed speaker close-ups or host reaction shots at major topic turns or emotional inflection points.
-   - Keep slide-free studio podcasts to **1–3 total screenshots** (at most 4 in long multi-guest episodes); never spam repetitive talking-head stills — spend visual budget on richer native charts and low-text structural diagrams instead.
+2. **More of the people (studio or stage talks without slides):**
+   - After the opening still, 0–2 well-framed speaker close-ups or host reaction shots at major topic turns or emotional inflection points.
+   - Keep slide-free studio podcasts to **1–3 total screenshots**, the opening still included (at most 4 in long multi-guest episodes); never spam repetitive talking-head stills — spend visual budget on richer native charts and low-text structural diagrams instead.
 
 ### How to extract crisp 1080p frames in seconds
 
@@ -103,6 +131,9 @@ Prioritize by information value:
   `video.currentTime = <T>`, wait for `seeked` + `readyState >= 2`, and screenshot the `<video>` element.
 - **Method D (Local video or BaoCut):** Use `ffmpeg -y -loglevel error -ss <T> -i '<local-file>' -frames:v 1 -q:v 2 out.jpg`
   (or `baocut videos frames` when working from a BaoCut project).
+- **Method E (Only pictures can be downloaded):** YouTube keeps three frames of its own from about a quarter, half and
+  three quarters of the way through, 1280×720: `https://i.ytimg.com/vi/<ID>/maxres1.jpg`, `maxres2.jpg`, `maxres3.jpg`.
+  They are often close-ups, enough for an opening still. Leave the time out of the caption unless the storyboard shows it.
 
 ### Mandatory visual QA on every screenshot
 

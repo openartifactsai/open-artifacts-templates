@@ -31,6 +31,11 @@ for (const name of ['trailer.mp4', 'frame-studio.jpg', 'frame-audit.jpg', 'frame
 const video = `![The On-Call Hour, episode 42: trailer](${blob.trailer})`;
 // A key frame and its caption; each pair is wrapped into one figure once the tabs are written.
 const frame = (name, alt, caption) => `![${alt}](${blob[name]})\n\n${caption}`;
+// The opening still, right under the card of both tabs: who is talking, from left to right. It has no figure number.
+const people = `<figure>
+![Illustration: host and guest at their microphones in the studio](${blob['frame-studio']})
+<figcaption>Left to right: Dana Brooks (host) and Priya Raman (guest, Head of SRE). Key frame (0:06); an illustration, as the episode is fictional.</figcaption>
+</figure>`;
 
 const highlightsMd = `# How one on-call team cut its pages from 30 a week to 8
 
@@ -39,6 +44,8 @@ ${video}
 > **Episode:** *The On-Call Hour*, Ep. 42 — “Fewer pages, better sleep” (08:09) · <?oa block date?> · Fictional example\\
 > **Speakers:** Host Dana Brooks · Guest Priya Raman (Head of SRE, freight-booking software company)\\
 > **Tabs:** Highlights (this tab) · Chaptered conversation in <?oa block transcriptTab?> · Glossary in <?oa block glossaryTab?>
+
+${people}
 
 Most of the alerts that wake on-call engineers at night need nobody to do anything. Priya Raman’s team found that out the slow way: they exported three months of pages, 412 of them, and labelled each one by hand. Only 83 had needed a person to act within the hour to protect a customer. The rest had fixed themselves, or could have waited until morning.
 
@@ -97,6 +104,8 @@ ${video}
 > **Chapters:** 00:00 The 412-page audit · 02:01 The three-test paging rule · 03:15 Symptom alerts & error budgets · 05:05 The Monday handover · 06:05 Trade-offs, AI triage & where small teams start\\
 > **Reading note:** Full chaptered speaker transcript cleaned for readability. For value-ordered takeaways, see <?oa block digestTab?>; for bios and terms, see <?oa block glossaryTab?>.
 
+${people}
+
 A year ago, on-call at Priya Raman’s company was something people were scared of. She runs site reliability for about 120 engineers at a freight-booking software company, and her team was being paged around 30 times a week. Two engineers told her it was why they were thinking of leaving. Dana Brooks asks how the team got from there to about eight.
 
 It began with a count: of 412 pages in three months, only 83 had needed anyone to act. From that came a rule with three tests, **urgent, actionable and something a customer would notice**, and a weekly 15-minute handover in which **the person who was woken up decides whether the alert stays**. The alerts themselves moved from what machines report to what customers can do, with an allowance for failure that the team agreed with its product managers over six weeks of meetings. It was not free: one demoted alert let an outage through, and a customer reported it first.
@@ -109,8 +118,6 @@ The five chapters below follow the conversation in order, from the audit to Rama
 ## 1. Auditing 412 pages to find out why engineers wanted to quit
 
 *Episode timestamps: 00:00 – 02:01*
-
-${frame('frame-studio', 'Illustration: host and guest at their microphones in the studio', 'Figure 1. Key frame (0:06): host Dana Brooks and guest Priya Raman (illustration; the episode is fictional).')}
 
 **Dana Brooks (Host):** Welcome to *The On-Call Hour*. I’m Dana Brooks. My guest today is Priya Raman, who runs the site reliability team at a freight-booking software company of about 120 engineers. A year ago her team was getting paged around thirty times a week; now it’s about eight. Priya, welcome.
 
@@ -128,7 +135,7 @@ ${frame('frame-studio', 'Illustration: host and guest at their microphones in th
 
 **Priya Raman:** About one in five: 83 of the 412. The rest were things like a disk at 85 percent that would have been fine for another week, a CPU spike during the nightly batch job, or a health check that flapped. Nobody had to do anything. They were information, and we were delivering information at 3 a.m. by waking people up.
 
-${frame('frame-audit', '412 pages labelled by hand; 83 needed a human', 'Figure 2. Key frame (0:10): the 412-page audit, one dot per page.')}
+${frame('frame-audit', '412 pages labelled by hand; 83 needed a human', 'Figure 1. Key frame (0:10): the 412-page audit, one dot per page.')}
 
 ## 2. Demoting noisy alerts with the three-test rule
 
@@ -138,7 +145,7 @@ ${frame('frame-audit', '412 pages labelled by hand; 83 needed a human', 'Figure 
 
 **Priya Raman:** That was the main argument against. So we made a rule with three parts: a page has to be **urgent** (it can’t wait until morning), **actionable** (there is something a human can do), and **customer-visible** (about something a customer would notice). If an alert fails any of the three, it doesn’t page—it becomes a ticket someone looks at during working hours. The disk alert didn’t disappear; it opens a ticket at 85 percent and pages at 97.
 
-${frame('frame-tests', 'A page must pass all three tests: urgent, actionable, customer-visible', 'Figure 3. Key frame (0:14): the three tests every page now has to pass.')}
+${frame('frame-tests', 'A page must pass all three tests: urgent, actionable, customer-visible', 'Figure 2. Key frame (0:14): the three tests every page now has to pass.')}
 
 **Dana Brooks:** So you didn’t delete them, you demoted them.
 
@@ -176,7 +183,7 @@ So **we moved the pages to symptoms**. The main ones now are: can customers sear
 
 *Episode timestamps: 05:05 – 06:05*
 
-${frame('frame-handover', 'The Monday handover: 15 minutes, and the person who was woken up decides', 'Figure 6. Key frame (0:18): the 15-minute Monday handover.')}
+${frame('frame-handover', 'The Monday handover: 15 minutes, and the person who was woken up decides', 'Figure 5. Key frame (0:18): the 15-minute Monday handover.')}
 
 **Dana Brooks:** The third change you mentioned before recording was the handover.
 
@@ -198,7 +205,7 @@ ${frame('frame-handover', 'The Monday handover: 15 minutes, and the person who w
 
 **Priya Raman:** Two quarters later: from around 30 pages a week to around 8. Night-time pages, between 10 p.m. and 7 a.m., went from about six a week to about one. And the two people who were thinking about leaving are still on the team.
 
-${frame('frame-result', 'Pages per week: 30 before, 8 now', 'Figure 7. Key frame (0:22): two quarters later, from 30 pages a week to 8.')}
+${frame('frame-result', 'Pages per week: 30 before, 8 now', 'Figure 6. Key frame (0:22): two quarters later, from 30 pages a week to 8.')}
 
 **Dana Brooks:** Do you pay people for being on call?
 
@@ -311,8 +318,8 @@ ${ticks.join('\n')}
 // Two of them stand in the Transcript too, beside the words they come from: one drawing, two places, each with the
 // caption and number of its tab.
 const IN_TRANSCRIPT = {
-  outsideFigure: 'Figure 4. What the alerts watched before, and what is checked now (03:15–03:52). The gauge readings are indicative.',
-  budgetFigure: 'Figure 5. The allowance Raman describes at 03:56. The bar at the top is to scale; the curve only shows the idea.',
+  outsideFigure: 'Figure 3. What the alerts watched before, and what is checked now (03:15–03:52). The gauge readings are indicative.',
+  budgetFigure: 'Figure 4. The allowance Raman describes at 03:56. The bar at the top is to scale; the curve only shows the idea.',
 };
 
 // The Highlights tab's drawings: block and widget name, the function that draws it, what it shows, its caption.
