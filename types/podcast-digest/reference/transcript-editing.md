@@ -20,10 +20,12 @@ out no longer than a 40-minute one. So:
    memory keep the claims and lose the rest.
 3. **Keep what goes missing first:** the follow-up question, the objection and how it was answered, the second example,
    the number inside a story, the "it depends", the aside that shows who they are.
-4. **Measure when the last chapter is in** (`coverage`, `reference/review.md`, Pass 1): it gives the words kept per
+4. **Bold the points of each part before you send it** (`SKILL.md`, Bold carries the points), as many as it
+   has. This fades along a long transcript, so give the last chapter the same care as the first.
+5. **Measure when the last chapter is in** (`coverage`, `reference/review.md`, Pass 1): it gives the words kept per
    words said for each chapter. English into Chinese, a fair edit keeps about 1.1 to 1.6 characters a word and never
    under 0.9; in one language, never under 60% of the words, since only fillers and repeats go.
-5. A chapter it flags is read again beside its source, and what is missing goes back in its place. Never pad.
+6. A chapter it flags is read again beside its source, and what is missing goes back in its place. Never pad.
 
 **Condensed on purpose** (the person asked for a short version): say so in the card (`精简实录` / `condensed transcript`)
 and give `coverage` the lower `floor`. Without that word, the tab is taken for the whole conversation.
@@ -97,8 +99,6 @@ When the target `language` differs from the episode's spoken language:
   instead of `做法很简单`).
 - **Keep the speaker's cadence and voice** (casual vs analytical, witty vs candid) while adapting sentence structure
   and idioms naturally to the target language.
-- **Bold sparingly for scannability** — bold at most 1 key punchline or core sentence per major section when it helps
-  readers scan a long transcript; never bold every paragraph.
 - **Preserve bilingual key terms naturally** on first appearance when helpful (`长程规划（Long-horizon Planning）`,
   `氛围编程（Vibe Coding）`).
 

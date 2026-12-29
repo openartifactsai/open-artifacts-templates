@@ -679,7 +679,7 @@
       "slug": "podcast-digest",
       "uid": "ecf4de6f-d372-43b0-95f8-0b57cb1f3f0f",
       "name": "Podcast digest & transcript",
-      "version": "2.10.3",
+      "version": "2.11.0",
       "description": "Turn a podcast, interview, lecture or panel (YouTube/episode URL, .srt/.vtt subtitle or transcript) into a multi-tab doc in your preferred language. Choose a Highlights Digest, a chaptered Structured Transcript with inferred speaker names, or both in separate Docs tabs (plus People & terms). Opens with an embedded YouTube player (no video clipping), an episode metadata card with clickable chapter jumps and a still of the people talking, then curated visuals: video screenshots, interactive chart…",
       "base": [
         "docs"
@@ -1006,13 +1006,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 18352,
-          "sha256": "4116fefcd3556ccd35a2d4c61641b83dd274a3d23a7e63373342a6c9c817ef45"
+          "size": 21537,
+          "sha256": "399005031fdc6e88d40e46344d7cfb7f7ac458771b69251d0cdfc7ec2e7daf59"
         },
         {
           "path": "artifact-type.json",
           "size": 15390,
-          "sha256": "fa03bd0ca425eb33509d430d1e4e6e3da03f7184f5b368a9be9e8723b5c8c6c8"
+          "sha256": "e5a17366d38f04722ea78f8658971f5ebe8f82fbec4734ff5b92418d5d1d4c4d"
         },
         {
           "path": "icon.svg",
@@ -1026,28 +1026,28 @@
         },
         {
           "path": "preview/2.webp",
-          "size": 157314,
-          "sha256": "9749f69aec23f8ffe48ddfb858fef1a698d1022074a895ba2bcecc370ce3e015"
+          "size": 150912,
+          "sha256": "7194f2ea294897cbb821d98a8480beb7214a43ec17a4cb7c96ef8e6e54daa814"
         },
         {
           "path": "preview/3.webp",
-          "size": 128696,
-          "sha256": "6ecfa8773d32006fc4b903e0eedd4a00656fe2444bb0f94dff738ec919f40876"
+          "size": 120924,
+          "sha256": "0326e1bb00f97b4c6bfbc8fcc65010a5034f9fa25e1a4559b34eeddd18f77dc6"
         },
         {
           "path": "preview/4.webp",
-          "size": 111060,
-          "sha256": "115c2af42397058881a21eec20ee6515c137e012cab6f70b424c33c98b82285b"
+          "size": 111234,
+          "sha256": "6abe788dd46ab2159cdf14f8711d449f397f7d19609a49b14dcd2a8d012ca6c9"
         },
         {
           "path": "preview/5.webp",
-          "size": 131684,
-          "sha256": "1cc61dabaca893e9fdf6f9ad5c1659d42640ecc93e32022ddaaec7acc1b39586"
+          "size": 121990,
+          "sha256": "21696582207f332b253175c58e66666dff2e96ace69b52ac1936c9ecb90a00b9"
         },
         {
           "path": "preview/6.webp",
-          "size": 101342,
-          "sha256": "49852d22eaa8115a53d663e5138bdf3ef191a23c27a780394ea19defff980fcd"
+          "size": 97002,
+          "sha256": "490f3f93ff84d5ea0bebff0d1fa7cf855974fe126fbf8e24303fc9887a9b0472"
         },
         {
           "path": "reference/diagram-forms.md",
@@ -1061,13 +1061,13 @@
         },
         {
           "path": "reference/highlights.md",
-          "size": 8423,
-          "sha256": "5920e8ca6a3acdd441ad7f91cdace7f7b412f9b88cdb48ab2d2c3f2961503872"
+          "size": 8375,
+          "sha256": "11139074f766353713b2dc8eaa7acad0eb451606fb205eb4f0fd5ae28d47f452"
         },
         {
           "path": "reference/review.md",
-          "size": 5801,
-          "sha256": "22f15548520d148202a33f71dfa6355529a4896a61309e08dc38072762007a32"
+          "size": 7415,
+          "sha256": "c716c8d7ee8580767a11154b09c49aed5f79ed6f7bb226e7ed5b5f9cdff9ec10"
         },
         {
           "path": "reference/speakers-and-sources.md",
@@ -1076,8 +1076,8 @@
         },
         {
           "path": "reference/transcript-editing.md",
-          "size": 9491,
-          "sha256": "e8c62c22920cf390b7f60421b02a44df241429b8463b833bfe24b09b1439d28c"
+          "size": 9514,
+          "sha256": "4b7a49d013b4eb9cecbaf295ed2ac9636ffbef308148561234e52b83b72469fd"
         },
         {
           "path": "reference/visuals-and-media.md",
@@ -1085,7 +1085,7 @@
           "sha256": "f31b74ad78e9c87fbd8d99b7a0ce62a7ec9acb3cd428a937f5593937410d8fff"
         }
       ],
-      "digest": "03547e806ac75b8761981ef38b71c361e61b7391fa9c665c86cd8c52e2f967e3"
+      "digest": "e2c8de9e118f0ed97ba6040cc2e343176b391db06f41192e5a8e1758984d9a78"
     },
     {
       "ref": {

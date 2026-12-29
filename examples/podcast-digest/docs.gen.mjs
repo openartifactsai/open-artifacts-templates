@@ -47,47 +47,47 @@ ${video}
 
 ${people}
 
-Most of the alerts that wake on-call engineers at night need nobody to do anything. Priya Raman’s team found that out the slow way: they exported three months of pages, 412 of them, and labelled each one by hand. Only 83 had needed a person to act within the hour to protect a customer. The rest had fixed themselves, or could have waited until morning.
+**Most of the alerts that wake on-call engineers at night need nobody to do anything.** Priya Raman’s team found that out the slow way: they exported three months of pages, 412 of them, and labelled each one by hand. Only 83 had needed a person to act within the hour to protect a customer. The rest had fixed themselves, or could have waited until morning.
 
 <?oa block pagesFigure?>
 
-Raman runs site reliability at a freight-booking software company with about 120 engineers. A year ago her team was paged about 30 times a week, and two engineers had told her on-call was the reason they were thinking of leaving. Two quarters after the changes she describes, it is about 8 pages a week, and about one a week at night. For anyone who carries a pager, or manages people who do, the useful part is how little of it needed new tools: a rule for what may page, alerts on what customers notice, and a 15-minute meeting every Monday.
+Raman runs site reliability at a freight-booking software company with about 120 engineers. A year ago her team was paged about 30 times a week, and two engineers had told her on-call was the reason they were thinking of leaving. Two quarters after the changes she describes, it is about 8 pages a week, and about one a week at night. For anyone who carries a pager, or manages people who do, **the useful part is how little of it needed new tools: a rule for what may page, alerts on what customers notice, and a 15-minute meeting every Monday.**
 
 <?oa block impactChart?>
 
 ## A page must be urgent, actionable and something a customer would notice
 
-The labelling produced a rule with three tests. A page has to be urgent, meaning it cannot wait until morning; actionable, meaning there is something a person can do; and about something a customer would notice. An alert that fails any of the three no longer pages. It opens a ticket that someone looks at during working hours.
+The labelling produced a rule with three tests. A page has to be urgent, meaning it cannot wait until morning; actionable, meaning there is something a person can do; and about something a customer would notice. **An alert that fails any of the three no longer pages. It opens a ticket that someone looks at during working hours.**
 
 <?oa block sievesFigure?>
 
-Most alerts were demoted rather than deleted, which answered the team’s main worry, that a slow problem such as a filling disk would go unnoticed. The disk alert now opens a ticket at 85 percent and pages at 97. Some alerts were deleted outright because nobody could say what they were for; one was watching a server the company had switched off two years earlier.
+**Most alerts were demoted rather than deleted**, which answered the team’s main worry, that a slow problem such as a filling disk would go unnoticed. The disk alert now opens a ticket at 85 percent and pages at 97. Some alerts were deleted outright because nobody could say what they were for; one was watching a server the company had switched off two years earlier.
 
 ## The person who was woken up decides whether the alert stays
 
 Raman called this the change she would recommend to any team, even one that does nothing else. Every Monday the engineer coming off on-call and the one going on meet for 15 minutes. The outgoing engineer reads out every page from their week, and for each one the two decide whether to keep the alert, fix what caused it, or change the alert. The person who was woken up has the final say: if they say a page should not have woken them, it does not page the next week.
 
-Before, she said, an alert belonged to whoever wrote it, often someone who was not on the rotation at all. With the handover, in her words, “the cost and the decision sit with the same person.”[^1] In the first two months of handovers the team changed or removed about sixty alerts.
+Before, she said, an alert belonged to whoever wrote it, often someone who was not on the rotation at all. With the handover, in her words, **“the cost and the decision sit with the same person.”**[^1] In the first two months of handovers the team changed or removed about sixty alerts.
 
 <?oa block handoverFigure?>
 
 ## Alerts moved from causes to what customers feel
 
-The team’s old alerts mostly watched causes: CPU, memory, queue length, a lagging database copy. Raman’s point was that a cause can look bad while no customer notices, and customers can be hurting while no cause alert fires. The pages now watch three things customers do, checked from outside every minute: searching for a shipment, booking one, and receiving the booking confirmation.
+The team’s old alerts mostly watched causes: CPU, memory, queue length, a lagging database copy. Raman’s point was that **a cause can look bad while no customer notices, and customers can be hurting while no cause alert fires.** The pages now watch three things customers do, checked from outside every minute: searching for a shipment, booking one, and receiving the booking confirmation.
 
 <?oa block outsideFigure?>
 
-Each has a target. For booking, 99.5 percent of attempts should succeed over a rolling 30 days, which leaves a small allowance for failures, what engineers call an error budget. The team is paged only when that allowance is being used up fast enough to run out within a few hours; a short failure in the middle of the night shows up in the morning report instead. The monitoring system already supported this. The slow part, about six weeks of meetings, was agreeing the targets with product managers, who started out asking for 100 percent; Raman said that would have meant a page for every failed request.
+Each has a target. For booking, 99.5 percent of attempts should succeed over a rolling 30 days, which leaves a small allowance for failures, what engineers call an error budget. **The team is paged only when that allowance is being used up fast enough to run out within a few hours**; a short failure in the middle of the night shows up in the morning report instead. The monitoring system already supported this. The slow part, about six weeks of meetings, was agreeing the targets with product managers, who started out asking for 100 percent; Raman said that would have meant a page for every failed request.
 
 <?oa block budgetFigure?>
 
 ## The change cost them one missed outage
 
-The team missed one incident because of the changes. An alert on a payment provider’s webhook had been demoted, and when the provider had an outage on a Saturday a few weeks later, the team learned about it from a customer. They added a symptom alert on payments confirmed in the last 30 minutes, which Raman said would have caught it. She did not say how the team looks for other gaps of the same kind.
+The team missed one incident because of the changes. An alert on a payment provider’s webhook had been demoted, and **when the provider had an outage on a Saturday a few weeks later, the team learned about it from a customer.** They added a symptom alert on payments confirmed in the last 30 minutes, which Raman said would have caught it. She did not say how the team looks for other gaps of the same kind.
 
 ## Also in the episode
 
-Asked about AI, Raman said the team uses a model to draft each incident summary from the chat channel and the timeline, which saves about half an hour per incident, but stopped using one to decide whether an alert should page, because no one could explain its mistakes. The team already paid a flat weekly amount for on-call plus time off after a night page; she said that had not fixed anything on its own. Her advice to a small team with no reliability engineers was to export its pages, label them with the three tests and start the Monday handover, and leave targets and symptom alerts for later.
+Asked about AI, Raman said the team uses a model to draft each incident summary from the chat channel and the timeline, which saves about half an hour per incident, but **stopped using one to decide whether an alert should page, because no one could explain its mistakes.** The team already paid a flat weekly amount for on-call plus time off after a night page; she said that had not fixed anything on its own. Her advice to a small team with no reliability engineers was to **export its pages, label them with the three tests and start the Monday handover**, and leave targets and symptom alerts for later.
 
 ---
 
@@ -125,7 +125,7 @@ The five chapters below follow the conversation in order, from the audit to Rama
 
 **Dana Brooks:** Let’s start with how bad it was. What did on-call look like a year ago?
 
-**Priya Raman:** Honestly, people were scared of it. You’d get paged three or four times a night, often for something that had fixed itself by the time you opened your laptop. Two people on the team told me in their one-on-ones that on-call was the reason they were thinking about leaving. That was the moment I said: okay, this is the top priority, above any project.
+**Priya Raman:** Honestly, people were scared of it. You’d get paged three or four times a night, often for something that had fixed itself by the time you opened your laptop. **Two people on the team told me in their one-on-ones that on-call was the reason they were thinking about leaving.** That was the moment I said: okay, this is the top priority, above any project.
 
 **Dana Brooks:** So what did you do first?
 
@@ -133,7 +133,7 @@ The five chapters below follow the conversation in order, from the audit to Rama
 
 **Dana Brooks:** And the answer?
 
-**Priya Raman:** About one in five: 83 of the 412. The rest were things like a disk at 85 percent that would have been fine for another week, a CPU spike during the nightly batch job, or a health check that flapped. Nobody had to do anything. They were information, and we were delivering information at 3 a.m. by waking people up.
+**Priya Raman:** About one in five: 83 of the 412. The rest were things like a disk at 85 percent that would have been fine for another week, a CPU spike during the nightly batch job, or a health check that flapped. Nobody had to do anything. They were information, and **we were delivering information at 3 a.m. by waking people up.**
 
 ${frame('frame-audit', '412 pages labelled by hand; 83 needed a human', 'Figure 1. Key frame (0:10): the 412-page audit, one dot per page.')}
 
@@ -143,7 +143,7 @@ ${frame('frame-audit', '412 pages labelled by hand; 83 needed a human', 'Figure 
 
 **Dana Brooks:** A lot of teams recognise that, yet it’s scary to delete alerts. What if the disk really does fill up?
 
-**Priya Raman:** That was the main argument against. So we made a rule with three parts: a page has to be **urgent** (it can’t wait until morning), **actionable** (there is something a human can do), and **customer-visible** (about something a customer would notice). If an alert fails any of the three, it doesn’t page—it becomes a ticket someone looks at during working hours. The disk alert didn’t disappear; it opens a ticket at 85 percent and pages at 97.
+**Priya Raman:** That was the main argument against. So we made a rule with three parts: a page has to be urgent (it can’t wait until morning), actionable (there is something a human can do), and customer-visible (about something a customer would notice). **If an alert fails any of the three, it doesn’t page—it becomes a ticket someone looks at during working hours.** The disk alert didn’t disappear; it opens a ticket at 85 percent and pages at 97.
 
 ${frame('frame-tests', 'A page must pass all three tests: urgent, actionable, customer-visible', 'Figure 2. Key frame (0:14): the three tests every page now has to pass.')}
 
@@ -159,21 +159,21 @@ ${frame('frame-tests', 'A page must pass all three tests: urgent, actionable, cu
 
 **Dana Brooks:** You also changed what you alert on, I think. You mentioned symptoms.
 
-**Priya Raman:** Yes, that was the second big change. Most of our old alerts were about causes: CPU, memory, queue length, one database replica lagging. The problem is that a cause can be bad without any customer noticing, and customers can be hurting without any of your cause alerts firing.
+**Priya Raman:** Yes, that was the second big change. Most of our old alerts were about causes: CPU, memory, queue length, one database replica lagging. The problem is that **a cause can be bad without any customer noticing, and customers can be hurting without any of your cause alerts firing.**
 
-So **we moved the pages to symptoms**. The main ones now are: can customers search for a shipment, can they book one, and are the booking confirmations going out? We check each of those from the outside, every minute.
+So we moved the pages to symptoms. The main ones now are: can customers search for a shipment, can they book one, and are the booking confirmations going out? We check each of those from the outside, every minute.
 
 <?oa block outsideFigure?>
 
 **Dana Brooks:** And how do you decide when a symptom is bad enough to page?
 
-**Priya Raman:** We set a target for each one. For booking, it’s that 99.5 percent of attempts succeed over a rolling 30 days. That leaves a small allowance for failure; people call it an **error budget**. We page when we’re using up that allowance fast enough that it would be gone in a few hours. A short blip at 2 a.m. that costs a tiny bit of the allowance doesn’t wake anyone; it shows up in the morning report.
+**Priya Raman:** We set a target for each one. For booking, it’s that 99.5 percent of attempts succeed over a rolling 30 days. That leaves a small allowance for failure; people call it an error budget. **We page when we’re using up that allowance fast enough that it would be gone in a few hours.** A short blip at 2 a.m. that costs a tiny bit of the allowance doesn’t wake anyone; it shows up in the morning report.
 
 <?oa block budgetFigure?>
 
 **Dana Brooks:** That sounds like it needs a lot of tooling.
 
-**Priya Raman:** Less than you’d think. Our monitoring system already supported it; we just hadn’t used it. The hard part wasn’t the tooling, it was agreeing on the targets with the product managers. They wanted 100 percent, and we had to explain that 100 percent means we’d page on every single failed request.
+**Priya Raman:** Less than you’d think. Our monitoring system already supported it; we just hadn’t used it. The hard part wasn’t the tooling, it was agreeing on the targets with the product managers. They wanted 100 percent, and we had to explain that **100 percent means we’d page on every single failed request.**
 
 **Dana Brooks:** How long did that take?
 
@@ -187,11 +187,11 @@ ${frame('frame-handover', 'The Monday handover: 15 minutes, and the person who w
 
 **Dana Brooks:** The third change you mentioned before recording was the handover.
 
-**Priya Raman:** This is the one I’d recommend to anyone, even if you do nothing else. Every Monday, the person coming off on-call and the person going on spend fifteen minutes together. The outgoing person reads every page from their week out loud, and for each one they decide: keep it, fix the thing that caused it, or change the alert. And **the person who got woken up has the final say**. If they say, this alert shouldn’t have woken me, it doesn’t page next week.
+**Priya Raman:** This is the one I’d recommend to anyone, even if you do nothing else. Every Monday, the person coming off on-call and the person going on spend fifteen minutes together. The outgoing person reads every page from their week out loud, and for each one they decide: keep it, fix the thing that caused it, or change the alert. And **the person who got woken up has the final say. If they say, this alert shouldn’t have woken me, it doesn’t page next week.**
 
 **Dana Brooks:** The person who suffered gets to decide.
 
-**Priya Raman:** Exactly. Before, alerts were owned by whoever wrote them—often someone not even on the rotation. Now the cost and the decision sit with the same person. In the first two months of handovers, we changed or removed about sixty alerts.
+**Priya Raman:** Exactly. Before, alerts were owned by whoever wrote them—often someone not even on the rotation. **Now the cost and the decision sit with the same person.** In the first two months of handovers, we changed or removed about sixty alerts.
 
 ## 5. Missed outage, pay, AI triage and where small teams start
 
@@ -199,11 +199,11 @@ ${frame('frame-handover', 'The Monday handover: 15 minutes, and the person who w
 
 **Dana Brooks:** Did anything go wrong? Did you miss an incident because an alert was gone?
 
-**Priya Raman:** Once. We demoted an alert on a payment provider’s webhook, and a few weeks later the provider had an outage on a Saturday and we found out from a customer. That was bad. We added a symptom alert for “payments confirmed in the last 30 minutes,” and that would have caught it. But I won’t pretend it was free.
+**Priya Raman:** Once. We demoted an alert on a payment provider’s webhook, and **a few weeks later the provider had an outage on a Saturday and we found out from a customer.** That was bad. We added a symptom alert for “payments confirmed in the last 30 minutes,” and that would have caught it. But I won’t pretend it was free.
 
 **Dana Brooks:** Where are the numbers now?
 
-**Priya Raman:** Two quarters later: from around 30 pages a week to around 8. Night-time pages, between 10 p.m. and 7 a.m., went from about six a week to about one. And the two people who were thinking about leaving are still on the team.
+**Priya Raman:** **Two quarters later: from around 30 pages a week to around 8.** Night-time pages, between 10 p.m. and 7 a.m., went from about six a week to about one. And the two people who were thinking about leaving are still on the team.
 
 ${frame('frame-result', 'Pages per week: 30 before, 8 now', 'Figure 6. Key frame (0:22): two quarters later, from 30 pages a week to 8.')}
 
@@ -213,11 +213,11 @@ ${frame('frame-result', 'Pages per week: 30 before, 8 now', 'Figure 6. Key frame
 
 **Dana Brooks:** Let me ask about AI, because everyone asks. Are you using a model to triage alerts?
 
-**Priya Raman:** We tried two things. We use a model to write the first draft of the incident summary after the fact, from the chat channel and the timeline. That works well; it saves maybe half an hour per incident. We also tried letting it decide whether an alert should page someone, and we stopped. When it got it wrong, nobody could explain why, and the whole point of the handover is that someone can explain why.
+**Priya Raman:** We tried two things. We use a model to write the first draft of the incident summary after the fact, from the chat channel and the timeline. That works well; it saves maybe half an hour per incident. **We also tried letting it decide whether an alert should page someone, and we stopped. When it got it wrong, nobody could explain why**, and the whole point of the handover is that someone can explain why.
 
 **Dana Brooks:** Last question. A small team listening, five engineers, no SRE team. Where do they start?
 
-**Priya Raman:** Export your pages, label them with the three questions, and start the Monday handover. You don’t need any new tool for that. The symptom alerts and the targets can come later.
+**Priya Raman:** **Export your pages, label them with the three questions, and start the Monday handover.** You don’t need any new tool for that. The symptom alerts and the targets can come later.
 
 **Dana Brooks:** Priya Raman, thank you.
 

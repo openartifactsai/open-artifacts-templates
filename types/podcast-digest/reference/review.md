@@ -70,13 +70,38 @@ edit.
   drawings included. Search for the marks and words they do not want.
 - **One name, one spelling, one term** in all tabs and drawings, as in `notes.md`.
 - **The openings agree with what follows**: each says what its tab holds, and none promises something that is not there.
-- Headings and bold lines alone tell the story. Three or more parallel items are a list. No paragraph is a wall.
+- Three or more parallel items are a list. No paragraph is a wall.
 - A term is explained where it first appears, once.
 
 Fix the places one by one. Afterwards compare the changed sentences with the source again: no fact, number, name or
 degree of certainty moved.
 
-## Pass 5. The machine again
+## Pass 5. Can it be skimmed? (headings and bold only)
+
+Last of the reading passes, because rewording a sentence often loses its bold. `export` each tab (`format: "markdown"`,
+`tab`, `out: "<root>/_agent/episode/<tab>.md"`) and list nothing but its headings and its bold,
+labels with a colon left out:
+
+`grep -oE '^#+ .*|\*\*[^*]+\*\*(:|：)?' <tab>.md | grep -vE '\*\*(:|：)$|(:|：)\*\*$'`
+
+Read that list from top to bottom as a reader who will not open the rest:
+
+- **Does it say what the episode says?** Under each heading the bold gives what its passage comes to. A heading with
+  nothing under it, or a long stretch without bold: go back to the passage and mark its point. Leave it bare only when it
+  is small talk.
+- **Does each line stand alone?** Widen a lone term, name, number or half sentence to the whole thought. Read in a row, a
+  "he" goes to whoever the line before was about: when that is somebody else, start the bold at the name or mark another
+  sentence.
+- **Is it what was said?** The hedge and the "not" are inside.
+- **Is it still selective?** `SKILL.md` says how many, and `highlights.md` for a section of the Highlights. Of two lines
+  with one point, keep the better; the sentence a heading was taken from may stay. A story needs only the line it leads
+  to. Keep the ones you would read out to a friend.
+
+Mark and unmark with `format` ops, many in one `update`; the words stay as they are:
+`{"op": "format", "target": {"kind": "find", "text": "<the exact words>"}, "add": [{"type": "bold"}]}` (`remove` takes it
+off). The words of a `find` stand once in the tab: take more of them when they do not.
+
+## Pass 6. The machine again
 
 `check` once more, and `coverage` when the transcript changed. Look at every figure you redrew.
 
@@ -85,7 +110,7 @@ degree of certainty moved.
 | Changed | Look again at |
 | --- | --- |
 | A name, term or speaker | Every tab, drawing, caption and footnote that has it |
-| A passage of the transcript | The highlight and the drawing that rest on it |
+| A passage of the transcript | The highlight and the drawing that rest on it, and the passage's own bold |
 | A highlight | The Highlights opening, then the Transcript's opening, then the titles |
 | The chapters | The jump links, the contents, times in captions and footnotes |
 | A figure added or taken out | The numbers after it, in each tab, and the text that names them |

@@ -54,10 +54,10 @@ One `##` section per highlight, most valuable first:
 
 - **Headings state conclusions**, not vague topics (`"Why abandoning a finished AI browser unlocked Cursor's
   breakthrough"` or `"放弃已完工的 AI 浏览器，才是赢得时间窗口的关键"`, never `"On pivoting"` or `"关于转型"`).
-- **Restrained key-point emphasis (`**...**`):** Use **bold** (`**...**` in Markdown, or the `bold` format op — prefer
-  bold over yellow `==highlight==` unless the user explicitly asks for marker-style highlighting) on **1–2 sharpest
-  conclusion or takeaway clauses per section** (~5–10% of total prose, never whole paragraphs). A reader skimming only
-  `##` headings and bolded lines should grasp the entire episode's core arguments in 15 seconds.
+- **Bold the points** (`SKILL.md`, Bold carries the points): 2–4 in a section, so that its bold gives the claim, the
+  fact it rests on and what follows from it. The heading states the claim already: bold what it does not say. The opening
+  has 1–3, and so does `Also in the episode`, one for each point worth stopping for. Use bold, not the yellow
+  `==highlight==`, unless the person asks for a marker.
 - **Short narrative paragraphs — with structured lists for 3+ parallel items:** State the speaker's conclusion, evidence,
   numbers and practical implication in tight 1–3 sentence paragraphs (never generic bullet dumps). **Exception:** when
   enumerating **3 or more concrete parallel actions, measures, dimensions, or steps**, never cram `"First... Second...

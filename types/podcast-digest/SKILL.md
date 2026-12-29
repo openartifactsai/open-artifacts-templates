@@ -31,8 +31,8 @@ in which order it is written, and how it is checked. Refer to the result natural
    "完整实录") says only what was done: one shortened on purpose is called condensed (`精简实录`), and the person is told.
 3. **A drawing belongs to the doc, not to a tab.** Draw a point once, where it is worked out best, and embed the same
    drawing in the other tab too, with that tab's own caption and number, beside the passage that makes the point.
-4. **One question per pass.** Is it whole? Is it drawn right? Is it true? Does it read well? Nobody checks all four at
-   once, and the wording suffers first. `reference/review.md` takes them one by one.
+4. **One question per pass.** Is it whole? Is it drawn right? Is it true? Does it read well? Can it be skimmed? Nobody
+   checks all five at once, and the last two suffer first. `reference/review.md` takes them one by one.
 5. **Stopping early leaves something useful.** The `pending` blocks are the to-do list, each saying what it waits for,
    and the working files stay in `<root>/_agent/episode/`. "Continue" (`继续`) carries on from the first block still
    pending, without fetching or reading everything again.
@@ -89,6 +89,38 @@ labels in drawings, captions, tables, credits and footnotes.
 Set `display.tabsLocation` to `"left"` whenever there are two or more. Name every tab, a single one too: never leave
 `Tab 1`. Link the tabs to each other with a `mention` chip in each card (`reference/doc-shape.md`).
 
+## Bold carries the points
+
+Most readers skim a tab before they read it, and a long transcript is often only skimmed. **Whoever reads nothing but the
+headings and the bold comes away with what the episode says.** This holds for the Highlights and even more for the
+Transcript, whose length hides its best lines. Bold the way a careful reader runs a marker over a printed interview:
+
+- **Mark what is worth stopping for**, the host's words as well as the guest's. What the person said they care about
+  comes first, then:
+  - a judgment, above all one that turns a common view around ("not X but Y", "most people take it for … it is …");
+  - what follows from it: an if-then, a warning, who gains and who loses;
+  - something to use: a rule, a step, a way of working, a question worth asking oneself;
+  - a line people would repeat, also one retold from somebody else, and the comparison or case that makes an abstract
+    point plain;
+  - a fact or number that surprises, with what it counts, and how a story ends, not the story on the way there.
+- **Whole thoughts, not words.** A full sentence, or two that belong together, from where the claim starts (after the
+  "but" or "because" that leads into it) to its full stop, and no longer than the thought: mostly 15–50 Chinese
+  characters or 10–35 words. Read alone it still says something: "**告警该不该留，由半夜被它叫醒的人说了算。**" does; a
+  term, a name or a number ("**错误预算**", "**83**") does not. When its "he" or "it" is only clear from the sentence
+  before, start the bold there or mark another sentence. Docs draws `。**` right in front of a Chinese character.
+- **Mark the words that are there.** Never reword a speaker for a better line, and take the hedge and the "not" in: bold
+  that starts after "I think it might" claims more than was said.
+- **The content decides how many, and fewer is stronger.** Of two lines with one point, keep the better. A dense passage
+  may have one in nearly every paragraph; a story, an introduction or small talk has one where it lands, or none. Count
+  only afterwards, as a check and never as a quota to fill: a whole tab usually comes to one for every 300–600 Chinese
+  characters or 200–400 words, about a tenth of the text. Well over that, drop the weakest until each one left is a line
+  you would read out to a friend. After ~1,000 Chinese characters (600 words) without any, read the passage again: there
+  is nearly always a point nobody marked.
+- Bold names of speakers, card fields, list lead-ins and the names of the items somebody goes through are labels. They
+  do not count.
+
+Mark them part by part, once a part's words are settled, and read the part's bold alone before you send it.
+
 ## The workflow
 
 ### 1. Get the whole source (`reference/speakers-and-sources.md`)
@@ -141,7 +173,8 @@ titles and the jump links open: they come in step 6. People see the page now and
 1. `People & terms` first, when there is one: it settles the names.
 2. Then the chapters in order, **10–15 minutes of the source per `update`**: two or three short chapters, or one long
    one. Before each part, read those lines of `source.txt` again and write from them, not from memory. Keep the
-   follow-up questions, objections, examples and numbers: they are what goes missing first.
+   follow-up questions, objections, examples and numbers: they are what goes missing first. **Bold its points** before
+   you send it (Bold carries the points, above): every part, the last as carefully as the first.
 3. **Slides and stills** go in with their chapter, so capture and look at its frames before you write it. A slide often
    holds the command, number or name that the speech leaves as "this one here".
 4. **Measure** when the last chapter is in: `coverage` with `skip` for the sponsor's minutes. Read the minutes of every
@@ -166,8 +199,8 @@ the links between the tabs, the source lines, and the line about what was left o
 
 ### 7. Review, one question per pass (`reference/review.md`)
 
-Machine checks, then figures, facts, reading, and the machine checks again. A finding is fixed in its own layer, and
-then in what rests on it.
+Machine checks, then figures, facts, reading, skimming, and the machine checks again. A finding is fixed in its own
+layer, and then in what rests on it.
 
 ### 8. Hand it over
 
@@ -223,6 +256,9 @@ reading: it goes when your own tabs come in.
   widget, which changes it in both tabs.
 - "Switch the language to X": rewrite the tabs in X, transcript first, and keep the video, times, pictures and structure.
 - "Add/remove the transcript's opening": insert or remove only the paragraphs between the opening still and the contents.
+- "Nothing stands out" / "highlight the key points" (`重点不突出`, `亮点没加粗`): mark the points of every tab with
+  `format` (`reference/review.md`, Pass 5). Not a word changes. Bold already there may be the person's own, so only add
+  to it, and leave bare what they unmarked.
 - "Shorter": cut the least valuable highlight first, then tighten; never hollow out the opening.
 
 ## Reference files
