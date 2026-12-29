@@ -3,7 +3,7 @@
   "uid": "ecf4de6f-d372-43b0-95f8-0b57cb1f3f0f",
   "name": "Podcast digest & transcript",
   "title": "Podcast digest & structured transcript",
-  "version": "2.10.0",
+  "version": "2.10.1",
   "description": "Turn a podcast, interview, lecture or panel (YouTube/episode URL, .srt/.vtt subtitle or transcript) into a multi-tab doc in your preferred language. Choose a Highlights Digest, a chaptered Structured Transcript with inferred speaker names, or both in separate Docs tabs (plus People & terms). Opens with an embedded YouTube player (no video clipping), an episode metadata card with clickable chapter jumps and a still of the people talking, then curated visuals: video screenshots, interactive charts, editable SVG diagrams, and optional AI infographics.",
   "summary": "Give a video link, SRT or transcript; get a multi-tab highlights digest and/or chaptered speaker transcript in your preferred language, with video embed, screenshots and charts.",
   "artifactTitle": "Untitled podcast doc",
@@ -179,6 +179,80 @@
         "transcript": { "name": "文稿整理（按发言人与章节）" },
         "digest": { "name": "仅精华摘要" }
       }
-    }
+    },
+    "zh-Hant": {
+      "name": "播客精華與文稿",
+      "title": "播客精華摘要與精編文稿",
+      "description": "將播客、訪談、演講或圓桌（YouTube／播客連結、.srt/.vtt 字幕或逐字稿）整理為多分頁文件，並依你的偏好語言生成。支援「精華摘要」「精編文稿（依發言人與章節）」或「雙分頁全套（含人物與術語）」。開頭直接嵌入 YouTube 原影片（無需剪輯）與帶章節時間軸跳轉的影片資訊，並用一張截圖讓讀者先看到是誰在對話；自動推斷並核實發言人，視需要配上影片關鍵截圖、數據圖表、可編輯架構圖，以及生圖模型生成的插圖或資訊圖。",
+      "summary": "給影片連結、SRT 或逐字稿，用你的偏好語言生成多分頁精華摘要與分章節精編文稿，配影片嵌入、關鍵截圖與圖表。",
+      "artifactTitle": "未命名播客文稿",
+      "gallery": {
+        "title": "把一集播客或訪談整理成圖文並茂的精華與精編實錄",
+        "summary": "支援 YouTube 連結、SRT 字幕或逐字稿：用多分頁同時呈現「精華摘要」與「依發言人分章節的精編文稿」，按你偏好的語言輸出，內建原影片嵌入、影片資訊與章節跳轉、影片截圖、數據圖表與可編輯示意圖。",
+        "tags": ["播客", "訪談", "文稿整理", "精華摘要", "YouTube", "逐字稿"]
+      },
+      "inputs": {
+        "source": {
+          "label": "影片連結、字幕或逐字稿",
+          "placeholder": "貼上 YouTube 或播客網址，或整段逐字稿，也可以加入檔案：.srt、.vtt、PDF、Word 等",
+          "help": "支援 YouTube 或播客網址、直接貼上逐字稿，或加入字幕和逐字稿檔案（.srt、.vtt、.txt、.md、PDF、Word）。"
+        },
+        "language": {
+          "label": "輸出語言",
+          "help": "依你選定的語言生成整份文件（含標題、章節、摘要／文稿、圖表、圖說與分頁名稱），不受原影片語言限制。",
+          "options": {
+            "Match my language": "自動（跟隨對話語言）",
+            "Simplified Chinese": "简体中文",
+            "Traditional Chinese": "繁體中文",
+            "English": "英語",
+            "Japanese": "日語",
+            "Korean": "韓語",
+            "Spanish": "西班牙語",
+            "French": "法語",
+            "German": "德語",
+            "Portuguese": "葡萄牙語"
+          }
+        },
+        "visuals": {
+          "label": "配圖與圖表",
+          "help": "自動會依素材形態搭配配圖（影片含簡報則擷取關鍵畫面，並視需要配數據圖表與可編輯示意圖）；也可手動指定。",
+          "options": {
+            "Screenshots + diagrams & charts": "影片截圖 + 內容圖表",
+            "Screenshots + charts + AI illustrations": "影片截圖 + 圖表 + AI 插圖／資訊圖",
+            "Minimal (video embed & tables only)": "精簡（僅影片嵌入與表格）"
+          }
+        },
+        "depth": {
+          "label": "摘要篇幅",
+          "help": "自動會依節目資訊密度與時長自行決定摘要詳略；也可指定簡版、標準或深度。",
+          "options": {
+            "brief": "簡版",
+            "standard": "標準",
+            "deep": "深度"
+          }
+        },
+        "transcript_intro": {
+          "label": "精編文稿開頭導讀",
+          "help": "在「精編文稿」開頭用 3–5 段濃縮背景與核心要點，自然引入完整實錄。預設開啟，取消勾選則直接進入章節正文。"
+        }
+      },
+      "templates": {
+        "both": { "name": "精華摘要 + 精編文稿（多分頁）" },
+        "transcript": { "name": "文稿整理（依發言人與章節）" },
+        "digest": { "name": "僅精華摘要" }
+      }
+    },
+    "ja": { "name": "ポッドキャストの要約と文字起こし" },
+    "ko": { "name": "팟캐스트 요약 및 스크립트" },
+    "es": { "name": "Resumen y transcripción de pódcast" },
+    "fr": { "name": "Résumé et transcription de podcast" },
+    "de": { "name": "Podcast-Zusammenfassung und Transkript" },
+    "nl": { "name": "Podcastsamenvatting en transcript" },
+    "pt-BR": { "name": "Resumo e transcrição de podcast" },
+    "it": { "name": "Riassunto e trascrizione di podcast" },
+    "ru": { "name": "Конспект и расшифровка подкаста" },
+    "pl": { "name": "Podsumowanie i transkrypcja podcastu" },
+    "tr": { "name": "Podcast özeti ve dökümü" },
+    "vi": { "name": "Tóm tắt và bản chép lời podcast" }
   }
 }
