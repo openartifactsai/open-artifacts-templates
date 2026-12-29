@@ -679,7 +679,7 @@
       "slug": "podcast-digest",
       "uid": "ecf4de6f-d372-43b0-95f8-0b57cb1f3f0f",
       "name": "Podcast digest & transcript",
-      "version": "2.10.1",
+      "version": "2.10.2",
       "description": "Turn a podcast, interview, lecture or panel (YouTube/episode URL, .srt/.vtt subtitle or transcript) into a multi-tab doc in your preferred language. Choose a Highlights Digest, a chaptered Structured Transcript with inferred speaker names, or both in separate Docs tabs (plus People & terms). Opens with an embedded YouTube player (no video clipping), an episode metadata card with clickable chapter jumps and a still of the people talking, then curated visuals: video screenshots, interactive chart…",
       "base": [
         "docs"
@@ -868,7 +868,7 @@
             },
             "depth": {
               "label": "摘要篇幅",
-              "help": "自动会按节目信息密度与时长自行决定摘要详略；也可指定简版、标准或深度。",
+              "help": "自动会按节目信息密度自行决定摘要详略；也可指定简版、标准或深度。",
               "options": {
                 "brief": "简版",
                 "standard": "标准",
@@ -1011,8 +1011,8 @@
         },
         {
           "path": "artifact-type.json",
-          "size": 15408,
-          "sha256": "f2175768c60c16f16e0d31160e4434d156ecc21b4bab7ab00b8dfa6dc522690a"
+          "size": 15399,
+          "sha256": "9c23befe9dbdbe090ca94f1fed55ac57b7913a5b19dd2fb2480d066c52979cff"
         },
         {
           "path": "icon.svg",
@@ -1085,7 +1085,7 @@
           "sha256": "f31b74ad78e9c87fbd8d99b7a0ce62a7ec9acb3cd428a937f5593937410d8fff"
         }
       ],
-      "digest": "8496e93e55df66545005d189a46ff57cc9ca350ac7a58e2556d20b39bcd36633"
+      "digest": "ae8d4c2a55fb0d20ef47e0b2a5d3969c5a9195531cce3733debd121290d33806"
     },
     {
       "ref": {
