@@ -1136,7 +1136,7 @@
       "slug": "architecture-diagram",
       "uid": "9274fbd3-11a9-46b3-824e-05a16f52c276",
       "name": "Architecture diagram",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "description": "Draws a software or infrastructure architecture diagram from a description, a code repository, a design document or a picture of an old diagram. It models the system first (components, connections, where each runs, the question the diagram answers), then picks one of eight layouts (layered, pipeline, hub, nested cloud boundaries, event-driven, network topology, sequence, before and after) and one of six styles (clean, dark, cloud, C4, sketch, mono), and draws it with 212 original icons for gene…",
       "base": [
         "whiteboard",
@@ -1374,7 +1374,7 @@
         {
           "path": "artifact-type.json",
           "size": 11196,
-          "sha256": "5345d6903a09f590d8bc056db834e082a69b96f8de43eebda64ab16a8f18f5d3"
+          "sha256": "329db9a705cca2cbb111299190df48df3f2a6d93a3d4d3ac6d7b21038cc9d8b0"
         },
         {
           "path": "icon.svg",
@@ -1413,8 +1413,8 @@
         },
         {
           "path": "preview/cover.webp",
-          "size": 89924,
-          "sha256": "8ad4594d1b66dc7f35e5030f6c1b4cb35a22aa046efcc6afe897262e1f2a2d99"
+          "size": 76104,
+          "sha256": "94f8e3fac30a3807d8788450b6ac0998d73c6748cc4d4a68e466c41408246aaf"
         },
         {
           "path": "reference/design-canvas.md",
@@ -1562,7 +1562,7 @@
           "sha256": "5d2d1bc1a1119e8d294c8e4eb32d529348991c1f543e17af8fea31e610c4facb"
         }
       ],
-      "digest": "cb909d857fbd9b0a9b1166bc524a2c73fb95ae4edbd4722677e64485342c2f45"
+      "digest": "560657aa9d9c74f4851c9353338657cb7e32a5309c3eed3c8011498b393fcb77"
     },
     {
       "ref": {
