@@ -9,7 +9,7 @@
       "slug": "translate",
       "uid": "7009ef5d-8bf6-4e77-ac58-13d011a1b262",
       "name": "Translate",
-      "version": "2.5.1",
+      "version": "2.5.2",
       "description": "Turn any web page, X post, thread or Article, blog post, text or document into a commentable translation with a consistent glossary. Auto looks at the source and picks the form: a doc for articles, posts, files and videos, a web page when animation or interaction carries the content. Or choose one of three: (1) Living Doc preserving headings, links, cover and inline images, automatic TOC for long articles, with the whole original and the glossary in tabs of their own; (2) Faithful Web Page capt…",
       "base": [
         "docs",
@@ -245,7 +245,7 @@
         {
           "path": "artifact-type.json",
           "size": 12457,
-          "sha256": "558b1dbfbb458501cf7b6fbee610c864c1c1563558429c4d6b64cb6411a2026c"
+          "sha256": "d6b59c08c4b1fbfeab579febf81b0e5143490d0612678af977e8f57931ae8307"
         },
         {
           "path": "icon.svg",
@@ -281,6 +281,11 @@
           "path": "preview/6.webp",
           "size": 61862,
           "sha256": "3fcd5d5547224dd9398895cf35311018172221ed64525d2c7290f0c4735d9e5f"
+        },
+        {
+          "path": "preview/cover.prompt.md",
+          "size": 1928,
+          "sha256": "9698da8d37ce7aedd35d2239674bf05a56ce718fe62467f37c3deaf2a57e0e90"
         },
         {
           "path": "preview/cover.webp",
@@ -328,7 +333,7 @@
           "sha256": "524832d9ff86ead3f294717bf165fa2cc5061389495bda357ca55e7e47cd8db2"
         }
       ],
-      "digest": "6eb6601fb2284dd2eecd380a3b00b5a0264abb413aefdfb67b8f3b467d60ecea"
+      "digest": "31ce714903c9172976eaf6b15cecfedfa07f4f80116293d3d644824efb1ca19c"
     },
     {
       "ref": {
@@ -337,7 +342,7 @@
       "slug": "xhs-book-cards",
       "uid": "06b397de-6b33-4aee-a95d-4d1050789029",
       "name": "Knowledge & book cards for Xiaohongshu",
-      "version": "2.8.1",
+      "version": "2.8.2",
       "description": "Bookmark-worthy Xiaohongshu (RED) or X editorial cards (1080 × 1440) from a book, podcast, longform essay, paper, or report on a design canvas—card count, layout pacing, and palette matched automatically to the material or pinned by hand. Backed by 10 curated switchable palettes (1-click Tweaks panel switching across 5 editorial papers + vintage broadsheet, Swiss red-black, matcha journal, modern cobalt, and dark obsidian gold) and 10 classic Xiaohongshu layout templates arranged cleanly on the…",
       "base": [
         "design"
@@ -570,7 +575,7 @@
         {
           "path": "artifact-type.json",
           "size": 11363,
-          "sha256": "c63739f7ce3793c684fce056b2168e100cbf492a0067f0c9a566ced00419eac4"
+          "sha256": "b6db6141e95c4bf8b679b1882a40ed7a0ca3deb040c8bfe4aec61b0dae7d55c3"
         },
         {
           "path": "icon.svg",
@@ -606,6 +611,11 @@
           "path": "preview/6.webp",
           "size": 105878,
           "sha256": "2264cbe183fb7066e374e7d5eb4c9c0cb15ae8fdaecc6c594eb1780acadb0b89"
+        },
+        {
+          "path": "preview/cover.prompt.md",
+          "size": 2397,
+          "sha256": "d51fcf157196710e50b4413516fe5c2e3d20249ef3ee21665cf35396381c496e"
         },
         {
           "path": "preview/cover.webp",
@@ -698,7 +708,7 @@
           "sha256": "5ac10e64a4c6a8594cdd5007673a7ce9df448ae5058bbfc5c2b00a839146793c"
         }
       ],
-      "digest": "50db54fbe2ac050decafd1d9cbb1347b5946bb994915f2e5718a5da69385017f"
+      "digest": "1b618d7d3432c099d8ec7b192be4c0f5480e9719adec89cad44c25e4d8eca2ab"
     },
     {
       "ref": {
@@ -707,7 +717,7 @@
       "slug": "podcast-digest",
       "uid": "ecf4de6f-d372-43b0-95f8-0b57cb1f3f0f",
       "name": "Podcast digest & transcript",
-      "version": "2.12.1",
+      "version": "2.12.2",
       "description": "Turn a podcast, interview, lecture or panel (YouTube/episode URL, .srt/.vtt subtitle or transcript) into a multi-tab doc in your preferred language. Choose a Highlights Digest, a chaptered Structured Transcript with inferred speaker names, or both in separate Docs tabs (plus People & terms). Opens with an embedded YouTube player (no video clipping), an episode metadata card with clickable chapter jumps and a still of the people talking, then curated visuals: video screenshots, interactive chart…",
       "base": [
         "docs"
@@ -1049,7 +1059,7 @@
         {
           "path": "artifact-type.json",
           "size": 15539,
-          "sha256": "a10ed1ec209d41a653571cb8e56b5cebd072527e983dc28b7fcbc0510f219f51"
+          "sha256": "5a0a0c1e6308510f61720de8424b9e829d1db19341d74084d7e346cea58aa6d9"
         },
         {
           "path": "icon.svg",
@@ -1085,6 +1095,11 @@
           "path": "preview/6.webp",
           "size": 97002,
           "sha256": "490f3f93ff84d5ea0bebff0d1fa7cf855974fe126fbf8e24303fc9887a9b0472"
+        },
+        {
+          "path": "preview/cover.prompt.md",
+          "size": 1940,
+          "sha256": "3aafd537567d7a25d09412d48fe53fdc29bd52afa34a2e60d2b7b2492bc8cdf4"
         },
         {
           "path": "preview/cover.webp",
@@ -1127,7 +1142,7 @@
           "sha256": "f31b74ad78e9c87fbd8d99b7a0ce62a7ec9acb3cd428a937f5593937410d8fff"
         }
       ],
-      "digest": "8abd3b24e6f0e4a5b0b02ab55c1f273e80c29d1f8f1d955dd6e5ba5a46c9b429"
+      "digest": "c10bdfbd0de3fab30cb4ebd5fff28c2cc777740c82a93a628ec32812f5ec3b4b"
     },
     {
       "ref": {
@@ -1136,7 +1151,7 @@
       "slug": "architecture-diagram",
       "uid": "9274fbd3-11a9-46b3-824e-05a16f52c276",
       "name": "Architecture diagram",
-      "version": "1.2.2",
+      "version": "1.2.3",
       "description": "Draws a software or infrastructure architecture diagram from a description, a code repository, a design document or a picture of an old diagram. It models the system first (components, connections, where each runs, the question the diagram answers), then picks one of eight layouts (layered, pipeline, hub, nested cloud boundaries, event-driven, network topology, sequence, before and after) and one of six styles (clean, dark, cloud, C4, sketch, mono), and draws it with 212 original icons for gene…",
       "base": [
         "whiteboard",
@@ -1374,7 +1389,7 @@
         {
           "path": "artifact-type.json",
           "size": 11196,
-          "sha256": "329db9a705cca2cbb111299190df48df3f2a6d93a3d4d3ac6d7b21038cc9d8b0"
+          "sha256": "97cc48c64a9edf955932f1fd525f02f8dfb3d8161ce3b4a56e1595fa07193453"
         },
         {
           "path": "icon.svg",
@@ -1410,6 +1425,11 @@
           "path": "preview/6.webp",
           "size": 98610,
           "sha256": "2bdd738e21d75f6350f9ff3b4f4049e614b67bf760c1f1861b9095cb358b3fbc"
+        },
+        {
+          "path": "preview/cover.prompt.md",
+          "size": 2470,
+          "sha256": "272c7980b4dea95e03219f8bf8bd7e39b0265cb187138b945f20290ef7e86da3"
         },
         {
           "path": "preview/cover.webp",
@@ -1562,7 +1582,7 @@
           "sha256": "5d2d1bc1a1119e8d294c8e4eb32d529348991c1f543e17af8fea31e610c4facb"
         }
       ],
-      "digest": "560657aa9d9c74f4851c9353338657cb7e32a5309c3eed3c8011498b393fcb77"
+      "digest": "d3f9cd5f4d16a7886b3b5bc1fa0d23b436f7b5fb3ee4315254f0af988afdc7ac"
     },
     {
       "ref": {
@@ -1571,7 +1591,7 @@
       "slug": "explainer-video",
       "uid": "06204dc1-4f50-4f70-bf8e-6e1ce31202c1",
       "name": "Explainer video",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "description": "Makes a narrated explainer video of 30 seconds to two minutes that answers one question about a concept, an article, a paper or a piece of news. It collects the facts with their sources, writes a script for the ear, records the voice-over first with the speech source set up in Settings, then draws scenes whose actions land on the spoken words, with captions, a quiet score and a cover frame. Seven ways to tell it (how it works, a wrong idea, a journey, side by side, news or a paper, a trend, an …",
       "base": [
         "motion"
@@ -1794,7 +1814,7 @@
         {
           "path": "artifact-type.json",
           "size": 11195,
-          "sha256": "b5b0168ec2bc5fc2ebe98fc092c70db2c6be02b438de1f2b06af8392997f03da"
+          "sha256": "d48f08721b72cb2b7abd313fb557aaf6915683d8c46b2f2c412edf2398db68f2"
         },
         {
           "path": "icon.svg",
@@ -1827,6 +1847,11 @@
           "sha256": "6eddd2f859c3e4179e8907662c92e080a0ee0028465603a7d483694a9ae89775"
         },
         {
+          "path": "preview/cover.prompt.md",
+          "size": 1912,
+          "sha256": "c996cf9b41cdd6c58d681e7ab6710463e5cb8403bf20888ad4d18d9950a85744"
+        },
+        {
           "path": "preview/cover.webp",
           "size": 164166,
           "sha256": "73af1a73bc57586fd1331aea87337f565641c8000eefc7b68b88c6d70758c106"
@@ -1857,7 +1882,7 @@
           "sha256": "909ccf41b7e496d00be8f2ec3105096f452104cd96f78ad412a5f2f29667387b"
         }
       ],
-      "digest": "c7091cf768138aa479d1bb7a24f34405f336f8c9e6644a0503e223651bcb2b83"
+      "digest": "e5920e43fcab08869630031b2ed8414d21e5e7a0da63da711299e097b6aae34b"
     },
     {
       "ref": {
