@@ -3,7 +3,7 @@
   "uid": "06b397de-6b33-4aee-a95d-4d1050789029",
   "name": "Knowledge & book cards for Xiaohongshu",
   "title": "Knowledge & book cards for Xiaohongshu (Editorial Studio)",
-  "version": "2.8.0",
+  "version": "2.8.1",
   "description": "Bookmark-worthy Xiaohongshu (RED) or X editorial cards (1080 × 1440) from a book, podcast, longform essay, paper, or report on a design canvas—card count, layout pacing, and palette matched automatically to the material or pinned by hand. Backed by 10 curated switchable palettes (1-click Tweaks panel switching across 5 editorial papers + vintage broadsheet, Swiss red-black, matcha journal, modern cobalt, and dark obsidian gold) and 10 classic Xiaohongshu layout templates arranged cleanly on their own studio pages. Built from first principles with bespoke conceptual diagrams, automated 1080×1440 layout QC, and ready-to-export PNGs.",
   "summary": "Give a book, podcast, article, paper, or your notes; get tailored Xiaohongshu cards with 10 1-click switchable palettes, 10 layout templates, bespoke diagrams and a closing self-check.",
   "artifactTitle": "Untitled editorial field guide",
@@ -93,7 +93,8 @@
     "summary": "10 1-click switchable palettes (including vintage newsprint, Swiss grid and dark obsidian) + 10 classic Xiaohongshu layout templates (magazine spreads, VS contrast cards, quote posters, bento grids, mind maps and reading journals). Built fresh from first principles, never cookie-cutter.",
     "category": "social",
     "tags": ["xiaohongshu", "book notes", "podcast", "editorial", "diagrams"],
-    "preview": ["preview/1.webp", "preview/2.webp", "preview/3.webp", "preview/4.webp", "preview/5.webp", "preview/6.webp"],
+    "preview": ["preview/cover.webp", "preview/1.webp", "preview/2.webp", "preview/3.webp", "preview/4.webp", "preview/6.webp"],
+    "pages": ["preview/cover.webp", "preview/1.webp", "preview/2.webp", "preview/3.webp", "preview/4.webp", "preview/5.webp", "preview/6.webp"],
     "related": ["podcast-digest"]
   },
   "author": { "name": "Open Artifacts", "url": "https://open-artifacts.ai" },
