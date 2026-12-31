@@ -27,7 +27,11 @@ finds before starting the next one.
    the video shows the people. Every substantive slide of the inventory is in the Transcript tab.
 4. **Numbers and links**: figures count up in reading order in each tab, each chapter's time and jump link agree.
 
-An Open Artifacts from before these two calls answers `unknown_action`. Then compare by hand: the length of each chapter
+5. **Properties** (`read` without a `call`): the episode's title and address are there with every other detail the source
+   gives, `summary` and `tags` too, and `cover` is a picture of the first tab. Skip this where an
+   older Open Artifacts refused them.
+
+An Open Artifacts from before `coverage` answers `unknown_action`. Then compare by hand: the length of each chapter
 against the length of the same minutes in the source. In a fair edit, English into Chinese comes to about 1.1 to 1.6
 characters a word, and the same language keeps at least 60% of the words.
 
@@ -112,4 +116,5 @@ off). The words of a `find` stand once in the tab: take more of them when they d
 | A passage of the transcript | The highlight and the drawing that rest on it, and the passage's own bold |
 | A highlight | The Highlights opening, then the Transcript's opening, then the titles |
 | The chapters | The jump links, the contents, times in captions and footnotes |
+| The title, the cover or opening still, a guest's name, what the episode comes to | The doc's properties (`doc-shape.md`) |
 | A figure added or taken out | The numbers after it, in each tab, and the text that names them |

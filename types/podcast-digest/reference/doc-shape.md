@@ -87,7 +87,7 @@ here; every name and label goes into the doc's own language.
 | 3 | Highlights, section by section, with the drawings (also placed in the transcript) | the finished Transcript tab |
 | 4 | The opening of the Highlights | its finished sections |
 | 5 | The opening of the Transcript | the finished Highlights |
-| 6 | Titles, the doc's name, chapter jumps, source lines, what was left out | all of it |
+| 6 | Titles, the doc's name, chapter jumps, source lines, what was left out, the properties `summary` and `tags` | all of it |
 
 ## Filling in what waited
 
@@ -130,6 +130,54 @@ The doc's name goes in a `batch`, with the same words as the Highlights title:
 ```
 
 No `pending` block and no placeholder is left when you finish (`check` counts the first; search for the second).
+
+## What the doc records about its source
+
+Beside its text a doc can hold properties: names with a value, which are not shown on the page. When the person later
+sends the doc to a blog or a WeChat account, the form fills in the original's title and link, the summary, the tags and
+the cover from them. **Record them in every mode**, in two calls:
+
+1. **Right after the skeleton**, what `reference/speakers-and-sources.md` 1.8 collected, and `cover`.
+2. **With what waited** (step 6), `summary` and `tags`, from the finished tabs; also a guest's name settled meanwhile.
+
+| Name | Value |
+| --- | --- |
+| `source-url`, `source-title` | The episode's address and its title as written. Set every one of the two that the source has |
+| `source-type` | `podcast`, `video`, `interview`, `lecture` or `panel` |
+| `source-channel`, `source-channel-url`, `source-site`, `source-published`, `source-duration`, `source-language`, `source-summary`, `source-tags`, `source-cover-url` | As collected, in the source's own words. The date as `2026-11-20`, the length as `37:29`, the language as a code (`en`) |
+| `source-hosts`, `source-guests` | Lists of confirmed names, without their roles. A name you could not confirm stays out |
+| `cover` | `blob/<id>`, exactly as the doc's first tab embeds it: the episode's own cover when the doc shows it, else the opening still. Never a web address, and never a picture that is not in the text. The video's thumbnail stays an address in `source-cover-url`: the player already shows it, so do not upload it for this. Neither picture: leave `cover` out |
+| `summary` | In the doc's language, 120 characters at most (a longer one does not fit WeChat's form): what the episode comes to, from the finished opening |
+| `tags` | A list of 3–6 topics in the doc's language, from what the episode is really about |
+
+Each is an `update` of its own (`args: {call: <this object>}`), never part of `create` or of a `batch` with other changes:
+
+```json
+{ "ref": { "object": "project", "id": "<doc id>" }, "payload": { "kind": "patch", "patch": [
+  { "op": "set", "path": ["properties", "source-url"], "value": "https://example.com/on-call/42" },
+  { "op": "set", "path": ["properties", "source-title"], "value": "Fewer pages, better sleep" },
+  { "op": "set", "path": ["properties", "source-type"], "value": "podcast" },
+  { "op": "set", "path": ["properties", "source-channel"], "value": "The On-Call Hour" },
+  { "op": "set", "path": ["properties", "source-published"], "value": "2026-11-20" },
+  { "op": "set", "path": ["properties", "source-duration"], "value": "08:09" },
+  { "op": "set", "path": ["properties", "source-language"], "value": "en" },
+  { "op": "set", "path": ["properties", "source-hosts"], "value": ["Ben Sample"] },
+  { "op": "set", "path": ["properties", "source-guests"], "value": ["Ada Example"] },
+  { "op": "set", "path": ["properties", "source-cover-url"], "value": "https://example.com/on-call/42.jpg" },
+  { "op": "set", "path": ["properties", "cover"], "value": "blob/<id>" }
+] } }
+```
+
+- **Only what the source says.** Leave out a name you have nothing for: an empty value refuses the whole call. Every
+  value is a text (up to 2,000 characters) or a list of up to 50 texts, numbers written as text too.
+- **Only the names above.** Never take a name from the page, and never set `["properties"]` as a whole: that throws out
+  what the person set. No plain `author` either: a send form would take it for the sender.
+- **No private address:** one with a token, key or signature in it, or a path on this computer, stays out.
+- **Refused as `bad_patch`?** When the message lists what a doc patch sets and `properties` is not in it, this Open
+  Artifacts is older than properties: go on, the doc is finished without them, and don't mention it. Otherwise nothing of
+  the call was kept: mend the value it names and send it again.
+- **After a later change** to what one of them says, set that name again, and `delete` one that no longer holds. `read`
+  without a `call` shows them all; a value you did not write is the person's: leave it.
 
 ## What each tab holds
 

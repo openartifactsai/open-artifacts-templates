@@ -9,7 +9,7 @@
       "slug": "translate",
       "uid": "7009ef5d-8bf6-4e77-ac58-13d011a1b262",
       "name": "Translate",
-      "version": "2.5.2",
+      "version": "2.6.0",
       "description": "Turn any web page, X post, thread or Article, blog post, text or document into a commentable translation with a consistent glossary. Auto looks at the source and picks the form: a doc for articles, posts, files and videos, a web page when animation or interaction carries the content. Or choose one of three: (1) Living Doc preserving headings, links, cover and inline images, automatic TOC for long articles, with the whole original and the glossary in tabs of their own; (2) Faithful Web Page capt…",
       "base": [
         "docs",
@@ -239,13 +239,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 30664,
-          "sha256": "d259bddb03d02d78a07b692f4635d2166de6f71b65432733ed2663cd938b58fa"
+          "size": 31103,
+          "sha256": "9f7e66c3687abcf2978b25c538dbbae6f694cc7f3fd4cca611c94fe9b130227e"
         },
         {
           "path": "artifact-type.json",
           "size": 12457,
-          "sha256": "d6b59c08c4b1fbfeab579febf81b0e5143490d0612678af977e8f57931ae8307"
+          "sha256": "5c0ee9ea14dfbf83b5adb7f773c284d800f48a77011502bfeefa75ec820bf195"
         },
         {
           "path": "icon.svg",
@@ -294,13 +294,13 @@
         },
         {
           "path": "reference/docs-layout.md",
-          "size": 16044,
-          "sha256": "c78642054d862511263f42b8d89cec776a8db73c75490662b00c525c22b8b6e2"
+          "size": 20405,
+          "sha256": "73bc8b9566cbdf4148eba323e7c147046a58f0eb1c4ad6ffe4f0fe9e9c262236"
         },
         {
           "path": "reference/fetching-urls.md",
-          "size": 17190,
-          "sha256": "29e4eaee2a5bdd429022cab70a6f5038753811a660bca9ded0e9dd4f194ebb05"
+          "size": 18029,
+          "sha256": "49fcc4c0b527cd181f529002ba98b678b80c8a93b737684007dad5e663fa96bf"
         },
         {
           "path": "reference/glossary-en-zh.md",
@@ -333,7 +333,7 @@
           "sha256": "524832d9ff86ead3f294717bf165fa2cc5061389495bda357ca55e7e47cd8db2"
         }
       ],
-      "digest": "31ce714903c9172976eaf6b15cecfedfa07f4f80116293d3d644824efb1ca19c"
+      "digest": "8f5337de669e3dbf56e72bfeb6c994fb652015586935284e1124e97ea01134bb"
     },
     {
       "ref": {
@@ -717,7 +717,7 @@
       "slug": "podcast-digest",
       "uid": "ecf4de6f-d372-43b0-95f8-0b57cb1f3f0f",
       "name": "Podcast digest & transcript",
-      "version": "2.12.2",
+      "version": "2.13.0",
       "description": "Turn a podcast, interview, lecture or panel (YouTube/episode URL, .srt/.vtt subtitle or transcript) into a multi-tab doc in your preferred language. Choose a Highlights Digest, a chaptered Structured Transcript with inferred speaker names, or both in separate Docs tabs (plus People & terms). Opens with an embedded YouTube player (no video clipping), an episode metadata card with clickable chapter jumps and a still of the people talking, then curated visuals: video screenshots, interactive chart…",
       "base": [
         "docs"
@@ -1053,13 +1053,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 21464,
-          "sha256": "c0819ed30c75ab58ba29c0130d6e8cc4728c525874732f90bef682a8fd6112c7"
+          "size": 21763,
+          "sha256": "b3335cba4dd14a45c6a34697c4a6a8239220a85538453214d6e7ea6e4a91a9a1"
         },
         {
           "path": "artifact-type.json",
           "size": 15539,
-          "sha256": "5a0a0c1e6308510f61720de8424b9e829d1db19341d74084d7e346cea58aa6d9"
+          "sha256": "9cfd9a0e0fae49ee3426c33773cad446077ee5e272f3fe06073f5cbe13e2fbdf"
         },
         {
           "path": "icon.svg",
@@ -1113,8 +1113,8 @@
         },
         {
           "path": "reference/doc-shape.md",
-          "size": 11979,
-          "sha256": "4ae421fb8bf3f14371740f80a2636a331c923b687bd63fe748319ded13b02fa5"
+          "size": 16095,
+          "sha256": "d9db3ca647144897e061d807a9dc202262cc16386fe336c613e702993d3f3093"
         },
         {
           "path": "reference/highlights.md",
@@ -1123,13 +1123,13 @@
         },
         {
           "path": "reference/review.md",
-          "size": 7361,
-          "sha256": "8b16dac61c4a494f85e00923eeae422be967cffb100fc67c0499e9a78c210eca"
+          "size": 7740,
+          "sha256": "18ddae88d3476b3a99b434ff6f178d7ed38dbe9d810b63135e06e5eae253a33c"
         },
         {
           "path": "reference/speakers-and-sources.md",
-          "size": 27412,
-          "sha256": "9745974fca627a1a069bc0c486744acc00e9d684d3dec60dc655a1a079d27c02"
+          "size": 29305,
+          "sha256": "e060d5f6f5ab5cc6c4249d28e897bab3a5a77946bd65edc51e1186782f832ca5"
         },
         {
           "path": "reference/transcript-editing.md",
@@ -1142,7 +1142,7 @@
           "sha256": "f31b74ad78e9c87fbd8d99b7a0ce62a7ec9acb3cd428a937f5593937410d8fff"
         }
       ],
-      "digest": "c10bdfbd0de3fab30cb4ebd5fff28c2cc777740c82a93a628ec32812f5ec3b4b"
+      "digest": "8b7f378f12fe16c6740b2fb80ba0faa4244212b6fb65684cfd4763cf4f9e8d8a"
     },
     {
       "ref": {

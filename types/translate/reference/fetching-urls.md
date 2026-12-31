@@ -175,18 +175,21 @@ An HTTP 200, exit code 0 or a non-empty answer is not success. Check:
 ## 5. What the page says about itself
 
 The translation keeps the source's details at every level and in every form, whether or not the original's text comes
-along. Collect them once, right after the text, and write them down in your notes:
+along. Collect them once, right after the text, and write them down in your notes. A doc also records them under the
+names in the second column (`reference/docs-layout.md` section 7); a page does not.
 
-| Keep | Where it is: the first that answers wins |
-| --- | --- |
-| Title, as written | The article's own `h1`; `og:title`; JSON-LD `headline`; `<title>` without the site's name |
-| Subtitle or summary | The line under the title on the page; `og:description`, `twitter:description`, `<meta name="description">` |
-| Author, with a profile link or handle | The byline and its link; JSON-LD `author`; `<meta name="author">`, `article:author`, `twitter:creator` |
-| Site or publication | `og:site_name`; JSON-LD `publisher`; the domain |
-| Published, and updated when it differs | The date on the page; `article:published_time`, `article:modified_time`; JSON-LD `datePublished`, `dateModified` |
-| Address | `<link rel="canonical">` when it is the same article; `og:url`; the cleaned URL |
-| Language | `<html lang>`, `og:locale`; the text itself when they disagree |
-| Cover | The picture the page shows with its title; `og:image` (`og:image:secure_url`); `twitter:image` (`twitter:image:src`); JSON-LD `image`. Its words: `og:image:alt` |
+| Keep | In a doc's properties | Where it is: the first that answers wins |
+| --- | --- | --- |
+| Title, as written | `source-title` | The article's own `h1`; `og:title`; JSON-LD `headline`; `<title>` without the site's name |
+| Subtitle or summary | `source-summary` | The line under the title on the page; `og:description`, `twitter:description`, `<meta name="description">` |
+| Author, with a profile link or handle | `source-author`, `source-author-url` | The byline and its link; JSON-LD `author`; `<meta name="author">`, `article:author`, `twitter:creator` |
+| Site or publication | `source-site` | `og:site_name`; JSON-LD `publisher`; the domain |
+| Published, and updated when it differs | `source-published`, `source-updated` | The date on the page; `article:published_time`, `article:modified_time`; JSON-LD `datePublished`, `dateModified` |
+| Address | `source-url` | `<link rel="canonical">` when it is the same article; `og:url`; the cleaned URL |
+| Language | `source-language` | `<html lang>`, `og:locale`; the text itself when they disagree |
+| Cover | `source-cover-url`: the address you downloaded it from | The picture the page shows with its title; `og:image` (`og:image:secure_url`); `twitter:image` (`twitter:image:src`); JSON-LD `image`. Its words: `og:image:alt` |
+| Topics | `source-tags` | The tags printed with the article; `article:tag`; JSON-LD `keywords`; `<meta name="keywords">` |
+| A video or an episode: its channel or show, and length | `source-channel`, `source-duration` | JSON-LD `VideoObject` or `PodcastEpisode`; `yt-dlp --skip-download -J '<url>'` when you have it (`channel`, `duration`, `thumbnail` for the cover); YouTube's `https://www.youtube.com/oembed?format=json&url=<url>` (`author_name`, `thumbnail_url`) |
 
 - **Read the raw `<head>` whatever route gave you the text.** Hosted Markdown services, readability tools and `innerText`
   leave most of these out, the cover first: `curl` the page once more and take the `<meta>` tags (either `property=` or

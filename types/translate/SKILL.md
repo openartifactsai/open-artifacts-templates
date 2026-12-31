@@ -174,7 +174,8 @@ Choose from what the source is once rendered, never from its URL, title or site.
      never leave `Tab 1`); add the `术语表` / `Glossary` tab (setting `display.tabsLocation: "left"` whenever 2+ tabs
      exist); right after the birth, import the original as the `原文` / `Original` tab, second in the list (`keep_original`
      on, `bilingual` off); place the details card and the cover image at the top, add an automatic `toc` block when there
-     are 4+ `##` sections, preserve all inline images (`blob/<id>`) and hyperlinks, and fill section by section.
+     are 4+ `##` sections, preserve all inline images (`blob/<id>`) and hyperlinks, and fill section by section. Then
+     record the source's details and the cover in the doc's `properties` (section 7 there), in a call of its own.
    - **Mode 2 (Faithful Web Page — `reference/web-page-fidelity.md`):** Build `index.html` directly from
      `_agent/capture/source.html` and `assets/css/` — never write a fresh stylesheet or redraw original photos, SVGs,
      charts or widgets. Add a small locale override stylesheet (`locale-overrides.css`) for target-language font
@@ -201,8 +202,8 @@ Choose from what the source is once rendered, never from its URL, title or site.
    - **Every mode:** the source's details are there and none is made up, the cover shows once, and the original is whole
      unless it was turned off.
    - **Docs:** Run Docs `check` and fix every error/warning; verify cover & inline images uploaded cleanly, Tab 1 is
-     renamed, the original's tab is second and its chip opens it, TOC is present on long docs, and zero `pending` blocks
-     remain.
+     renamed, the original's tab is second and its chip opens it, TOC is present on long docs, zero `pending` blocks
+     remain, and `properties` holds the source's details.
    - **Faithful Web Page:** Run zero-cost static checks first (zero broken/external asset URLs, zero unresolved RSC
      `$ref`s, 100% translated block & attribute coverage), then run **targeted `snapshot` checks** on the top view and
      each major inventoried interactive widget (`clicks` / `hovers` + `after_ms` verifying `motion.changed` on
@@ -253,7 +254,8 @@ comes first and the translation after it:
 
 5. Read the translation's tab once against the original's: as many paragraphs, under the same headings, no stray `\`, no
    link the original lacks.
-6. Never write the translation into the original's tab. With `keep_original` off, or `bilingual` on, delete that tab once
+6. Record the doc's properties (`reference/docs-layout.md` section 7), from what the file says of itself.
+7. Never write the translation into the original's tab. With `keep_original` off, or `bilingual` on, delete that tab once
    the translation is in, and leave out its mention.
 
 ## Levels
@@ -308,6 +310,7 @@ comes first and the translation after it:
 - "Fix this animation / interactive demo" on a web page: inspect the captured bundle (`_agent/capture/`) and patch
   `app.js` / `locale-overrides.css`, then re-verify with `snapshot` (`after_ms`, `clicks` / `hovers`).
 - Never overwrite text the person edited themselves with an older draft.
+- A changed title, cover, link or summary of a doc also changes its `properties` (`reference/docs-layout.md` section 7).
 
 ## Sources, quotations and credit
 
@@ -327,7 +330,7 @@ comes first and the translation after it:
 | Read | When |
 | --- | --- |
 | `reference/fetching-urls.md` | **Any URL source:** X posts, threads and Articles through the FxTwitter API; site shortcuts (GitHub, arXiv, PDF links, WeChat); the fetch ladder (direct → CDP browser → browser extension → `defuddle.md` / `r.jina.ai` / Firecrawl → ask); which URLs must not go to hosted services; the completeness check; where title, author, dates and cover are found |
-| `reference/docs-layout.md` | **Mode 1 (Living Doc):** multi-tab skeleton (`译文` + `原文` + `术语表`), the source's details card, importing the original as a tab, cover & inline image uploads, playable videos, automatic `toc`, links, bilingual vs monolingual layout, sourcing X Articles & files |
+| `reference/docs-layout.md` | **Mode 1 (Living Doc):** multi-tab skeleton (`译文` + `原文` + `术语表`), the source's details card, importing the original as a tab, cover & inline image uploads, the doc's `properties` (what a send form fills in), playable videos, automatic `toc`, links, bilingual vs monolingual layout, sourcing X Articles & files |
 | `reference/web-page-fidelity.md` | **Mode 2 (Faithful Web Page):** capturing live/anti-bot pages (browser handoff + extension stripping), the inventory of animated & interactive parts, preserving them from `scripts.app`, locale font overrides, top attribution bar, the translation's `<head>`, ways to offer the original's text, glossary, and `snapshot` motion QA |
 | `reference/page-starter.md` | **Mode 3 (Three-view Reader):** `.seg`, shared `.seg.media` / `.seg.code`, outline, three views, local `media/` and `glossary.json` |
 | `reference/workflow.md` | Source completeness check, analysis brief, helper brief for long sources, refined review/polish and final QA checklist |

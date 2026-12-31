@@ -308,6 +308,28 @@ said. Find them now, so that nothing later rests on them:
 - **Say so, once**, in the note at the end of the Transcript tab (of the Highlights, when it is the only tab):
   `*31:58–34:30 为节目广告，未收录。*` / `*The sponsor's message at 31:58–34:30 is left out.*`
 
+### 1.8 What the source says about itself
+
+Write these down in `notes.md`. The doc records them under the names in the second column (`reference/doc-shape.md`,
+What the doc records about its source). Leave out what the source does not say; never guess.
+
+| Keep | Property | YouTube and others `yt-dlp` reads (`meta.json`) | An episode page or feed |
+| --- | --- | --- | --- |
+| Episode title, as written | `source-title` | `title` | `og:title`, JSON-LD `name`, `<item><title>` |
+| Address | `source-url` | `webpage_url` | `<link rel="canonical">`, `og:url`, `<item><link>` |
+| Show or channel, and its page | `source-channel`, `source-channel-url` | `channel`, `channel_url` | JSON-LD `partOfSeries`, the feed's `<title>` and `<link>` |
+| Site | `source-site` | `YouTube`, for others the site as it writes its own name | `og:site_name`, the domain |
+| Published | `source-published` | `upload_date` | `datePublished`, `<pubDate>` |
+| Length | `source-duration` | `duration`, in seconds | JSON-LD `duration`, `<itunes:duration>` |
+| Language spoken | `source-language` | the track `read-captions` names, `language` | `<html lang>`, the feed's `<language>`; the transcript when they disagree |
+| Description | `source-summary` | the first paragraph of `description` that is about the episode, without links and sponsors | `og:description`, `<itunes:summary>` |
+| Topics | `source-tags` | `tags` | JSON-LD `keywords`, `<itunes:keywords>` |
+| Cover | `source-cover-url` | `thumbnail` | `og:image`, `twitter:image`, the feed's `<itunes:image>` (the episode's before the show's) |
+| Hosts and guests | `source-hosts`, `source-guests` | the names confirmed in section 2 | the same |
+
+Without `yt-dlp` (Method B or C), YouTube's `https://www.youtube.com/oembed?format=json&url=<url>` gives `title`,
+`author_name`, `author_url` and `thumbnail_url`. A file or pasted text has only what it says itself.
+
 ## 2. Inferring & verifying speakers
 
 Use transcript speaker labels when reliable. Most YouTube auto-captions and `.srt` files have **no speaker labels**

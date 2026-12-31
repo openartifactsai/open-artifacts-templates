@@ -215,7 +215,53 @@ mistakes and gaps nobody notices.
   is missed; one your tools cannot open is read from its imported tab (section 5). Keep section structure, tables and
   figure references intact.
 
-## 7. Final Docs verification
+## 7. The doc's properties: what it records about its source
+
+Beside its text a doc can hold properties: names with a value, which are not shown on the page. When the person later
+sends the doc to a blog or a WeChat account, the form fills in the original's title and link, the summary, the tags and
+the cover from them. **Record them in every translation**, also at `quick`, once the text is in and the pictures are
+uploaded.
+
+| Name | Value |
+| --- | --- |
+| `source-url`, `source-title` | The original's address and its title as written. Set every one of the two that the source has: once a doc has either, a send no longer reads the details card |
+| `source-type` | `article`, `post`, `thread`, `paper`, `document`, `video` or `podcast` |
+| `source-author`, `source-author-url`, `source-site`, `source-published`, `source-updated`, `source-language`, `source-summary`, `source-tags`, `source-cover-url`, `source-channel`, `source-duration` | What `reference/fetching-urls.md` section 5 collected, in the source's own words. Several authors are a list. Dates as `2026-12-20`, the language as a code (`en`), a length as `37:29` |
+| `cover` | The cover's `blob/<id>`, exactly as the translation's tab embeds it. Never a web address, and never a picture that is not in the text. No cover: leave it out |
+| `summary` | In the target language, 120 characters at most (a longer one does not fit WeChat's form): the source's own summary, translated and shortened; when it has none, what the text says, in one sentence without a view of yours |
+| `tags` | A list of 3–6 topics in the target language, from the source's own tags, else from what the text is about |
+
+An `update` of its own (`Artifact {action: "call", url, name: "update", args: {call: <this object>}}`), never part of
+`create` or of a `batch` with other changes:
+
+```json
+{ "ref": { "object": "project", "id": "<doc id>" }, "payload": { "kind": "patch", "patch": [
+  { "op": "set", "path": ["properties", "source-url"], "value": "https://example.com/aurora" },
+  { "op": "set", "path": ["properties", "source-title"], "value": "Chasing the Northern Lights: A Field Guide" },
+  { "op": "set", "path": ["properties", "source-type"], "value": "article" },
+  { "op": "set", "path": ["properties", "source-author"], "value": "Ada Example" },
+  { "op": "set", "path": ["properties", "source-site"], "value": "Example Workshop" },
+  { "op": "set", "path": ["properties", "source-published"], "value": "2026-12-20" },
+  { "op": "set", "path": ["properties", "source-language"], "value": "en" },
+  { "op": "set", "path": ["properties", "source-cover-url"], "value": "https://example.com/aurora/cover.jpg" },
+  { "op": "set", "path": ["properties", "cover"], "value": "blob/<id>" },
+  { "op": "set", "path": ["properties", "summary"], "value": "极光从哪里来，为什么大多是绿色，什么时候去哪里看，怎样拍下来。" },
+  { "op": "set", "path": ["properties", "tags"], "value": ["极光", "天文", "摄影"] }
+] } }
+```
+
+- **Only what the source says.** Leave out a name you have nothing for: an empty value refuses the whole call. Every
+  value is a text (up to 2,000 characters) or a list of up to 50 texts, numbers written as text too.
+- **Only the names above.** Never take a name from the page, and never set `["properties"]` as a whole: that throws out
+  what the person set. No plain `author` either: a send form would take the original's author for the sender.
+- **No private address:** one with a token, key or signature in it, or a path on this computer, stays out.
+- **Refused as `bad_patch`?** When the message lists what a doc patch sets and `properties` is not in it, this Open
+  Artifacts is older than properties: go on, the doc is finished without them, and don't mention it. Otherwise nothing of
+  the call was kept: mend the value it names and send it again.
+- **After a later change** to the title, link, cover, summary or topics, set the names it touches again, and `delete` one
+  that no longer holds. `read` without a `call` shows them all; a value you did not write is the person's: leave it.
+
+## 8. Final Docs verification
 
 Before handing over:
 
@@ -227,3 +273,6 @@ Before handing over:
    that the cover is there once.
 5. With an original's tab: it sits second, runs from the title to the author's last paragraph, has the same pictures and
    number of sections as the translation, and the card's chip opens it.
+6. Read the doc once more (`read` without a `call`): `properties` has the original's title and address and every other
+   detail the source gives, and `cover` is a picture of the translation's tab (section 7). Skip this where an older Open
+   Artifacts refused them.
