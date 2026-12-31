@@ -42,8 +42,7 @@ const highlightsMd = `# How one on-call team cut its pages from 30 a week to 8
 ${video}
 
 > **Episode:** *The On-Call Hour*, Ep. 42 — “Fewer pages, better sleep” (08:09) · <?oa block date?> · Fictional example\\
-> **Speakers:** Host Dana Brooks · Guest Priya Raman (Head of SRE, freight-booking software company)\\
-> **Tabs:** Highlights (this tab) · Chaptered conversation in <?oa block transcriptTab?> · Glossary in <?oa block glossaryTab?>
+> **Speakers:** Host Dana Brooks · Guest Priya Raman (Head of SRE, freight-booking software company)
 
 ${people}
 
@@ -102,7 +101,7 @@ ${video}
 > **Episode:** *The On-Call Hour*, Episode 42 — “Fewer pages, better sleep” (08:09) · <?oa block tdate?> · Fictional gallery example\\
 > **Speakers:** Dana Brooks (Host) × Priya Raman (Head of SRE, freight-booking software company)\\
 > **Chapters:** 00:00 The 412-page audit · 02:01 The three-test paging rule · 03:15 Symptom alerts & error budgets · 05:05 The Monday handover · 06:05 Trade-offs, AI triage & where small teams start\\
-> **Reading note:** Full chaptered speaker transcript cleaned for readability. For value-ordered takeaways, see <?oa block digestTab?>; for bios and terms, see <?oa block glossaryTab?>.
+> **Reading note:** Full chaptered speaker transcript cleaned for readability.
 
 ${people}
 
@@ -337,8 +336,6 @@ const birth = {
     markdown: highlightsMd,
     blocks: {
       date: { type: 'date', value: '2026-12-15' },
-      transcriptTab: { type: 'mention', ref: 'file/$lid:transcript' },
-      glossaryTab: { type: 'mention', ref: 'file/$lid:glossary' },
       impactChart: {
         type: 'embed',
         ref: 'node/$lid:wImpact',
@@ -377,8 +374,6 @@ const birth = {
         markdown: transcriptMd,
         blocks: {
           tdate: { type: 'date', value: '2026-12-15' },
-          digestTab: { type: 'mention', ref: 'file/$lid:f' },
-          glossaryTab: { type: 'mention', ref: 'file/$lid:glossary' },
           ...Object.fromEntries(
             Object.entries(IN_TRANSCRIPT).map(([key, caption]) => [key, { type: 'embed', ref: `node/$lid:${key}`, caption }]),
           ),

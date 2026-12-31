@@ -25,8 +25,7 @@ finds before starting the next one.
    had no times, only the whole is measured: compare chapter by chapter yourself.
 3. **People and slides**: the opening still is right under the card, in the Highlights and in the Transcript, whenever
    the video shows the people. Every substantive slide of the inventory is in the Transcript tab.
-4. **Numbers and links**: figures count up in reading order in each tab, each chapter's time and jump link agree, and
-   the links between the tabs open the right one.
+4. **Numbers and links**: figures count up in reading order in each tab, each chapter's time and jump link agree.
 
 An Open Artifacts from before these two calls answers `unknown_action`. Then compare by hand: the length of each chapter
 against the length of the same minutes in the source. In a fair edit, English into Chinese comes to about 1.1 to 1.6

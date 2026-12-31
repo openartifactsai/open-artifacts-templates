@@ -679,7 +679,7 @@
       "slug": "podcast-digest",
       "uid": "ecf4de6f-d372-43b0-95f8-0b57cb1f3f0f",
       "name": "Podcast digest & transcript",
-      "version": "2.11.0",
+      "version": "2.12.0",
       "description": "Turn a podcast, interview, lecture or panel (YouTube/episode URL, .srt/.vtt subtitle or transcript) into a multi-tab doc in your preferred language. Choose a Highlights Digest, a chaptered Structured Transcript with inferred speaker names, or both in separate Docs tabs (plus People & terms). Opens with an embedded YouTube player (no video clipping), an episode metadata card with clickable chapter jumps and a still of the people talking, then curated visuals: video screenshots, interactive chart…",
       "base": [
         "docs"
@@ -1006,13 +1006,13 @@
       "files": [
         {
           "path": "SKILL.md",
-          "size": 21537,
-          "sha256": "399005031fdc6e88d40e46344d7cfb7f7ac458771b69251d0cdfc7ec2e7daf59"
+          "size": 21464,
+          "sha256": "c0819ed30c75ab58ba29c0130d6e8cc4728c525874732f90bef682a8fd6112c7"
         },
         {
           "path": "artifact-type.json",
           "size": 15390,
-          "sha256": "e5a17366d38f04722ea78f8658971f5ebe8f82fbec4734ff5b92418d5d1d4c4d"
+          "sha256": "8cd745e39164322466377be206f8ef70286480f5469056a696386b1b55113591"
         },
         {
           "path": "icon.svg",
@@ -1021,8 +1021,8 @@
         },
         {
           "path": "preview/1.webp",
-          "size": 89186,
-          "sha256": "c73b6090633d3faca425b3952490143b245632e3c34a5ec53a085c94a7ea8c4e"
+          "size": 72334,
+          "sha256": "941de393894d1480d193774ed1a5784093d785cf1e3d37d868d08808319043bf"
         },
         {
           "path": "preview/2.webp",
@@ -1056,8 +1056,8 @@
         },
         {
           "path": "reference/doc-shape.md",
-          "size": 12273,
-          "sha256": "318be9c434c0ef79ddfa777c68f0a99a93962d2a510b2e6988513c5e1d42f8aa"
+          "size": 11979,
+          "sha256": "4ae421fb8bf3f14371740f80a2636a331c923b687bd63fe748319ded13b02fa5"
         },
         {
           "path": "reference/highlights.md",
@@ -1066,8 +1066,8 @@
         },
         {
           "path": "reference/review.md",
-          "size": 7415,
-          "sha256": "c716c8d7ee8580767a11154b09c49aed5f79ed6f7bb226e7ed5b5f9cdff9ec10"
+          "size": 7361,
+          "sha256": "8b16dac61c4a494f85e00923eeae422be967cffb100fc67c0499e9a78c210eca"
         },
         {
           "path": "reference/speakers-and-sources.md",
@@ -1085,7 +1085,7 @@
           "sha256": "f31b74ad78e9c87fbd8d99b7a0ce62a7ec9acb3cd428a937f5593937410d8fff"
         }
       ],
-      "digest": "e2c8de9e118f0ed97ba6040cc2e343176b391db06f41192e5a8e1758984d9a78"
+      "digest": "a4fa0500fd3f5e90ef9bcca8e39b2570a1179a6d0f6a68e8c29d8ad5fb41535c"
     },
     {
       "ref": {

@@ -87,7 +87,8 @@ labels in drawings, captions, tables, credits and footnotes.
 | `digest` | `Highlights`, and `People & terms` for `deep` |
 
 Set `display.tabsLocation` to `"left"` whenever there are two or more. Name every tab, a single one too: never leave
-`Tab 1`. Link the tabs to each other with a `mention` chip in each card (`reference/doc-shape.md`).
+`Tab 1`. The tab list is how a reader moves between them: write no sentence that sends the reader to another
+tab (`精华提炼见 精华摘要，人物与术语见 人物与术语`), in a card or anywhere else.
 
 ## Bold carries the points
 
@@ -195,7 +196,7 @@ make them full, with times, numbers and exact words worth quoting. Everything el
 
 From the finished tabs, in this order: the opening of the Highlights, then the Transcript's opening (which shortens the
 finished Highlights and introduces nothing new), the final titles of both tabs and the doc's name, the chapter jumps,
-the links between the tabs, the source lines, and the line about what was left out. No `pending` block is left.
+the source lines, and the line about what was left out. No `pending` block is left.
 
 ### 7. Review, one question per pass (`reference/review.md`)
 
@@ -218,8 +219,8 @@ reading: it goes when your own tabs come in.
 2. Read all of it: `name: "read"`, `args: {call: {"ref": {"object": "node", "id": "<source tab id>"}, "payload": {"kind":
    "markdown"}}}`. Only a scan has no text (`pdf_no_text`): look at its pages as pictures, or ask for another copy.
 3. The doc exists now, so `create` is refused (`exists`). Make your tabs in one `batch` instead (`name: "batch"`, `args: {call: <this
-   object>}`), which also takes the source tab away. This is the `both` mode; leave out the tab a mode does not have, with its mention
-   and its order. Each `<?oa block x?>` in a `markdown` needs its entry `x` in the `blocks` beside that same `markdown` (else
+   object>}`), which also takes the source tab away. This is the `both` mode; leave out the tab a mode does not have, with its order.
+   A `<?oa block x?>` in a `markdown` (a date chip, say) needs its entry `x` in the `blocks` beside that same `markdown` (else
    `chip_unknown`). `reference/doc-shape.md` says what goes into each tab:
 
    ```json
@@ -227,11 +228,9 @@ reading: it goes when your own tabs come in.
      { "$lid": "h", "verb": "create", "object": "file", "payload": { "name": "精华摘要" } },
      { "$lid": "t", "verb": "create", "object": "file", "payload": { "name": "精编文稿" } },
      { "verb": "create", "object": "node", "payload": { "parent": { "object": "file", "id": "$lid:h" },
-       "markdown": "# <本期的核心观点>\n\n> **节目**：<show> · <episode title> · 12 分钟 · 2026 年 11 月 20 日\n>\n> **嘉宾**：Ada Example（<身份>）｜主持：Ben Sample\n>\n> **导读说明**：完整文稿见 <?oa block t?>。原节目为英文，引语均为译文。\n\n<开头段落>\n\n## <第一条要点>\n\n<正文>",
-       "blocks": { "t": { "type": "mention", "ref": "file/$lid:t" } } } },
+       "markdown": "# <本期的核心观点>\n\n> **节目**：<show> · <episode title> · 12 分钟 · 2026 年 11 月 20 日\n>\n> **嘉宾**：Ada Example（<身份>）｜主持：Ben Sample\n>\n> **导读说明**：原节目为英文，引语均为译文。\n\n<开头段落>\n\n## <第一条要点>\n\n<正文>" } },
      { "verb": "create", "object": "node", "payload": { "parent": { "object": "file", "id": "$lid:t" },
-       "markdown": "# <文稿标题>\n\n> **节目**：…\n>\n> **阅读说明**：要点见 <?oa block h?>。\n\n## <第一章>\n\n<正文>",
-       "blocks": { "h": { "type": "mention", "ref": "file/$lid:h" } } } },
+       "markdown": "# <文稿标题>\n\n> **节目**：…\n>\n> **阅读说明**：按章节和发言人整理，译自英文。\n\n## <第一章>\n\n<正文>" } },
      { "verb": "delete", "ref": { "object": "file", "id": "<source tab id>" } },
      { "verb": "update", "ref": { "object": "project", "id": "$lid:p" }, "payload": { "kind": "patch", "patch": [
        { "op": "set", "path": ["name"], "value": "<本期的核心观点>" },

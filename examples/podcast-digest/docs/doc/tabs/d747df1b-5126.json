@@ -2,35 +2,35 @@
   "rev": 3,
   "blocks": [
     {
-      "id": "o250s6m0srx.5236",
+      "id": "dpl16k9tj54.5162",
       "type": "paragraph",
       "attrs": {
         "heading": 1
       },
       "inline": [
         {
-          "id": "o250s6m0srx.5237",
+          "id": "dpl16k9tj54.5163",
           "text": "Transcript: Fewer pages, better sleep ("
         },
         {
-          "id": "o250s6m0srx.5276",
+          "id": "dpl16k9tj54.5202",
           "text": "The On-Call Hour",
           "marks": {
             "italic": true
           }
         },
         {
-          "id": "o250s6m0srx.5292",
+          "id": "dpl16k9tj54.5218",
           "text": ", Ep. 42)"
         }
       ]
     },
     {
-      "id": "o250s6m0srx.5301",
+      "id": "dpl16k9tj54.5227",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.5302",
+          "id": "dpl16k9tj54.5228",
           "atom": "media",
           "attrs": {
             "blob": "blob/619418c2fe939b111f2999df8ce29a69",
@@ -41,129 +41,105 @@
       ]
     },
     {
-      "id": "o250s6m0srx.5303",
+      "id": "dpl16k9tj54.5229",
       "type": "blockquote",
       "children": [
         {
-          "id": "o250s6m0srx.5304",
+          "id": "dpl16k9tj54.5230",
           "type": "paragraph",
           "inline": [
             {
-              "id": "o250s6m0srx.5305",
+              "id": "dpl16k9tj54.5231",
               "text": "Episode:",
               "marks": {
                 "bold": true
               }
             },
             {
-              "id": "o250s6m0srx.5313",
+              "id": "dpl16k9tj54.5239",
               "text": " "
             },
             {
-              "id": "o250s6m0srx.5314",
+              "id": "dpl16k9tj54.5240",
               "text": "The On-Call Hour",
               "marks": {
                 "italic": true
               }
             },
             {
-              "id": "o250s6m0srx.5330",
+              "id": "dpl16k9tj54.5256",
               "text": ", Episode 42 — “Fewer pages, better sleep” (08:09) · "
             },
             {
-              "id": "o250s6m0srx.5383",
+              "id": "dpl16k9tj54.5309",
               "atom": "date",
               "attrs": {
                 "ts": "2026-12-15"
               }
             },
             {
-              "id": "o250s6m0srx.5384",
+              "id": "dpl16k9tj54.5310",
               "text": " · Fictional gallery example"
             },
             {
-              "id": "o250s6m0srx.5412",
+              "id": "dpl16k9tj54.5338",
               "atom": "hardBreak"
             },
             {
-              "id": "o250s6m0srx.5413",
+              "id": "dpl16k9tj54.5339",
               "text": "Speakers:",
               "marks": {
                 "bold": true
               }
             },
             {
-              "id": "o250s6m0srx.5422",
+              "id": "dpl16k9tj54.5348",
               "text": " Dana Brooks (Host) × Priya Raman (Head of SRE, freight-booking software company)"
             },
             {
-              "id": "o250s6m0srx.5503",
+              "id": "dpl16k9tj54.5429",
               "atom": "hardBreak"
             },
             {
-              "id": "o250s6m0srx.5504",
+              "id": "dpl16k9tj54.5430",
               "text": "Chapters:",
               "marks": {
                 "bold": true
               }
             },
             {
-              "id": "o250s6m0srx.5513",
+              "id": "dpl16k9tj54.5439",
               "text": " 00:00 The 412-page audit · 02:01 The three-test paging rule · 03:15 Symptom alerts & error budgets · 05:05 The Monday handover · 06:05 Trade-offs, AI triage & where small teams start"
             },
             {
-              "id": "o250s6m0srx.5696",
+              "id": "dpl16k9tj54.5622",
               "atom": "hardBreak"
             },
             {
-              "id": "o250s6m0srx.5697",
+              "id": "dpl16k9tj54.5623",
               "text": "Reading note:",
               "marks": {
                 "bold": true
               }
             },
             {
-              "id": "o250s6m0srx.5710",
-              "text": " Full chaptered speaker transcript cleaned for readability. For value-ordered takeaways, see "
-            },
-            {
-              "id": "o250s6m0srx.5803",
-              "atom": "mention",
-              "attrs": {
-                "principal": null,
-                "ref": "file/e25cf817-6c91"
-              }
-            },
-            {
-              "id": "o250s6m0srx.5804",
-              "text": "; for bios and terms, see "
-            },
-            {
-              "id": "o250s6m0srx.5830",
-              "atom": "mention",
-              "attrs": {
-                "principal": null,
-                "ref": "file/a5f20152-46c5"
-              }
-            },
-            {
-              "id": "o250s6m0srx.5831",
-              "text": "."
+              "id": "dpl16k9tj54.5636",
+              "text": " Full chaptered speaker transcript cleaned for readability."
             }
           ]
         }
       ]
     },
     {
-      "id": "o250s6m0srx.5970",
+      "id": "dpl16k9tj54.5833",
       "type": "figure",
       "children": [
         {
-          "id": "o250s6m0srx.5832",
+          "id": "dpl16k9tj54.5695",
           "type": "paragraph",
           "inline": [
             {
-              "id": "o250s6m0srx.5833",
+              "id": "dpl16k9tj54.5696",
               "atom": "media",
               "attrs": {
                 "blob": "blob/ee8fbd268fde02f36f80bb8b98b0323a",
@@ -174,11 +150,11 @@
           ]
         },
         {
-          "id": "o250s6m0srx.5834",
+          "id": "dpl16k9tj54.5697",
           "type": "paragraph",
           "inline": [
             {
-              "id": "o250s6m0srx.5835",
+              "id": "dpl16k9tj54.5698",
               "text": "Left to right: Dana Brooks (host) and Priya Raman (guest, Head of SRE). Key frame (0:06); an illustration, as the episode is fictional."
             }
           ]
@@ -186,59 +162,59 @@
       ]
     },
     {
-      "id": "o250s6m0srx.5971",
+      "id": "dpl16k9tj54.5834",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.5972",
+          "id": "dpl16k9tj54.5835",
           "text": "A year ago, on-call at Priya Raman’s company was something people were scared of. She runs site reliability for about 120 engineers at a freight-booking software company, and her team was being paged around 30 times a week. Two engineers told her it was why they were thinking of leaving. Dana Brooks asks how the team got from there to about eight."
         }
       ]
     },
     {
-      "id": "o250s6m0srx.6321",
+      "id": "dpl16k9tj54.6184",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.6322",
+          "id": "dpl16k9tj54.6185",
           "text": "It began with a count: of 412 pages in three months, only 83 had needed anyone to act. From that came a rule with three tests, "
         },
         {
-          "id": "o250s6m0srx.6449",
+          "id": "dpl16k9tj54.6312",
           "text": "urgent, actionable and something a customer would notice",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.6505",
+          "id": "dpl16k9tj54.6368",
           "text": ", and a weekly 15-minute handover in which "
         },
         {
-          "id": "o250s6m0srx.6548",
+          "id": "dpl16k9tj54.6411",
           "text": "the person who was woken up decides whether the alert stays",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.6607",
+          "id": "dpl16k9tj54.6470",
           "text": ". The alerts themselves moved from what machines report to what customers can do, with an allowance for failure that the team agreed with its product managers over six weeks of meetings. It was not free: one demoted alert let an outage through, and a customer reported it first."
         }
       ]
     },
     {
-      "id": "o250s6m0srx.6885",
+      "id": "dpl16k9tj54.6748",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.6886",
+          "id": "dpl16k9tj54.6749",
           "text": "The five chapters below follow the conversation in order, from the audit to Raman’s advice for a team of five, with her numbers and Brooks’s follow-up questions kept."
         }
       ]
     },
     {
-      "id": "o250s6m0srx.7052",
+      "id": "dpl16k9tj54.6915",
       "type": "codeBlock",
       "attrs": {
         "language": "toc"
@@ -246,24 +222,24 @@
       "inline": []
     },
     {
-      "id": "o250s6m0srx.7053",
+      "id": "dpl16k9tj54.6916",
       "type": "paragraph",
       "attrs": {
         "heading": 2
       },
       "inline": [
         {
-          "id": "o250s6m0srx.7054",
+          "id": "dpl16k9tj54.6917",
           "text": "1. Auditing 412 pages to find out why engineers wanted to quit"
         }
       ]
     },
     {
-      "id": "o250s6m0srx.7116",
+      "id": "dpl16k9tj54.6979",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.7117",
+          "id": "dpl16k9tj54.6980",
           "text": "Episode timestamps: 00:00 – 02:01",
           "marks": {
             "italic": true
@@ -272,129 +248,129 @@
       ]
     },
     {
-      "id": "o250s6m0srx.7150",
+      "id": "dpl16k9tj54.7013",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.7151",
+          "id": "dpl16k9tj54.7014",
           "text": "Dana Brooks (Host):",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.7170",
+          "id": "dpl16k9tj54.7033",
           "text": " Welcome to "
         },
         {
-          "id": "o250s6m0srx.7182",
+          "id": "dpl16k9tj54.7045",
           "text": "The On-Call Hour",
           "marks": {
             "italic": true
           }
         },
         {
-          "id": "o250s6m0srx.7198",
+          "id": "dpl16k9tj54.7061",
           "text": ". I’m Dana Brooks. My guest today is Priya Raman, who runs the site reliability team at a freight-booking software company of about 120 engineers. A year ago her team was getting paged around thirty times a week; now it’s about eight. Priya, welcome."
         }
       ]
     },
     {
-      "id": "o250s6m0srx.7448",
+      "id": "dpl16k9tj54.7311",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.7449",
+          "id": "dpl16k9tj54.7312",
           "text": "Priya Raman (Head of SRE):",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.7475",
+          "id": "dpl16k9tj54.7338",
           "text": " Thanks for having me. And to be fair, eight is a bad week now—most weeks it’s five or six."
         }
       ]
     },
     {
-      "id": "o250s6m0srx.7566",
+      "id": "dpl16k9tj54.7429",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.7567",
+          "id": "dpl16k9tj54.7430",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.7579",
+          "id": "dpl16k9tj54.7442",
           "text": " Let’s start with how bad it was. What did on-call look like a year ago?"
         }
       ]
     },
     {
-      "id": "o250s6m0srx.7651",
+      "id": "dpl16k9tj54.7514",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.7652",
+          "id": "dpl16k9tj54.7515",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.7664",
+          "id": "dpl16k9tj54.7527",
           "text": " Honestly, people were scared of it. You’d get paged three or four times a night, often for something that had fixed itself by the time you opened your laptop. "
         },
         {
-          "id": "o250s6m0srx.7824",
+          "id": "dpl16k9tj54.7687",
           "text": "Two people on the team told me in their one-on-ones that on-call was the reason they were thinking about leaving.",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.7937",
+          "id": "dpl16k9tj54.7800",
           "text": " That was the moment I said: okay, this is the top priority, above any project."
         }
       ]
     },
     {
-      "id": "o250s6m0srx.8016",
+      "id": "dpl16k9tj54.7879",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.8017",
+          "id": "dpl16k9tj54.7880",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.8029",
+          "id": "dpl16k9tj54.7892",
           "text": " So what did you do first?"
         }
       ]
     },
     {
-      "id": "o250s6m0srx.8055",
+      "id": "dpl16k9tj54.7918",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.8056",
+          "id": "dpl16k9tj54.7919",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.8068",
+          "id": "dpl16k9tj54.7931",
           "text": " We did something very boring. We exported every page from the previous three months—412 of them—into a spreadsheet, and the whole team sat down for two afternoons and labelled each one. For every page we asked: "
         },
         {
-          "id": "o250s6m0srx.8280",
+          "id": "dpl16k9tj54.8143",
           "text": "did a human have to do something, within the hour, to protect a customer?",
           "marks": {
             "italic": true
@@ -403,39 +379,39 @@
       ]
     },
     {
-      "id": "o250s6m0srx.8353",
+      "id": "dpl16k9tj54.8216",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.8354",
+          "id": "dpl16k9tj54.8217",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.8366",
+          "id": "dpl16k9tj54.8229",
           "text": " And the answer?"
         }
       ]
     },
     {
-      "id": "o250s6m0srx.8382",
+      "id": "dpl16k9tj54.8245",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.8383",
+          "id": "dpl16k9tj54.8246",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.8395",
+          "id": "dpl16k9tj54.8258",
           "text": " About one in five: 83 of the 412. The rest were things like a disk at 85 percent that would have been fine for another week, a CPU spike during the nightly batch job, or a health check that flapped. Nobody had to do anything. They were information, and "
         },
         {
-          "id": "o250s6m0srx.8649",
+          "id": "dpl16k9tj54.8512",
           "text": "we were delivering information at 3 a.m. by waking people up.",
           "marks": {
             "bold": true
@@ -444,15 +420,15 @@
       ]
     },
     {
-      "id": "o250s6m0srx.15749",
+      "id": "dpl16k9tj54.15612",
       "type": "figure",
       "children": [
         {
-          "id": "o250s6m0srx.8710",
+          "id": "dpl16k9tj54.8573",
           "type": "paragraph",
           "inline": [
             {
-              "id": "o250s6m0srx.8711",
+              "id": "dpl16k9tj54.8574",
               "atom": "media",
               "attrs": {
                 "blob": "blob/0134f0644ade259f86e1cd4e7da4cf1b",
@@ -463,11 +439,11 @@
           ]
         },
         {
-          "id": "o250s6m0srx.8712",
+          "id": "dpl16k9tj54.8575",
           "type": "paragraph",
           "inline": [
             {
-              "id": "o250s6m0srx.8713",
+              "id": "dpl16k9tj54.8576",
               "text": "Figure 1. Key frame (0:10): the 412-page audit, one dot per page."
             }
           ]
@@ -475,24 +451,24 @@
       ]
     },
     {
-      "id": "o250s6m0srx.8778",
+      "id": "dpl16k9tj54.8641",
       "type": "paragraph",
       "attrs": {
         "heading": 2
       },
       "inline": [
         {
-          "id": "o250s6m0srx.8779",
+          "id": "dpl16k9tj54.8642",
           "text": "2. Demoting noisy alerts with the three-test rule"
         }
       ]
     },
     {
-      "id": "o250s6m0srx.8828",
+      "id": "dpl16k9tj54.8691",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.8829",
+          "id": "dpl16k9tj54.8692",
           "text": "Episode timestamps: 02:01 – 03:15",
           "marks": {
             "italic": true
@@ -501,60 +477,60 @@
       ]
     },
     {
-      "id": "o250s6m0srx.8862",
+      "id": "dpl16k9tj54.8725",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.8863",
+          "id": "dpl16k9tj54.8726",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.8875",
+          "id": "dpl16k9tj54.8738",
           "text": " A lot of teams recognise that, yet it’s scary to delete alerts. What if the disk really does fill up?"
         }
       ]
     },
     {
-      "id": "o250s6m0srx.8977",
+      "id": "dpl16k9tj54.8840",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.8978",
+          "id": "dpl16k9tj54.8841",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.8990",
+          "id": "dpl16k9tj54.8853",
           "text": " That was the main argument against. So we made a rule with three parts: a page has to be urgent (it can’t wait until morning), actionable (there is something a human can do), and customer-visible (about something a customer would notice). "
         },
         {
-          "id": "o250s6m0srx.9230",
+          "id": "dpl16k9tj54.9093",
           "text": "If an alert fails any of the three, it doesn’t page—it becomes a ticket someone looks at during working hours.",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.9340",
+          "id": "dpl16k9tj54.9203",
           "text": " The disk alert didn’t disappear; it opens a ticket at 85 percent and pages at 97."
         }
       ]
     },
     {
-      "id": "o250s6m0srx.15750",
+      "id": "dpl16k9tj54.15613",
       "type": "figure",
       "children": [
         {
-          "id": "o250s6m0srx.9422",
+          "id": "dpl16k9tj54.9285",
           "type": "paragraph",
           "inline": [
             {
-              "id": "o250s6m0srx.9423",
+              "id": "dpl16k9tj54.9286",
               "atom": "media",
               "attrs": {
                 "blob": "blob/2d96f5a5f08dda080308e9d4ea6470f8",
@@ -565,11 +541,11 @@
           ]
         },
         {
-          "id": "o250s6m0srx.9424",
+          "id": "dpl16k9tj54.9287",
           "type": "paragraph",
           "inline": [
             {
-              "id": "o250s6m0srx.9425",
+              "id": "dpl16k9tj54.9288",
               "text": "Figure 2. Key frame (0:14): the three tests every page now has to pass."
             }
           ]
@@ -577,75 +553,75 @@
       ]
     },
     {
-      "id": "o250s6m0srx.9496",
+      "id": "dpl16k9tj54.9359",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.9497",
+          "id": "dpl16k9tj54.9360",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.9509",
+          "id": "dpl16k9tj54.9372",
           "text": " So you didn’t delete them, you demoted them."
         }
       ]
     },
     {
-      "id": "o250s6m0srx.9554",
+      "id": "dpl16k9tj54.9417",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.9555",
+          "id": "dpl16k9tj54.9418",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.9567",
+          "id": "dpl16k9tj54.9430",
           "text": " Most of them, yes. Some we did delete because nobody could explain what they were for—one was watching a server we’d turned off two years earlier."
         }
       ]
     },
     {
-      "id": "o250s6m0srx.9714",
+      "id": "dpl16k9tj54.9577",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.9715",
+          "id": "dpl16k9tj54.9578",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.9727",
+          "id": "dpl16k9tj54.9590",
           "text": " Of course it was."
         }
       ]
     },
     {
-      "id": "o250s6m0srx.9745",
+      "id": "dpl16k9tj54.9608",
       "type": "paragraph",
       "attrs": {
         "heading": 2
       },
       "inline": [
         {
-          "id": "o250s6m0srx.9746",
+          "id": "dpl16k9tj54.9609",
           "text": "3. Moving from internal causes to customer symptoms and error budgets"
         }
       ]
     },
     {
-      "id": "o250s6m0srx.9815",
+      "id": "dpl16k9tj54.9678",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.9816",
+          "id": "dpl16k9tj54.9679",
           "text": "Episode timestamps: 03:15 – 05:05",
           "marks": {
             "italic": true
@@ -654,39 +630,39 @@
       ]
     },
     {
-      "id": "o250s6m0srx.9849",
+      "id": "dpl16k9tj54.9712",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.9850",
+          "id": "dpl16k9tj54.9713",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.9862",
+          "id": "dpl16k9tj54.9725",
           "text": " You also changed what you alert on, I think. You mentioned symptoms."
         }
       ]
     },
     {
-      "id": "o250s6m0srx.9931",
+      "id": "dpl16k9tj54.9794",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.9932",
+          "id": "dpl16k9tj54.9795",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.9944",
+          "id": "dpl16k9tj54.9807",
           "text": " Yes, that was the second big change. Most of our old alerts were about causes: CPU, memory, queue length, one database replica lagging. The problem is that "
         },
         {
-          "id": "o250s6m0srx.10101",
+          "id": "dpl16k9tj54.9964",
           "text": "a cause can be bad without any customer noticing, and customers can be hurting without any of your cause alerts firing.",
           "marks": {
             "bold": true
@@ -695,110 +671,110 @@
       ]
     },
     {
-      "id": "o250s6m0srx.10220",
+      "id": "dpl16k9tj54.10083",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.10221",
+          "id": "dpl16k9tj54.10084",
           "text": "So we moved the pages to symptoms. The main ones now are: can customers search for a shipment, can they book one, and are the booking confirmations going out? We check each of those from the outside, every minute."
         }
       ]
     },
     {
-      "id": "o250s6m0srx.10434",
+      "id": "dpl16k9tj54.10297",
       "type": "embed",
       "attrs": {
-        "ref": "node/feeacec3-950f-4018-b3ff-223f68e438b2",
+        "ref": "node/bd2a40e2-aaf7-48ff-92c9-366964ea5e5c",
         "caption": "Figure 3. What the alerts watched before, and what is checked now (03:15–03:52). The gauge readings are indicative."
       }
     },
     {
-      "id": "o250s6m0srx.10435",
+      "id": "dpl16k9tj54.10298",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.10436",
+          "id": "dpl16k9tj54.10299",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.10448",
+          "id": "dpl16k9tj54.10311",
           "text": " And how do you decide when a symptom is bad enough to page?"
         }
       ]
     },
     {
-      "id": "o250s6m0srx.10508",
+      "id": "dpl16k9tj54.10371",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.10509",
+          "id": "dpl16k9tj54.10372",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.10521",
+          "id": "dpl16k9tj54.10384",
           "text": " We set a target for each one. For booking, it’s that 99.5 percent of attempts succeed over a rolling 30 days. That leaves a small allowance for failure; people call it an error budget. "
         },
         {
-          "id": "o250s6m0srx.10707",
+          "id": "dpl16k9tj54.10570",
           "text": "We page when we’re using up that allowance fast enough that it would be gone in a few hours.",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.10799",
+          "id": "dpl16k9tj54.10662",
           "text": " A short blip at 2 a.m. that costs a tiny bit of the allowance doesn’t wake anyone; it shows up in the morning report."
         }
       ]
     },
     {
-      "id": "o250s6m0srx.10917",
+      "id": "dpl16k9tj54.10780",
       "type": "embed",
       "attrs": {
-        "ref": "node/f058bf61-3088-4db5-8bbe-d170642e9c21",
+        "ref": "node/96f19da7-4f82-4ff3-9cb0-5546abeda3aa",
         "caption": "Figure 4. The allowance Raman describes at 03:56. The bar at the top is to scale; the curve only shows the idea."
       }
     },
     {
-      "id": "o250s6m0srx.10918",
+      "id": "dpl16k9tj54.10781",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.10919",
+          "id": "dpl16k9tj54.10782",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.10931",
+          "id": "dpl16k9tj54.10794",
           "text": " That sounds like it needs a lot of tooling."
         }
       ]
     },
     {
-      "id": "o250s6m0srx.10975",
+      "id": "dpl16k9tj54.10838",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.10976",
+          "id": "dpl16k9tj54.10839",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.10988",
+          "id": "dpl16k9tj54.10851",
           "text": " Less than you’d think. Our monitoring system already supported it; we just hadn’t used it. The hard part wasn’t the tooling, it was agreeing on the targets with the product managers. They wanted 100 percent, and we had to explain that "
         },
         {
-          "id": "o250s6m0srx.11224",
+          "id": "dpl16k9tj54.11087",
           "text": "100 percent means we’d page on every single failed request.",
           "marks": {
             "bold": true
@@ -807,58 +783,58 @@
       ]
     },
     {
-      "id": "o250s6m0srx.11283",
+      "id": "dpl16k9tj54.11146",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.11284",
+          "id": "dpl16k9tj54.11147",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.11296",
+          "id": "dpl16k9tj54.11159",
           "text": " How long did that take?"
         }
       ]
     },
     {
-      "id": "o250s6m0srx.11320",
+      "id": "dpl16k9tj54.11183",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.11321",
+          "id": "dpl16k9tj54.11184",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.11333",
+          "id": "dpl16k9tj54.11196",
           "text": " About six weeks of meetings for the three main flows."
         }
       ]
     },
     {
-      "id": "o250s6m0srx.11387",
+      "id": "dpl16k9tj54.11250",
       "type": "paragraph",
       "attrs": {
         "heading": 2
       },
       "inline": [
         {
-          "id": "o250s6m0srx.11388",
+          "id": "dpl16k9tj54.11251",
           "text": "4. The 15-minute Monday handover"
         }
       ]
     },
     {
-      "id": "o250s6m0srx.11420",
+      "id": "dpl16k9tj54.11283",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.11421",
+          "id": "dpl16k9tj54.11284",
           "text": "Episode timestamps: 05:05 – 06:05",
           "marks": {
             "italic": true
@@ -867,15 +843,15 @@
       ]
     },
     {
-      "id": "o250s6m0srx.15751",
+      "id": "dpl16k9tj54.15614",
       "type": "figure",
       "children": [
         {
-          "id": "o250s6m0srx.11454",
+          "id": "dpl16k9tj54.11317",
           "type": "paragraph",
           "inline": [
             {
-              "id": "o250s6m0srx.11455",
+              "id": "dpl16k9tj54.11318",
               "atom": "media",
               "attrs": {
                 "blob": "blob/51ad838dce4ed6e203d72c9dbec309bf",
@@ -886,11 +862,11 @@
           ]
         },
         {
-          "id": "o250s6m0srx.11456",
+          "id": "dpl16k9tj54.11319",
           "type": "paragraph",
           "inline": [
             {
-              "id": "o250s6m0srx.11457",
+              "id": "dpl16k9tj54.11320",
               "text": "Figure 5. Key frame (0:18): the 15-minute Monday handover."
             }
           ]
@@ -898,39 +874,39 @@
       ]
     },
     {
-      "id": "o250s6m0srx.11515",
+      "id": "dpl16k9tj54.11378",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.11516",
+          "id": "dpl16k9tj54.11379",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.11528",
+          "id": "dpl16k9tj54.11391",
           "text": " The third change you mentioned before recording was the handover."
         }
       ]
     },
     {
-      "id": "o250s6m0srx.11594",
+      "id": "dpl16k9tj54.11457",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.11595",
+          "id": "dpl16k9tj54.11458",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.11607",
+          "id": "dpl16k9tj54.11470",
           "text": " This is the one I’d recommend to anyone, even if you do nothing else. Every Monday, the person coming off on-call and the person going on spend fifteen minutes together. The outgoing person reads every page from their week out loud, and for each one they decide: keep it, fix the thing that caused it, or change the alert. And "
         },
         {
-          "id": "o250s6m0srx.11935",
+          "id": "dpl16k9tj54.11798",
           "text": "the person who got woken up has the final say. If they say, this alert shouldn’t have woken me, it doesn’t page next week.",
           "marks": {
             "bold": true
@@ -939,69 +915,69 @@
       ]
     },
     {
-      "id": "o250s6m0srx.12057",
+      "id": "dpl16k9tj54.11920",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.12058",
+          "id": "dpl16k9tj54.11921",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.12070",
+          "id": "dpl16k9tj54.11933",
           "text": " The person who suffered gets to decide."
         }
       ]
     },
     {
-      "id": "o250s6m0srx.12110",
+      "id": "dpl16k9tj54.11973",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.12111",
+          "id": "dpl16k9tj54.11974",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.12123",
+          "id": "dpl16k9tj54.11986",
           "text": " Exactly. Before, alerts were owned by whoever wrote them—often someone not even on the rotation. "
         },
         {
-          "id": "o250s6m0srx.12221",
+          "id": "dpl16k9tj54.12084",
           "text": "Now the cost and the decision sit with the same person.",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.12276",
+          "id": "dpl16k9tj54.12139",
           "text": " In the first two months of handovers, we changed or removed about sixty alerts."
         }
       ]
     },
     {
-      "id": "o250s6m0srx.12356",
+      "id": "dpl16k9tj54.12219",
       "type": "paragraph",
       "attrs": {
         "heading": 2
       },
       "inline": [
         {
-          "id": "o250s6m0srx.12357",
+          "id": "dpl16k9tj54.12220",
           "text": "5. Missed outage, pay, AI triage and where small teams start"
         }
       ]
     },
     {
-      "id": "o250s6m0srx.12417",
+      "id": "dpl16k9tj54.12280",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.12418",
+          "id": "dpl16k9tj54.12281",
           "text": "Episode timestamps: 06:05 – 08:09",
           "marks": {
             "italic": true
@@ -1010,105 +986,105 @@
       ]
     },
     {
-      "id": "o250s6m0srx.12451",
+      "id": "dpl16k9tj54.12314",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.12452",
+          "id": "dpl16k9tj54.12315",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.12464",
+          "id": "dpl16k9tj54.12327",
           "text": " Did anything go wrong? Did you miss an incident because an alert was gone?"
         }
       ]
     },
     {
-      "id": "o250s6m0srx.12539",
+      "id": "dpl16k9tj54.12402",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.12540",
+          "id": "dpl16k9tj54.12403",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.12552",
+          "id": "dpl16k9tj54.12415",
           "text": " Once. We demoted an alert on a payment provider’s webhook, and "
         },
         {
-          "id": "o250s6m0srx.12616",
+          "id": "dpl16k9tj54.12479",
           "text": "a few weeks later the provider had an outage on a Saturday and we found out from a customer.",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.12708",
+          "id": "dpl16k9tj54.12571",
           "text": " That was bad. We added a symptom alert for “payments confirmed in the last 30 minutes,” and that would have caught it. But I won’t pretend it was free."
         }
       ]
     },
     {
-      "id": "o250s6m0srx.12860",
+      "id": "dpl16k9tj54.12723",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.12861",
+          "id": "dpl16k9tj54.12724",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.12873",
+          "id": "dpl16k9tj54.12736",
           "text": " Where are the numbers now?"
         }
       ]
     },
     {
-      "id": "o250s6m0srx.12900",
+      "id": "dpl16k9tj54.12763",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.12901",
+          "id": "dpl16k9tj54.12764",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.12913",
+          "id": "dpl16k9tj54.12776",
           "text": " "
         },
         {
-          "id": "o250s6m0srx.12914",
+          "id": "dpl16k9tj54.12777",
           "text": "Two quarters later: from around 30 pages a week to around 8.",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.12974",
+          "id": "dpl16k9tj54.12837",
           "text": " Night-time pages, between 10 p.m. and 7 a.m., went from about six a week to about one. And the two people who were thinking about leaving are still on the team."
         }
       ]
     },
     {
-      "id": "o250s6m0srx.15752",
+      "id": "dpl16k9tj54.15615",
       "type": "figure",
       "children": [
         {
-          "id": "o250s6m0srx.13135",
+          "id": "dpl16k9tj54.12998",
           "type": "paragraph",
           "inline": [
             {
-              "id": "o250s6m0srx.13136",
+              "id": "dpl16k9tj54.12999",
               "atom": "media",
               "attrs": {
                 "blob": "blob/1557d944d2aa1855768db67441da511e",
@@ -1119,11 +1095,11 @@
           ]
         },
         {
-          "id": "o250s6m0srx.13137",
+          "id": "dpl16k9tj54.13000",
           "type": "paragraph",
           "inline": [
             {
-              "id": "o250s6m0srx.13138",
+              "id": "dpl16k9tj54.13001",
               "text": "Figure 6. Key frame (0:22): two quarters later, from 30 pages a week to 8."
             }
           ]
@@ -1131,173 +1107,173 @@
       ]
     },
     {
-      "id": "o250s6m0srx.13212",
+      "id": "dpl16k9tj54.13075",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.13213",
+          "id": "dpl16k9tj54.13076",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.13225",
+          "id": "dpl16k9tj54.13088",
           "text": " Do you pay people for being on call?"
         }
       ]
     },
     {
-      "id": "o250s6m0srx.13262",
+      "id": "dpl16k9tj54.13125",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.13263",
+          "id": "dpl16k9tj54.13126",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.13275",
+          "id": "dpl16k9tj54.13138",
           "text": " Yes, a flat amount per week, plus time off after a night page. But that was in place before all this, and it didn’t fix anything on its own. And we’re all in one time zone, so handing the nights to an office somewhere else was never an option for us."
         }
       ]
     },
     {
-      "id": "o250s6m0srx.13526",
+      "id": "dpl16k9tj54.13389",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.13527",
+          "id": "dpl16k9tj54.13390",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.13539",
+          "id": "dpl16k9tj54.13402",
           "text": " Let me ask about AI, because everyone asks. Are you using a model to triage alerts?"
         }
       ]
     },
     {
-      "id": "o250s6m0srx.13623",
+      "id": "dpl16k9tj54.13486",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.13624",
+          "id": "dpl16k9tj54.13487",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.13636",
+          "id": "dpl16k9tj54.13499",
           "text": " We tried two things. We use a model to write the first draft of the incident summary after the fact, from the chat channel and the timeline. That works well; it saves maybe half an hour per incident. "
         },
         {
-          "id": "o250s6m0srx.13837",
+          "id": "dpl16k9tj54.13700",
           "text": "We also tried letting it decide whether an alert should page someone, and we stopped. When it got it wrong, nobody could explain why",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.13969",
+          "id": "dpl16k9tj54.13832",
           "text": ", and the whole point of the handover is that someone can explain why."
         }
       ]
     },
     {
-      "id": "o250s6m0srx.14039",
+      "id": "dpl16k9tj54.13902",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.14040",
+          "id": "dpl16k9tj54.13903",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.14052",
+          "id": "dpl16k9tj54.13915",
           "text": " Last question. A small team listening, five engineers, no SRE team. Where do they start?"
         }
       ]
     },
     {
-      "id": "o250s6m0srx.14141",
+      "id": "dpl16k9tj54.14004",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.14142",
+          "id": "dpl16k9tj54.14005",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.14154",
+          "id": "dpl16k9tj54.14017",
           "text": " "
         },
         {
-          "id": "o250s6m0srx.14155",
+          "id": "dpl16k9tj54.14018",
           "text": "Export your pages, label them with the three questions, and start the Monday handover.",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.14241",
+          "id": "dpl16k9tj54.14104",
           "text": " You don’t need any new tool for that. The symptom alerts and the targets can come later."
         }
       ]
     },
     {
-      "id": "o250s6m0srx.14330",
+      "id": "dpl16k9tj54.14193",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.14331",
+          "id": "dpl16k9tj54.14194",
           "text": "Dana Brooks:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.14343",
+          "id": "dpl16k9tj54.14206",
           "text": " Priya Raman, thank you."
         }
       ]
     },
     {
-      "id": "o250s6m0srx.14367",
+      "id": "dpl16k9tj54.14230",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.14368",
+          "id": "dpl16k9tj54.14231",
           "text": "Priya Raman:",
           "marks": {
             "bold": true
           }
         },
         {
-          "id": "o250s6m0srx.14380",
+          "id": "dpl16k9tj54.14243",
           "text": " Thank you."
         }
       ]
     },
     {
-      "id": "o250s6m0srx.14391",
+      "id": "dpl16k9tj54.14254",
       "type": "horizontalRule"
     },
     {
-      "id": "o250s6m0srx.14392",
+      "id": "dpl16k9tj54.14255",
       "type": "paragraph",
       "inline": [
         {
-          "id": "o250s6m0srx.14393",
+          "id": "dpl16k9tj54.14256",
           "text": "Source: The On-Call Hour, episode 42 (fictional example for the Open Artifacts gallery), host Dana Brooks, guest Priya Raman. Edited for reading: fillers and repeats are gone, the rest of the conversation is here.",
           "marks": {
             "italic": true

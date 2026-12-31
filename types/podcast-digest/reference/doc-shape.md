@@ -16,11 +16,9 @@ here; every name and label goes into the doc's own language.
 {
   "name": "Cursor CEO 访谈",
   "doc": {
-    "markdown": "# Cursor CEO 访谈\n\n![Cursor CEO: Going Beyond Code](https://www.youtube.com/watch?v=oOylEw3tPQ8)\n\n> **原视频**：[Cursor CEO: Going Beyond Code（YouTube · 37:29）](https://www.youtube.com/watch?v=oOylEw3tPQ8) · 发布于 <?oa block pubdate?>\n>\n> **嘉宾**：Michael Truell（Cursor 联合创始人兼 CEO）｜主持：Garry Tan（Y Combinator CEO）\n>\n> **阅读说明**：这里是精华摘要，完整对话见 <?oa block transcriptTab?>，人物与术语见 <?oa block glossaryTab?>。原节目为英文。\n\n<figure>\n![Garry Tan 与 Michael Truell 在演播室对谈](blob/<id>)\n<figcaption>左起：Garry Tan（主持）、Michael Truell（Cursor CEO）（[01:20](https://www.youtube.com/watch?v=oOylEw3tPQ8&t=80s)）</figcaption>\n</figure>\n\n<?oa block opening?>\n\n<?oa block highlights?>\n\n<?oa block closing?>",
+    "markdown": "# Cursor CEO 访谈\n\n![Cursor CEO: Going Beyond Code](https://www.youtube.com/watch?v=oOylEw3tPQ8)\n\n> **原视频**：[Cursor CEO: Going Beyond Code（YouTube · 37:29）](https://www.youtube.com/watch?v=oOylEw3tPQ8) · 发布于 <?oa block pubdate?>\n>\n> **嘉宾**：Michael Truell（Cursor 联合创始人兼 CEO）｜主持：Garry Tan（Y Combinator CEO）\n>\n> **阅读说明**：原节目为英文。\n\n<figure>\n![Garry Tan 与 Michael Truell 在演播室对谈](blob/<id>)\n<figcaption>左起：Garry Tan（主持）、Michael Truell（Cursor CEO）（[01:20](https://www.youtube.com/watch?v=oOylEw3tPQ8&t=80s)）</figcaption>\n</figure>\n\n<?oa block opening?>\n\n<?oa block highlights?>\n\n<?oa block closing?>",
     "blocks": {
       "pubdate": { "type": "date", "value": "2025-05-14" },
-      "transcriptTab": { "type": "mention", "ref": "file/$lid:transcript" },
-      "glossaryTab": { "type": "mention", "ref": "file/$lid:glossary" },
       "opening": { "type": "pending", "intent": "开头：等各条要点写完后再写" },
       "highlights": { "type": "pending", "intent": "2–4 条要点和配图：等精编文稿写完并核对后再选" },
       "closing": { "type": "pending", "intent": "节目里还聊到、来源和脚注：最后补上" }
@@ -33,10 +31,9 @@ here; every name and label goes into the doc's own language.
       "object": "node",
       "payload": {
         "parent": { "object": "file", "id": "$lid:transcript" },
-        "markdown": "# Cursor CEO 访谈文稿\n\n![Cursor CEO: Going Beyond Code](https://www.youtube.com/watch?v=oOylEw3tPQ8)\n\n> **原视频**：[Cursor CEO: Going Beyond Code（YouTube · 37:29）](https://www.youtube.com/watch?v=oOylEw3tPQ8) · 发布于 <?oa block tdate?>\n>\n> **对话**：Garry Tan（主持，Y Combinator CEO）、Michael Truell（Cursor 联合创始人兼 CEO）\n>\n> **章节直达**：正文完成后补上\n>\n> **阅读说明**：按章节和发言人整理，译自英文。要点见 <?oa block digestTab?>。\n\n<figure>\n![Garry Tan 与 Michael Truell 在演播室对谈](blob/<id>)\n<figcaption>左起：Garry Tan（主持）、Michael Truell（Cursor CEO）（[01:20](https://www.youtube.com/watch?v=oOylEw3tPQ8&t=80s)）</figcaption>\n</figure>\n\n<?oa block tintro?>\n\n```toc\n```\n\n<?oa block c1?>\n\n<?oa block c2?>\n\n<?oa block c3?>\n\n<?oa block c4?>\n\n<?oa block tclosing?>",
+        "markdown": "# Cursor CEO 访谈文稿\n\n![Cursor CEO: Going Beyond Code](https://www.youtube.com/watch?v=oOylEw3tPQ8)\n\n> **原视频**：[Cursor CEO: Going Beyond Code（YouTube · 37:29）](https://www.youtube.com/watch?v=oOylEw3tPQ8) · 发布于 <?oa block tdate?>\n>\n> **对话**：Garry Tan（主持，Y Combinator CEO）、Michael Truell（Cursor 联合创始人兼 CEO）\n>\n> **章节直达**：正文完成后补上\n>\n> **阅读说明**：按章节和发言人整理，译自英文。\n\n<figure>\n![Garry Tan 与 Michael Truell 在演播室对谈](blob/<id>)\n<figcaption>左起：Garry Tan（主持）、Michael Truell（Cursor CEO）（[01:20](https://www.youtube.com/watch?v=oOylEw3tPQ8&t=80s)）</figcaption>\n</figure>\n\n<?oa block tintro?>\n\n```toc\n```\n\n<?oa block c1?>\n\n<?oa block c2?>\n\n<?oa block c3?>\n\n<?oa block c4?>\n\n<?oa block tclosing?>",
         "blocks": {
           "tdate": { "type": "date", "value": "2025-05-14" },
-          "digestTab": { "type": "mention", "ref": "file/$lid:f" },
           "tintro": { "type": "pending", "intent": "开头导读，3–5 段：等精华摘要写完后，从里面提炼" },
           "c1": { "type": "pending", "intent": "第一章 00:00–09:40：代码之外，氛围编程的局限" },
           "c2": { "type": "pending", "intent": "第二章 09:40–13:30：智能体的瓶颈，品味为什么重要" },
@@ -75,7 +72,7 @@ here; every name and label goes into the doc's own language.
   before the doc exists; it answers `/_blob/<id>`, written here as `blob/<id>`, the same one in both tabs. No frame yet: a
   `pending` block there ("开场画面：主持人和嘉宾"), filled as soon as you have it. Nobody on screen: leave the figure out.
 - **`transcript` mode** has no Highlights tab: the transcript is the first tab, renamed the same way. **`digest` mode**
-  has only the first one, with 4–5 chapter jumps in its card. Leave out a tab's mention with the tab.
+  has only the first one, with 4–5 chapter jumps in its card.
 - **Lines of the card:** each field is a paragraph of its own with an empty `>` line between (`\n>\n> ` in JSON). Don't
   end lines with a backslash: one too many shows as a stray `\` in the doc.
 - When the host opens the page only after the first write, this one call is that write: the person sees the card, the
@@ -149,8 +146,9 @@ No `pending` block and no placeholder is left when you finish (`check` counts th
      the card, with the show's name in its alt text: `![Cover of <show>](blob/<id>)`. Leave out a site's logo or default card.
 3. **The card**, one quote block:
    - *Highlights* (3 lines, so that the people and the opening come soon): episode link, length and date chip; speakers;
-     a reading note with mention chips to the other tabs.
+     a reading note on the language spoken.
    - *Transcript*: the same, and 4–7 chapter jumps with `&t=<seconds>s`.
+   - **No pointer to another tab** (“the highlights are in …, people and terms in …”): the tab list already shows them.
 4. **The opening still**, right under the card, whenever the video shows the people: who is talking, named from left to
    right in the caption (`reference/visuals-and-media.md`, 2).
 
