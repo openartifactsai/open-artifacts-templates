@@ -1886,6 +1886,234 @@
     },
     {
       "ref": {
+        "source": "./types/wechat-svg-article"
+      },
+      "slug": "wechat-svg-article",
+      "uid": "4e5e8f6d-6975-49cc-94d9-2084adc5ceb4",
+      "name": "WeChat animated article",
+      "version": "1.0.0",
+      "description": "Turn a subject, an article or a file into an animated long picture for a WeChat Official Account: pure SVG that plays when the reader opens it and grows under the reader a strip at a time, with lines that draw themselves, rolling numbers, isometric scenes and something to tap. Comes with a phone preview, a still of every screen and a copy button. Adapted from xiaoer-wx-svg by Jane-xiaoer (https://github.com/Jane-xiaoer/xiaoer-wx-svg, MIT).",
+      "base": [
+        "page"
+      ],
+      "intents": [
+        "wechat svg article",
+        "animated wechat article",
+        "wechat animated long picture",
+        "公众号 SVG",
+        "公众号SVG",
+        "公众号动效",
+        "公众号动效长图",
+        "动效长图",
+        "会动的公众号文章",
+        "SVG 推文",
+        "等轴测长图"
+      ],
+      "when": "The person wants an animated article for a WeChat Official Account (公众号动效长图): an SVG long picture that plays and grows as it is opened. Not for a plain written article, which is a doc.",
+      "gallery": {
+        "title": "An article that draws itself as it is read",
+        "summary": "A subject, a link or a file becomes an animated SVG long picture for a WeChat Official Account: line art, rolling numbers, isometric scenes, something to tap. Adapted from Jane-xiaoer's xiaoer-wx-svg.",
+        "category": "social",
+        "tags": [
+          "wechat",
+          "svg",
+          "animation",
+          "long picture",
+          "isometric"
+        ],
+        "preview": [
+          "preview/1.webp",
+          "preview/2.webp",
+          "preview/3.webp",
+          "preview/4.webp",
+          "preview/5.webp"
+        ],
+        "pages": [
+          "preview/1.webp",
+          "preview/2.webp",
+          "preview/3.webp",
+          "preview/4.webp",
+          "preview/5.webp"
+        ],
+        "needs": [],
+        "related": [
+          "xhs-book-cards",
+          "explainer-video"
+        ]
+      },
+      "author": {
+        "name": "Open Artifacts",
+        "url": "https://open-artifacts.ai/"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/openartifactsai/open-artifacts-templates/tree/main/types/wechat-svg-article",
+      "icon": "icon.svg",
+      "inputs": [
+        {
+          "id": "topic",
+          "label": "What the article is about",
+          "type": "source",
+          "required": true,
+          "placeholder": "Describe the subject, paste a web address or the text itself, or add a file: PDF, Word, pictures…",
+          "help": "Facts come only from here, or from first-hand sources when you give just a subject. You get a list of them to confirm."
+        },
+        {
+          "id": "form",
+          "label": "Form",
+          "type": "select",
+          "options": [
+            "screens",
+            "journey",
+            "pictures"
+          ],
+          "help": "Auto picks by the material: scene by scene for most subjects, an isometric journey for steps in an order, a picture story when pictures carry it."
+        }
+      ],
+      "templates": [
+        {
+          "id": "article",
+          "name": "Animated article",
+          "prompt": "Make an animated SVG article for a WeChat Official Account from the material at the end{{#form}}, form: {{form}}{{/form}}: one question, six to eight screens that grow as they play, every screen looked at before you hand over. Give me the list of facts to confirm.\n\n<topic>\n{{topic}}\n</topic>"
+        }
+      ],
+      "capabilities": [],
+      "network": [],
+      "i18n": {
+        "zh-CN": {
+          "name": "公众号 SVG 动效长图",
+          "title": "公众号 SVG 动效长图",
+          "summary": "给一个题材、链接或文件，做成公众号里会自己动的 SVG 长图，自带手机预览。改编自 Jane-xiaoer 的 xiaoer-wx-svg。",
+          "description": "把一个题材、一篇文章或一份文件做成微信公众号里会自己动的长图：纯 SVG，读者一打开就开始播放，页面跟着内容一小段一小段往下长，有自己画出来的线稿、滚动的数字、等轴测小场景，还能点一下揭开。自带手机预览、逐屏静帧和一键复制。改编自 Jane-xiaoer 的开源项目 xiaoer-wx-svg（https://github.com/Jane-xiaoer/xiaoer-wx-svg，MIT 协议）。",
+          "gallery": {
+            "title": "一打开就自己画给你看的公众号文章",
+            "summary": "把题材、链接或文件做成公众号 SVG 动效长图：线稿自己画、数字滚动、等轴测场景一块块拼起来，还能点一下揭开。改编自 Jane-xiaoer 的 xiaoer-wx-svg。",
+            "tags": [
+              "公众号",
+              "SVG",
+              "动效",
+              "长图",
+              "等轴测"
+            ]
+          },
+          "inputs": {
+            "topic": {
+              "label": "写什么",
+              "placeholder": "说说题材，或粘贴网址、整段文字，也可以添加文件：PDF、Word、图片等",
+              "help": "事实只来自这里；只给一个题材时，会去查第一手资料。做完会列出文中的事实请你确认。"
+            },
+            "form": {
+              "label": "形式",
+              "help": "自动会按材料来选：多数题材一屏讲一件事，有先后顺序的用等轴测旅程，图片能撑起内容的用图片故事。",
+              "options": {
+                "screens": "分屏场景",
+                "journey": "等轴测旅程",
+                "pictures": "图片故事"
+              }
+            }
+          },
+          "templates": {
+            "article": {
+              "name": "动效长图"
+            }
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 10049,
+          "sha256": "66473b1c91a959e9ab814fd6c14c746d382a6920a75e9f6c5affed0fef5d81a3"
+        },
+        {
+          "path": "artifact-type.json",
+          "size": 5737,
+          "sha256": "32f996ae40ef5562c94e1dc334c98fd8be3dac4d0a8796c8192b9b512613709f"
+        },
+        {
+          "path": "icon.svg",
+          "size": 638,
+          "sha256": "7c2639a235951ffbb19b8f9f8431ee24059a700cc03bcc5bffc2e66e13d9a40f"
+        },
+        {
+          "path": "preview/1.webp",
+          "size": 93116,
+          "sha256": "f99fc2d50e7a4efd499a9cfab10cf361d0cb23e11ab43aa38c08c51645554dc9"
+        },
+        {
+          "path": "preview/2.webp",
+          "size": 65618,
+          "sha256": "826176016b2acd6ef250e79307fc2f1bf131e3a5a188ebbddf82b426d3ad61d4"
+        },
+        {
+          "path": "preview/3.webp",
+          "size": 91580,
+          "sha256": "e9ae56395122aa56e2740f9312b6da1fc40003fd2c4d059ae15edf2f4c8a1715"
+        },
+        {
+          "path": "preview/4.webp",
+          "size": 61576,
+          "sha256": "4c21ec739550f8122a6b08874c48224f3cdca1234652582ff2dc2f0de22d0bac"
+        },
+        {
+          "path": "preview/5.webp",
+          "size": 45032,
+          "sha256": "ad23344a7d23cf2eff02da653ca3172229e36d29fea8cd370f2a117bcbddb441"
+        },
+        {
+          "path": "reference/credits.md",
+          "size": 2301,
+          "sha256": "32e31bba48f2b2d20310f53c6fd74d84948a4a07354295a4c9172642acb0fb4c"
+        },
+        {
+          "path": "reference/isometric.md",
+          "size": 3418,
+          "sha256": "e330555925ac466e1b25cf9806ccd4af15c1ff2ada42afa57484b065a6f2a92b"
+        },
+        {
+          "path": "reference/kit.md",
+          "size": 10755,
+          "sha256": "8a17524e0f5056761071a90b9fed9cb97855a9793b099ed95191e6ce08d7fa3e"
+        },
+        {
+          "path": "reference/pictures.md",
+          "size": 2391,
+          "sha256": "64fe8c4f22ba0f7a53c9db2fd2b3d3858fd364e7c34fcf0111372557c6537fa2"
+        },
+        {
+          "path": "reference/review.md",
+          "size": 5757,
+          "sha256": "da08fed1a02b65d5573344fad638e3a44fc0b14ea2bad889fdff2a3bef612714"
+        },
+        {
+          "path": "reference/scenes.md",
+          "size": 3053,
+          "sha256": "fa185b593a42283121bf8ae83d0a8c3d84c24ca06f7e292e7241bdf061e69f98"
+        },
+        {
+          "path": "reference/wechat-rules.md",
+          "size": 3217,
+          "sha256": "5df9531a41b8e226aa484048804535d46d393d19cadcca6080919b42e3b905a0"
+        },
+        {
+          "path": "starter/article.js",
+          "size": 1676,
+          "sha256": "c26fca952ad0bb75d93d65de4c25d64df145d3bbdb1bc3918a4545df311ad119"
+        },
+        {
+          "path": "starter/index.html",
+          "size": 30598,
+          "sha256": "00272a069c8843657a7dcc7334d475d274ab456a06355cf25c1aa68ae8cbafc9"
+        },
+        {
+          "path": "starter/kit.js",
+          "size": 66532,
+          "sha256": "604d79964a4d3a68760d256a5547e1021abc735cf5e80b319c91380270370a88"
+        }
+      ],
+      "digest": "1e5613a9876507b19e2589d9898ac732e5e9f20c21932fd93fc0c4b5bfbfee1f"
+    },
+    {
+      "ref": {
         "source": "./types/slides-swiss-numbers"
       },
       "slug": "slides-swiss-numbers",

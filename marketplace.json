@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "open-artifacts",
   "title": "Open Artifacts Templates",
-  "description": "Templates made by the Open Artifacts team: translation, Xiaohongshu book cards, podcast digests, architecture diagrams, narrated explainer videos and slide decks in twenty-three styles, each built on a built-in type and ready to start from the home page.",
+  "description": "Templates made by the Open Artifacts team: translation, Xiaohongshu book cards, podcast digests, architecture diagrams, narrated explainer videos, animated WeChat articles and slide decks in twenty-three styles, each built on a built-in type and ready to start from the home page.",
   "owner": { "name": "Open Artifacts", "url": "https://open-artifacts.ai" },
   "entries": [
     { "source": "./types/translate" },
@@ -10,6 +10,7 @@
     { "source": "./types/podcast-digest" },
     { "source": "./types/architecture-diagram" },
     { "source": "./types/explainer-video" },
+    { "source": "./types/wechat-svg-article" },
     { "source": "./types/slides-swiss-numbers" },
     { "source": "./types/slides-illustrated-story" },
     { "source": "./types/slides-gradient-brief" },

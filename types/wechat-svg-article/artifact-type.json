@@ -1,0 +1,137 @@
+{
+  "slug": "wechat-svg-article",
+  "uid": "4e5e8f6d-6975-49cc-94d9-2084adc5ceb4",
+  "name": "WeChat animated article",
+  "title": "WeChat animated SVG article",
+  "version": "1.0.0",
+  "description": "Turn a subject, an article or a file into an animated long picture for a WeChat Official Account: pure SVG that plays when the reader opens it and grows under the reader a strip at a time, with lines that draw themselves, rolling numbers, isometric scenes and something to tap. Comes with a phone preview, a still of every screen and a copy button. Adapted from xiaoer-wx-svg by Jane-xiaoer (https://github.com/Jane-xiaoer/xiaoer-wx-svg, MIT).",
+  "summary": "Give a subject, a link or a file; get an animated SVG long picture for a WeChat Official Account, with a phone preview. Adapted from Jane-xiaoer's xiaoer-wx-svg.",
+  "artifactTitle": "Untitled animated article",
+  "icon": {
+    "file": "icon.svg"
+  },
+  "skill": "SKILL.md",
+  "intents": [
+    "wechat svg article",
+    "animated wechat article",
+    "wechat animated long picture",
+    "公众号 SVG",
+    "公众号SVG",
+    "公众号动效",
+    "公众号动效长图",
+    "动效长图",
+    "会动的公众号文章",
+    "SVG 推文",
+    "等轴测长图"
+  ],
+  "when": "The person wants an animated article for a WeChat Official Account (公众号动效长图): an SVG long picture that plays and grows as it is opened. Not for a plain written article, which is a doc.",
+  "base": "page",
+  "inputs": [
+    {
+      "id": "topic",
+      "label": "What the article is about",
+      "type": "source",
+      "required": true,
+      "placeholder": "Describe the subject, paste a web address or the text itself, or add a file: PDF, Word, pictures…",
+      "help": "Facts come only from here, or from first-hand sources when you give just a subject. You get a list of them to confirm."
+    },
+    {
+      "id": "form",
+      "label": "Form",
+      "type": "select",
+      "options": [
+        "screens",
+        "journey",
+        "pictures"
+      ],
+      "help": "Auto picks by the material: scene by scene for most subjects, an isometric journey for steps in an order, a picture story when pictures carry it."
+    }
+  ],
+  "templates": [
+    {
+      "id": "article",
+      "name": "Animated article",
+      "prompt": "Make an animated SVG article for a WeChat Official Account from the material at the end{{#form}}, form: {{form}}{{/form}}: one question, six to eight screens that grow as they play, every screen looked at before you hand over. Give me the list of facts to confirm.\n\n<topic>\n{{topic}}\n</topic>"
+    }
+  ],
+  "gallery": {
+    "title": "An article that draws itself as it is read",
+    "summary": "A subject, a link or a file becomes an animated SVG long picture for a WeChat Official Account: line art, rolling numbers, isometric scenes, something to tap. Adapted from Jane-xiaoer's xiaoer-wx-svg.",
+    "category": "social",
+    "tags": [
+      "wechat",
+      "svg",
+      "animation",
+      "long picture",
+      "isometric"
+    ],
+    "related": [
+      "xhs-book-cards",
+      "explainer-video"
+    ],
+    "preview": [
+      "preview/1.webp",
+      "preview/2.webp",
+      "preview/3.webp",
+      "preview/4.webp",
+      "preview/5.webp"
+    ],
+    "pages": [
+      "preview/1.webp",
+      "preview/2.webp",
+      "preview/3.webp",
+      "preview/4.webp",
+      "preview/5.webp"
+    ]
+  },
+  "author": {
+    "name": "Open Artifacts",
+    "url": "https://open-artifacts.ai"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/openartifactsai/open-artifacts-templates/tree/main/types/wechat-svg-article",
+  "engines": {
+    "openArtifacts": ">=1"
+  },
+  "i18n": {
+    "zh-CN": {
+      "name": "公众号 SVG 动效长图",
+      "title": "公众号 SVG 动效长图",
+      "description": "把一个题材、一篇文章或一份文件做成微信公众号里会自己动的长图：纯 SVG，读者一打开就开始播放，页面跟着内容一小段一小段往下长，有自己画出来的线稿、滚动的数字、等轴测小场景，还能点一下揭开。自带手机预览、逐屏静帧和一键复制。改编自 Jane-xiaoer 的开源项目 xiaoer-wx-svg（https://github.com/Jane-xiaoer/xiaoer-wx-svg，MIT 协议）。",
+      "summary": "给一个题材、链接或文件，做成公众号里会自己动的 SVG 长图，自带手机预览。改编自 Jane-xiaoer 的 xiaoer-wx-svg。",
+      "artifactTitle": "未命名动效长图",
+      "gallery": {
+        "title": "一打开就自己画给你看的公众号文章",
+        "summary": "把题材、链接或文件做成公众号 SVG 动效长图：线稿自己画、数字滚动、等轴测场景一块块拼起来，还能点一下揭开。改编自 Jane-xiaoer 的 xiaoer-wx-svg。",
+        "tags": [
+          "公众号",
+          "SVG",
+          "动效",
+          "长图",
+          "等轴测"
+        ]
+      },
+      "inputs": {
+        "topic": {
+          "label": "写什么",
+          "placeholder": "说说题材，或粘贴网址、整段文字，也可以添加文件：PDF、Word、图片等",
+          "help": "事实只来自这里；只给一个题材时，会去查第一手资料。做完会列出文中的事实请你确认。"
+        },
+        "form": {
+          "label": "形式",
+          "help": "自动会按材料来选：多数题材一屏讲一件事，有先后顺序的用等轴测旅程，图片能撑起内容的用图片故事。",
+          "options": {
+            "screens": "分屏场景",
+            "journey": "等轴测旅程",
+            "pictures": "图片故事"
+          }
+        }
+      },
+      "templates": {
+        "article": {
+          "name": "动效长图"
+        }
+      }
+    }
+  }
+}

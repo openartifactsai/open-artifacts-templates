@@ -13,6 +13,7 @@
 | [`podcast-digest`](types/podcast-digest/) | docs | 按偏好语言生成的多标签页播客精华摘要与分章节精编文稿，内置视频嵌入、关键截图与内容图表 |
 | [`architecture-diagram`](types/architecture-diagram/) | whiteboard、design、page | 根据描述、代码仓库或旧图画出的架构图：六套样式、八种布局，带 AWS、Google Cloud、Azure、Kubernetes 和网络设备图标 |
 | [`explainer-video`](types/explainer-video/) | motion | 30 秒到两分钟、带配音的讲解视频，横版或竖版，讲清一个概念、一篇文章、一篇论文或一条新闻：先录配音，画面落在说到的词上，字幕、配乐、封面和发布文案都配好；七种讲法、八种风格 |
+| [`wechat-svg-article`](types/wechat-svg-article/) | page | 公众号 SVG 动效长图：读者一打开就播放，页面跟着内容一小段一小段往下长，线稿自己画、数字滚动、等轴测场景拼起来，还能点一下揭开；改编自 Jane-xiaoer 的 [xiaoer-wx-svg](https://github.com/Jane-xiaoer/xiaoer-wx-svg) |
 | [`slides-swiss-numbers`](types/slides-swiss-numbers/) | slides | 近白底、黑字、一种红，像瑞士海报一样只讲几个大数字：横条、立柱、一分为二和圆都按数值比例画 |
 | [`slides-illustrated-story`](types/slides-illustrated-story/) | slides | 明亮的大色块配一套统一的墨线插画，agent 会按你的主题画新的抠图和场景，有四种画风；适合配合画图模型 |
 | [`slides-gradient-brief`](types/slides-gradient-brief/) | slides | 黑底、特大白字、带颗粒的流体渐变：创意简报、发布、品牌提案 |
@@ -146,6 +147,9 @@ examples/<slug>/            模板预览图截自的示例作品
 图标下写的产品名称是其所有者的商标。讲解视频模板是专为 Motion 写的，做法参考了 [BaoCut](https://github.com/JimLiu/baocut) 的讲解视频流程和
 [explainer-video](https://github.com/doorlessai/explainer-video)（MIT），没有使用它们的文字和代码；示例里的配音由
 [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS)（Apache-2.0）生成。
+
+公众号 SVG 动效长图模板改编自 Jane-xiaoer 的 [xiaoer-wx-svg](https://github.com/Jane-xiaoer/xiaoer-wx-svg)（MIT，© 2026 Jane-xiaoer），
+改编了哪些内容、协议全文见[它的致谢页](types/wechat-svg-article/reference/credits.md)。
 
 幻灯片模板改编自 Figma Community 上以 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans) 发布的设计：
 
