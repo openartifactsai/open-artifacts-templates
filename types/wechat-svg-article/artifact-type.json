@@ -3,7 +3,7 @@
   "uid": "4e5e8f6d-6975-49cc-94d9-2084adc5ceb4",
   "name": "WeChat animated article",
   "title": "WeChat animated SVG article",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Turn a subject, an article or a file into an animated long picture for a WeChat Official Account: pure SVG that plays when the reader opens it and grows under the reader a strip at a time, with lines that draw themselves, rolling numbers, isometric scenes and something to tap. Comes with a phone preview, a still of every screen and a copy button. Adapted from xiaoer-wx-svg by Jane-xiaoer (https://github.com/Jane-xiaoer/xiaoer-wx-svg, MIT).",
   "summary": "Give a subject, a link or a file; get an animated SVG long picture for a WeChat Official Account, with a phone preview. Adapted from Jane-xiaoer's xiaoer-wx-svg.",
   "artifactTitle": "Untitled animated article",
@@ -70,6 +70,7 @@
       "explainer-video"
     ],
     "preview": [
+      "preview/cover.webp",
       "preview/1.webp",
       "preview/2.webp",
       "preview/3.webp",
@@ -77,6 +78,7 @@
       "preview/5.webp"
     ],
     "pages": [
+      "preview/cover.webp",
       "preview/1.webp",
       "preview/2.webp",
       "preview/3.webp",

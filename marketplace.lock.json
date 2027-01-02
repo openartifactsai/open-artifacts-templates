@@ -1891,7 +1891,7 @@
       "slug": "wechat-svg-article",
       "uid": "4e5e8f6d-6975-49cc-94d9-2084adc5ceb4",
       "name": "WeChat animated article",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Turn a subject, an article or a file into an animated long picture for a WeChat Official Account: pure SVG that plays when the reader opens it and grows under the reader a strip at a time, with lines that draw themselves, rolling numbers, isometric scenes and something to tap. Comes with a phone preview, a still of every screen and a copy button. Adapted from xiaoer-wx-svg by Jane-xiaoer (https://github.com/Jane-xiaoer/xiaoer-wx-svg, MIT).",
       "base": [
         "page"
@@ -1922,6 +1922,7 @@
           "isometric"
         ],
         "preview": [
+          "preview/cover.webp",
           "preview/1.webp",
           "preview/2.webp",
           "preview/3.webp",
@@ -1929,6 +1930,7 @@
           "preview/5.webp"
         ],
         "pages": [
+          "preview/cover.webp",
           "preview/1.webp",
           "preview/2.webp",
           "preview/3.webp",
@@ -2026,8 +2028,8 @@
         },
         {
           "path": "artifact-type.json",
-          "size": 5737,
-          "sha256": "32f996ae40ef5562c94e1dc334c98fd8be3dac4d0a8796c8192b9b512613709f"
+          "size": 5793,
+          "sha256": "34c11bd193005cf11d31d01e77276c1d0286a6e0e0678e71f47ac5950c8545c7"
         },
         {
           "path": "icon.svg",
@@ -2058,6 +2060,16 @@
           "path": "preview/5.webp",
           "size": 45032,
           "sha256": "ad23344a7d23cf2eff02da653ca3172229e36d29fea8cd370f2a117bcbddb441"
+        },
+        {
+          "path": "preview/cover.prompt.md",
+          "size": 2392,
+          "sha256": "e080c09bba7c4c93cc995d62349bb118719f9ddbe7543ce286b14291aaa0e53c"
+        },
+        {
+          "path": "preview/cover.webp",
+          "size": 63778,
+          "sha256": "e8cd15702a2e76151dc443e2896503db8b1dbfacdcd06c59f89cb48b52e76fa1"
         },
         {
           "path": "reference/credits.md",
@@ -2110,7 +2122,7 @@
           "sha256": "604d79964a4d3a68760d256a5547e1021abc735cf5e80b319c91380270370a88"
         }
       ],
-      "digest": "1e5613a9876507b19e2589d9898ac732e5e9f20c21932fd93fc0c4b5bfbfee1f"
+      "digest": "6e6d1cf060abd23b15397d4c04d05cda7a1ef52be01915cdb4664999c77dbc7d"
     },
     {
       "ref": {
